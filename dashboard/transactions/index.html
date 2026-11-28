@@ -374,6 +374,12 @@ let earn = {}, recaps = [], pays = [], messages = [];
 const loaded = { earn:false, recap:false, pay:false };
 const refs = [];
 
+/* dibuka dari QR di invoice: langsung ke tab Pembayaran */
+if(new URLSearchParams(location.search).get("tx")){
+  tab = "payments";
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x.dataset.tab === "payments"));
+}
+
 mqDesk.addEventListener("change", () => { page = 1; if(started) render(); });
 
 const rupiah = v => "Rp" + Number(v || 0).toLocaleString("id-ID");
@@ -455,20 +461,21 @@ function loadPayout(){
   listen(db.ref("users/" + user.uid + "/payment"), s => { payInfo = s.val() || null; payLoaded = true; renderPayout(); }, () => {});
 }
 
+/* error baca (misalnya rules menolak) diperlakukan sebagai data kosong, bukan "gagal memuat" */
 function loadRoyalty(){
   listen(db.ref("royalty_earnings/" + user.uid), s => { earn = s.val() || {}; loaded.earn = true; render(); },
-    () => { earn = null; loaded.earn = true; render(); });
+    e => { console.warn("royalty_earnings:", e); earn = {}; loaded.earn = true; render(); });
   listen(db.ref("royalty_recaps/" + user.uid), s => {
     recaps = [];
     s.forEach(c => { const r = c.val(); if(r) recaps.push({ ...r, _key:c.key }); });
     recaps.sort((a, b) => (b.uploadedAt || 0) - (a.uploadedAt || 0));
     loaded.recap = true; render();
-  }, () => { recaps = null; loaded.recap = true; render(); });
+  }, e => { console.warn("royalty_recaps:", e); recaps = []; loaded.recap = true; render(); });
   listen(db.ref("royalty_payments").orderByChild("uid").equalTo(user.uid), s => {
     pays = []; s.forEach(c => { const p = c.val(); if(p) pays.push({ ...p, k:c.key }); });
     pays.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     loaded.pay = true; render();
-  }, () => { pays = null; loaded.pay = true; render(); });
+  }, e => { console.warn("royalty_payments:", e); pays = []; loaded.pay = true; render(); });
 }
 
 /* ---------- olah data ---------- */
@@ -613,17 +620,13 @@ function render(){
   viewPayments(list);
 }
 
-const loadError = () => emptyBox("alert", "Gagal memuat data", "Periksa koneksi internet kamu lalu muat ulang halaman.");
 const filtered = () => !!(from || to || q);
 
 function viewRevIn(list){
-  if(earn !== null){
-    const d = royaltyData(false, true);
-    $("stats").innerHTML = '<div class="rg two"><div class="stat"><small>Revenue In</small><strong>' + esc(rupiah(d.total)) + '</strong></div>' +
-      '<div class="stat"><small>Revenue Out</small><strong>' + esc(rupiah(d.paid)) + '</strong></div></div>' +
-      '<p class="help">Periode: ' + esc(rangeLabel()) + (d.latest ? ". Data terbaru: " + esc(plabel(d.latest)) : "") + '.</p>';
-  }
-  if(recaps === null){ list.style.display = "block"; list.innerHTML = loadError(); return; }
+  const d = royaltyData(false, true);
+  $("stats").innerHTML = '<div class="rg two"><div class="stat"><small>Revenue In</small><strong>' + esc(rupiah(d.total)) + '</strong></div>' +
+    '<div class="stat"><small>Revenue Out</small><strong>' + esc(rupiah(d.paid)) + '</strong></div></div>' +
+    '<p class="help">Periode: ' + esc(rangeLabel()) + (d.latest ? ". Data terbaru: " + esc(plabel(d.latest)) : "") + '.</p>';
   const rc = (recaps || []).filter(r => !r.periodKey || inRange(r.periodKey));
   if(!rc.length){
     list.style.display = "block";
@@ -641,7 +644,6 @@ function viewRevIn(list){
 }
 
 function viewArtists(list){
-  if(earn === null){ list.style.display = "block"; list.innerHTML = loadError(); return; }
   const d = royaltyData(), rows = d.entries;
   $("stats").innerHTML = '<div class="rg">' + [["Total earnings", rupiah(d.total)], ["Total dibayar", rupiah(d.paid)],
     ["Belum dibayar", rupiah(d.unpaid)], ["Jumlah artis", d.arts.length]]
@@ -664,7 +666,6 @@ function viewArtists(list){
 }
 
 function viewPayments(list){
-  if(pays === null){ list.style.display = "block"; list.innerHTML = loadError(); return; }
   const rows = paymentRows();
   if(!rows.length){
     list.style.display = "block";
@@ -725,42 +726,167 @@ function safeOpen(url){
   } catch(e){ toast("Tautan file tidak valid."); }
 }
 
-/* ---------- PDF statement ---------- */
-function pdfLib(){
-  return window.jspdf ? Promise.resolve() : new Promise((ok, no) => {
+/* ---------- Royalty Payment Statement (PDF + QR) ---------- */
+const COMPANY = "Dynotic Distribution", SITE = "dynoticcollective.com", SUPPORT = "support@dynoticcollective.com";
+
+function loadScript(src){
+  return new Promise((ok, no) => {
     const s = document.createElement("script");
-    s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+    s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s);
   });
 }
+const pdfLib = () => window.jspdf ? Promise.resolve() : loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+const qrLib = () => window.qrcode ? Promise.resolve() : loadScript("https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js");
+
+function terbilang(n){
+  const s = ["","satu","dua","tiga","empat","lima","enam","tujuh","delapan","sembilan","sepuluh","sebelas"];
+  const t = n => {
+    n = Math.floor(n);
+    if(n < 12) return s[n];
+    if(n < 20) return t(n - 10) + " belas";
+    if(n < 100) return t(Math.floor(n / 10)) + " puluh" + (n % 10 ? " " + t(n % 10) : "");
+    if(n < 200) return "seratus" + (n - 100 ? " " + t(n - 100) : "");
+    if(n < 1000) return t(Math.floor(n / 100)) + " ratus" + (n % 100 ? " " + t(n % 100) : "");
+    if(n < 2000) return "seribu" + (n - 1000 ? " " + t(n - 1000) : "");
+    if(n < 1e6) return t(Math.floor(n / 1e3)) + " ribu" + (n % 1e3 ? " " + t(n % 1e3) : "");
+    if(n < 1e9) return t(Math.floor(n / 1e6)) + " juta" + (n % 1e6 ? " " + t(n % 1e6) : "");
+    if(n < 1e12) return t(Math.floor(n / 1e9)) + " miliar" + (n % 1e9 ? " " + t(n % 1e9) : "");
+    return String(n);
+  };
+  n = Math.floor(Number(n) || 0);
+  return n ? (t(n) + " rupiah").replace(/^./, c => c.toUpperCase()) : "Nol rupiah";
+}
+
+function drawQr(d, text, x, y, size){
+  const qr = window.qrcode(0, "M"); qr.addData(text); qr.make();
+  const n = qr.getModuleCount(), c = size / n;
+  d.setFillColor(20, 20, 26);
+  for(let r = 0; r < n; r++) for(let k = 0; k < n; k++) if(qr.isDark(r, k)) d.rect(x + k * c, y + r * c, c + .02, c + .02, "F");
+}
+
 async function statementPdf(p){
   await pdfLib();
-  const d = new window.jspdf.jsPDF({ unit:"mm", format:"a4" }), M = 18, R = 192; let y = 22;
+  let hasQr = true;
+  try { await qrLib(); } catch(e){ hasQr = false; }
+  const d = new window.jspdf.jsPDF({ unit:"mm", format:"a4" }), M = 16, R = 194, W = R - M;
   const money = v => "Rp" + Number(v || 0).toLocaleString("id-ID");
   const lab = pk => new Date(pk + "-01T00:00:00").toLocaleDateString("id-ID", { month:"long", year:"numeric" });
-  d.setFont("helvetica", "bold"); d.setFontSize(18); d.text("Royalty Payment Statement", M, y);
-  d.setFont("helvetica", "normal"); d.setFontSize(10); d.setTextColor(110); d.text(p.company || "Dynotic Distribution", R, y, { align:"right" });
-  y += 6; d.setDrawColor(20); d.setLineWidth(.6); d.line(M, y, R, y); y += 9;
-  [["Akun member", p.memberName], ["Nomor transaksi", p.txNo], ["Tanggal pembayaran", dayLabel(p.paidAt)],
-   ["Periode pembayaran", lab(p.periodFrom) + (p.periodFrom === p.periodTo ? "" : " - " + lab(p.periodTo))],
-   ["Status pembayaran", "SUCCESS"], ["Total pembayaran", money(p.total)]].forEach(r => {
-    d.setFont("helvetica", "normal"); d.setTextColor(110); d.text(r[0], M, y);
-    d.setFont("helvetica", "bold"); d.setTextColor(20); d.text(String(r[1] || "-"), M + 55, y); y += 6.5;
+  const dt = t => t ? new Date(t).toLocaleString("id-ID", { day:"numeric", month:"long", year:"numeric", hour:"2-digit", minute:"2-digit" }) : "-";
+  const ink = [20,20,26], mut = [111,114,128], soft = [247,247,251], line = [230,230,238];
+  const items = Object.values(p.items || {});
+  const nArt = items.length, entries = items.reduce((s, a) => s + Object.keys(a.periods || {}).length, 0);
+  const qrText = "https://app.dynoticcollective.com/transactions/?tx=" + encodeURIComponent(p.txNo);
+
+  /* header */
+  d.setFillColor(13,13,18); d.rect(0, 0, 210, 46, "F");
+  d.setFillColor(169,163,242); d.rect(M, 13, 10, 1.2, "F");
+  d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(169,163,242); d.text("DYNOTIC DISTRIBUTION", M, 21);
+  d.setFontSize(21); d.setTextColor(255,255,255); d.text("Royalty Payment Statement", M, 32);
+  d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(180,182,194); d.text("No. " + p.txNo, M, 40);
+  d.setFillColor(34,197,94); d.roundedRect(R - 30, 15, 30, 9, 4.5, 4.5, "F");
+  d.setFont("helvetica","bold"); d.setFontSize(9); d.setTextColor(255,255,255); d.text("LUNAS", R - 15, 21, { align:"center" });
+
+  /* info penerima + detail transaksi */
+  let y = 56;
+  const box = (x, w, h) => { d.setFillColor(...soft); d.setDrawColor(...line); d.setLineWidth(.3); d.roundedRect(x, y, w, h, 3, 3, "FD"); };
+  const cap = (t, x, yy) => { d.setFont("helvetica","bold"); d.setFontSize(7.5); d.setTextColor(...mut); d.text(t.toUpperCase(), x, yy); };
+  box(M, 86, 42); box(M + 92, 86, 42);
+  cap("Dibayarkan kepada", M + 5, y + 8);
+  d.setFont("helvetica","bold"); d.setFontSize(13); d.setTextColor(...ink);
+  d.text(d.splitTextToSize(String(p.memberName || "-"), 76)[0], M + 5, y + 17);
+  d.setFont("helvetica","normal"); d.setFontSize(9); d.setTextColor(...mut);
+  d.text(String(p.memberEmail || "-").slice(0, 42), M + 5, y + 24);
+  d.text(nArt + " artis, " + entries + " entri royalti", M + 5, y + 31);
+  d.text("Dibayarkan oleh " + COMPANY, M + 5, y + 38);
+  cap("Detail transaksi", M + 97, y + 8);
+  [["No. transaksi", p.txNo], ["Dibuat", dt(p.createdAt)], ["Dibayar", dt(p.paidAt)],
+   ["Periode", lab(p.periodFrom) + (p.periodFrom === p.periodTo ? "" : " - " + lab(p.periodTo))]].forEach((r, i) => {
+    const yy = y + 16 + i * 7;
+    d.setFont("helvetica","normal"); d.setFontSize(8.5); d.setTextColor(...mut); d.text(r[0], M + 97, yy);
+    d.setFont("helvetica","bold"); d.setTextColor(...ink); d.text(d.splitTextToSize(String(r[1]), 50)[0], M + 121, yy);
   });
-  y += 6;
-  Object.values(p.items || {}).forEach(a => {
-    const pk = Object.keys(a.periods).sort(), nt = a.notes || {};
-    if(y + 20 + pk.length * 6.5 > 275){ d.addPage(); y = 22; }
-    d.setFont("helvetica", "bold"); d.setFontSize(12); d.setTextColor(20); d.text(a.artistName, M, y); y += 3;
-    d.setDrawColor(210); d.setLineWidth(.2); d.line(M, y, R, y); y += 6.5; d.setFontSize(10);
-    d.setFont("helvetica", "normal");
+
+  /* total */
+  y += 50;
+  d.setFillColor(13,13,18); d.roundedRect(M, y, W, 28, 4, 4, "F");
+  d.setFont("helvetica","normal"); d.setFontSize(8.5); d.setTextColor(169,163,242); d.text("TOTAL PEMBAYARAN", M + 7, y + 9);
+  d.setFont("helvetica","bold"); d.setFontSize(22); d.setTextColor(255,255,255); d.text(money(p.total), M + 7, y + 21);
+  d.setFont("helvetica","normal"); d.setFontSize(9); d.setTextColor(180,182,194);
+  d.text("Status: Berhasil", R - 7, y + 10, { align:"right" });
+  d.text(nArt + " artis / " + entries + " entri", R - 7, y + 17, { align:"right" });
+  y += 34;
+  d.setFont("helvetica","italic"); d.setFontSize(9); d.setTextColor(...mut);
+  const tb = d.splitTextToSize("Terbilang: " + terbilang(p.total), W); d.text(tb, M, y); y += tb.length * 4.6 + 6;
+
+  /* tabel rincian */
+  const head = () => {
+    d.setFillColor(...ink); d.roundedRect(M, y, W, 8, 2, 2, "F");
+    d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(255,255,255);
+    d.text("PERIODE", M + 4, y + 5.4); d.text("CATATAN", M + 62, y + 5.4); d.text("JUMLAH", R - 4, y + 5.4, { align:"right" });
+    y += 11;
+  };
+  const ensure = (h, th) => { if(y + h > 268){ d.addPage(); y = 20; if(th) head(); } };
+  head();
+  items.forEach(a => {
+    const pk = Object.keys(a.periods || {}).sort(), nt = a.notes || {};
+    ensure(24, true);
+    d.setFillColor(238,237,247); d.rect(M, y - 1.5, W, 7.5, "F");
+    d.setFont("helvetica","bold"); d.setFontSize(10); d.setTextColor(...ink);
+    d.text(String(a.artistName || "-").slice(0, 60), M + 4, y + 3.6); y += 8;
     pk.forEach(k => {
-      const t = lab(periodOf(k)) + (nt[k] ? " - " + nt[k] : k.length > 7 ? " (entri tambahan)" : "");
-      d.text(t.slice(0, 75), M, y); d.text(money(a.periods[k]), R, y, { align:"right" }); y += 6.5;
+      ensure(7, true);
+      d.setFont("helvetica","normal"); d.setFontSize(9);
+      d.setTextColor(...ink); d.text(lab(periodOf(k)), M + 4, y + 3);
+      d.setTextColor(...mut); d.text(String(nt[k] || (k.length > 7 ? "Entri tambahan" : "")).slice(0, 44), M + 62, y + 3);
+      d.setTextColor(...ink); d.text(money(a.periods[k]), R - 4, y + 3, { align:"right" });
+      d.setDrawColor(...line); d.setLineWidth(.2); d.line(M + 2, y + 5.2, R - 2, y + 5.2);
+      y += 7;
     });
-    d.setFont("helvetica", "bold"); d.text("Total dibayarkan", M, y); d.text(money(a.total), R, y, { align:"right" }); y += 12;
+    ensure(9, true);
+    d.setFont("helvetica","bold"); d.setFontSize(9); d.setTextColor(...ink);
+    d.text("Subtotal artis", M + 4, y + 3.4); d.text(money(a.total), R - 4, y + 3.4, { align:"right" });
+    y += 11;
   });
-  d.setFont("helvetica", "normal"); d.setFontSize(8); d.setTextColor(130);
-  d.text("Dokumen dibuat " + dayLabel(Date.now()) + " dari data transaksi " + p.txNo + ". Nominal adalah hak final artis setelah pembagian royalty.", M, 288);
+  ensure(16);
+  d.setFillColor(...ink); d.roundedRect(M, y, W, 11, 3, 3, "F");
+  d.setFont("helvetica","bold"); d.setFontSize(10); d.setTextColor(255,255,255);
+  d.text("TOTAL DIBAYARKAN", M + 5, y + 7.2); d.text(money(p.total), R - 5, y + 7.2, { align:"right" });
+  y += 20;
+
+  /* QR verifikasi */
+  ensure(46);
+  d.setFillColor(...soft); d.setDrawColor(...line); d.setLineWidth(.3); d.roundedRect(M, y, W, 42, 4, 4, "FD");
+  if(hasQr){
+    d.setFillColor(255,255,255); d.roundedRect(M + 5, y + 5, 32, 32, 2, 2, "F");
+    drawQr(d, qrText, M + 9, y + 9, 24);
+  }
+  const tx = M + 44;
+  d.setFont("helvetica","bold"); d.setFontSize(10.5); d.setTextColor(...ink); d.text("Verifikasi transaksi", tx, y + 12);
+  d.setFont("helvetica","normal"); d.setFontSize(8.8); d.setTextColor(...mut);
+  d.text(d.splitTextToSize("Pindai kode QR untuk membuka transaksi ini di dashboard " + COMPANY + ". Kamu perlu login ke akun penerima.", W - 50), tx, y + 19);
+  d.setFont("helvetica","bold"); d.setTextColor(...ink); d.text("Ref: " + p.txNo, tx, y + 35);
+  y += 50;
+
+  /* catatan */
+  ensure(24);
+  d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(...ink); d.text("Catatan", M, y); y += 5;
+  d.setFont("helvetica","normal"); d.setFontSize(8.3); d.setTextColor(...mut);
+  ["Nominal adalah hak final artis setelah pembagian royalty, bukan pendapatan kotor.",
+   "Dokumen ini dibuat otomatis dari data transaksi " + p.txNo + " dan sah tanpa tanda tangan.",
+   "Pertanyaan tentang pembayaran: " + SUPPORT + "."].forEach(n => {
+    const t = d.splitTextToSize("- " + n, W); d.text(t, M, y); y += t.length * 4.2;
+  });
+
+  /* footer semua halaman */
+  const pages = d.getNumberOfPages();
+  for(let i = 1; i <= pages; i++){
+    d.setPage(i);
+    d.setDrawColor(...line); d.setLineWidth(.3); d.line(M, 284, R, 284);
+    d.setFont("helvetica","normal"); d.setFontSize(8); d.setTextColor(...mut);
+    d.text(COMPANY + "  |  " + SITE + "  |  " + SUPPORT, M, 289);
+    d.text("Halaman " + i + " / " + pages, R, 289, { align:"right" });
+  }
+  d.setProperties({ title:"Royalty Payment Statement " + p.txNo, author:COMPANY });
   d.save("Royalty-Statement-" + p.txNo + ".pdf");
 }
 
