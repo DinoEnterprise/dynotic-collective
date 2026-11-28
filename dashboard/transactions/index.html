@@ -50,7 +50,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .icon-btn{position:relative;width:42px;height:42px;border-radius:14px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .2s var(--ease)}
 .icon-btn:active,.avatar-btn:active{transform:scale(.93)}
 .icon-btn .i{width:19px;height:19px}
-.badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);border:2px solid var(--bg);color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center}
+.badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);border:2px solid var(--bg);color:#fff;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center}
 .avatar-btn{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line)}
 /* layout */
 .wrap{width:100%;max-width:960px;margin:0 auto;padding:6px 16px 0}
@@ -66,7 +66,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .payout{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
 .payout .pi{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .payout .pi .i{width:18px;height:18px}
-.payout small{display:block;font-size:11px;font-weight:500;color:rgba(255,255,255,.5)}
+.payout small{display:block;font-size:12px;font-weight:500;color:rgba(255,255,255,.5)}
 .payout b{display:block;margin-top:2px;font-size:14px;font-weight:700;letter-spacing:.01em;overflow-wrap:anywhere}
 .payout em{display:block;margin-top:1px;font-style:normal;font-size:12px;color:rgba(255,255,255,.7);overflow-wrap:anywhere}
 #stats:not(:empty){margin-bottom:16px}
@@ -79,7 +79,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .btn .i{width:16px;height:16px}
 /* stats */
 .stat{padding:16px 16px 14px;background:var(--paper);border:1px solid var(--line);border-radius:20px}
-.stat small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.stat small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
 .stat strong{display:block;margin-top:6px;font-size:clamp(17px,4.6vw,24px);font-weight:800;letter-spacing:-.04em;line-height:1.1;overflow-wrap:anywhere}
 .rg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .rsec{margin:22px 2px 10px;font-size:14px;font-weight:700}
@@ -88,17 +88,29 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .chart{margin-top:12px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:20px}
 .chart-h{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;margin-bottom:14px}
 .chart-h b{font-size:14px;font-weight:700}
-.legend{display:flex;gap:14px;font-size:12px;font-weight:500;color:var(--muted)}
+.legend{display:flex;gap:14px;font-size:13px;font-weight:500;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .cscroll{overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .bars{display:flex;align-items:flex-end;gap:8px;min-width:max-content;margin:0 auto;width:max-content;max-width:none}
-.bcol{display:flex;flex-direction:column;align-items:center;gap:5px;width:50px;padding:0;background:none}
-.bcol .bv{font-size:10px;font-weight:700;color:var(--ink);white-space:nowrap}
+.bcol{display:flex;flex-direction:column;align-items:center;gap:5px;width:58px;padding:0;background:none}
+.bcol .bv{font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
 .bcol .bar{width:100%;min-height:4px;border-radius:9px 9px 4px 4px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;background:var(--accent-2);transition:transform .2s var(--ease)}
 .bcol:hover .bar,.bcol:active .bar{transform:scaleY(1.03);transform-origin:bottom}
 .bcol .bp{width:100%;background:#22c55e}
-.bcol .bl{font-size:10px;font-weight:500;color:var(--muted);white-space:nowrap}
+.bcol .bl{font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap}
+.prog{margin-top:14px}
+.pbar{height:8px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:999px;background:var(--accent-2);transition:width .6s var(--ease)}
+.pbar i.ok{background:#22c55e}
+.prog span{display:block;margin-top:8px;font-size:13px;font-weight:600;color:rgba(255,255,255,.8)}
+.po-act{margin-left:auto;flex-shrink:0;display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;background:#fff;color:var(--ink);font-size:12px;font-weight:700}
+.payout>div:nth-child(2){min-width:0}
+.errbar{display:none;margin-bottom:16px;padding:14px 16px;border-radius:16px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:13px;line-height:1.6;font-weight:500}
+.fwide{grid-column:1/-1}
+.delta{margin-top:12px;font-size:13px;font-weight:600}
+.delta.up{color:#16a34a}.delta.down{color:#dc2626}.delta.flat{color:var(--muted)}
+.ysum{margin-top:12px}
 /* panel */
 .panel{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:clamp(14px,2.4vw,24px);animation:up .6s var(--ease) .1s both}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;margin-bottom:16px;background:var(--bg);border-radius:18px;scrollbar-width:none}
@@ -107,11 +119,11 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .tab .i{width:16px;height:16px}
 .tab:hover{color:var(--ink)}
 .tab.active{background:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(20,20,26,.2)}
-.tab .c{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:rgba(0,0,0,.07);font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.tab .c{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:rgba(0,0,0,.07);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
 .tab.active .c{background:rgba(255,255,255,.18)}
 /* filter */
 .filter{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-bottom:16px}
-.fsel label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.fsel label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
 .fsel select,.fsel input{width:100%;height:46px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:#fafafd;font-size:14px;font-weight:600;color:var(--ink);outline:none}
 .fsel select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236f7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
 .fsel select:focus,.fsel input:focus{border-color:var(--ink);background-color:#fff}
@@ -136,7 +148,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .rs{margin-top:3px;font-size:13px;color:var(--muted);font-weight:500}
 .amt{margin-top:6px;font-size:15px;font-weight:800;letter-spacing:-.02em}
 .side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
-.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff);border:1px solid color-mix(in srgb,var(--c) 28%,#fff);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff);border:1px solid color-mix(in srgb,var(--c) 28%,#fff);white-space:nowrap}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
 .act{width:38px;height:38px;border-radius:12px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;transition:border-color .2s}
 .act:not(:disabled):hover{border-color:var(--ink)}
@@ -147,14 +159,14 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .empty .ic .i{width:26px;height:26px}
 .empty h3{font-size:17px;font-weight:700;letter-spacing:-.02em}
 .empty p{max-width:320px;font-size:13px;line-height:1.7;color:var(--muted)}
-.help{margin-top:12px;font-size:12px;line-height:1.7;color:var(--muted)}
+.help{margin-top:12px;font-size:13px;line-height:1.7;color:var(--muted)}
 .pager{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
 .pager button{width:42px;height:42px;border-radius:14px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center}
 .pager button:not(:disabled):hover{border-color:var(--ink)}
 .pager button:disabled{opacity:.35;cursor:default}
 .pager .i{width:17px;height:17px}
 .pager span{font-size:13px;font-weight:600;color:var(--muted);min-width:110px;text-align:center;line-height:1.5}
-.pager span small{display:block;font-size:11px;font-weight:500}
+.pager span small{display:block;font-size:12px;font-weight:500}
 .info{display:flex;flex-direction:column;gap:12px}
 .info li{list-style:none;display:flex;gap:14px;padding:16px;border:1px solid var(--line);border-radius:20px;font-size:14px;line-height:1.6;color:#3b3d49}
 .info li .ico{width:40px;height:40px;border-radius:13px}
@@ -162,7 +174,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .info b{display:block;font-size:14px;color:var(--ink)}
 /* bottom nav */
 .bottom{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100% - 28px);max-width:540px;height:70px;padding:0 8px;background:rgba(13,13,18,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:26px;box-shadow:0 18px 40px rgba(13,13,18,.3);display:flex;align-items:center;justify-content:space-around;z-index:70}
-.b-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;font-size:10px;font-weight:500;color:rgba(255,255,255,.5);transition:color .2s,transform .15s}
+.b-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;font-size:11px;font-weight:500;color:rgba(255,255,255,.5);transition:color .2s,transform .15s}
 .b-item .i{width:20px;height:20px}
 .b-item:active{transform:scale(.92)}
 .b-item.active{color:#fff;font-weight:700}
@@ -178,7 +190,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .pop-info .nm{min-width:0}
 .pop-info strong{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pop-info span{display:block;margin-top:2px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pop .lbl{padding:8px 10px 4px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a3a5b0}
+.pop .lbl{padding:8px 10px 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a3a5b0}
 .pop hr{border:0;height:1px;background:var(--line);margin:2px 4px 6px}
 .pop a,.pop button.opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 10px;border-radius:12px;font-size:13px;font-weight:500;text-align:left}
 .pop a:hover,.pop button.opt:hover{background:var(--bg)}
@@ -328,10 +340,12 @@ body{padding-bottom:40px;padding-left:var(--side)}
     <small><svg class="i"><use href="#i-wallet"/></svg>Saldo tersedia</small>
     <strong id="balAmount">Rp0</strong>
     <p id="balNote">Royalti yang sudah diinput admin dan belum dibayar. Minimum payout Rp100.000.</p>
-    <div class="payout" id="payout" style="display:none"><div class="pi"><svg class="i"><use href="#i-wallet"/></svg></div><div><small>Pembayaran dikirim ke</small><b id="poNo"></b><em id="poName"></em><em id="poBank"></em></div></div>
+    <div class="prog" id="prog"><div class="pbar"><i id="pFill"></i></div><span id="pTxt"></span></div>
+    <div class="payout" id="payout" style="display:none"><div class="pi"><svg class="i"><use href="#i-wallet"/></svg></div><div><small>Pembayaran dikirim ke</small><b id="poNo"></b><em id="poName"></em><em id="poBank"></em></div><a class="po-act" id="poLink" href="https://app.dynoticcollective.com/account/">Ubah</a></div>
   </section>
 
   <section class="panel">
+    <div class="errbar" id="errBar"></div>
     <div class="tabs" role="tablist">
       <button class="tab active" role="tab" data-tab="royalty"><svg class="i"><use href="#i-wallet"/></svg>Royalti</button>
       <button class="tab" role="tab" data-tab="artists"><svg class="i"><use href="#i-users"/></svg>Pendapatan artis<span class="c" id="cArt">0</span></button>
@@ -340,6 +354,8 @@ body{padding-bottom:40px;padding-left:var(--side)}
     </div>
     <div class="filter" id="filterBar">
       <div class="fsel fsearch"><label for="fQ">Cari nama artis</label><div class="picker"><input type="search" id="fQ" placeholder="Ketik atau pilih nama artis..." autocomplete="off"><div class="dd" id="qDd"></div></div></div>
+      <div class="fsel fwide" id="fTxBox"><label for="fTx">Cari nomor transaksi</label><input type="search" id="fTx" placeholder="Ketik nomor transaksi..." autocomplete="off"></div>
+      <div class="fsel fwide" id="fStBox"><label for="fSt">Status pembayaran</label><select id="fSt"><option value="">Semua status</option><option value="success">Berhasil</option><option value="processing">Diproses</option><option value="pending">Menunggu</option></select></div>
       <div class="fsel"><label for="fFrom">Dari periode</label><select id="fFrom"></select></div>
       <div class="fsel"><label for="fTo">Sampai periode</label><select id="fTo"></select></div>
       <button class="btn line" id="fReset" type="button">Atur ulang</button>
@@ -387,6 +403,8 @@ const $ = id => document.getElementById(id);
 let user = null, started = false, tab = "royalty", page = 1, from = "", to = "", q = "";
 let earn = {}, recaps = [], pays = [], messages = [];
 const loaded = { earn:false, recap:false, pay:false };
+const loadErr = { earn:false, recap:false, pay:false };
+let pq = "", pst = "";
 const refs = [];
 
 /* dibuka dari QR di invoice: langsung ke tab Pembayaran */
@@ -447,7 +465,7 @@ const maskEmail = e => { const x = String(e || "").split("@"); return x[1] ? x[0
 function renderPayout(){
   if(!payLoaded) return;
   $("payout").style.display = "flex";
-  const p = payInfo;
+  const p = payInfo; $("poLink").textContent = p ? "Ubah" : "Atur sekarang";
   if(!p){
     $("poNo").textContent = "Belum diatur";
     $("poName").textContent = "Tambahkan rekening di menu Akun agar royalti bisa dibayarkan.";
@@ -478,19 +496,19 @@ function loadPayout(){
 
 /* error baca (misalnya rules menolak) diperlakukan sebagai data kosong, bukan "gagal memuat" */
 function loadRoyalty(){
-  listen(db.ref("royalty_earnings/" + user.uid), s => { earn = s.val() || {}; loaded.earn = true; render(); },
-    e => { console.warn("royalty_earnings:", e); earn = {}; loaded.earn = true; render(); });
+  listen(db.ref("royalty_earnings/" + user.uid), s => { earn = s.val() || {}; loadErr.earn = false; loaded.earn = true; render(); },
+    e => { console.warn("royalty_earnings:", e); loadErr.earn = true; earn = {}; loaded.earn = true; render(); });
   listen(db.ref("royalty_recaps/" + user.uid), s => {
     recaps = [];
     s.forEach(c => { const r = c.val(); if(r) recaps.push({ ...r, _key:c.key }); });
-    recaps.sort((a, b) => (b.uploadedAt || 0) - (a.uploadedAt || 0));
+    recaps.sort((a, b) => (b.uploadedAt || 0) - (a.uploadedAt || 0)); loadErr.recap = false;
     loaded.recap = true; render();
-  }, e => { console.warn("royalty_recaps:", e); recaps = []; loaded.recap = true; render(); });
+  }, e => { console.warn("royalty_recaps:", e); loadErr.recap = true; recaps = []; loaded.recap = true; render(); });
   listen(db.ref("royalty_payments").orderByChild("uid").equalTo(user.uid), s => {
     pays = []; s.forEach(c => { const p = c.val(); if(p) pays.push({ ...p, k:c.key }); });
-    pays.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    pays.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); loadErr.pay = false;
     loaded.pay = true; render();
-  }, e => { console.warn("royalty_payments:", e); pays = []; loaded.pay = true; render(); });
+  }, e => { console.warn("royalty_payments:", e); loadErr.pay = true; pays = []; loaded.pay = true; render(); });
 }
 
 /* ---------- olah data ---------- */
@@ -532,6 +550,8 @@ function paymentRows(){
   return (pays || []).filter(p => {
     if(p.status === "FAILED") return false;
     const pf = p.periodFrom || "", pt = p.periodTo || p.periodFrom || "9999-12";
+    if(pq && !String(p.txNo || "").toLowerCase().includes(pq)) return false;
+    if(pst){ const st = norm(p.status); if((st === "process" ? "processing" : st) !== pst) return false; }
     return (!from || pt >= from) && (!to || pf <= to);
   });
 }
@@ -550,7 +570,9 @@ function fillFilter(){
 $("fFrom").addEventListener("change", e => { from = e.target.value; if(from && to && to < from) to = from; page = 1; render(); });
 $("fTo").addEventListener("change", e => { to = e.target.value; if(from && to && to < from) from = to; page = 1; render(); });
 $("fQ").addEventListener("input", e => { q = e.target.value.toLowerCase().trim(); page = 1; render(); });
-$("fReset").addEventListener("click", () => { from = ""; to = ""; q = ""; $("fQ").value = ""; $("qDd").classList.remove("show"); page = 1; render(); });
+$("fReset").addEventListener("click", () => { from = ""; to = ""; q = ""; pq = ""; pst = ""; $("fQ").value = ""; $("fTx").value = ""; $("fSt").value = ""; $("qDd").classList.remove("show"); page = 1; render(); });
+$("fTx").addEventListener("input", e => { pq = e.target.value.toLowerCase().trim(); page = 1; render(); });
+$("fSt").addEventListener("change", e => { pst = e.target.value; page = 1; render(); });
 
 /* saran nama artis: muncul saat kolom cari disentuh/diketik, tap untuk memilih */
 function artistNames(){
@@ -586,10 +608,17 @@ function updateTop(){
   if(loaded.earn){
     const d = royaltyData(true);
     $("balAmount").textContent = rupiah(d.unpaid);
-    $("balNote").textContent = (d.unpaid >= MIN_PAYOUT ? "Sudah memenuhi minimum payout " : "Belum memenuhi minimum payout ") + rupiah(MIN_PAYOUT) + ". Dibayarkan otomatis oleh admin.";
+    const ok = d.unpaid >= MIN_PAYOUT, pct = Math.min(100, Math.round(d.unpaid / MIN_PAYOUT * 100));
+    $("balNote").textContent = ok ? "Sudah memenuhi minimum payout. Dibayarkan otomatis oleh admin." : "Belum memenuhi minimum payout, saldo terakumulasi ke periode berikutnya.";
+    $("pFill").style.width = pct + "%"; $("pFill").classList.toggle("ok", ok);
+    $("pTxt").textContent = ok ? rupiah(d.unpaid) + " dari minimum " + rupiah(MIN_PAYOUT) : rupiah(d.unpaid) + " / " + rupiah(MIN_PAYOUT) + ", kurang " + rupiah(MIN_PAYOUT - d.unpaid);
+    if(loadErr.earn){ $("balAmount").textContent = "-"; $("balNote").textContent = "Data saldo gagal dimuat. Saldomu tidak hilang."; $("pTxt").textContent = ""; $("pFill").style.width = "0"; }
     $("cArt").textContent = d.entries.length;
   }
   if(loaded.pay) $("cPay").textContent = (pays || []).filter(p => p.status !== "FAILED").length;
+  const eb = $("errBar"), bad = loadErr.earn || loadErr.recap || loadErr.pay;
+  eb.style.display = bad ? "block" : "none";
+  if(bad) eb.textContent = "Sebagian data gagal dimuat, jadi angka yang tampil mungkin belum lengkap. Data kamu tidak hilang. Muat ulang halaman, atau hubungi CS lewat WhatsApp jika masih terjadi.";
 }
 
 function pageOf(arr){
@@ -612,6 +641,7 @@ function render(){
   list.style.display = "";
   $("filterBar").style.display = tab === "info" ? "none" : "";
   document.querySelector(".fsearch").style.display = tab === "artists" ? "" : "none";
+  $("fTxBox").style.display = $("fStBox").style.display = tab === "payments" ? "" : "none";
   $("stats").innerHTML = "";
   updateTop();
 
@@ -622,6 +652,7 @@ function render(){
       ["i-info", "Minimum payout", "Minimum payout Rp100.000. Royalti yang belum mencapai minimum terakumulasi ke periode berikutnya."],
       ["i-file", "Beberapa laporan dalam satu periode", "Jika ada laporan dari lebih dari satu agregator di periode yang sama, setiap laporan tampil sebagai entri sendiri dan dijumlahkan ke total artis."],
       ["i-check", "Status LUNAS", "Artis berstatus LUNAS berarti semua royalti pada periode yang dipilih sudah dibayar. Nominalnya tetap tampil sebagai riwayat pendapatan."],
+      ["i-clock", "Arti status pembayaran", "Menunggu: sudah dicatat, belum dijalankan admin. Diproses: pembayaran sedang dijalankan. Berhasil: dana sudah dikirim ke rekening tujuan. Ditahan: dihentikan sementara oleh admin. Jika satu status bertahan terlalu lama, hubungi CS lewat WhatsApp."],
       ["i-down", "Laporan PDF", "Pembayaran berstatus Berhasil bisa diunduh sebagai Laporan Pembayaran Royalti (PDF) di tab Pembayaran."]
     ];
     list.innerHTML = '<ul class="info">' + it.map(x => '<li><div class="ico"><svg class="i"><use href="#' + x[0] + '"/></svg></div><div><b>' + x[1] + '</b>' + x[2] + '</div></li>').join("") + '</ul>';
@@ -647,6 +678,15 @@ function trendChart(entries){
   const keys = Object.keys(m).sort().slice(-12);
   if(!keys.length) return "";
   const max = Math.max(...keys.map(k => m[k].t), 1), H = 120;
+  let dl = "";
+  if(keys.length >= 2){
+    const a = m[keys[keys.length - 1]].t, b = m[keys[keys.length - 2]].t;
+    if(b > 0){
+      const pc = Math.round((a - b) / b * 100);
+      dl = '<div class="delta ' + (pc > 0 ? "up" : pc < 0 ? "down" : "flat") + '">' + esc(shortMonth(keys[keys.length - 1])) + ": " +
+        (pc === 0 ? "tidak berubah" : (pc > 0 ? "naik " : "turun ") + Math.abs(pc) + "%") + " dibanding " + esc(shortMonth(keys[keys.length - 2])) + '</div>';
+    }
+  }
   const cols = keys.map(k => {
     const o = m[k], h = Math.max(4, Math.round(o.t / max * H)), pp = o.t ? Math.round(o.p / o.t * 100) : 0;
     const tip = plabel(k) + ": " + rupiah(o.t) + " (dibayar " + rupiah(o.p) + ")";
@@ -654,15 +694,24 @@ function trendChart(entries){
       '</span><span class="bar" style="height:' + h + 'px"><span class="bp" style="height:' + pp + '%"></span></span><span class="bl">' + esc(shortMonth(k)) + '</span></button>';
   }).join("");
   return '<div class="chart"><div class="chart-h"><b>Tren pendapatan per periode</b><div class="legend"><span><i style="background:#22c55e"></i>Dibayar</span><span><i style="background:var(--accent-2)"></i>Belum dibayar</span></div></div>' +
-    '<div class="cscroll"><div class="bars">' + cols + '</div></div>' +
+    '<div class="cscroll"><div class="bars">' + cols + '</div></div>' + dl +
     '<p class="help">' + (keys.length >= 12 ? "Menampilkan 12 periode terakhir. " : "") + 'Ketuk batang untuk melihat nominal lengkap.</p></div>';
+}
+
+function yearSummary(entries){
+  const y = {};
+  entries.forEach(e => { const k = e.pk.slice(0, 4), o = y[k] || (y[k] = { t:0, p:0 }); o.t += e.amount; if(e.paid) o.p += e.amount; });
+  const ks = Object.keys(y).sort().reverse();
+  if(!ks.length) return "";
+  return '<div class="chart ysum"><div class="chart-h"><b>Ringkasan per tahun</b></div>' + ks.map(k =>
+    '<div class="kv"><span>' + k + '</span><b>' + esc(rupiah(y[k].t)) + '<br><small style="font-weight:500;color:var(--muted)">dibayar ' + esc(rupiah(y[k].p)) + '</small></b></div>').join("") + '</div>';
 }
 
 function viewRevIn(list){
   const d = royaltyData(false, true);
   $("stats").innerHTML = '<div class="rg two"><div class="stat"><small>Pendapatan masuk</small><strong>' + esc(rupiah(d.total)) + '</strong></div>' +
     '<div class="stat"><small>Pendapatan keluar</small><strong>' + esc(rupiah(d.paid)) + '</strong></div></div>' +
-    '<p class="help">Periode: ' + esc(rangeLabel()) + (d.latest ? ". Data terbaru: " + esc(plabel(d.latest)) : "") + '.</p>' + trendChart(d.entries);
+    '<p class="help">Periode: ' + esc(rangeLabel()) + (d.latest ? ". Data terbaru: " + esc(plabel(d.latest)) : "") + '.</p>' + trendChart(d.entries) + yearSummary(d.entries);
   $("stats").querySelectorAll("[data-tip]").forEach(b => b.addEventListener("click", () => toast(b.dataset.tip)));
   const rc = (recaps || []).filter(r => !r.periodKey || inRange(r.periodKey));
   if(!rc.length){
@@ -703,11 +752,11 @@ function viewArtists(list){
 }
 
 function viewPayments(list){
-  const rows = paymentRows();
+  const rows = paymentRows(); $("stats").innerHTML = '<p class="help">Arti tiap status ada di tab Ketentuan.</p>';
   if(!rows.length){
     list.style.display = "block";
-    list.innerHTML = (from || to)
-      ? emptyBox("receipt", "Tidak ada pembayaran", "Belum ada pembayaran pada periode yang dipilih. Ubah atau atur ulang filter periode.")
+    list.innerHTML = (from || to || pq || pst)
+      ? emptyBox("receipt", "Tidak ada pembayaran", "Belum ada pembayaran yang cocok dengan filter. Ubah atau atur ulang filter.")
       : emptyBox("receipt", "Belum ada pembayaran", "Riwayat pembayaran royalti dari admin akan muncul di sini.");
     return;
   }
