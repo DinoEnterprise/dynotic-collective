@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Transactions | Dynotic Distribution</title>
+<title>Transaksi | Dynotic Distribution</title>
 <meta name="theme-color" content="#f3f3f8">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="https://dynoticcollective.com/assets/favicon.png">
@@ -84,6 +84,21 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .rg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .rsec{margin:22px 2px 10px;font-size:14px;font-weight:700}
 .rlist{display:grid;grid-template-columns:1fr;gap:12px}
+/* grafik tren */
+.chart{margin-top:12px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:20px}
+.chart-h{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;margin-bottom:14px}
+.chart-h b{font-size:14px;font-weight:700}
+.legend{display:flex;gap:14px;font-size:12px;font-weight:500;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.cscroll{overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.bars{display:flex;align-items:flex-end;gap:8px;min-width:max-content;margin:0 auto;width:max-content;max-width:none}
+.bcol{display:flex;flex-direction:column;align-items:center;gap:5px;width:50px;padding:0;background:none}
+.bcol .bv{font-size:10px;font-weight:700;color:var(--ink);white-space:nowrap}
+.bcol .bar{width:100%;min-height:4px;border-radius:9px 9px 4px 4px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;background:var(--accent-2);transition:transform .2s var(--ease)}
+.bcol:hover .bar,.bcol:active .bar{transform:scaleY(1.03);transform-origin:bottom}
+.bcol .bp{width:100%;background:#22c55e}
+.bcol .bl{font-size:10px;font-weight:500;color:var(--muted);white-space:nowrap}
 /* panel */
 .panel{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:clamp(14px,2.4vw,24px);animation:up .6s var(--ease) .1s both}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;margin-bottom:16px;background:var(--bg);border-radius:18px;scrollbar-width:none}
@@ -259,27 +274,27 @@ body{padding-bottom:40px;padding-left:var(--side)}
 
 <aside class="sidebar">
   <a href="https://app.dynoticcollective.com/home/" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Distribution"></a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="side-create"><svg class="i"><use href="#i-plus"/></svg>New Release</a>
-  <nav class="side-nav" aria-label="Main navigation">
-    <a href="https://app.dynoticcollective.com/home/"><svg class="i"><use href="#i-home"/></svg>Home</a>
-    <a href="https://app.dynoticcollective.com/catalog/"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
-    <a href="https://app.dynoticcollective.com/transactions/" class="active"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
-    <a href="https://app.dynoticcollective.com/analytics/"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
-    <a href="https://app.dynoticcollective.com/account/"><svg class="i"><use href="#i-gear"/></svg>Account</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="side-create"><svg class="i"><use href="#i-plus"/></svg>Rilis Baru</a>
+  <nav class="side-nav" aria-label="Navigasi utama">
+    <a href="https://app.dynoticcollective.com/home/"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
+    <a href="https://app.dynoticcollective.com/catalog/"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
+    <a href="https://app.dynoticcollective.com/transactions/" class="active"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
+    <a href="https://app.dynoticcollective.com/analytics/"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
+    <a href="https://app.dynoticcollective.com/account/"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
   </nav>
   <div class="side-foot"><div class="side-help">
-    <strong>Need help?</strong>
+    <strong>Butuh bantuan?</strong>
     <span>Tim kami siap membantu soal distribusi, rilis, dan katalog.</span>
     <div class="side-acts">
       <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" class="wa"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-      <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
+      <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
     </div>
   </div></div>
 </aside>
 
 <header class="topbar" id="topbar">
   <a href="https://app.dynoticcollective.com/home/" class="logo-m"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Distribution"></a>
-  <h2 class="page-title">Transactions</h2>
+  <h2 class="page-title">Transaksi</h2>
   <div class="top-actions">
     <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
     <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false"><span id="avatarLetter">A</span></button>
@@ -287,14 +302,14 @@ body{padding-bottom:40px;padding-left:var(--side)}
 </header>
 
 <div class="pop" id="profilePopup" role="menu">
-  <div class="pop-info"><div class="avatar" id="popAvatar">A</div><div class="nm"><strong id="profileName">Artist</strong><span id="profileEmail">-</span></div></div>
+  <div class="pop-info"><div class="avatar" id="popAvatar">A</div><div class="nm"><strong id="profileName">Artis</strong><span id="profileEmail">-</span></div></div>
   <hr>
-  <a href="https://app.dynoticcollective.com/account/" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Account Settings</a>
-  <div class="lbl">Help</div>
+  <a href="https://app.dynoticcollective.com/account/" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
+  <div class="lbl">Bantuan</div>
   <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" role="menuitem"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
+  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
   <hr>
-  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Logout</button>
+  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
 </div>
 
 <div class="overlay" id="overlay"></div>
@@ -307,7 +322,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
 </aside>
 
 <main class="wrap">
-  <div class="head"><div><small>Income &amp; Payout</small><h1>Your transactions</h1></div></div>
+  <div class="head"><div><small>Pendapatan &amp; Pembayaran</small><h1>Transaksi kamu</h1></div></div>
 
   <section class="bal">
     <small><svg class="i"><use href="#i-wallet"/></svg>Saldo tersedia</small>
@@ -318,8 +333,8 @@ body{padding-bottom:40px;padding-left:var(--side)}
 
   <section class="panel">
     <div class="tabs" role="tablist">
-      <button class="tab active" role="tab" data-tab="royalty"><svg class="i"><use href="#i-wallet"/></svg>Royalty</button>
-      <button class="tab" role="tab" data-tab="artists"><svg class="i"><use href="#i-users"/></svg>Artist earnings<span class="c" id="cArt">0</span></button>
+      <button class="tab active" role="tab" data-tab="royalty"><svg class="i"><use href="#i-wallet"/></svg>Royalti</button>
+      <button class="tab" role="tab" data-tab="artists"><svg class="i"><use href="#i-users"/></svg>Pendapatan artis<span class="c" id="cArt">0</span></button>
       <button class="tab" role="tab" data-tab="payments"><svg class="i"><use href="#i-receipt"/></svg>Pembayaran<span class="c" id="cPay">0</span></button>
       <button class="tab" role="tab" data-tab="info"><svg class="i"><use href="#i-book"/></svg>Ketentuan</button>
     </div>
@@ -327,7 +342,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
       <div class="fsel fsearch"><label for="fQ">Cari nama artis</label><div class="picker"><input type="search" id="fQ" placeholder="Ketik atau pilih nama artis..." autocomplete="off"><div class="dd" id="qDd"></div></div></div>
       <div class="fsel"><label for="fFrom">Dari periode</label><select id="fFrom"></select></div>
       <div class="fsel"><label for="fTo">Sampai periode</label><select id="fTo"></select></div>
-      <button class="btn line" id="fReset" type="button">Reset</button>
+      <button class="btn line" id="fReset" type="button">Atur ulang</button>
     </div>
     <div id="stats"></div>
     <div id="list" class="list"></div>
@@ -335,12 +350,12 @@ body{padding-bottom:40px;padding-left:var(--side)}
   </section>
 </main>
 
-<nav class="bottom" aria-label="Main navigation">
-  <a href="https://app.dynoticcollective.com/home/" class="b-item"><svg class="i"><use href="#i-home"/></svg>Home</a>
-  <a href="https://app.dynoticcollective.com/catalog/" class="b-item"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="b-create" aria-label="Create new release"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
-  <a href="https://app.dynoticcollective.com/transactions/" class="b-item active"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
-  <a href="https://app.dynoticcollective.com/analytics/" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
+<nav class="bottom" aria-label="Navigasi utama">
+  <a href="https://app.dynoticcollective.com/home/" class="b-item"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
+  <a href="https://app.dynoticcollective.com/catalog/" class="b-item"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="b-create" aria-label="Buat rilis baru"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
+  <a href="https://app.dynoticcollective.com/transactions/" class="b-item active"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
+  <a href="https://app.dynoticcollective.com/analytics/" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
 </nav>
 
 <div class="modal" id="detailModal"><div class="sheet" role="dialog" aria-modal="true" aria-label="Detail artis">
@@ -394,13 +409,13 @@ const isEntry = (k, v) => /^\d{4}-\d{2}(_\w+)?$/.test(k) && !!v && typeof v === 
 
 /* ---------- status ---------- */
 const STATUS = {
-  pending:["Pending","#f59e0b"], process:["Diproses","#3b82f6"], processing:["Diproses","#3b82f6"],
-  approved:["Disetujui","#10b981"], paid:["Paid","#22c55e"], completed:["Selesai","#22c55e"],
+  pending:["Menunggu","#f59e0b"], process:["Diproses","#3b82f6"], processing:["Diproses","#3b82f6"],
+  approved:["Disetujui","#10b981"], paid:["Dibayar","#22c55e"], completed:["Selesai","#22c55e"],
   success:["Berhasil","#22c55e"], rejected:["Ditolak","#ef4444"], failed:["Gagal","#ef4444"],
   on_hold:["Ditahan","#8b5cf6"], "on hold":["Ditahan","#8b5cf6"]
 };
 const norm = s => String(s || "pending").trim().toLowerCase();
-const stInfo = s => STATUS[norm(s)] || [String(s || "Pending"), "#858891"];
+const stInfo = s => STATUS[norm(s)] || [String(s || "Menunggu"), "#858891"];
 const pill = s => { const [l, c] = stInfo(s); return '<span class="pill" style="--c:' + c + '">' + esc(l.toUpperCase()) + '</span>'; };
 const cpill = (t, c) => '<span class="pill" style="--c:' + c + '">' + esc(t) + '</span>';
 
@@ -419,7 +434,7 @@ function listen(ref, cb, err){ refs.push(ref); ref.on("value", cb, err); }
 function loadUser(){
   listen(db.ref("users/" + user.uid), snap => {
     const d = snap.val() || {};
-    const nama = d.nama || "Artist", l = nama.trim().charAt(0).toUpperCase() || "A";
+    const nama = d.nama || "Artis", l = nama.trim().charAt(0).toUpperCase() || "A";
     $("profileName").textContent = nama; $("avatarLetter").textContent = l; $("popAvatar").textContent = l;
     profileNama = nama; renderPayout();
   }, () => {});
@@ -435,13 +450,13 @@ function renderPayout(){
   const p = payInfo;
   if(!p){
     $("poNo").textContent = "Belum diatur";
-    $("poName").textContent = "Tambahkan rekening di menu Account agar royalti bisa dibayarkan.";
+    $("poName").textContent = "Tambahkan rekening di menu Akun agar royalti bisa dibayarkan.";
     $("poBank").textContent = ""; return;
   }
   if(p.type === "bank"){
     $("poNo").textContent = maskAcc(p.account) || "-";
     $("poName").textContent = p.holder || profileNama || "";
-    $("poBank").textContent = p.bank || "Bank Transfer";
+    $("poBank").textContent = p.bank || "Transfer Bank";
   } else if(p.type === "ewallet"){
     $("poNo").textContent = maskAcc(p.account) || "-";
     $("poName").textContent = p.holder || profileNama || "";
@@ -607,7 +622,7 @@ function render(){
       ["i-info", "Minimum payout", "Minimum payout Rp100.000. Royalti yang belum mencapai minimum terakumulasi ke periode berikutnya."],
       ["i-file", "Beberapa laporan dalam satu periode", "Jika ada laporan dari lebih dari satu agregator di periode yang sama, setiap laporan tampil sebagai entri sendiri dan dijumlahkan ke total artis."],
       ["i-check", "Status LUNAS", "Artis berstatus LUNAS berarti semua royalti pada periode yang dipilih sudah dibayar. Nominalnya tetap tampil sebagai riwayat pendapatan."],
-      ["i-down", "Statement PDF", "Pembayaran berstatus Berhasil bisa diunduh sebagai Royalty Payment Statement (PDF) di tab Pembayaran."]
+      ["i-down", "Laporan PDF", "Pembayaran berstatus Berhasil bisa diunduh sebagai Laporan Pembayaran Royalti (PDF) di tab Pembayaran."]
     ];
     list.innerHTML = '<ul class="info">' + it.map(x => '<li><div class="ico"><svg class="i"><use href="#' + x[0] + '"/></svg></div><div><b>' + x[1] + '</b>' + x[2] + '</div></li>').join("") + '</ul>';
     return;
@@ -622,17 +637,39 @@ function render(){
 
 const filtered = () => !!(from || to || q);
 
+/* ---------- grafik tren pendapatan ---------- */
+const shortMonth = pk => new Date(pk + "-01T00:00:00").toLocaleDateString("id-ID", { month:"short", year:"2-digit" });
+const compact = v => v >= 1e6 ? (v / 1e6).toFixed(1).replace(".", ",").replace(",0", "") + " jt" : v >= 1e3 ? Math.round(v / 1e3) + " rb" : String(Math.round(v));
+
+function trendChart(entries){
+  const m = {};
+  entries.forEach(e => { const o = m[e.pk] || (m[e.pk] = { t:0, p:0 }); o.t += e.amount; if(e.paid) o.p += e.amount; });
+  const keys = Object.keys(m).sort().slice(-12);
+  if(!keys.length) return "";
+  const max = Math.max(...keys.map(k => m[k].t), 1), H = 120;
+  const cols = keys.map(k => {
+    const o = m[k], h = Math.max(4, Math.round(o.t / max * H)), pp = o.t ? Math.round(o.p / o.t * 100) : 0;
+    const tip = plabel(k) + ": " + rupiah(o.t) + " (dibayar " + rupiah(o.p) + ")";
+    return '<button type="button" class="bcol" data-tip="' + esc(tip) + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '"><span class="bv">' + compact(o.t) +
+      '</span><span class="bar" style="height:' + h + 'px"><span class="bp" style="height:' + pp + '%"></span></span><span class="bl">' + esc(shortMonth(k)) + '</span></button>';
+  }).join("");
+  return '<div class="chart"><div class="chart-h"><b>Tren pendapatan per periode</b><div class="legend"><span><i style="background:#22c55e"></i>Dibayar</span><span><i style="background:var(--accent-2)"></i>Belum dibayar</span></div></div>' +
+    '<div class="cscroll"><div class="bars">' + cols + '</div></div>' +
+    '<p class="help">' + (keys.length >= 12 ? "Menampilkan 12 periode terakhir. " : "") + 'Ketuk batang untuk melihat nominal lengkap.</p></div>';
+}
+
 function viewRevIn(list){
   const d = royaltyData(false, true);
-  $("stats").innerHTML = '<div class="rg two"><div class="stat"><small>Revenue In</small><strong>' + esc(rupiah(d.total)) + '</strong></div>' +
-    '<div class="stat"><small>Revenue Out</small><strong>' + esc(rupiah(d.paid)) + '</strong></div></div>' +
-    '<p class="help">Periode: ' + esc(rangeLabel()) + (d.latest ? ". Data terbaru: " + esc(plabel(d.latest)) : "") + '.</p>';
+  $("stats").innerHTML = '<div class="rg two"><div class="stat"><small>Pendapatan masuk</small><strong>' + esc(rupiah(d.total)) + '</strong></div>' +
+    '<div class="stat"><small>Pendapatan keluar</small><strong>' + esc(rupiah(d.paid)) + '</strong></div></div>' +
+    '<p class="help">Periode: ' + esc(rangeLabel()) + (d.latest ? ". Data terbaru: " + esc(plabel(d.latest)) : "") + '.</p>' + trendChart(d.entries);
+  $("stats").querySelectorAll("[data-tip]").forEach(b => b.addEventListener("click", () => toast(b.dataset.tip)));
   const rc = (recaps || []).filter(r => !r.periodKey || inRange(r.periodKey));
   if(!rc.length){
     list.style.display = "block";
     list.innerHTML = (from || to)
-      ? emptyBox("file", "Tidak ada rekap", "Belum ada rekap pada periode yang dipilih. Ubah atau reset filter periode.")
-      : emptyBox("file", "Belum ada rekap", "File rekap revenue dari tim Dynotic akan muncul di sini.");
+      ? emptyBox("file", "Tidak ada rekap", "Belum ada rekap pada periode yang dipilih. Ubah atau atur ulang filter periode.")
+      : emptyBox("file", "Belum ada rekap", "File rekap pendapatan dari tim Dynotic akan muncul di sini.");
     return;
   }
   const items = pageOf(rc);
@@ -645,15 +682,15 @@ function viewRevIn(list){
 
 function viewArtists(list){
   const d = royaltyData(), rows = d.entries;
-  $("stats").innerHTML = '<div class="rg">' + [["Total earnings", rupiah(d.total)], ["Total dibayar", rupiah(d.paid)],
+  $("stats").innerHTML = '<div class="rg">' + [["Total pendapatan", rupiah(d.total)], ["Total dibayar", rupiah(d.paid)],
     ["Belum dibayar", rupiah(d.unpaid)], ["Jumlah artis", d.arts.length]]
     .map(x => '<div class="stat"><small>' + x[0] + '</small><strong>' + esc(x[1]) + '</strong></div>').join("") + '</div>' +
     '<p class="help">Periode: ' + esc(rangeLabel()) + (q ? ". Artis: &ldquo;" + esc(q) + "&rdquo;" : "") + (d.latest ? ". Data terbaru: " + esc(plabel(d.latest)) : "") + '.</p>';
   if(!rows.length){
     list.style.display = "block";
-    list.innerHTML = q ? emptyBox("users", "Artis tidak ditemukan", "Tidak ada artis dengan nama itu pada periode yang dipilih. Ubah kata kunci atau reset filter.")
-      : filtered() ? emptyBox("wallet", "Tidak ada royalty", "Belum ada royalty pada periode yang dipilih. Ubah atau reset filter periode.")
-      : emptyBox("wallet", "Belum ada royalty", "Royalty artis yang diinput tim Dynotic akan muncul di sini.");
+    list.innerHTML = q ? emptyBox("users", "Artis tidak ditemukan", "Tidak ada artis dengan nama itu pada periode yang dipilih. Ubah kata kunci atau atur ulang filter.")
+      : filtered() ? emptyBox("wallet", "Tidak ada royalti", "Belum ada royalti pada periode yang dipilih. Ubah atau atur ulang filter periode.")
+      : emptyBox("wallet", "Belum ada royalti", "Royalti artis yang diinput tim Dynotic akan muncul di sini.");
     return;
   }
   const items = pageOf(rows);
@@ -670,7 +707,7 @@ function viewPayments(list){
   if(!rows.length){
     list.style.display = "block";
     list.innerHTML = (from || to)
-      ? emptyBox("receipt", "Tidak ada pembayaran", "Belum ada pembayaran pada periode yang dipilih. Ubah atau reset filter periode.")
+      ? emptyBox("receipt", "Tidak ada pembayaran", "Belum ada pembayaran pada periode yang dipilih. Ubah atau atur ulang filter periode.")
       : emptyBox("receipt", "Belum ada pembayaran", "Riwayat pembayaran royalti dari admin akan muncul di sini.");
     return;
   }
@@ -679,7 +716,7 @@ function viewPayments(list){
     '<div class="row"><div class="ico"><svg class="i"><use href="#i-receipt"/></svg></div><div class="rb"><div class="rt">' + esc(p.txNo) + '</div><div class="rs">' +
     esc(dayLabel(p.paidAt || p.createdAt)) + ', ' + Object.keys(p.items || {}).length + ' artis</div><div class="amt">' + esc(rupiah(p.total)) +
     '</div></div><div class="side">' + pill(p.status) +
-    (p.status === "SUCCESS" ? '<button class="act" type="button" data-pdf="' + n + '" aria-label="Download PDF"><svg class="i"><use href="#i-down"/></svg></button>' : "") + '</div></div>').join("");
+    (p.status === "SUCCESS" ? '<button class="act" type="button" data-pdf="' + n + '" aria-label="Unduh PDF"><svg class="i"><use href="#i-down"/></svg></button>' : "") + '</div></div>').join("");
   list.querySelectorAll("[data-pdf]").forEach(b => b.addEventListener("click", async () => {
     try { await statementPdf(items[b.dataset.pdf]); } catch(e){ console.error(e); toast("PDF gagal dibuat."); }
   }));
@@ -726,7 +763,7 @@ function safeOpen(url){
   } catch(e){ toast("Tautan file tidak valid."); }
 }
 
-/* ---------- Royalty Payment Statement (PDF + QR) ---------- */
+/* ---------- Laporan Pembayaran Royalti (PDF + QR) ---------- */
 const COMPANY = "Dynotic Distribution", SITE = "dynoticcollective.com", SUPPORT = "support@dynoticcollective.com";
 
 function loadScript(src){
@@ -781,7 +818,7 @@ async function statementPdf(p){
   d.setFillColor(13,13,18); d.rect(0, 0, 210, 46, "F");
   d.setFillColor(169,163,242); d.rect(M, 13, 10, 1.2, "F");
   d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(169,163,242); d.text("DYNOTIC DISTRIBUTION", M, 21);
-  d.setFontSize(21); d.setTextColor(255,255,255); d.text("Royalty Payment Statement", M, 32);
+  d.setFontSize(21); d.setTextColor(255,255,255); d.text("Laporan Pembayaran Royalti", M, 32);
   d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(180,182,194); d.text("No. " + p.txNo, M, 40);
   d.setFillColor(34,197,94); d.roundedRect(R - 30, 15, 30, 9, 4.5, 4.5, "F");
   d.setFont("helvetica","bold"); d.setFontSize(9); d.setTextColor(255,255,255); d.text("LUNAS", R - 15, 21, { align:"center" });
@@ -871,7 +908,7 @@ async function statementPdf(p){
   ensure(24);
   d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(...ink); d.text("Catatan", M, y); y += 5;
   d.setFont("helvetica","normal"); d.setFontSize(8.3); d.setTextColor(...mut);
-  ["Nominal adalah hak final artis setelah pembagian royalty, bukan pendapatan kotor.",
+  ["Nominal adalah hak final artis setelah pembagian royalti, bukan pendapatan kotor.",
    "Dokumen ini dibuat otomatis dari data transaksi " + p.txNo + " dan sah tanpa tanda tangan.",
    "Pertanyaan tentang pembayaran: " + SUPPORT + "."].forEach(n => {
     const t = d.splitTextToSize("- " + n, W); d.text(t, M, y); y += t.length * 4.2;
@@ -886,8 +923,8 @@ async function statementPdf(p){
     d.text(COMPANY + "  |  " + SITE + "  |  " + SUPPORT, M, 289);
     d.text("Halaman " + i + " / " + pages, R, 289, { align:"right" });
   }
-  d.setProperties({ title:"Royalty Payment Statement " + p.txNo, author:COMPANY });
-  d.save("Royalty-Statement-" + p.txNo + ".pdf");
+  d.setProperties({ title:"Laporan Pembayaran Royalti " + p.txNo, author:COMPANY });
+  d.save("Laporan-Royalti-" + p.txNo + ".pdf");
 }
 
 /* ---------- profile popup ---------- */
@@ -896,7 +933,7 @@ function setProfile(o){ popup.classList.toggle("show", o); profileBtn.setAttribu
 profileBtn.addEventListener("click", e => { e.stopPropagation(); setProfile(!popup.classList.contains("show")); });
 document.addEventListener("click", e => { if(!popup.contains(e.target) && !profileBtn.contains(e.target)) setProfile(false); });
 $("logoutBtn").addEventListener("click", () => {
-  firebase.auth().signOut().then(() => { location.href = LOGIN; }).catch(() => toast("Logout gagal, coba lagi."));
+  firebase.auth().signOut().then(() => { location.href = LOGIN; }).catch(() => toast("Gagal keluar, coba lagi."));
 });
 
 /* ---------- notifications ---------- */
