@@ -264,6 +264,22 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .stack span:first-child{margin-left:0}
 .stack span.more{background:var(--ink);color:#fff;font-size:10px}
 
+/* ===== pemilih periode ===== */
+.fper{grid-column:1/3}
+.pbtn{width:100%;height:46px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:#fafafd;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;text-align:left;transition:border-color .2s}
+.pbtn:hover{border-color:#cfcfdb}
+.pbtn .i{width:17px;height:17px;color:var(--muted)}
+.pbtn span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbtn.set{border-color:var(--ink);background:#fff}
+.pyr{display:flex;align-items:center;justify-content:space-between;margin:16px 0 10px}
+.pyr b{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.pyr .act:disabled{opacity:.35;cursor:default}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mc{height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:13.5px;font-weight:600;transition:border-color .15s}
+.mc:hover:not(:disabled){border-color:var(--ink)}
+.mc.off{color:#c3c5cf;background:var(--bg);border-color:transparent;cursor:default}
+.mc.mid{background:#eeedf7;border-color:#eeedf7}
+.mc.on{background:var(--ink);border-color:var(--ink);color:#fff}
 @media(min-width:1000px){
 .kpi{grid-template-columns:1.5fr 1fr 1fr}
 .kpi>.kpi-main{grid-column:auto;border-bottom:0;border-right:1px solid var(--line)}
@@ -448,6 +464,8 @@ body{padding-bottom:40px;padding-left:var(--side)}
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
 
 <aside class="sidebar">
@@ -522,8 +540,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
       <div class="fsel fsearch afilt"><div class="atool"><div class="picker asearch"><svg class="i"><use href="#i-search"/></svg><input type="search" id="fQ" placeholder="Cari atau pilih artis..." autocomplete="off" aria-label="Cari artis"><button class="aclear" id="fClear" type="button" aria-label="Hapus pencarian"><svg class="i"><use href="#i-x"/></svg></button><div class="dd" id="qDd"></div></div><div class="asort fsel"><select id="fSort" aria-label="Urutkan"><option value="new">Terbaru</option><option value="top">Terbesar</option><option value="name">A-Z</option></select></div></div><div class="achips" id="aChips"><button type="button" class="achip active" data-f="">Semua</button><button type="button" class="achip" data-f="unpaid">Belum dibayar</button><button type="button" class="achip" data-f="paid">Lunas</button></div></div>
       <div class="fsel fwide" id="fTxBox"><label for="fTx">Cari nomor transaksi</label><input type="search" id="fTx" placeholder="Ketik nomor transaksi..." autocomplete="off"></div>
       <div class="fsel fwide" id="fStBox"><label for="fSt">Status pembayaran</label><select id="fSt"><option value="">Semua status</option><option value="success">Berhasil</option><option value="processing">Diproses</option><option value="pending">Menunggu</option></select></div>
-      <div class="fsel"><label for="fFrom">Dari periode</label><select id="fFrom"></select></div>
-      <div class="fsel"><label for="fTo">Sampai periode</label><select id="fTo"></select></div>
+      <div class="fsel fper"><label for="perBtn">Periode</label><button class="pbtn" id="perBtn" type="button" aria-haspopup="dialog"><svg class="i"><use href="#i-cal"/></svg><span id="perTxt">Semua periode</span><svg class="i"><use href="#i-chev"/></svg></button></div>
       <button class="btn line" id="fReset" type="button">Atur ulang</button>
     </div>
     <div id="stats"></div>
@@ -545,6 +562,15 @@ body{padding-bottom:40px;padding-left:var(--side)}
   <div class="sh-head"><h3 id="detailTitle">Detail</h3><button class="d-x" type="button" data-close aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div id="detailBody"></div>
   <div class="sh-acts"><button class="btn line" type="button" data-close>Tutup</button></div>
+</div></div>
+
+<div class="modal" id="perModal"><div class="sheet" role="dialog" aria-modal="true" aria-label="Pilih periode">
+  <div class="sh-head"><h3>Pilih periode</h3><button class="d-x" type="button" data-close aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="achips" id="perPre"></div>
+  <div class="pyr"><button class="act" id="perPrev" type="button" aria-label="Tahun sebelumnya"><svg class="i"><use href="#i-left"/></svg></button><b id="perYear"></b><button class="act" id="perNext" type="button" aria-label="Tahun berikutnya"><svg class="i"><use href="#i-right"/></svg></button></div>
+  <div class="pgrid" id="perGrid"></div>
+  <p class="help" id="perHint"></p>
+  <div class="sh-acts"><button class="btn line" type="button" id="perReset">Atur ulang</button><button class="btn" type="button" data-close>Selesai</button></div>
 </div></div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -724,14 +750,47 @@ function paymentRows(){
 }
 
 /* ---------- filter ---------- */
+const MON = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+let pyear = 0, pend = false;
+const perText = () => (!from && !to) ? "Semua periode" : (from && to && from === to) ? plabel(from) : (from ? shortMonth(from) : "Awal") + " \u2013 " + (to ? shortMonth(to) : "terbaru");
 function fillFilter(){
-  const opts = periods().map(p => '<option value="' + p + '">' + esc(plabel(p)) + '</option>').join("");
-  $("fFrom").innerHTML = '<option value="">Dari awal</option>' + opts;
-  $("fTo").innerHTML = '<option value="">Sampai terbaru</option>' + opts;
-  $("fFrom").value = from; $("fTo").value = to;
+  $("perTxt").textContent = perText();
+  $("perBtn").classList.toggle("set", !!(from || to));
 }
-$("fFrom").addEventListener("change", e => { from = e.target.value; if(from && to && to < from) to = from; page = 1; render(); });
-$("fTo").addEventListener("change", e => { to = e.target.value; if(from && to && to < from) from = to; page = 1; render(); });
+function openPer(){
+  const ps = periods(); pend = false;
+  const base = to || from || ps[ps.length - 1] || (new Date().getFullYear() + "-01");
+  pyear = +base.slice(0, 4); renderPer(); openModal("perModal");
+}
+function renderPer(){
+  const ps = periods(), set = new Set(ps), ys = ps.map(p => +p.slice(0, 4));
+  const minY = ys.length ? Math.min(...ys) : pyear, maxY = ys.length ? Math.max(...ys) : pyear;
+  pyear = Math.min(Math.max(pyear, minY), maxY);
+  const n = ps.length, last = ps[n - 1] || "";
+  const pre = [["Semua", "", ""], ["3 bulan terakhir", ps[Math.max(0, n - 3)], last], ["6 bulan terakhir", ps[Math.max(0, n - 6)], last], ["12 bulan terakhir", ps[Math.max(0, n - 12)], last]];
+  $("perPre").innerHTML = pre.map((x, i) => '<button type="button" class="achip' + (from === x[1] && to === x[2] ? " active" : "") + '" data-i="' + i + '">' + x[0] + '</button>').join("");
+  $("perPre").querySelectorAll(".achip").forEach(b => b.addEventListener("click", () => {
+    const x = pre[b.dataset.i]; from = x[1] || ""; to = x[2] || ""; pend = false; page = 1; render(); closeModals();
+  }));
+  $("perYear").textContent = pyear;
+  $("perPrev").disabled = pyear <= minY; $("perNext").disabled = pyear >= maxY;
+  $("perGrid").innerHTML = MON.map((m, i) => {
+    const pk = pyear + "-" + String(i + 1).padStart(2, "0"), has = set.has(pk);
+    const on = pk === from || pk === to, mid = from && to && pk > from && pk < to;
+    return '<button type="button" class="mc' + (has ? "" : " off") + (on ? " on" : mid ? " mid" : "") + '" data-pk="' + pk + '"' + (has ? "" : " disabled") + '>' + m + '</button>';
+  }).join("");
+  $("perHint").textContent = pend ? "Ketuk bulan lain untuk memperluas rentang." : "Ketuk bulan awal, lalu bulan akhir. Bulan abu-abu belum ada data.";
+}
+$("perBtn").addEventListener("click", openPer);
+$("perPrev").addEventListener("click", () => { pyear--; renderPer(); });
+$("perNext").addEventListener("click", () => { pyear++; renderPer(); });
+$("perGrid").addEventListener("click", e => {
+  const b = e.target.closest(".mc"); if(!b || b.disabled) return;
+  const pk = b.dataset.pk;
+  if(!pend){ from = to = pk; pend = true; page = 1; renderPer(); render(); }
+  else { if(pk < from){ to = from; from = pk; } else to = pk; pend = false; page = 1; render(); closeModals(); }
+});
+$("perReset").addEventListener("click", () => { from = ""; to = ""; pend = false; page = 1; render(); closeModals(); });
 $("fQ").addEventListener("input", e => { q = e.target.value.toLowerCase().trim(); page = 1; render(); });
 $("fReset").addEventListener("click", () => { from = ""; to = ""; q = ""; pq = ""; pst = ""; sortBy = "new"; unpOnly = ""; $("fSort").value = "new"; setChip(""); $("fQ").value = ""; $("fTx").value = ""; $("fSt").value = ""; $("qDd").classList.remove("show"); page = 1; render(); });
 $("fTx").addEventListener("input", e => { pq = e.target.value.toLowerCase().trim(); page = 1; render(); });
