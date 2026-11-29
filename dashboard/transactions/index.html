@@ -228,16 +228,24 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .tile strong{display:block;margin-top:6px;font-size:clamp(13.5px,3.6vw,19px);font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
 .tile.st{background:#fff;border:1px solid var(--line);border-left:3px solid var(--c)}
 .tile.st em{display:block;margin-top:2px;font-style:normal;font-size:12px;font-weight:500;color:var(--muted)}
-.acard{display:block;width:100%;min-width:0;text-align:left;padding:16px;border-radius:22px;background:#fff;border:1px solid var(--line);transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;font-variant-numeric:tabular-nums}
-.acard:hover{border-color:#d3d1e6;box-shadow:0 16px 34px rgba(20,20,40,.08);transform:translateY(-2px)}
-.ac-top{display:flex;align-items:center;gap:12px}
-.ac-top .lic{width:42px;height:42px;border-radius:14px}
-.ac-nm{flex:1;min-width:0}
-.ac-nm .lt{font-size:15px;font-weight:700;letter-spacing:-.01em}
-.ac-amt{margin-top:16px;font-size:clamp(22px,5vw,28px);font-weight:800;letter-spacing:-.04em;line-height:1}
-.ac-foot{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:500;color:var(--muted)}
-.ac-foot b{font-weight:600;color:var(--ink)}
-.ac-note{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;font-weight:500;color:var(--muted);overflow-wrap:anywhere}
+/* ===== Pendapatan artis: kartu premium ===== */
+.pcard{position:relative;overflow:hidden;isolation:isolate;display:block;width:100%;min-width:0;text-align:left;padding:20px;border-radius:26px;background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(20,20,40,.04),0 12px 32px -14px rgba(20,20,40,.12);transition:transform .35s var(--ease),box-shadow .35s,border-color .35s;font-variant-numeric:tabular-nums}
+.pcard::after{content:"";position:absolute;width:190px;height:190px;right:-70px;top:-95px;border-radius:50%;background:radial-gradient(circle,rgba(169,163,242,.3),transparent 70%);z-index:-1}
+.pcard:hover{transform:translateY(-3px);border-color:#d3d1e6;box-shadow:0 2px 4px rgba(20,20,40,.05),0 22px 44px -16px rgba(20,20,40,.2)}
+.pc-head{display:flex;align-items:center;gap:14px}
+.ring{width:56px;height:56px;border-radius:50%;flex-shrink:0;padding:3px;display:flex;background:conic-gradient(var(--paid) calc(var(--p)*1%),var(--unp) 0)}
+.ring span{flex:1;border-radius:50%;background:linear-gradient(145deg,#fff,#f1f0fa);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.pc-nm{flex:1;min-width:0}
+.pc-nm small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.pc-nm .lt{margin-top:3px;font-size:17px;font-weight:700;letter-spacing:-.02em}
+.pc-go{width:32px;height:32px;border-radius:50%;background:var(--bg);color:var(--muted);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pc-go .i{width:14px;height:14px}
+.pc-amt{margin-top:24px;font-size:clamp(28px,6vw,34px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.pc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.pc-meta small{display:block;font-size:11.5px;font-weight:500;color:var(--muted)}
+.pc-meta b{display:block;margin-top:2px;font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.pc-st{margin-left:auto}
+.pc-note{display:inline-block;max-width:100%;margin-top:14px;padding:6px 12px;border-radius:999px;background:var(--bg);font-size:12px;font-weight:500;color:var(--muted);overflow-wrap:anywhere}
 /* ===== Pembayaran: linimasa tiket ===== */
 .list.tline{display:block;margin-top:22px}
 .tmon{margin:6px 0 10px 28px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -987,11 +995,8 @@ function viewArtists(list){
   const arts = Object.values(ex).sort((x, y) => x.name.localeCompare(y.name));
   const dis = arts.length ? "" : " disabled";
   const sT = rows.reduce((s, r) => s + r.total, 0), sP = rows.reduce((s, r) => s + r.paid, 0);
-  $("stats").innerHTML = '<p class="help" style="margin:0 0 12px">Periode: ' + esc(rangeLabel()) + (q ? ". Artis: &ldquo;" + esc(q) + "&rdquo;" : "") + (d.latest ? ". Data terbaru: " + esc(plabel(d.latest)) : "") + '.</p>' +
-    '<div class="tiles"><div class="tile"><small>Total</small><strong>' + mny(sT) + '</strong></div>' +
-    '<div class="tile"><small>' + sw("var(--paid)") + 'Dibayar</small><strong>' + mny(sP) + '</strong></div>' +
-    '<div class="tile"><small>' + sw("var(--unp)") + 'Belum</small><strong>' + mny(sT - sP) + '</strong></div></div>' +
-    '<div class="exp"><button class="btn line" type="button" id="xPdf"' + dis + '>Unduh rekap PDF</button><button class="btn line" type="button" id="xCsv"' + dis + '>Unduh CSV</button></div>';
+  $("stats").innerHTML = '<div class="cap"><span>Periode <b>' + esc(rangeLabel()) + '</b></span>' + (q ? '<span>Artis <b>' + esc(q) + '</b></span>' : "") + (d.latest ? '<span>Data terbaru <b>' + esc(plabel(d.latest)) + '</b></span>' : "") + '</div>' +
+    '<div class="exp" style="margin-top:0"><button class="btn line" type="button" id="xPdf"' + dis + '>Unduh rekap PDF</button><button class="btn line" type="button" id="xCsv"' + dis + '>Unduh CSV</button></div>';
   $("xPdf").onclick = () => recapPdf(arts).catch(e => { console.error(e); toast("PDF gagal dibuat."); });
   $("xCsv").onclick = () => csvDownload(arts, "Rekap-Royalti-" + (from || "awal") + "_" + (to || "terbaru"));
   if(!rows.length){
@@ -1005,11 +1010,14 @@ function viewArtists(list){
   const items = pageOf(rows);
   list.innerHTML = items.map(r => {
     const pl = r.unpaid === 0 ? cpill("DIBAYAR", "#22c55e") : r.paid === 0 ? cpill("BELUM DIBAYAR", "#f59e0b") : cpill("SEBAGIAN", "#3b82f6");
-    return '<button class="acard" type="button" data-art="' + esc(r.aid) + '" data-pk="' + esc(r.pk) + '">' +
-      '<div class="ac-top"><div class="lic av">' + esc(String(r.name).trim().charAt(0).toUpperCase() || "A") + '</div><div class="ac-nm"><div class="lt">' + esc(r.name) + '</div><div class="ls">' + esc(plabel(r.pk)) + '</div></div>' + pl + '</div>' +
-      '<div class="ac-amt">' + mny(r.total) + '</div>' + tbar(r.paid, r.total, true) +
-      '<div class="ac-foot"><span>Dibayar <b>' + esc(rupiah(r.paid)) + '</b></span><span>Sisa <b>' + esc(rupiah(r.unpaid)) + '</b></span></div>' +
-      (r.notes.length || r.at ? '<div class="ac-note">' + esc((r.notes.length ? r.notes.join(", ") + " \u2022 " : "") + (r.at ? "Diinput " + dayLabel(r.at) : "")) + '</div>' : "") + '</button>';
+    const pc = r.total ? Math.round(r.paid / r.total * 100) : 0;
+    const note = (r.notes.length ? r.notes.join(", ") : "") + (r.at ? (r.notes.length ? " \u2022 " : "") + "Diinput " + dayLabel(r.at) : "");
+    return '<button class="pcard" type="button" data-art="' + esc(r.aid) + '" data-pk="' + esc(r.pk) + '">' +
+      '<div class="pc-head"><div class="ring" style="--p:' + pc + '"><span>' + esc(String(r.name).trim().charAt(0).toUpperCase() || "A") + '</span></div>' +
+      '<div class="pc-nm"><small>' + esc(plabel(r.pk)) + '</small><div class="lt">' + esc(r.name) + '</div></div><span class="pc-go"><svg class="i"><use href="#i-right"/></svg></span></div>' +
+      '<div class="pc-amt">' + mny(r.total) + '</div>' +
+      '<div class="pc-meta"><div><small>Dibayar</small><b>' + esc(rupiah(r.paid)) + '</b></div><div><small>Sisa</small><b>' + esc(rupiah(r.unpaid)) + '</b></div><div class="pc-st">' + pl + '</div></div>' +
+      (note ? '<div class="pc-note">' + esc(note) + '</div>' : "") + '</button>';
   }).join("");
   list.querySelectorAll("[data-art]").forEach(bt => bt.addEventListener("click", () => openArtist(bt.dataset.art, bt.dataset.pk)));
 }
