@@ -295,7 +295,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
 
   <div class="card">
     <h2>Akun member</h2>
-    <p class="sub">Pilih member dulu (bisa dicari lewat email, nama, atau nama artis). Berlaku untuk Artist Earnings, Laporan, dan Payment.</p>
+    <p class="sub">Pilih member dulu (bisa dicari lewat email, nama, atau nama artis). Berlaku untuk Artist Earnings, Transaction, dan Payment.</p>
     <div class="picker" id="picker" style="margin-top:12px">
       <input type="text" id="mSearch" placeholder="Cari email, nama, atau nama artis..." autocomplete="off" aria-label="Cari member">
       <div class="dd" id="mDd"></div>
@@ -305,7 +305,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
 
   <div class="tabs" role="tablist">
     <button class="tab on" role="tab" data-t="earn">Artist Earnings</button>
-    <button class="tab" role="tab" data-t="recap">Laporan</button>
+    <button class="tab" role="tab" data-t="recap">Transaction</button>
     <button class="tab" role="tab" data-t="pay">Payment</button>
   </div>
 
@@ -1404,6 +1404,35 @@ function mailText(intro, items, totalLabel, total, tail){
     items.map(x => x[0] + ": " + rp(x[1])).join("\n") + "\n\n" + totalLabel + ": " + rp(total) + "\n\n" + tail + SIGN;
 }
 
+/* TEMPLATE 1: royalti tersedia (per periode, entri yang belum dibayar) */
+function tplAvailable(pk){
+  const items = []; let total = 0;
+  Object.keys(earn).forEach(aid => {
+    let name = "", sum = 0;
+    Object.keys(earn[aid] || {}).forEach(k => {
+      const e = earn[aid][k];
+      if(!isEntry(k, e) || periodOf(k) !== pk || e.paymentId) return;
+      name = e.artistName || aid; sum += Number(e.amount || 0);
+    });
+    if(sum > 0){ items.push([name, sum]); total += sum; }
+  });
+  if(!total) return null;
+  items.sort((a, b) => b[1] - a[1]);
+  const intro = "Kabar baik! Royalti Anda untuk periode " + plabel(pk) + " sudah tersedia di dashboard " + PRODUCT + ". Terima kasih sudah berkarya bersama kami. Berikut rincian royalti per artis:";
+  const tailT = "Detail pendapatan dapat Anda lihat kapan saja pada menu Pendapatan di dashboard. Pembayaran akan diproses setelah total royalti mencapai minimum payout sebesar " + rp(minPay) + ". Kami akan mengabari Anda setelah pembayaran dikirim.";
+  const title = "Royalti " + plabel(pk) + " Sudah Tersedia";
+  return {
+    subject: title + " - " + BRAND,
+    html: mailShell(title, intro, items, total, cur, {
+      totalLabel: "Total royalti tersedia",
+      hero: { label: "Royalti " + plabel(pk) + " sudah tersedia", amount: rp(total), stats: [["Periode", plabel(pk)], ["Jumlah artis", String(items.length)]] },
+      pill: ["• TERSEDIA", "#ebeaf6", "#5b5499"],
+      steps: ["Cek rincian pendapatan Anda di menu <b>Pendapatan</b> pada dashboard.", "Pembayaran diproses setelah total royalti mencapai minimum payout <b>" + esc(rp(minPay)) + "</b>.", "Kami mengabari Anda lewat email setelah pembayaran dikirim."]
+    }),
+    text: mailText(intro, items, "Total royalti tersedia", total, tailT)
+  };
+}
+
 /* kerangka email "Big Number": sapaan, angka besar, penjelasan, tombol, penutup.
    Tanpa periode dan tanpa jenis laporan. Tabel + bgcolor supaya rapi di Zoho, Gmail, Outlook. */
 function mailBig(o){
@@ -1428,28 +1457,6 @@ function mailBig(o){
       '<p style="margin:0 0 20px;font-size:14px;line-height:22px;color:#4a4d5c;' + MF + '">Kalau ada pertanyaan, cukup balas email ini.</p>' +
       '<p style="margin:0;font-size:14px;line-height:22px;color:#4a4d5c;' + MF + '">Hormat kami,<br><b style="color:#14141a">' + esc(SIGNER) + '</b><br>' + esc(BRAND) + '</p></td></tr>' +
     '</table></td></tr></table>';
-}
-
-/* TEMPLATE 1: royalti tersedia (total entri yang belum dibayar, tanpa periode) */
-function tplAvailable(pk){
-  let total = 0;
-  Object.keys(earn).forEach(aid => {
-    Object.keys(earn[aid] || {}).forEach(k => {
-      const e = earn[aid][k];
-      if(!isEntry(k, e) || periodOf(k) !== pk || e.paymentId) return;
-      total += Number(e.amount || 0);
-    });
-  });
-  if(!total) return null;
-  const intro = "Kabar baik! Royalti bulan ini sudah tersedia di dashboard " + esc(PRODUCT) + ". Terima kasih sudah berkarya dan mempercayakan distribusi musikmu kepada kami.";
-  const body = "Rincian pendapatan per artis bisa kamu lihat kapan saja di menu <b>Pendapatan</b>. Pembayaran akan diproses setelah total royalti mencapai minimum payout sebesar <b>" + esc(rp(minPay)) + "</b>, dan kami akan mengabari kamu lewat email setelah pembayaran dikirim.";
-  const text = "Halo " + (cur.nama || "Bapak/Ibu") + ",\n\nKabar baik! Royalti bulan ini sudah tersedia di dashboard " + PRODUCT + ". Terima kasih sudah berkarya dan mempercayakan distribusi musikmu kepada kami.\n\nTotal royalti tersedia: " + rp(total) +
-    "\n\nRincian pendapatan per artis bisa kamu lihat kapan saja di menu Pendapatan. Pembayaran akan diproses setelah total royalti mencapai minimum payout sebesar " + rp(minPay) + ", dan kami akan mengabari kamu lewat email setelah pembayaran dikirim.\n\nLihat di dashboard: " + DASH_URL + "\n\nKalau ada pertanyaan, cukup balas email ini." + SIGN;
-  return {
-    subject: "Royalti Bulan Ini Sudah Tersedia - " + BRAND,
-    html: mailBig({ m: cur, intro, amount: rp(total), amountLabel: "Total royalti tersedia", body, btnLabel: "Lihat di Dashboard", btnUrl: DASH_URL }),
-    text
-  };
 }
 
 /* TEMPLATE 2: pembayaran sudah dikirim (status Berhasil) */
@@ -1525,8 +1532,8 @@ function payMail(p){
 function tplRecap(r, m){
   m = m || cur;
   const intro = "Kabar baik! Royalti bulan ini sudah tersedia. Terima kasih sudah berkarya dan mempercayakan distribusi musikmu kepada kami.";
-  const body = "Laporan rincian pendapatanmu bisa diunduh lewat tombol di bawah ini. Laporan juga tersedia di dashboard " + esc(PRODUCT) + " pada menu <b>Laporan</b>. Kalau tombol belum bisa dibuka, coba lagi beberapa menit kemudian.";
-  const text = "Halo " + (m.nama || "Bapak/Ibu") + ",\n\n" + intro + "\n\nLaporan rincian pendapatanmu bisa diunduh di tautan berikut:\n" + r.url + "\n\nLaporan juga tersedia di dashboard " + PRODUCT + " pada menu Laporan. Kalau tautan belum bisa dibuka, coba lagi beberapa menit kemudian.\n\nKalau ada pertanyaan, cukup balas email ini." + SIGN;
+  const body = "Laporan rincian pendapatanmu bisa diunduh lewat tombol di bawah ini. Laporan juga tersedia di dashboard " + esc(PRODUCT) + " pada menu <b>Transaction</b>. Kalau tombol belum bisa dibuka, coba lagi beberapa menit kemudian.";
+  const text = "Halo " + (m.nama || "Bapak/Ibu") + ",\n\n" + intro + "\n\nLaporan rincian pendapatanmu bisa diunduh di tautan berikut:\n" + r.url + "\n\nLaporan juga tersedia di dashboard " + PRODUCT + " pada menu Transaction. Kalau tautan belum bisa dibuka, coba lagi beberapa menit kemudian.\n\nKalau ada pertanyaan, cukup balas email ini." + SIGN;
   return { subject: "Royalti Bulan Ini Sudah Tersedia - " + BRAND, html: mailBig({ m, intro, body, btnLabel: "Unduh Laporan", btnUrl: r.url }), text };
 }
 function recapMail(r){ doSend(tplRecap(r, cur), "Laporan royalti - " + (r.periodLabel || plabel(r.periodKey))); }
