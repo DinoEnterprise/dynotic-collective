@@ -99,6 +99,12 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--ink)}
 .prev{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:10px;padding:9px 12px;border-radius:12px;background:#f6f5fc;border:1px dashed #d9d6f0;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .prev b{color:var(--ink);font-weight:700}
 .prev .lbl{font-weight:600;color:var(--accent)}
+/* pilihan artis (daftar ringkas) */
+.apick{display:flex;align-items:center;gap:12px;width:100%;padding:14px;margin-top:10px;border:1px solid var(--line);border-radius:18px;background:#fff;text-align:left;transition:border-color .2s}
+.apick:hover{border-color:var(--ink)}
+.apick .an{flex:1;min-width:0;font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.apick .as{font-size:12px;color:var(--muted);white-space:nowrap}
+.apick .i{color:var(--muted)}
 /* list item */
 .item{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px;border:1px solid var(--line);border-radius:18px;margin-top:10px;background:#fff}
 .item:first-of-type{margin-top:14px}
@@ -256,6 +262,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
 <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
 </svg>
 
 <aside class="sidebar">
@@ -306,14 +313,14 @@ body{padding-bottom:40px;padding-left:var(--side)}
   <section class="pane on" id="p-earn">
     <div class="card">
       <h2>Input royalty artis</h2>
-      <p class="sub">Isi nominal final hak artis (setelah bagi hasil), bukan pendapatan kotor. Ketik angka saja, titik ribuan otomatis. Satu artis boleh punya beberapa entri di periode yang sama (misalnya dari agregator berbeda): isi kolom &quot;Tambah entri baru&quot; dan entri lama tidak berubah. Entri yang terkunci di pembayaran Pending tidak bisa diubah. Kotak &quot;Tampil di artis&quot; menunjukkan persis apa yang akan dilihat artis di tab Pendapatan artis.</p>
+      <p class="sub">Isi nominal final hak artis (setelah bagi hasil), bukan pendapatan kotor. Pilih periode, lalu klik nama artis untuk membuka form. Artis yang sudah diisi ada di tab &quot;Sudah diisi&quot;. Ketik angka saja, titik ribuan otomatis. Satu artis boleh punya beberapa entri di periode yang sama (misalnya dari agregator berbeda): isi kolom &quot;Tambah entri baru&quot; dan entri lama tidak berubah. Entri yang terkunci di pembayaran Pending tidak bisa diubah. Kotak &quot;Tampil di artis&quot; menunjukkan persis apa yang akan dilihat artis di tab Pendapatan artis.</p>
       <label class="lb" for="pk">Periode royalty</label>
       <input type="month" id="pk">
       <label class="lb" for="aSearch">Cari artis</label>
       <input type="text" id="aSearch" placeholder="Ketik nama artis..." autocomplete="off">
       <div id="artistForm"><div class="empty">Pilih member untuk menampilkan artisnya.</div></div>
       <div id="pager"></div>
-      <button class="btn" id="saveEarn" type="button" disabled>Simpan semua</button>
+      <button class="btn" id="saveEarn" type="button" disabled style="display:none">Simpan semua</button>
     </div>
     <div class="card">
       <h2>Pendapatan artis (tampilan artis)</h2>
@@ -540,7 +547,7 @@ async function setMember(m){
   cur = m;
   if(earnRef) earnRef.off(); if(recapRef) recapRef.off(); if(payRef) payRef.off();
   earn = {}; artists = []; recaps = []; payRows = []; firstEarn = true;
-  draft = {}; page = 0; aq = ""; $("aSearch").value = "";
+  selA = ""; showDone = false; draft = {}; page = 0; aq = ""; $("aSearch").value = "";
   fLimit = 20; fq = ""; fFromP = ""; fToP = ""; fS = ""; $("fQ").value = ""; setChip("");
   renderFilter();
   $("mChip").style.display = "inline-flex";
@@ -595,10 +602,10 @@ function entriesOf(aid, pk){
     .map(k => ({ ...m[k], key:k }));
 }
 
-let draft = {}, page = 0, aq = "";
+let draft = {}, page = 0, aq = "", selA = "", showDone = false;
 const dget = (id, f, def) => (draft[id] && draft[id][f] !== undefined) ? draft[id][f] : def;
 const mqDesk = window.matchMedia("(min-width:1000px)");
-const perPage = () => mqDesk.matches ? 10 : 5;
+const perPage = () => 5;
 mqDesk.addEventListener("change", () => renderForm());
 
 /* pratinjau: apa yang akan dilihat artis untuk artis + periode ini (memakai ketikan yang belum disimpan) */
@@ -640,25 +647,44 @@ function artistRow(a, pk){
     '<div data-prev>' + previewHtml(a, pk) + '</div></div>';
 }
 
+/* daftar ringkas: form baru muncul setelah nama artis diklik */
+const monthFilled = a => entriesOf(a.id, $("pk").value).length > 0;
 function renderForm(){
-  const box = $("artistForm"), pg = $("pager"), pk = $("pk").value;
-  $("saveEarn").disabled = true; pg.innerHTML = "";
+  const box = $("artistForm"), pg = $("pager"), pk = $("pk").value, sv = $("saveEarn");
+  sv.style.display = "none"; sv.disabled = true; pg.innerHTML = "";
   if(!cur){ box.innerHTML = '<div class="empty">Pilih member untuk menampilkan artisnya.</div>'; return; }
   if(!artists.length){ box.innerHTML = '<div class="empty">Member ini belum punya artis di data rilisan.</div>'; return; }
-  const list = artists.filter(a => !aq || a.name.toLowerCase().includes(aq));
-  if(!list.length){ box.innerHTML = '<div class="empty">Artis tidak ditemukan.</div>'; $("saveEarn").disabled = !pk; return; }
-  const per = perPage(), pages = Math.ceil(list.length / per);
-  if(page >= pages) page = pages - 1;
-  if(page < 0) page = 0;
-  box.innerHTML = list.slice(page * per, page * per + per).map(a => artistRow(a, pk)).join("");
+  if(!pk){ box.innerHTML = '<div class="empty">Pilih periode royalty dulu.</div>'; return; }
+  const sel = artists.find(a => a.id === selA);
+  if(sel){
+    box.innerHTML = '<button type="button" class="btn sm line" data-back="1" style="margin-top:14px">\u2039 Kembali ke daftar artis</button>' + artistRow(sel, pk);
+    sv.style.display = ""; sv.disabled = false; return;
+  }
+  const todo = artists.filter(a => !monthFilled(a)), done = artists.filter(monthFilled);
+  const list = (showDone ? done : todo).filter(a => !aq || a.name.toLowerCase().includes(aq));
+  const per = perPage(), pages = Math.max(1, Math.ceil(list.length / per));
+  page = Math.min(Math.max(page, 0), pages - 1);
+  const chips = '<div class="achips"><button type="button" class="achip' + (showDone ? "" : " active") + '" data-sd="0">Belum diisi (' + todo.length + ')</button>' +
+    '<button type="button" class="achip' + (showDone ? " active" : "") + '" data-sd="1">Sudah diisi (' + done.length + ')</button></div>';
+  const rows = list.slice(page * per, page * per + per).map(a => {
+    const ents = entriesOf(a.id, pk), tot = ents.reduce((s, e) => s + Number(e.amount || 0), 0);
+    const sub = ents.length ? rp(tot) + " \u2022 " + ents.length + " entri" : "Belum diisi";
+    return '<button type="button" class="apick" data-sel="' + esc(a.id) + '"><span class="an">' + esc(a.name) + '</span><span class="as">' + esc(sub) + '</span>' + ic("right") + '</button>';
+  }).join("");
+  box.innerHTML = chips + (rows || '<div class="empty">' + (showDone ? "Belum ada artis yang diisi di periode ini." : (aq ? "Artis tidak ditemukan." : "Semua artis sudah diisi untuk periode ini.")) + '</div>');
   if(pages > 1){
     pg.innerHTML = '<div class="pager"><button type="button" class="btn sm line" data-pg="-1"' + (page === 0 ? " disabled" : "") + '>\u2039 Sebelumnya</button>' +
       '<span>Halaman ' + (page + 1) + ' dari ' + pages + '<br>' + list.length + ' artis</span>' +
       '<button type="button" class="btn sm line" data-pg="1"' + (page >= pages - 1 ? " disabled" : "") + '>Berikutnya \u203A</button></div>';
   }
-  $("saveEarn").disabled = !pk;
 }
-const resetPeriod = () => { draft = {}; page = 0; renderForm(); };
+$("artistForm").addEventListener("click", e => {
+  const s = e.target.closest("[data-sel]"), bk = e.target.closest("[data-back]"), t = e.target.closest("[data-sd]");
+  if(s){ selA = s.dataset.sel; renderForm(); $("artistForm").scrollIntoView({ behavior:"smooth", block:"start" }); }
+  else if(bk){ selA = ""; renderForm(); }
+  else if(t){ showDone = t.dataset.sd === "1"; page = 0; renderForm(); }
+});
+const resetPeriod = () => { draft = {}; page = 0; selA = ""; renderForm(); };
 $("pk").addEventListener("change", resetPeriod);
 $("aSearch").addEventListener("input", e => { aq = e.target.value.toLowerCase().trim(); page = 0; renderForm(); });
 $("pager").addEventListener("click", e => {
@@ -728,7 +754,7 @@ $("saveEarn").addEventListener("click", async () => {
   const btn = $("saveEarn"); btn.disabled = true; btn.textContent = "Menyimpan...";
   try {
     await db.ref().update(upd);
-    draft = {};
+    draft = {}; selA = "";
     toast("Tersimpan: " + cnt + " entri.");
   } catch(e){
     console.error(e); toast("Gagal menyimpan. Periksa Security Rules.");
@@ -896,8 +922,7 @@ $("fList").addEventListener("click", e => {
   if(more){ fLimit += 20; renderFilter(); return; }
   if(ed){
     const p = ed.dataset.fedit.split("::"), x = earn[p[0]] && earn[p[0]][p[1]]; if(!x) return;
-    $("pk").value = periodOf(p[1]); aq = String(x.artistName || "").toLowerCase(); $("aSearch").value = x.artistName || "";
-    draft = {}; page = 0; renderForm();
+    $("pk").value = periodOf(p[1]); draft = {}; page = 0; selA = p[0]; renderForm();
     $("pk").scrollIntoView({ behavior:"smooth", block:"center" });
     toast("Dimuat di form: " + (x.artistName || "") + " \u2022 " + plabel(periodOf(p[1])));
     return;
@@ -1035,6 +1060,7 @@ function renderRecaps(){
     (r.size ? ' \u2022 ' + (r.size / 1048576).toFixed(2) + ' MB' : '') +
     '<br>Diunggah ' + esc(fdate(r.uploadedAt)) + ' oleh ' + esc((r.uploadedBy || {}).email || "-") + (r.updatedAt ? ' \u2022 Diedit ' + esc(fdate(r.updatedAt)) : '') + '</div></div>' +
     '<div class="acts"><a class="btn sm line" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + ic("down") + 'Unduh</a>' +
+    '<button class="btn sm soft" type="button" data-rcmail="' + esc(r.k) + '">' + ic("mail") + 'Kirim email</button>' +
     '<button class="btn sm soft" type="button" data-rcedit="' + esc(r.k) + '">' + ic("edit") + 'Edit</button>' +
     '<button class="btn sm red" type="button" data-rcdel="' + esc(r.k) + '">' + ic("trash") + 'Hapus</button></div></div>').join("")
     : '<div class="empty">' + (cur ? "Belum ada rekap untuk member ini." : "Pilih member.") + '</div>';
@@ -1107,7 +1133,7 @@ function renderPay(){
   if(!cur){ $("payList").innerHTML = ""; $("mkPay").disabled = true; return; }
   const rows = unpaid(), sum = rows.reduce((s, r) => s + r.total, 0);
   const keep = new Set([...document.querySelectorAll("#payList .pk:checked")].map(x => x.dataset.aid));
-  $("payHint").textContent = rows.length ? "Belum dibayar: " + rp(sum) + ". Minimum payout " + rp(minPay) + "." : "Tidak ada royalty yang belum dibayar.";
+  $("payHint").textContent = rows.length ? "Belum dibayar: " + rp(sum) + ". Minimum payout " + rp(minPay) + "." : "Tidak ada royalti yang belum dibayar.";
   $("payList").innerHTML = rows.map(r =>
     '<label class="arow cb"><input type="checkbox" class="pk" data-aid="' + esc(r.aid) + '"' + (keep.has(r.aid) ? " checked" : "") + '><div><div class="n">' + esc(r.name) + ' \u2022 ' + rp(r.total) + '</div><div class="h">' +
     Object.keys(r.per).sort().map(k => esc(entLabel(k, r.notes[k])) + " " + rp(r.per[k])).join("<br>") + (r.total < minPay ? " (di bawah minimum)" : "") + '</div></div></label>').join("");
@@ -1132,7 +1158,7 @@ $("mkPay").addEventListener("click", async () => {
     total, periodFrom:pks[0], periodTo:pks[pks.length - 1], items
   };
   try { await db.ref().update(upd); toast("Pembayaran dibuat (Menunggu)."); renderForm(); }
-  catch(e){ console.error(e); toast("Gagal. Mungkin ada royalty yang sudah masuk pembayaran lain."); }
+  catch(e){ console.error(e); toast("Gagal. Mungkin ada royalti yang sudah masuk pembayaran lain."); }
 });
 
 /* riwayat pembayaran: linimasa tiket, label status sama dengan halaman artis */
@@ -1154,7 +1180,7 @@ function renderPayHist(){
     html += '<div class="tli" style="--c:' + col + '"><div class="tl-rail"><i></i></div><div class="tcard">' +
       '<div class="tc-top"><div><div class="lt">' + esc(p.txNo) + '</div><div class="ls">' + esc(dayLabel(p.paidAt || p.createdAt)) + '</div></div>' + pill(lb.toUpperCase(), col) + '</div>' +
       '<div class="tc-amt">' + mny(p.total) + '</div>' +
-      '<div class="tc-foot"><div class="stack">' + stack + '</div><span>' + names.length + ' artis</span><div class="acts">' + acts + '</div></div></div></div>';
+      '<div class="tc-foot"><div class="stack">' + stack + '</div><span>' + names.length + ' artis</span><div class="acts"><button class="btn sm soft" type="button" data-pmail="' + esc(p.k) + '">' + ic("mail") + 'Kirim email</button>' + acts + '</div></div></div></div>';
   });
   $("payHist").innerHTML = html;
 }
@@ -1170,7 +1196,7 @@ $("payHist").addEventListener("click", async e => {
 
   if(to === "DEL"){
     if(p.status !== "PENDING" && p.status !== "FAILED") return toast("Hanya pembayaran Menunggu atau Gagal yang bisa dihapus.");
-    const txt = p.status === "PENDING" ? "Pembayaran dihapus dan royalty di dalamnya kembali menjadi belum dibayar." : "Catatan pembayaran gagal ini dihapus permanen.";
+    const txt = p.status === "PENDING" ? "Pembayaran dihapus dan royalti di dalamnya kembali menjadi belum dibayar." : "Catatan pembayaran gagal ini dihapus permanen.";
     if(!await ask("Hapus " + p.txNo + "?", txt, "Hapus", true)) return;
     const u = {}; u["royalty_payments/" + p.k] = null;
     if(p.status === "PENDING") unlock(u);
@@ -1180,7 +1206,7 @@ $("payHist").addEventListener("click", async e => {
   }
 
   if(to === "SUCCESS" && !await ask("Konfirmasi berhasil?", "Pastikan transaksi " + p.txNo + " benar-benar berhasil dikirim. Setelah Berhasil tidak bisa diubah.", "Ya, berhasil")) return;
-  if(to === "FAILED" && !await ask("Batalkan pembayaran?", "Royalty di " + p.txNo + " akan kembali menjadi belum dibayar.", "Batalkan pembayaran", true)) return;
+  if(to === "FAILED" && !await ask("Batalkan pembayaran?", "Royalti di " + p.txNo + " akan kembali menjadi belum dibayar.", "Batalkan pembayaran", true)) return;
   b.disabled = true;
   const base = "royalty_payments/" + p.k + "/", u = {};
   u[base + "status"] = to; u[base + "updatedAt"] = TS; u[base + "updatedBy"] = who();
@@ -1226,9 +1252,48 @@ async function statementPdf(p){
     d.setFont("helvetica", "bold"); d.text("Total dibayarkan", M, y); d.text(money(a.total), R, y, { align:"right" }); y += 12;
   });
   d.setFont("helvetica", "normal"); d.setFontSize(8); d.setTextColor(130);
-  d.text("Dokumen dibuat " + day(Date.now()) + " dari data transaksi " + p.txNo + ". Nominal adalah hak final artis setelah pembagian royalty.", M, 288);
+  d.text("Dokumen dibuat " + day(Date.now()) + " dari data transaksi " + p.txNo + ". Nominal adalah hak final artis setelah pembagian royalti.", M, 288);
   d.save("Royalty-Statement-" + p.txNo + ".pdf");
 }
+
+/* ---------- kirim email (tombol selalu ada, membuka aplikasi email) ---------- */
+const mailTo = (to, sub, body) => { location.href = "mailto:" + (to || "") + "?subject=" + encodeURIComponent(sub) + "&body=" + encodeURIComponent(body); };
+const SIGN = "\n\nHormat kami,\nTim " + COMPANY;
+
+function payMail(p){
+  const per = p.periodFrom === p.periodTo ? plabel(p.periodFrom) : plabel(p.periodFrom) + " - " + plabel(p.periodTo);
+  const intro = {
+    SUCCESS: "Kami informasikan bahwa pembayaran royalti Anda telah berhasil dikirim dengan rincian berikut:",
+    PROCESSING: "Kami informasikan bahwa pembayaran royalti Anda saat ini sedang kami proses dengan rincian berikut:",
+    PENDING: "Kami informasikan bahwa pembayaran royalti Anda telah kami catat dan sedang menunggu proses pengiriman, dengan rincian berikut:",
+    FAILED: "Kami informasikan bahwa pembayaran royalti Anda belum berhasil diproses. Rincian pembayaran:"
+  }[p.status] || "Berikut informasi pembayaran royalti Anda:";
+  const lines = Object.values(p.items || {}).map(a => "- " + a.artistName + ": " + rp(a.total)).join("\n");
+  const tail = p.status === "SUCCESS"
+    ? "Statement pembayaran dapat dilihat dan diunduh di dashboard " + COMPANY + " pada menu Pembayaran."
+    : p.status === "FAILED" ? "Royalti Anda tetap aman dan akan kami proses ulang. Mohon pastikan data rekening Anda sudah benar, dan balas email ini bila ada yang perlu diperbarui."
+    : "Kami akan mengabari Anda kembali setelah pembayaran selesai.";
+  const date = p.paidAt ? "\nTanggal pembayaran: " + dayLabel(p.paidAt) : "";
+  const sub = (p.status === "SUCCESS" ? "Royalti Telah Dibayarkan" : "Informasi Pembayaran Royalti") + " - " + p.txNo;
+  const body = "Yth. " + (p.memberName || "Bapak/Ibu") + ",\n\nSalam hormat dari " + COMPANY + ".\n\n" + intro +
+    "\n\nNomor transaksi: " + p.txNo + date + "\nPeriode royalti: " + per + "\nTotal pembayaran: " + rp(p.total) +
+    "\n\nRincian per artis:\n" + lines + "\n\n" + tail + "\n\nApabila ada pertanyaan, silakan balas email ini.\n\nTerima kasih telah mempercayakan distribusi musik Anda kepada " + COMPANY + "." + SIGN;
+  mailTo(p.memberEmail, sub, body);
+}
+function recapMail(r){
+  const per = r.periodLabel || plabel(r.periodKey);
+  const body = "Yth. " + (cur.nama || "Bapak/Ibu") + ",\n\nSalam hormat dari " + COMPANY + ".\n\nRekap pendapatan Anda sudah tersedia:\n\nJudul: " + r.title + "\nPeriode laporan: " + per +
+    "\n\nUnduh rekap di tautan berikut:\n" + r.url + "\n\nRekap juga dapat dilihat di dashboard " + COMPANY + " pada menu Rekapan. Apabila tautan belum bisa dibuka, mohon coba lagi beberapa menit kemudian.\n\nApabila ada pertanyaan, silakan balas email ini." + SIGN;
+  mailTo(cur.email, "Rekap Pendapatan " + per + " - " + COMPANY, body);
+}
+$("payHist").addEventListener("click", e => {
+  const b = e.target.closest("[data-pmail]"); if(!b) return;
+  const p = payRows.find(x => x.k === b.dataset.pmail); if(p) payMail(p);
+});
+$("recapList").addEventListener("click", e => {
+  const b = e.target.closest("[data-rcmail]"); if(!b || !cur) return;
+  const r = recaps.find(x => x.k === b.dataset.rcmail); if(r) recapMail(r);
+});
 
 /* ---------- tabs ---------- */
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
