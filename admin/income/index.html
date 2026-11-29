@@ -295,7 +295,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
 
   <div class="card">
     <h2>Akun member</h2>
-    <p class="sub">Pilih member dulu (bisa dicari lewat email, nama, atau nama artis). Berlaku untuk Artist Earnings, Revenue Recap, dan Payment.</p>
+    <p class="sub">Pilih member dulu (bisa dicari lewat email, nama, atau nama artis). Berlaku untuk Artist Earnings, Laporan, dan Payment.</p>
     <div class="picker" id="picker" style="margin-top:12px">
       <input type="text" id="mSearch" placeholder="Cari email, nama, atau nama artis..." autocomplete="off" aria-label="Cari member">
       <div class="dd" id="mDd"></div>
@@ -305,7 +305,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
 
   <div class="tabs" role="tablist">
     <button class="tab on" role="tab" data-t="earn">Artist Earnings</button>
-    <button class="tab" role="tab" data-t="recap">Revenue Recap</button>
+    <button class="tab" role="tab" data-t="recap">Laporan</button>
     <button class="tab" role="tab" data-t="pay">Payment</button>
   </div>
 
@@ -347,20 +347,20 @@ body{padding-bottom:40px;padding-left:var(--side)}
   <!-- REVENUE RECAP -->
   <section class="pane" id="p-recap">
     <div class="card">
-      <h2>Tambah rekap</h2>
-      <p class="sub">Pilih file rekap dari perangkat kamu. Format: xlsx, xls, csv, zip, rar, 7z, atau pdf. Maksimal 25 MB. File otomatis dikirim ke folder report di GitHub. Link aktif setelah deploy selesai (biasanya 1-2 menit).</p>
+      <h2>Tambah laporan</h2>
+      <p class="sub">Pilih file laporan dari perangkat kamu. Format: xlsx, xls, csv, zip, rar, 7z, atau pdf. Maksimal 25 MB. File otomatis dikirim ke folder report di GitHub. Link aktif setelah deploy selesai (biasanya 1-2 menit).</p>
       <label class="lb" for="rcTitle">Judul / keterangan</label>
-      <input type="text" id="rcTitle" placeholder="Contoh: Rekap pendapatan Juli 2026" maxlength="120">
+      <input type="text" id="rcTitle" placeholder="Contoh: Laporan pendapatan Juli 2026" maxlength="120">
       <label class="lb" for="rcPk">Periode laporan</label>
       <input type="month" id="rcPk">
-      <label class="lb" for="rcFile">File rekap</label>
+      <label class="lb" for="rcFile">File laporan</label>
       <input type="file" id="rcFile" accept=".xlsx,.xls,.csv,.zip,.rar,.7z,.pdf">
       <p class="sub" id="rcPreview" style="overflow-wrap:anywhere"></p>
-      <label class="cb" style="margin-top:14px"><input type="checkbox" id="rcAuto" checked><span class="sub" style="margin:0" id="rcAutoTxt">Kirim email otomatis ke member setelah rekap disimpan (butuh Worker email aktif)</span></label>
-      <button class="btn" id="saveRecap" type="button" disabled>Simpan rekap</button>
+      <label class="cb" style="margin-top:14px"><input type="checkbox" id="rcAuto" checked><span class="sub" style="margin:0" id="rcAutoTxt">Kirim email otomatis ke member setelah laporan disimpan (butuh Worker email aktif)</span></label>
+      <button class="btn" id="saveRecap" type="button" disabled>Simpan laporan</button>
     </div>
     <div class="card">
-      <h2>Daftar rekap member ini</h2>
+      <h2>Daftar laporan member ini</h2>
       <div id="recapList"><div class="empty">Pilih member.</div></div>
     </div>
   </section>
@@ -579,7 +579,7 @@ async function setMember(m){
   recapRef.on("value", s => {
     recaps = []; s.forEach(c => { const r = c.val(); if(r) recaps.push({ ...r, k:c.key }); });
     recaps.sort((a, b) => (b.uploadedAt || 0) - (a.uploadedAt || 0)); renderRecaps();
-  }, () => toast("Data rekap gagal dimuat."));
+  }, () => toast("Data laporan gagal dimuat."));
 
   payRef = db.ref("royalty_payments").orderByChild("uid").equalTo(m.uid);
   payRef.on("value", s => {
@@ -1005,13 +1005,13 @@ const ghHead = g => ({ Authorization:"Bearer " + g.token, Accept:"application/vn
 function safeName(orig){
   const m = orig.match(/^(.*?)(\.[^.]+)$/), base = (m ? m[1] : orig), ext = (m ? m[2] : "").toLowerCase();
   const rnd = Array.from(crypto.getRandomValues(new Uint8Array(5)), b => (b % 36).toString(36)).join("");
-  return (base.replace(/[^\w\-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 60) || "rekap") + "-" + rnd + ext;
+  return (base.replace(/[^\w\-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 60) || "laporan") + "-" + rnd + ext;
 }
 async function ghUpload(f, name){
   const g = await getGh();
   const r = await fetch(ghUrl(g, name), {
     method:"PUT", headers:ghHead(g),
-    body: JSON.stringify({ message:"Upload rekap " + name, content: await toB64(f), branch:g.branch })
+    body: JSON.stringify({ message:"Upload laporan " + name, content: await toB64(f), branch:g.branch })
   });
   if(!r.ok){ const t = await r.json().catch(() => ({})); throw new Error(t.message || ("GitHub " + r.status)); }
 }
@@ -1023,7 +1023,7 @@ async function ghDelete(name){
   const sha = (await r.json()).sha;
   const d = await fetch(ghUrl(g, name), {
     method:"DELETE", headers:ghHead(g),
-    body: JSON.stringify({ message:"Hapus rekap " + name, sha, branch:g.branch })
+    body: JSON.stringify({ message:"Hapus laporan " + name, sha, branch:g.branch })
   });
   if(!d.ok) throw new Error("GitHub " + d.status);
 }
@@ -1036,7 +1036,7 @@ $("rcFile").addEventListener("change", () => {
 $("saveRecap").addEventListener("click", async () => {
   if(!cur) return toast("Pilih member dulu.");
   const title = $("rcTitle").value.trim(), pk = $("rcPk").value, f = $("rcFile").files[0];
-  if(!title) return toast("Isi judul rekap.");
+  if(!title) return toast("Isi judul laporan.");
   if(!/^\d{4}-\d{2}$/.test(pk)) return toast("Pilih periode laporan.");
   if(!fileOk(f)) return toast(FILE_HINT);
 
@@ -1057,19 +1057,19 @@ $("saveRecap").addEventListener("click", async () => {
       try {
         const tpl = tplRecap({ title: title.slice(0, 120), periodLabel: plabel(pk), url }, mem);
         await sendMail(mem.email, tpl.subject, tpl.html);
-        toast("Rekap tersimpan dan email terkirim ke " + mem.email);
+        toast("Laporan tersimpan dan email terkirim ke " + mem.email);
       } catch(e){
-        console.error(e); toast("Rekap tersimpan, tapi email gagal: " + (e.message || "cek Worker") + ". Kirim manual dari daftar rekap.");
+        console.error(e); toast("Laporan tersimpan, tapi email gagal: " + (e.message || "cek Worker") + ". Kirim manual dari daftar laporan.");
       }
     } else if(auto){
-      toast("Rekap tersimpan. Email otomatis belum aktif (Worker belum diatur), kirim manual dari daftar rekap.");
+      toast("Laporan tersimpan. Email otomatis belum aktif (Worker belum diatur), kirim manual dari daftar laporan.");
     } else {
-      toast("Rekap tersimpan. Link aktif setelah deploy selesai.");
+      toast("Laporan tersimpan. Link aktif setelah deploy selesai.");
     }
   } catch(e){
     console.error(e); toast("Gagal mengunggah: " + (e.message || "periksa pengaturan"));
   } finally {
-    btn.textContent = "Simpan rekap"; btn.disabled = !cur;
+    btn.textContent = "Simpan laporan"; btn.disabled = !cur;
   }
 });
 
@@ -1082,7 +1082,7 @@ function renderRecaps(){
     '<button class="btn sm soft" type="button" data-rcmail="' + esc(r.k) + '">' + ic("mail") + 'Kirim email</button>' +
     '<button class="btn sm soft" type="button" data-rcedit="' + esc(r.k) + '">' + ic("edit") + 'Edit</button>' +
     '<button class="btn sm red" type="button" data-rcdel="' + esc(r.k) + '">' + ic("trash") + 'Hapus</button></div></div>').join("")
-    : '<div class="empty">' + (cur ? "Belum ada rekap untuk member ini." : "Pilih member.") + '</div>';
+    : '<div class="empty">' + (cur ? "Belum ada laporan untuk member ini." : "Pilih member.") + '</div>';
 }
 
 $("recapList").addEventListener("click", async e => {
@@ -1090,21 +1090,21 @@ $("recapList").addEventListener("click", async e => {
   if(!cur || (!ed && !dl)) return;
   if(ed){ const r = recaps.find(x => x.k === ed.dataset.rcedit); if(r) editRecap(r); return; }
   const r = recaps.find(x => x.k === dl.dataset.rcdel); if(!r) return;
-  if(!await ask("Hapus rekap?", r.title + " \u2022 " + (r.periodLabel || plabel(r.periodKey)) + "\n\nFile juga dihapus dari folder report di GitHub.", "Hapus", true)) return;
+  if(!await ask("Hapus laporan?", r.title + " \u2022 " + (r.periodLabel || plabel(r.periodKey)) + "\n\nFile juga dihapus dari folder report di GitHub.", "Hapus", true)) return;
   let ghOk = true;
   try { await ghDelete(r.fileName); } catch(err){ console.error(err); ghOk = false; }
   try {
     await db.ref("royalty_recaps/" + cur.uid + "/" + r.k).remove();
-    toast(ghOk ? "Rekap dihapus." : "Rekap dihapus, tapi file di GitHub gagal dihapus. Hapus manual.");
+    toast(ghOk ? "Laporan dihapus." : "Laporan dihapus, tapi file di GitHub gagal dihapus. Hapus manual.");
   } catch(err){ console.error(err); toast("Gagal menghapus. Periksa Security Rules."); }
 });
 
 function editRecap(r){
-  $("dlgT").textContent = "Edit rekap";
+  $("dlgT").textContent = "Edit laporan";
   $("dlgB").innerHTML =
     '<label class="lb" for="eT">Judul / keterangan</label><input id="eT" type="text" maxlength="120" value="' + esc(r.title) + '">' +
     '<label class="lb" for="ePk">Periode laporan</label><input id="ePk" type="month" value="' + esc(r.periodKey || "") + '">' +
-    '<p class="sub">Untuk mengganti file, hapus rekap ini lalu upload ulang.</p>' +
+    '<p class="sub">Untuk mengganti file, hapus laporan ini lalu upload ulang.</p>' +
     '<div class="err" id="eErr"></div>';
   $("dlgA").innerHTML = '<button class="btn line" id="dCancel" type="button">Batal</button><button class="btn" id="dSave" type="button">Simpan</button>';
   dlgCancel = null; openDlg();
@@ -1112,14 +1112,14 @@ function editRecap(r){
   $("dCancel").onclick = dismiss;
   $("dSave").onclick = async () => {
     const title = $("eT").value.trim(), pk = $("ePk").value;
-    if(!title) return err("Isi judul rekap.");
+    if(!title) return err("Isi judul laporan.");
     if(!/^\d{4}-\d{2}$/.test(pk)) return err("Pilih periode laporan.");
     $("dSave").disabled = true;
     try {
       await db.ref("royalty_recaps/" + cur.uid + "/" + r.k).update({
         title: title.slice(0, 120), periodKey: pk, periodLabel: plabel(pk), updatedAt: TS, updatedBy: who()
       });
-      closeDlg(); toast("Rekap diperbarui.");
+      closeDlg(); toast("Laporan diperbarui.");
     } catch(e){ console.error(e); err("Gagal menyimpan. Periksa Security Rules."); $("dSave").disabled = false; }
   };
 }
@@ -1404,32 +1404,51 @@ function mailText(intro, items, totalLabel, total, tail){
     items.map(x => x[0] + ": " + rp(x[1])).join("\n") + "\n\n" + totalLabel + ": " + rp(total) + "\n\n" + tail + SIGN;
 }
 
-/* TEMPLATE 1: royalti tersedia (per periode, entri yang belum dibayar) */
+/* kerangka email "Big Number": sapaan, angka besar, penjelasan, tombol, penutup.
+   Tanpa periode dan tanpa jenis laporan. Tabel + bgcolor supaya rapi di Zoho, Gmail, Outlook. */
+function mailBig(o){
+  const m = o.m || cur || {};
+  const P = "margin:0 0 12px;font-size:14px;line-height:23px;color:#4a4d5c;" + MF;
+  const amount = o.amount
+    ? '<tr><td align="center" style="padding:22px 34px 26px;' + MF + '">' +
+      '<p style="margin:0 0 6px;font-size:13px;line-height:18px;color:#6f7280;' + MF + '">' + esc(o.amountLabel || "Total royalti tersedia") + '</p>' +
+      '<p style="margin:0;font-size:52px;line-height:58px;font-weight:bold;color:#14141a;letter-spacing:-2px;' + MF + '">' + esc(o.amount) + '</p></td></tr>'
+    : '<tr><td height="12" style="height:12px;line-height:12px;font-size:1px">&nbsp;</td></tr>';
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f3f3f8" style="background:#f3f3f8"><tr><td align="center" style="padding:28px 12px">' +
+    '<table role="presentation" width="520" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:520px;max-width:100%;background:#ffffff;border:1px solid #e6e6ee">' +
+    '<tr><td style="padding:40px 34px 8px;' + MF + '">' +
+      '<p style="margin:0 0 14px;font-size:15px;line-height:24px;color:#14141a;' + MF + '">Halo ' + esc(m.nama || "Bapak/Ibu") + ',</p>' +
+      '<p style="margin:0 0 6px;font-size:15px;line-height:24px;color:#14141a;' + MF + '">' + o.intro + '</p></td></tr>' +
+    amount +
+    '<tr><td style="padding:0 34px;' + MF + '"><p style="' + P + '">' + o.body + '</p></td></tr>' +
+    '<tr><td align="center" style="padding:14px 34px 6px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>' +
+      '<td align="center" bgcolor="#14141a" style="background:#14141a;border-radius:30px;padding:15px 36px">' +
+      '<a href="' + esc(o.btnUrl) + '" target="_blank" style="display:block;font-size:15px;line-height:20px;font-weight:bold;color:#ffffff;text-decoration:none;' + MF + '">' + esc(o.btnLabel) + '</a></td></tr></table></td></tr>' +
+    '<tr><td style="padding:26px 34px 36px;' + MF + '">' +
+      '<p style="margin:0 0 20px;font-size:14px;line-height:22px;color:#4a4d5c;' + MF + '">Kalau ada pertanyaan, cukup balas email ini.</p>' +
+      '<p style="margin:0;font-size:14px;line-height:22px;color:#4a4d5c;' + MF + '">Hormat kami,<br><b style="color:#14141a">' + esc(SIGNER) + '</b><br>' + esc(BRAND) + '</p></td></tr>' +
+    '</table></td></tr></table>';
+}
+
+/* TEMPLATE 1: royalti tersedia (total entri yang belum dibayar, tanpa periode) */
 function tplAvailable(pk){
-  const items = []; let total = 0;
+  let total = 0;
   Object.keys(earn).forEach(aid => {
-    let name = "", sum = 0;
     Object.keys(earn[aid] || {}).forEach(k => {
       const e = earn[aid][k];
       if(!isEntry(k, e) || periodOf(k) !== pk || e.paymentId) return;
-      name = e.artistName || aid; sum += Number(e.amount || 0);
+      total += Number(e.amount || 0);
     });
-    if(sum > 0){ items.push([name, sum]); total += sum; }
   });
   if(!total) return null;
-  items.sort((a, b) => b[1] - a[1]);
-  const intro = "Kabar baik! Royalti Anda untuk periode " + plabel(pk) + " sudah tersedia di dashboard " + PRODUCT + ". Terima kasih sudah berkarya bersama kami. Berikut rincian royalti per artis:";
-  const tailT = "Detail pendapatan dapat Anda lihat kapan saja pada menu Pendapatan di dashboard. Pembayaran akan diproses setelah total royalti mencapai minimum payout sebesar " + rp(minPay) + ". Kami akan mengabari Anda setelah pembayaran dikirim.";
-  const title = "Royalti " + plabel(pk) + " Sudah Tersedia";
+  const intro = "Kabar baik! Royalti bulan ini sudah tersedia di dashboard " + esc(PRODUCT) + ". Terima kasih sudah berkarya dan mempercayakan distribusi musikmu kepada kami.";
+  const body = "Rincian pendapatan per artis bisa kamu lihat kapan saja di menu <b>Pendapatan</b>. Pembayaran akan diproses setelah total royalti mencapai minimum payout sebesar <b>" + esc(rp(minPay)) + "</b>, dan kami akan mengabari kamu lewat email setelah pembayaran dikirim.";
+  const text = "Halo " + (cur.nama || "Bapak/Ibu") + ",\n\nKabar baik! Royalti bulan ini sudah tersedia di dashboard " + PRODUCT + ". Terima kasih sudah berkarya dan mempercayakan distribusi musikmu kepada kami.\n\nTotal royalti tersedia: " + rp(total) +
+    "\n\nRincian pendapatan per artis bisa kamu lihat kapan saja di menu Pendapatan. Pembayaran akan diproses setelah total royalti mencapai minimum payout sebesar " + rp(minPay) + ", dan kami akan mengabari kamu lewat email setelah pembayaran dikirim.\n\nLihat di dashboard: " + DASH_URL + "\n\nKalau ada pertanyaan, cukup balas email ini." + SIGN;
   return {
-    subject: title + " - " + BRAND,
-    html: mailShell(title, intro, items, total, cur, {
-      totalLabel: "Total royalti tersedia",
-      hero: { label: "Royalti " + plabel(pk) + " sudah tersedia", amount: rp(total), stats: [["Periode", plabel(pk)], ["Jumlah artis", String(items.length)]] },
-      pill: ["• TERSEDIA", "#ebeaf6", "#5b5499"],
-      steps: ["Cek rincian pendapatan Anda di menu <b>Pendapatan</b> pada dashboard.", "Pembayaran diproses setelah total royalti mencapai minimum payout <b>" + esc(rp(minPay)) + "</b>.", "Kami mengabari Anda lewat email setelah pembayaran dikirim."]
-    }),
-    text: mailText(intro, items, "Total royalti tersedia", total, tailT)
+    subject: "Royalti Bulan Ini Sudah Tersedia - " + BRAND,
+    html: mailBig({ m: cur, intro, amount: rp(total), amountLabel: "Total royalti tersedia", body, btnLabel: "Lihat di Dashboard", btnUrl: DASH_URL }),
+    text
   };
 }
 
@@ -1502,24 +1521,15 @@ function payMail(p){
     "\n\nRincian per artis:\n" + lines + "\n\n" + tail + "\n\nApabila ada pertanyaan, silakan balas email ini." + SIGN;
   mailTo(p.memberEmail, "Informasi Pembayaran Royalti - " + p.txNo, body);
 }
-/* TEMPLATE 3: royalti tersedia + tautan laporan (dikirim otomatis saat rekap disimpan) */
+/* TEMPLATE 3: royalti tersedia + tautan laporan (dikirim otomatis saat laporan disimpan) */
 function tplRecap(r, m){
   m = m || cur;
-  const per = r.periodLabel || plabel(r.periodKey);
-  const P = "margin:0 0 24px;font-size:14px;line-height:24px;color:#3b3d49;" + MF;
-  const title = "Royalti " + per + " Sudah Tersedia";
-  const html = mailFrame(
-    '<p style="margin:0 0 14px;font-size:15px;line-height:22px;font-weight:bold;color:#14141a;' + MF + '">Halo ' + esc(m.nama || "Bapak/Ibu") + ',</p>' +
-    '<p style="' + P + '">Kabar baik! Royalti Anda untuk periode <b style="color:#14141a">' + esc(per) + '</b> sudah tersedia. Terima kasih sudah berkarya bersama kami. Laporan rincian pendapatan Anda dapat diunduh melalui tombol di bawah ini.</p>' +
-    mailCards([["Periode", per], ["Laporan", r.title]]) +
-    mailBtn("Unduh Laporan Royalti", r.url) +
-    '<p style="margin:26px 0 0;font-size:13px;line-height:21px;color:#6f7280;' + MF + '">Laporan juga tersedia di dashboard ' + esc(PRODUCT) + ' pada menu <b>Rekapan</b>. Apabila tombol belum bisa dibuka, mohon coba lagi beberapa menit kemudian.</p>',
-    { title: title, pill: ["• LAPORAN TERSEDIA", "#ebeaf6", "#5b5499"] });
-  const text = "Halo " + (m.nama || "Bapak/Ibu") + ",\n\nKabar baik! Royalti Anda untuk periode " + per + " sudah tersedia. Terima kasih sudah berkarya bersama kami.\n\nLaporan rincian pendapatan Anda (" + r.title +
-    ") dapat diunduh di tautan berikut:\n" + r.url + "\n\nLaporan juga tersedia di dashboard " + PRODUCT + " pada menu Rekapan. Apabila tautan belum bisa dibuka, mohon coba lagi beberapa menit kemudian." + SIGN;
-  return { subject: title + " - " + BRAND, html, text };
+  const intro = "Kabar baik! Royalti bulan ini sudah tersedia. Terima kasih sudah berkarya dan mempercayakan distribusi musikmu kepada kami.";
+  const body = "Laporan rincian pendapatanmu bisa diunduh lewat tombol di bawah ini. Laporan juga tersedia di dashboard " + esc(PRODUCT) + " pada menu <b>Laporan</b>. Kalau tombol belum bisa dibuka, coba lagi beberapa menit kemudian.";
+  const text = "Halo " + (m.nama || "Bapak/Ibu") + ",\n\n" + intro + "\n\nLaporan rincian pendapatanmu bisa diunduh di tautan berikut:\n" + r.url + "\n\nLaporan juga tersedia di dashboard " + PRODUCT + " pada menu Laporan. Kalau tautan belum bisa dibuka, coba lagi beberapa menit kemudian.\n\nKalau ada pertanyaan, cukup balas email ini." + SIGN;
+  return { subject: "Royalti Bulan Ini Sudah Tersedia - " + BRAND, html: mailBig({ m, intro, body, btnLabel: "Unduh Laporan", btnUrl: r.url }), text };
 }
-function recapMail(r){ doSend(tplRecap(r, cur), "Rekap pendapatan - " + (r.periodLabel || plabel(r.periodKey))); }
+function recapMail(r){ doSend(tplRecap(r, cur), "Laporan royalti - " + (r.periodLabel || plabel(r.periodKey))); }
 $("payHist").addEventListener("click", e => {
   const b = e.target.closest("[data-pmail]"); if(!b) return;
   const p = payRows.find(x => x.k === b.dataset.pmail); if(!p) return;
