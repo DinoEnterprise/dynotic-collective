@@ -1433,32 +1433,6 @@ function tplAvailable(pk){
   };
 }
 
-/* kerangka email "Big Number": sapaan, angka besar, penjelasan, tombol, penutup.
-   Tanpa periode dan tanpa jenis laporan. Tabel + bgcolor supaya rapi di Zoho, Gmail, Outlook. */
-function mailBig(o){
-  const m = o.m || cur || {};
-  const P = "margin:0 0 12px;font-size:14px;line-height:23px;color:#4a4d5c;" + MF;
-  const amount = o.amount
-    ? '<tr><td align="center" style="padding:22px 34px 26px;' + MF + '">' +
-      '<p style="margin:0 0 6px;font-size:13px;line-height:18px;color:#6f7280;' + MF + '">' + esc(o.amountLabel || "Total royalti tersedia") + '</p>' +
-      '<p style="margin:0;font-size:52px;line-height:58px;font-weight:bold;color:#14141a;letter-spacing:-2px;' + MF + '">' + esc(o.amount) + '</p></td></tr>'
-    : '<tr><td height="12" style="height:12px;line-height:12px;font-size:1px">&nbsp;</td></tr>';
-  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f3f3f8" style="background:#f3f3f8"><tr><td align="center" style="padding:28px 12px">' +
-    '<table role="presentation" width="520" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:520px;max-width:100%;background:#ffffff;border:1px solid #e6e6ee">' +
-    '<tr><td style="padding:40px 34px 8px;' + MF + '">' +
-      '<p style="margin:0 0 14px;font-size:15px;line-height:24px;color:#14141a;' + MF + '">Halo ' + esc(m.nama || "Bapak/Ibu") + ',</p>' +
-      '<p style="margin:0 0 6px;font-size:15px;line-height:24px;color:#14141a;' + MF + '">' + o.intro + '</p></td></tr>' +
-    amount +
-    '<tr><td style="padding:0 34px;' + MF + '"><p style="' + P + '">' + o.body + '</p></td></tr>' +
-    '<tr><td align="center" style="padding:14px 34px 6px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>' +
-      '<td align="center" bgcolor="#14141a" style="background:#14141a;border-radius:30px;padding:15px 36px">' +
-      '<a href="' + esc(o.btnUrl) + '" target="_blank" style="display:block;font-size:15px;line-height:20px;font-weight:bold;color:#ffffff;text-decoration:none;' + MF + '">' + esc(o.btnLabel) + '</a></td></tr></table></td></tr>' +
-    '<tr><td style="padding:26px 34px 36px;' + MF + '">' +
-      '<p style="margin:0 0 20px;font-size:14px;line-height:22px;color:#4a4d5c;' + MF + '">Kalau ada pertanyaan, cukup balas email ini.</p>' +
-      '<p style="margin:0;font-size:14px;line-height:22px;color:#4a4d5c;' + MF + '">Hormat kami,<br><b style="color:#14141a">' + esc(SIGNER) + '</b><br>' + esc(BRAND) + '</p></td></tr>' +
-    '</table></td></tr></table>';
-}
-
 /* TEMPLATE 2: pembayaran sudah dikirim (status Berhasil) */
 function tplPaid(p){
   const per = p.periodFrom === p.periodTo ? plabel(p.periodFrom) : plabel(p.periodFrom) + " - " + plabel(p.periodTo);
@@ -1528,13 +1502,20 @@ function payMail(p){
     "\n\nRincian per artis:\n" + lines + "\n\n" + tail + "\n\nApabila ada pertanyaan, silakan balas email ini." + SIGN;
   mailTo(p.memberEmail, "Informasi Pembayaran Royalti - " + p.txNo, body);
 }
-/* TEMPLATE 3: royalti tersedia + tautan laporan (dikirim otomatis saat laporan disimpan) */
+/* TEMPLATE 3: royalti tersedia + tautan unduh laporan (dikirim otomatis saat laporan disimpan).
+   Desain ungu seperti semula; isi ringkas ala Big Number: tanpa periode dan tanpa jenis laporan. */
 function tplRecap(r, m){
   m = m || cur;
-  const intro = "Kabar baik! Royalti bulan ini sudah tersedia. Terima kasih sudah berkarya dan mempercayakan distribusi musikmu kepada kami.";
-  const body = "Laporan rincian pendapatanmu bisa diunduh lewat tombol di bawah ini. Laporan juga tersedia di dashboard " + esc(PRODUCT) + " pada menu <b>Transaction</b>. Kalau tombol belum bisa dibuka, coba lagi beberapa menit kemudian.";
-  const text = "Halo " + (m.nama || "Bapak/Ibu") + ",\n\n" + intro + "\n\nLaporan rincian pendapatanmu bisa diunduh di tautan berikut:\n" + r.url + "\n\nLaporan juga tersedia di dashboard " + PRODUCT + " pada menu Transaction. Kalau tautan belum bisa dibuka, coba lagi beberapa menit kemudian.\n\nKalau ada pertanyaan, cukup balas email ini." + SIGN;
-  return { subject: "Royalti Bulan Ini Sudah Tersedia - " + BRAND, html: mailBig({ m, intro, body, btnLabel: "Unduh Laporan", btnUrl: r.url }), text };
+  const P = "margin:0 0 24px;font-size:14px;line-height:24px;color:#3b3d49;" + MF;
+  const title = "Royalti Bulan Ini Sudah Tersedia";
+  const html = mailFrame(
+    '<p style="margin:0 0 14px;font-size:15px;line-height:22px;font-weight:bold;color:#14141a;' + MF + '">Halo ' + esc(m.nama || "Bapak/Ibu") + ',</p>' +
+    '<p style="' + P + '">Kabar baik! Royalti bulan ini sudah tersedia. Terima kasih sudah berkarya dan mempercayakan distribusi musikmu kepada kami. Laporan rincian pendapatanmu bisa diunduh lewat tombol di bawah ini.</p>' +
+    mailBtn("Unduh Laporan", r.url) +
+    '<p style="margin:26px 0 0;font-size:13px;line-height:21px;color:#6f7280;' + MF + '">Laporan juga tersedia di dashboard ' + esc(PRODUCT) + ' pada menu <b>Transaction</b>. Kalau tombol belum bisa dibuka, coba lagi beberapa menit kemudian.</p>',
+    { title: title, pill: ["\u2022 LAPORAN TERSEDIA", "#ebeaf6", "#5b5499"] });
+  const text = "Halo " + (m.nama || "Bapak/Ibu") + ",\n\nKabar baik! Royalti bulan ini sudah tersedia. Terima kasih sudah berkarya dan mempercayakan distribusi musikmu kepada kami.\n\nLaporan rincian pendapatanmu bisa diunduh di tautan berikut:\n" + r.url + "\n\nLaporan juga tersedia di dashboard " + PRODUCT + " pada menu Transaction. Kalau tautan belum bisa dibuka, coba lagi beberapa menit kemudian." + SIGN;
+  return { subject: title + " - " + BRAND, html, text };
 }
 function recapMail(r){ doSend(tplRecap(r, cur), "Laporan royalti - " + (r.periodLabel || plabel(r.periodKey))); }
 $("payHist").addEventListener("click", e => {
