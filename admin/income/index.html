@@ -339,7 +339,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
     </div>
     <div class="card">
       <h2>Riwayat input per periode</h2>
-      <p class="sub">Edit memuat periode ke form di atas. Hapus menghapus semua data periode itu (kecuali yang terkunci di pembayaran Pending).</p>
+      <p class="sub">Edit memuat periode ke form di atas. Hapus menghapus semua data periode itu (kecuali yang terkunci di pembayaran Pending). Kirim email memberi tahu member bahwa royalti periode itu sudah tersedia.</p>
       <div id="hist"><div class="empty">Pilih member.</div></div>
     </div>
   </section>
@@ -381,7 +381,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
     </div>
     <div class="card">
       <h2>Riwayat pembayaran</h2>
-      <p class="sub">Tampilan sama dengan tab Pembayaran milik artis. Pembayaran berstatus Berhasil tidak bisa diubah atau dihapus. Hapus hanya untuk Menunggu dan Gagal.</p>
+      <p class="sub">Tampilan sama dengan tab Pembayaran milik artis. Pembayaran berstatus Berhasil tidak bisa diubah atau dihapus. Hapus hanya untuk Menunggu dan Gagal. Untuk status Berhasil, Kirim email memakai template &quot;pembayaran sudah dikirim&quot;.</p>
       <div id="payHist"><div class="empty">Pilih member.</div></div>
     </div>
   </section>
@@ -418,6 +418,8 @@ body{padding-bottom:40px;padding-left:var(--side)}
 <script>
 const BASE = "https://app.dynoticcollective.com/report/";
 const COMPANY = "Dynotic Distribution";
+/* URL Cloudflare Worker pengirim email Zoho (lihat worker.js). GANTI sesuai URL Worker kamu. */
+const MAIL_API = "https://dynotic-mail.NAMAKAMU.workers.dev";
 firebase.initializeApp({
   apiKey: "AIzaSyBRSkmZXbTPNupefSmjXvlKLDNsaeQ2zag",
   authDomain: "dynopay-2513c.firebaseapp.com",
@@ -795,7 +797,9 @@ function renderHist(){
     const x = g[pk], full = x.paid === x.total && x.total > 0, na = Object.keys(x.arts).length;
     return '<div class="item"><div class="ib"><div class="it">' + esc(plabel(pk)) + ' ' + (full ? sPill("paid") : (x.pn ? sPill("part") : "") + (x.lock ? sPill("lock") : "")) + '</div><div class="is">' +
       na + ' artis \u2022 ' + x.n + ' entri (' + x.pn + ' dibayar) \u2022 Total ' + rp(x.total) + ' \u2022 Dibayar ' + rp(x.paid) + ' \u2022 Diperbarui ' + esc(fdate(x.up)) + '</div></div>' +
-      '<div class="acts"><button class="btn sm soft" type="button" data-edit="' + esc(pk) + '">' + ic("edit") + 'Edit</button>' +
+      '<div class="acts">' +
+      (full ? '' : '<button class="btn sm soft" type="button" data-avmail="' + esc(pk) + '">' + ic("mail") + 'Kirim email</button>') +
+      '<button class="btn sm soft" type="button" data-edit="' + esc(pk) + '">' + ic("edit") + 'Edit</button>' +
       '<button class="btn sm red" type="button" data-delp="' + esc(pk) + '">' + ic("trash") + 'Hapus</button></div></div>';
   }).join("") : '<div class="empty">Belum ada data.</div>';
 }
@@ -1256,28 +1260,112 @@ async function statementPdf(p){
   d.save("Royalty-Statement-" + p.txNo + ".pdf");
 }
 
-/* ---------- kirim email (tombol selalu ada, membuka aplikasi email) ---------- */
+/* =====================================================
+   EMAIL via Zoho (lewat Cloudflare Worker, lihat worker.js)
+   Template 1: royalti tersedia   -> tplAvailable(periode)
+   Template 2: pembayaran dikirim -> tplPaid(pembayaran)
+   ===================================================== */
+async function sendMail(to, subject, html){
+  if(!to) throw new Error("Email member kosong.");
+  const t = await me.getIdToken();
+  const r = await fetch(MAIL_API, {
+    method:"POST",
+    headers:{ "Content-Type":"application/json", Authorization:"Bearer " + t },
+    body: JSON.stringify({ to, subject, html })
+  });
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+}
+
+/* kerangka HTML email (dipakai kedua template) */
+function mailShell(title, intro, rowsHtml, totalLabel, total, tail){
+  return '<div style="background:#f3f3f8;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#14141a">' +
+    '<div style="max-width:560px;margin:0 auto;background:#fff;border:1px solid #e6e6ee;border-radius:18px;overflow:hidden">' +
+    '<div style="background:#0d0d12;color:#fff;padding:20px 24px;font-size:16px;font-weight:700">' + esc(COMPANY) + '</div>' +
+    '<div style="padding:24px">' +
+    '<h2 style="margin:0 0 12px;font-size:20px">' + esc(title) + '</h2>' +
+    '<p style="margin:0 0 6px;font-size:14px;line-height:1.7">Yth. ' + esc(cur.nama || "Bapak/Ibu") + ',</p>' +
+    '<p style="margin:0 0 16px;font-size:14px;line-height:1.7">' + intro + '</p>' +
+    '<table style="width:100%;border-collapse:collapse;font-size:14px">' + rowsHtml +
+    '<tr><td style="padding:12px 0;font-weight:700;border-top:2px solid #14141a">' + esc(totalLabel) + '</td>' +
+    '<td style="padding:12px 0;font-weight:700;text-align:right;border-top:2px solid #14141a">' + esc(rp(total)) + '</td></tr></table>' +
+    '<p style="margin:18px 0 0;font-size:13px;line-height:1.7;color:#3b3d49">' + tail + '</p>' +
+    '<p style="margin:18px 0 0;font-size:13px;line-height:1.7">Hormat kami,<br>Tim ' + esc(COMPANY) + '</p>' +
+    '</div></div></div>';
+}
+const mailRow = (l, v) => '<tr><td style="padding:8px 0;border-bottom:1px solid #e6e6ee">' + l + '</td><td style="padding:8px 0;border-bottom:1px solid #e6e6ee;text-align:right;white-space:nowrap">' + esc(rp(v)) + '</td></tr>';
+
+/* TEMPLATE 1: royalti tersedia (per periode, entri yang belum dibayar) */
+function tplAvailable(pk){
+  const rows = []; let total = 0;
+  Object.keys(earn).forEach(aid => {
+    let name = "", sum = 0;
+    Object.keys(earn[aid] || {}).forEach(k => {
+      const e = earn[aid][k];
+      if(!isEntry(k, e) || periodOf(k) !== pk || e.paymentId) return;
+      name = e.artistName || aid; sum += Number(e.amount || 0);
+    });
+    if(sum > 0){ rows.push(mailRow("<b>" + esc(name) + "</b>", sum)); total += sum; }
+  });
+  if(!total) return null;
+  return {
+    subject: "Royalti " + plabel(pk) + " Sudah Tersedia - " + COMPANY,
+    html: mailShell("Royalti " + plabel(pk) + " Sudah Tersedia",
+      "Kabar baik! Royalti Anda untuk periode <b>" + esc(plabel(pk)) + "</b> sudah tersedia di dashboard " + esc(COMPANY) + ". Berikut rinciannya:",
+      rows.join(""), "Total royalti tersedia", total,
+      "Detail pendapatan dapat dilihat pada menu <b>Pendapatan</b> di dashboard. Pembayaran diproses setelah total royalti mencapai minimum payout sebesar <b>" + esc(rp(minPay)) + "</b>. Apabila ada pertanyaan, silakan balas email ini.")
+  };
+}
+
+/* TEMPLATE 2: pembayaran sudah dikirim (status Berhasil) */
+function tplPaid(p){
+  const per = p.periodFrom === p.periodTo ? plabel(p.periodFrom) : plabel(p.periodFrom) + " - " + plabel(p.periodTo);
+  const rows = Object.values(p.items || {}).map(a => mailRow("<b>" + esc(a.artistName) + "</b>", a.total)).join("");
+  return {
+    subject: "Pembayaran Royalti Telah Dikirim - " + p.txNo,
+    html: mailShell("Pembayaran Royalti Telah Dikirim",
+      "Pembayaran royalti Anda telah <b>berhasil dikirim</b>.<br><br>" +
+      "Nomor transaksi: <b>" + esc(p.txNo) + "</b><br>Tanggal pembayaran: <b>" + esc(dayLabel(p.paidAt || p.createdAt)) + "</b><br>Periode royalti: <b>" + esc(per) + "</b><br><br>Rincian per artis:",
+      rows, "Total dibayarkan", p.total,
+      "Statement pembayaran dapat dilihat dan diunduh di dashboard pada menu <b>Pembayaran</b>. Terima kasih telah mempercayakan distribusi musik Anda kepada " + esc(COMPANY) + ".")
+  };
+}
+
+/* aksi kirim: konfirmasi dulu, lalu kirim */
+async function doSend(tpl, label){
+  if(!cur) return toast("Pilih member dulu.");
+  if(!tpl) return toast("Tidak ada data untuk dikirim.");
+  if(!await ask("Kirim email?", label + "\nKe: " + cur.email + "\nSubjek: " + tpl.subject, "Kirim")) return;
+  toast("Mengirim email...");
+  try { await sendMail(cur.email, tpl.subject, tpl.html); toast("Email terkirim ke " + cur.email); }
+  catch(e){ console.error(e); toast("Gagal kirim: " + (e.message || "periksa Worker")); }
+}
+
+/* Riwayat input per periode -> template "royalti tersedia" */
+$("hist").addEventListener("click", e => {
+  const b = e.target.closest("[data-avmail]"); if(!b) return;
+  doSend(tplAvailable(b.dataset.avmail), "Royalti tersedia - " + plabel(b.dataset.avmail));
+});
+
+/* Riwayat pembayaran -> SUCCESS pakai template "pembayaran dikirim", status lain tetap mailto lama */
 const mailTo = (to, sub, body) => { location.href = "mailto:" + (to || "") + "?subject=" + encodeURIComponent(sub) + "&body=" + encodeURIComponent(body); };
 const SIGN = "\n\nHormat kami,\nTim " + COMPANY;
 
 function payMail(p){
   const per = p.periodFrom === p.periodTo ? plabel(p.periodFrom) : plabel(p.periodFrom) + " - " + plabel(p.periodTo);
   const intro = {
-    SUCCESS: "Kami informasikan bahwa pembayaran royalti Anda telah berhasil dikirim dengan rincian berikut:",
     PROCESSING: "Kami informasikan bahwa pembayaran royalti Anda saat ini sedang kami proses dengan rincian berikut:",
     PENDING: "Kami informasikan bahwa pembayaran royalti Anda telah kami catat dan sedang menunggu proses pengiriman, dengan rincian berikut:",
     FAILED: "Kami informasikan bahwa pembayaran royalti Anda belum berhasil diproses. Rincian pembayaran:"
   }[p.status] || "Berikut informasi pembayaran royalti Anda:";
   const lines = Object.values(p.items || {}).map(a => "- " + a.artistName + ": " + rp(a.total)).join("\n");
-  const tail = p.status === "SUCCESS"
-    ? "Statement pembayaran dapat dilihat dan diunduh di dashboard " + COMPANY + " pada menu Pembayaran."
-    : p.status === "FAILED" ? "Royalti Anda tetap aman dan akan kami proses ulang. Mohon pastikan data rekening Anda sudah benar, dan balas email ini bila ada yang perlu diperbarui."
+  const tail = p.status === "FAILED"
+    ? "Royalti Anda tetap aman dan akan kami proses ulang. Mohon pastikan data rekening Anda sudah benar, dan balas email ini bila ada yang perlu diperbarui."
     : "Kami akan mengabari Anda kembali setelah pembayaran selesai.";
-  const date = p.paidAt ? "\nTanggal pembayaran: " + dayLabel(p.paidAt) : "";
-  const sub = (p.status === "SUCCESS" ? "Royalti Telah Dibayarkan" : "Informasi Pembayaran Royalti") + " - " + p.txNo;
+  const sub = "Informasi Pembayaran Royalti - " + p.txNo;
   const body = "Yth. " + (p.memberName || "Bapak/Ibu") + ",\n\nSalam hormat dari " + COMPANY + ".\n\n" + intro +
-    "\n\nNomor transaksi: " + p.txNo + date + "\nPeriode royalti: " + per + "\nTotal pembayaran: " + rp(p.total) +
-    "\n\nRincian per artis:\n" + lines + "\n\n" + tail + "\n\nApabila ada pertanyaan, silakan balas email ini.\n\nTerima kasih telah mempercayakan distribusi musik Anda kepada " + COMPANY + "." + SIGN;
+    "\n\nNomor transaksi: " + p.txNo + "\nPeriode royalti: " + per + "\nTotal pembayaran: " + rp(p.total) +
+    "\n\nRincian per artis:\n" + lines + "\n\n" + tail + "\n\nApabila ada pertanyaan, silakan balas email ini." + SIGN;
   mailTo(p.memberEmail, sub, body);
 }
 function recapMail(r){
@@ -1288,7 +1376,9 @@ function recapMail(r){
 }
 $("payHist").addEventListener("click", e => {
   const b = e.target.closest("[data-pmail]"); if(!b) return;
-  const p = payRows.find(x => x.k === b.dataset.pmail); if(p) payMail(p);
+  const p = payRows.find(x => x.k === b.dataset.pmail); if(!p) return;
+  if(p.status === "SUCCESS") doSend(tplPaid(p), "Pembayaran terkirim - " + p.txNo);
+  else payMail(p);
 });
 $("recapList").addEventListener("click", e => {
   const b = e.target.closest("[data-rcmail]"); if(!b || !cur) return;
