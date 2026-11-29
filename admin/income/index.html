@@ -418,7 +418,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script>
 const BASE = "https://app.dynoticcollective.com/report/";
-const COMPANY = "Dynotic Distribution";
+const COMPANY = "Dynotic Collective";
 /* URL Cloudflare Worker pengirim email Zoho (lihat worker.js). GANTI sesuai URL Worker kamu.
    Selama masih berisi NAMAKAMU, tombol Kirim email otomatis membuka aplikasi email (teks biasa). */
 const MAIL_API = "https://dynotic-mail.dynotic-bot.workers.dev";
@@ -1287,7 +1287,16 @@ async function statementPdf(p){
 const MAIL_READY = () => !!MAIL_API && !/NAMAKAMU/i.test(MAIL_API);
 const crlf = s => String(s).replace(/\r?\n/g, "\r\n");
 const mailTo = (to, sub, body) => { location.href = "mailto:" + (to || "") + "?subject=" + encodeURIComponent(sub) + "&body=" + encodeURIComponent(crlf(body)); };
-const SIGN = "\n\nHormat kami,\nTim " + COMPANY;
+/* ===== IDENTITAS EMAIL (ubah di sini) =====
+   BRAND   = nama di header, tanda tangan, dan subjek (sama dengan domain & alamat pengirim)
+   PRODUCT = nama dashboard/aplikasi yang disebut di isi email
+   SIGNER  = nama penanda tangan
+   LOGO_URL = alamat gambar logo PUTIH (PNG, di-host publik). Kosongkan kalau belum ada. */
+const BRAND = "Dynotic Collective";
+const PRODUCT = COMPANY;
+const SIGNER = "Nazwa Patricia";
+const LOGO_URL = "";
+const SIGN = "\n\nHormat kami,\n" + SIGNER + "\n" + BRAND;
 
 async function sendMail(to, subject, html){
   if(!to) throw new Error("Email member kosong.");
@@ -1301,29 +1310,63 @@ async function sendMail(to, subject, html){
   if(!r.ok) throw new Error(j.error || ("HTTP " + r.status));
 }
 
-/* kerangka HTML email: tabel + inline style + bgcolor (rapi di Zoho, Gmail, Outlook) */
-function mailShell(title, introHtml, items, totalLabel, total, tailHtml){
-  const F = "font-family:Arial,Helvetica,sans-serif;";
-  const cell = "padding:10px 0;border-bottom:1px solid #e6e6ee;font-size:14px;line-height:20px;color:#14141a;" + F;
-  const rows = items.map(x => '<tr><td style="' + cell + '">' + x[0] + '</td><td align="right" style="' + cell + 'white-space:nowrap">' + esc(rp(x[1])) + '</td></tr>').join("");
-  const tot = "padding:14px 0 0;border-top:2px solid #14141a;font-size:15px;font-weight:bold;color:#14141a;" + F;
+/* kerangka HTML email: tabel + inline style + bgcolor (rapi di Zoho, Gmail, Outlook).
+   Header ungu gradasi (bgcolor = cadangan kalau aplikasi email tidak mendukung gradasi).
+   hero = { label, amount, pill } -> angka besar di header. Tanpa hero: judul biasa. */
+const MF = "font-family:Arial,Helvetica,sans-serif;";
+const DASH_URL = "https://app.dynoticcollective.com";
+function mailFrame(title, inner, hero){
+  const logo = LOGO_URL ? '<img src="' + esc(LOGO_URL) + '" height="26" alt="' + esc(BRAND) + '" style="display:block;border:0;height:26px;margin:0 0 14px">' : '';
+  const pill = hero && hero.pill ? '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px"><tr><td bgcolor="' + hero.pill[1] + '" style="background:' + hero.pill[1] + ';border-radius:20px;padding:5px 12px;font-size:11px;line-height:14px;font-weight:bold;letter-spacing:1px;color:' + hero.pill[2] + ';' + MF + '">' + esc(hero.pill[0]) + '</td></tr></table>' : '';
+  const head = hero
+    ? pill + '<p style="margin:0 0 6px;font-size:14px;line-height:20px;color:#e4e2f8;' + MF + '">' + esc(hero.label) + '</p>' +
+      '<p style="margin:0;font-size:40px;line-height:46px;font-weight:bold;letter-spacing:-1px;color:#ffffff;' + MF + '">' + esc(hero.amount) + '</p>'
+    : '<p style="margin:0;font-size:24px;line-height:31px;font-weight:bold;color:#ffffff;' + MF + '">' + esc(title) + '</p>';
   return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f3f3f8" style="background:#f3f3f8"><tr><td align="center" style="padding:24px 12px">' +
     '<table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:560px;max-width:100%;background:#ffffff;border:1px solid #e6e6ee">' +
-    '<tr><td bgcolor="#0d0d12" style="background:#0d0d12;padding:20px 24px;font-size:16px;font-weight:bold;color:#ffffff;' + F + '">' + esc(COMPANY) + '</td></tr>' +
-    '<tr><td style="padding:24px;' + F + 'color:#14141a">' +
-    '<p style="margin:0 0 14px;font-size:20px;line-height:26px;font-weight:bold;color:#14141a;' + F + '">' + esc(title) + '</p>' +
-    '<p style="margin:0 0 12px;font-size:14px;line-height:22px;color:#14141a;' + F + '">Yth. ' + esc(cur.nama || "Bapak/Ibu") + ',</p>' +
-    '<p style="margin:0 0 18px;font-size:14px;line-height:22px;color:#14141a;' + F + '">' + introHtml + '</p>' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse">' + rows +
-    '<tr><td style="' + tot + '">' + esc(totalLabel) + '</td><td align="right" style="' + tot + 'white-space:nowrap">' + esc(rp(total)) + '</td></tr></table>' +
-    '<p style="margin:20px 0 0;font-size:13px;line-height:21px;color:#3b3d49;' + F + '">' + tailHtml + '</p>' +
-    '<p style="margin:20px 0 0;font-size:13px;line-height:21px;color:#14141a;' + F + '">Hormat kami,<br>Tim ' + esc(COMPANY) + '</p>' +
-    '</td></tr></table></td></tr></table>';
+    '<tr><td bgcolor="#6a64a0" style="background:#6a64a0;background-image:linear-gradient(135deg,#7772a8 0%,#5b5499 100%);padding:28px 28px 30px;' + MF + '">' + logo +
+    '<p style="margin:0 0 16px;font-size:11px;line-height:14px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#d9d6f5;' + MF + '">' + esc(BRAND) + '</p>' + head + '</td></tr>' +
+    '<tr><td style="padding:28px;' + MF + 'color:#14141a">' + inner +
+    '<p style="margin:26px 0 0;font-size:14px;line-height:22px;color:#14141a;' + MF + '">Hormat kami,<br><b>' + esc(SIGNER) + '</b><br>' + esc(BRAND) + '</p>' +
+    '</td></tr>' +
+    '<tr><td bgcolor="#f7f7fb" style="background:#f7f7fb;border-top:1px solid #e6e6ee;padding:16px 28px;font-size:11px;line-height:17px;color:#8a8d9b;' + MF + '">Email ini dikirim dari dashboard ' + esc(PRODUCT) + (PRODUCT === BRAND ? '' : ' oleh ' + esc(BRAND)) + '. Apabila ada pertanyaan, cukup balas email ini.</td></tr>' +
+    '</table></td></tr></table>';
+}
+function mailBtn(label, url){
+  return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 0"><tr><td bgcolor="#5b5499" style="background:#5b5499;border-radius:10px;padding:14px 28px">' +
+    '<a href="' + esc(url) + '" target="_blank" style="font-size:14px;font-weight:bold;color:#ffffff;text-decoration:none;' + MF + '">' + esc(label) + '</a></td></tr></table>';
+}
+/* kotak info 2 kolom: [[label, nilai], ...] */
+function mailMeta(rows){
+  const c = "padding:6px 0;font-size:13px;line-height:19px;" + MF;
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f7f7fb" style="background:#f7f7fb;border:1px solid #ececf3;margin:0 0 22px"><tr><td style="padding:12px 18px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
+    rows.map(r => '<tr><td style="' + c + 'color:#6f7280">' + esc(r[0]) + '</td><td align="right" style="' + c + 'color:#14141a;font-weight:bold">' + esc(r[1]) + '</td></tr>').join("") +
+    '</table></td></tr></table>';
+}
+/* daftar artis dengan avatar inisial; items = [[nama, nominal], ...] */
+function mailShell(title, introText, items, total, tailHtml, m, opt){
+  m = m || cur; opt = opt || {};
+  const cell = "padding:12px 0;border-bottom:1px solid #ececf3;" + MF;
+  const rows = items.map(x => {
+    const ini = esc(String(x[0]).trim().charAt(0).toUpperCase() || "A");
+    return '<tr><td width="48" style="' + cell + '"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="36" height="36" align="center" bgcolor="#ebeaf6" style="background:#ebeaf6;border-radius:18px;font-size:14px;font-weight:bold;color:#5b5499;' + MF + '">' + ini + '</td></tr></table></td>' +
+      '<td style="' + cell + 'font-size:14px;line-height:20px;font-weight:bold;color:#14141a">' + esc(x[0]) + '</td>' +
+      '<td align="right" style="' + cell + 'font-size:14px;font-weight:bold;color:#14141a;white-space:nowrap">' + esc(rp(x[1])) + '</td></tr>';
+  }).join("");
+  return mailFrame(title,
+    '<p style="margin:0 0 12px;font-size:14px;line-height:22px;color:#14141a;' + MF + '">Halo ' + esc(m.nama || "Bapak/Ibu") + ',</p>' +
+    '<p style="margin:0 0 20px;font-size:14px;line-height:23px;color:#3b3d49;' + MF + '">' + esc(introText) + '</p>' +
+    (opt.meta ? mailMeta(opt.meta) : '') +
+    '<p style="margin:0 0 4px;font-size:11px;line-height:14px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#8a8d9b;' + MF + '">Rincian per artis</p>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;border-top:1px solid #ececf3">' + rows + '</table>' +
+    '<p style="margin:20px 0 0;font-size:13px;line-height:21px;color:#6f7280;' + MF + '">' + tailHtml + '</p>' +
+    mailBtn("Buka Dashboard", DASH_URL), opt.hero);
 }
 
 /* versi teks biasa (dipakai saat Worker belum aktif / gagal) */
 function mailText(intro, items, totalLabel, total, tail){
-  return "Yth. " + (cur.nama || "Bapak/Ibu") + ",\n\n" + intro + "\n\n" +
+  return "Halo " + (cur.nama || "Bapak/Ibu") + ",\n\n" + intro + "\n\n" +
     items.map(x => x[0] + ": " + rp(x[1])).join("\n") + "\n\n" + totalLabel + ": " + rp(total) + "\n\n" + tail + SIGN;
 }
 
@@ -1340,14 +1383,17 @@ function tplAvailable(pk){
     if(sum > 0){ items.push([name, sum]); total += sum; }
   });
   if(!total) return null;
-  const tailT = "Detail pendapatan dapat dilihat pada menu Pendapatan di dashboard. Pembayaran diproses setelah total royalti mencapai minimum payout sebesar " + rp(minPay) + ". Apabila ada pertanyaan, silakan balas email ini.";
-  const tailH = "Detail pendapatan dapat dilihat pada menu <b>Pendapatan</b> di dashboard. Pembayaran diproses setelah total royalti mencapai minimum payout sebesar <b>" + esc(rp(minPay)) + "</b>. Apabila ada pertanyaan, silakan balas email ini.";
+  const intro = "Kabar baik! Royalti Anda untuk periode " + plabel(pk) + " sudah tersedia di dashboard " + PRODUCT + ". Terima kasih sudah berkarya bersama kami. Berikut rincian royalti per artis:";
+  const tailT = "Detail pendapatan dapat Anda lihat kapan saja pada menu Pendapatan di dashboard. Pembayaran akan diproses setelah total royalti mencapai minimum payout sebesar " + rp(minPay) + ".";
+  const tailH = "Detail pendapatan dapat Anda lihat kapan saja pada menu <b>Pendapatan</b> di dashboard. Pembayaran akan diproses setelah total royalti mencapai minimum payout sebesar <b>" + esc(rp(minPay)) + "</b>.";
   const title = "Royalti " + plabel(pk) + " Sudah Tersedia";
   return {
-    subject: title + " - " + COMPANY,
-    html: mailShell(title, "Kabar baik! Royalti Anda untuk periode <b>" + esc(plabel(pk)) + "</b> sudah tersedia di dashboard " + esc(COMPANY) + ". Berikut rinciannya:",
-      items.map(x => ["<b>" + esc(x[0]) + "</b>", x[1]]), "Total royalti tersedia", total, tailH),
-    text: mailText("Kabar baik! Royalti Anda untuk periode " + plabel(pk) + " sudah tersedia di dashboard " + COMPANY + ". Berikut rinciannya:", items, "Total royalti tersedia", total, tailT)
+    subject: title + " - " + BRAND,
+    html: mailShell(title, intro, items, total, tailH, cur, {
+      hero: { label: "Royalti " + plabel(pk) + " sudah tersedia", amount: rp(total), pill: ["TERSEDIA", "#ebeaf6", "#5b5499"] },
+      meta: [["Periode", plabel(pk)], ["Jumlah artis", String(items.length)]]
+    }),
+    text: mailText(intro, items, "Total royalti tersedia", total, tailT)
   };
 }
 
@@ -1356,13 +1402,15 @@ function tplPaid(p){
   const per = p.periodFrom === p.periodTo ? plabel(p.periodFrom) : plabel(p.periodFrom) + " - " + plabel(p.periodTo);
   const items = Object.values(p.items || {}).map(a => [String(a.artistName || "-"), Number(a.total || 0)]);
   const tgl = dayLabel(p.paidAt || p.createdAt);
-  const tailT = "Statement pembayaran dapat dilihat dan diunduh di dashboard pada menu Pembayaran. Terima kasih telah mempercayakan distribusi musik Anda kepada " + COMPANY + ".";
-  const tailH = "Statement pembayaran dapat dilihat dan diunduh di dashboard pada menu <b>Pembayaran</b>. Terima kasih telah mempercayakan distribusi musik Anda kepada " + esc(COMPANY) + ".";
+  const intro = "Pembayaran royalti Anda telah berhasil dikirim. Terima kasih sudah berkarya bersama kami. Berikut rincian pembayarannya:";
+  const tailT = "Statement pembayaran dapat dilihat dan diunduh di dashboard pada menu Pembayaran. Terima kasih telah mempercayakan distribusi musik Anda kepada " + BRAND + ".";
+  const tailH = "Statement pembayaran dapat dilihat dan diunduh di dashboard pada menu <b>Pembayaran</b>. Terima kasih telah mempercayakan distribusi musik Anda kepada " + esc(BRAND) + ".";
   return {
     subject: "Pembayaran Royalti Telah Dikirim - " + p.txNo,
-    html: mailShell("Pembayaran Royalti Telah Dikirim",
-      "Pembayaran royalti Anda telah <b>berhasil dikirim</b>.<br><br>Nomor transaksi: <b>" + esc(p.txNo) + "</b><br>Tanggal pembayaran: <b>" + esc(tgl) + "</b><br>Periode royalti: <b>" + esc(per) + "</b><br><br>Rincian per artis:",
-      items.map(x => ["<b>" + esc(x[0]) + "</b>", x[1]]), "Total dibayarkan", p.total, tailH),
+    html: mailShell("Pembayaran Royalti Telah Dikirim", intro, items, p.total, tailH, cur, {
+      hero: { label: "Total pembayaran royalti", amount: rp(p.total), pill: ["BERHASIL", "#dcfce7", "#166534"] },
+      meta: [["Nomor transaksi", p.txNo], ["Tanggal pembayaran", tgl], ["Periode royalti", per]]
+    }),
     text: mailText("Pembayaran royalti Anda telah berhasil dikirim.\n\nNomor transaksi: " + p.txNo + "\nTanggal pembayaran: " + tgl + "\nPeriode royalti: " + per + "\n\nRincian per artis:",
       items, "Total dibayarkan", p.total, tailT)
   };
@@ -1411,33 +1459,27 @@ function payMail(p){
   const tail = p.status === "FAILED"
     ? "Royalti Anda tetap aman dan akan kami proses ulang. Mohon pastikan data rekening Anda sudah benar, dan balas email ini bila ada yang perlu diperbarui."
     : "Kami akan mengabari Anda kembali setelah pembayaran selesai.";
-  const body = "Yth. " + (p.memberName || "Bapak/Ibu") + ",\n\nSalam hormat dari " + COMPANY + ".\n\n" + intro +
+  const body = "Halo " + (p.memberName || "Bapak/Ibu") + ",\n\nSalam hormat dari " + BRAND + ".\n\n" + intro +
     "\n\nNomor transaksi: " + p.txNo + "\nPeriode royalti: " + per + "\nTotal pembayaran: " + rp(p.total) +
     "\n\nRincian per artis:\n" + lines + "\n\n" + tail + "\n\nApabila ada pertanyaan, silakan balas email ini." + SIGN;
   mailTo(p.memberEmail, "Informasi Pembayaran Royalti - " + p.txNo, body);
 }
-/* TEMPLATE 3: rekap pendapatan tersedia */
+/* TEMPLATE 3: royalti tersedia + tautan laporan (dikirim otomatis saat rekap disimpan) */
 function tplRecap(r, m){
   m = m || cur;
   const per = r.periodLabel || plabel(r.periodKey);
-  const F = "font-family:Arial,Helvetica,sans-serif;";
-  const p = "margin:0 0 14px;font-size:14px;line-height:22px;color:#14141a;" + F;
-  const html = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f3f3f8" style="background:#f3f3f8"><tr><td align="center" style="padding:24px 12px">' +
-    '<table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:560px;max-width:100%;background:#ffffff;border:1px solid #e6e6ee">' +
-    '<tr><td bgcolor="#0d0d12" style="background:#0d0d12;padding:20px 24px;font-size:16px;font-weight:bold;color:#ffffff;' + F + '">' + esc(COMPANY) + '</td></tr>' +
-    '<tr><td style="padding:24px;' + F + 'color:#14141a">' +
-    '<p style="margin:0 0 14px;font-size:20px;line-height:26px;font-weight:bold;color:#14141a;' + F + '">Rekap Pendapatan Sudah Tersedia</p>' +
-    '<p style="' + p + '">Yth. ' + esc(m.nama || "Bapak/Ibu") + ',</p>' +
-    '<p style="' + p + '">Rekap pendapatan Anda untuk periode <b>' + esc(per) + '</b> sudah tersedia.</p>' +
-    '<p style="' + p + '">Judul: <b>' + esc(r.title) + '</b></p>' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 18px"><tr><td bgcolor="#14141a" style="background:#14141a;padding:13px 26px">' +
-    '<a href="' + esc(r.url) + '" target="_blank" style="font-size:14px;font-weight:bold;color:#ffffff;text-decoration:none;' + F + '">Unduh Rekap</a></td></tr></table>' +
-    '<p style="margin:0 0 14px;font-size:13px;line-height:21px;color:#3b3d49;' + F + '">Rekap juga dapat dilihat di dashboard ' + esc(COMPANY) + ' pada menu <b>Rekapan</b>. Apabila tombol belum bisa dibuka, mohon coba lagi beberapa menit kemudian. Apabila ada pertanyaan, silakan balas email ini.</p>' +
-    '<p style="margin:20px 0 0;font-size:13px;line-height:21px;color:#14141a;' + F + '">Hormat kami,<br>Tim ' + esc(COMPANY) + '</p>' +
-    '</td></tr></table></td></tr></table>';
-  const text = "Yth. " + (m.nama || "Bapak/Ibu") + ",\n\nRekap pendapatan Anda untuk periode " + per + " sudah tersedia.\n\nJudul: " + r.title +
-    "\n\nUnduh rekap di tautan berikut:\n" + r.url + "\n\nRekap juga dapat dilihat di dashboard " + COMPANY + " pada menu Rekapan. Apabila tautan belum bisa dibuka, mohon coba lagi beberapa menit kemudian. Apabila ada pertanyaan, silakan balas email ini." + SIGN;
-  return { subject: "Rekap Pendapatan " + per + " - " + COMPANY, html, text };
+  const P = "margin:0 0 14px;font-size:14px;line-height:23px;color:#3b3d49;" + MF;
+  const title = "Royalti " + per + " Sudah Tersedia";
+  const html = mailFrame(title,
+    '<p style="margin:0 0 12px;font-size:14px;line-height:22px;color:#14141a;' + MF + '">Halo ' + esc(m.nama || "Bapak/Ibu") + ',</p>' +
+    '<p style="' + P + '">Kabar baik! Royalti Anda untuk periode <b style="color:#14141a">' + esc(per) + '</b> sudah tersedia. Terima kasih sudah berkarya bersama kami.</p>' +
+    mailMeta([["Periode", per], ["Laporan", r.title]]) +
+    '<p style="' + P + '">Laporan rincian pendapatan Anda dapat diunduh melalui tombol di bawah ini.</p>' +
+    mailBtn("Unduh Laporan Royalti", r.url) +
+    '<p style="margin:20px 0 0;font-size:13px;line-height:21px;color:#6f7280;' + MF + '">Laporan juga tersedia di dashboard ' + esc(PRODUCT) + ' pada menu <b>Rekapan</b>. Apabila tombol belum bisa dibuka, mohon coba lagi beberapa menit kemudian.</p>');
+  const text = "Halo " + (m.nama || "Bapak/Ibu") + ",\n\nKabar baik! Royalti Anda untuk periode " + per + " sudah tersedia. Terima kasih sudah berkarya bersama kami.\n\nLaporan rincian pendapatan Anda (" + r.title +
+    ") dapat diunduh di tautan berikut:\n" + r.url + "\n\nLaporan juga tersedia di dashboard " + PRODUCT + " pada menu Rekapan. Apabila tautan belum bisa dibuka, mohon coba lagi beberapa menit kemudian." + SIGN;
+  return { subject: title + " - " + BRAND, html, text };
 }
 function recapMail(r){ doSend(tplRecap(r, cur), "Rekap pendapatan - " + (r.periodLabel || plabel(r.periodKey))); }
 $("payHist").addEventListener("click", e => {
