@@ -132,6 +132,11 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .aclear:hover{background:var(--bg)}
 .aclear .i{width:15px;height:15px}
 .asort{position:relative;flex-shrink:0;width:128px}
+.achips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.achips::-webkit-scrollbar{display:none}
+.achip{flex-shrink:0;height:38px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:#575a67;white-space:nowrap;transition:all .2s}
+.achip:hover{border-color:#cfcfdb}
+.achip.active{background:var(--ink);border-color:var(--ink);color:#fff}
 .cstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 .cs{padding:10px 12px;background:var(--bg);border-radius:14px;min-width:0}
 .cs small{display:block;font-size:12px;color:var(--muted);font-weight:500}
@@ -388,7 +393,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
       <button class="tab" role="tab" data-tab="info"><svg class="i"><use href="#i-book"/></svg>Ketentuan</button>
     </div>
     <div class="filter" id="filterBar">
-      <div class="fsel fsearch afilt"><div class="atool"><div class="picker asearch"><svg class="i"><use href="#i-search"/></svg><input type="search" id="fQ" placeholder="Cari atau pilih artis..." autocomplete="off" aria-label="Cari artis"><button class="aclear" id="fClear" type="button" aria-label="Hapus pencarian"><svg class="i"><use href="#i-x"/></svg></button><div class="dd" id="qDd"></div></div><div class="asort fsel"><select id="fSort" aria-label="Urutkan"><option value="new">Terbaru</option><option value="top">Terbesar</option><option value="name">A-Z</option></select></div></div></div>
+      <div class="fsel fsearch afilt"><div class="atool"><div class="picker asearch"><svg class="i"><use href="#i-search"/></svg><input type="search" id="fQ" placeholder="Cari atau pilih artis..." autocomplete="off" aria-label="Cari artis"><button class="aclear" id="fClear" type="button" aria-label="Hapus pencarian"><svg class="i"><use href="#i-x"/></svg></button><div class="dd" id="qDd"></div></div><div class="asort fsel"><select id="fSort" aria-label="Urutkan"><option value="new">Terbaru</option><option value="top">Terbesar</option><option value="name">A-Z</option></select></div></div><div class="achips" id="aChips"><button type="button" class="achip active" data-f="">Semua</button><button type="button" class="achip" data-f="unpaid">Belum dibayar</button><button type="button" class="achip" data-f="paid">Lunas</button></div></div>
       <div class="fsel fwide" id="fTxBox"><label for="fTx">Cari nomor transaksi</label><input type="search" id="fTx" placeholder="Ketik nomor transaksi..." autocomplete="off"></div>
       <div class="fsel fwide" id="fStBox"><label for="fSt">Status pembayaran</label><select id="fSt"><option value="">Semua status</option><option value="success">Berhasil</option><option value="processing">Diproses</option><option value="pending">Menunggu</option></select></div>
       <div class="fsel"><label for="fFrom">Dari periode</label><select id="fFrom"></select></div>
@@ -439,7 +444,7 @@ let user = null, started = false, tab = "royalty", page = 1, from = "", to = "",
 let earn = {}, recaps = [], pays = [], messages = [];
 const loaded = { earn:false, recap:false, pay:false };
 const loadErr = { earn:false, recap:false, pay:false };
-let pq = "", pst = "", sortBy = "new";
+let pq = "", pst = "", sortBy = "new", unpOnly = "";
 const refs = [];
 
 /* dibuka dari QR di invoice: langsung ke tab Pembayaran */
@@ -601,10 +606,12 @@ function fillFilter(){
 $("fFrom").addEventListener("change", e => { from = e.target.value; if(from && to && to < from) to = from; page = 1; render(); });
 $("fTo").addEventListener("change", e => { to = e.target.value; if(from && to && to < from) from = to; page = 1; render(); });
 $("fQ").addEventListener("input", e => { q = e.target.value.toLowerCase().trim(); page = 1; render(); });
-$("fReset").addEventListener("click", () => { from = ""; to = ""; q = ""; pq = ""; pst = ""; sortBy = "new"; $("fSort").value = "new"; $("fQ").value = ""; $("fTx").value = ""; $("fSt").value = ""; $("qDd").classList.remove("show"); page = 1; render(); });
+$("fReset").addEventListener("click", () => { from = ""; to = ""; q = ""; pq = ""; pst = ""; sortBy = "new"; unpOnly = ""; $("fSort").value = "new"; setChip(""); $("fQ").value = ""; $("fTx").value = ""; $("fSt").value = ""; $("qDd").classList.remove("show"); page = 1; render(); });
 $("fTx").addEventListener("input", e => { pq = e.target.value.toLowerCase().trim(); page = 1; render(); });
 $("fSt").addEventListener("change", e => { pst = e.target.value; page = 1; render(); });
 $("fSort").addEventListener("change", e => { sortBy = e.target.value; page = 1; render(); });
+function setChip(v){ unpOnly = v; document.querySelectorAll("#aChips .achip").forEach(b => b.classList.toggle("active", b.dataset.f === v)); }
+document.querySelectorAll("#aChips .achip").forEach(b => b.addEventListener("click", () => { setChip(b.dataset.f); page = 1; render(); }));
 $("fClear").addEventListener("click", () => { $("fQ").value = ""; q = ""; page = 1; $("qDd").classList.remove("show"); render(); $("fQ").focus(); });
 
 /* saran nama artis: muncul saat kolom cari disentuh/diketik, tap untuk memilih */
@@ -793,6 +800,7 @@ function viewRevIn(list){
 
 function viewArtists(list){
   const d = royaltyData(), g = {};
+  /* satu kartu = satu artis di satu periode (entri beberapa agregator di periode yang sama digabung) */
   d.entries.forEach(e => {
     const k = e.aid + "|" + e.pk, r = g[k] || (g[k] = { aid:e.aid, name:e.name, pk:e.pk, total:0, paid:0, at:0, ms:[], notes:[] });
     r.total += e.amount; if(e.paid) r.paid += e.amount; r.at = Math.max(r.at, e.at); r.ms.push(e);
@@ -800,6 +808,8 @@ function viewArtists(list){
   });
   let rows = Object.values(g);
   rows.forEach(r => { r.unpaid = r.total - r.paid; });
+  const all = rows.length;
+  if(unpOnly === "unpaid") rows = rows.filter(r => r.unpaid > 0); else if(unpOnly === "paid") rows = rows.filter(r => r.unpaid === 0);
   rows.sort(sortBy === "name" ? (x, y) => x.name.localeCompare(y.name) || y.pk.localeCompare(x.pk)
     : sortBy === "top" ? (x, y) => (y.total - x.total) || y.pk.localeCompare(x.pk)
     : (x, y) => y.pk.localeCompare(x.pk) || (y.at - x.at) || x.name.localeCompare(y.name));
@@ -811,12 +821,14 @@ function viewArtists(list){
   });
   const arts = Object.values(ex).sort((x, y) => x.name.localeCompare(y.name));
   const dis = arts.length ? "" : " disabled";
-  $("stats").innerHTML = '<div class="exp"><button class="btn line" type="button" id="xPdf"' + dis + '>Unduh rekap PDF</button><button class="btn line" type="button" id="xCsv"' + dis + '>Unduh CSV</button></div>';
+  $("stats").innerHTML = '<p class="help">Periode: ' + esc(rangeLabel()) + (q ? ". Artis: &ldquo;" + esc(q) + "&rdquo;" : "") + (d.latest ? ". Data terbaru: " + esc(plabel(d.latest)) : "") + '.</p>' +
+    '<div class="exp"><button class="btn line" type="button" id="xPdf"' + dis + '>Unduh rekap PDF</button><button class="btn line" type="button" id="xCsv"' + dis + '>Unduh CSV</button></div>';
   $("xPdf").onclick = () => recapPdf(arts).catch(e => { console.error(e); toast("PDF gagal dibuat."); });
   $("xCsv").onclick = () => csvDownload(arts, "Rekap-Royalti-" + (from || "awal") + "_" + (to || "terbaru"));
   if(!rows.length){
     list.style.display = "block";
-    list.innerHTML = q ? emptyBox("users", "Artis tidak ditemukan", "Tidak ada artis dengan nama itu pada periode yang dipilih. Ubah kata kunci atau atur ulang filter.")
+    list.innerHTML = unpOnly && all ? emptyBox("check", unpOnly === "unpaid" ? "Semua sudah dibayar" : "Belum ada yang lunas", unpOnly === "unpaid" ? "Tidak ada royalti yang belum dibayar pada periode ini." : "Belum ada royalti yang lunas pada periode ini.")
+      : q ? emptyBox("users", "Artis tidak ditemukan", "Tidak ada artis dengan nama itu pada periode yang dipilih. Ubah kata kunci atau atur ulang filter.")
       : filtered() ? emptyBox("wallet", "Tidak ada royalti", "Belum ada royalti pada periode yang dipilih. Ubah atau atur ulang filter periode.")
       : emptyBox("wallet", "Belum ada royalti", "Royalti artis yang diinput tim Dynotic akan muncul di sini.");
     return;
@@ -868,7 +880,7 @@ function closeModals(){
 document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", closeModals));
 document.querySelectorAll(".modal").forEach(m => m.addEventListener("click", e => { if(e.target === m) closeModals(); }));
 
-/* detail satu artis untuk SATU periode (entri dari beberapa agregator di periode yang sama digabung) */
+/* detail satu artis untuk SATU periode */
 function openArtist(id, pk){
   const a0 = royaltyData().arts.find(x => x.id === id); if(!a0) return;
   const ms = a0.months.filter(m => m.pk === pk); if(!ms.length) return;
