@@ -356,6 +356,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
       <label class="lb" for="rcFile">File rekap</label>
       <input type="file" id="rcFile" accept=".xlsx,.xls,.csv,.zip,.rar,.7z,.pdf">
       <p class="sub" id="rcPreview" style="overflow-wrap:anywhere"></p>
+      <label class="cb" style="margin-top:14px"><input type="checkbox" id="rcAuto" checked><span class="sub" style="margin:0" id="rcAutoTxt">Kirim email otomatis ke member setelah rekap disimpan (butuh Worker email aktif)</span></label>
       <button class="btn" id="saveRecap" type="button" disabled>Simpan rekap</button>
     </div>
     <div class="card">
@@ -420,7 +421,7 @@ const BASE = "https://app.dynoticcollective.com/report/";
 const COMPANY = "Dynotic Distribution";
 /* URL Cloudflare Worker pengirim email Zoho (lihat worker.js). GANTI sesuai URL Worker kamu.
    Selama masih berisi NAMAKAMU, tombol Kirim email otomatis membuka aplikasi email (teks biasa). */
-const MAIL_API = "https://dynotic-mail.NAMAKAMU.workers.dev";
+const MAIL_API = "https://dynotic-mail.dynotic-bot.workers.dev";
 firebase.initializeApp({
   apiKey: "AIzaSyBRSkmZXbTPNupefSmjXvlKLDNsaeQ2zag",
   authDomain: "dynopay-2513c.firebaseapp.com",
@@ -1040,18 +1041,31 @@ $("saveRecap").addEventListener("click", async () => {
   if(!fileOk(f)) return toast(FILE_HINT);
 
   const btn = $("saveRecap"); btn.disabled = true; btn.textContent = "Mengunggah...";
-  const name = safeName(f.name), url = BASE + encodeURIComponent(name);
+  const name = safeName(f.name), url = BASE + encodeURIComponent(name), mem = cur, auto = $("rcAuto").checked;
   try {
     await ghUpload(f, name);
     try {
-      const key = db.ref("royalty_recaps/" + cur.uid).push().key;
-      await db.ref("royalty_recaps/" + cur.uid + "/" + key).set({
+      const key = db.ref("royalty_recaps/" + mem.uid).push().key;
+      await db.ref("royalty_recaps/" + mem.uid + "/" + key).set({
         title: title.slice(0, 120), periodKey: pk, periodLabel: plabel(pk),
         fileName: name, url, size: f.size, uploadedAt: TS, uploadedBy: who()
       });
     } catch(e){ await ghDelete(name).catch(() => {}); throw e; }
-    toast("Rekap tersimpan. Link aktif setelah deploy selesai.");
     $("rcTitle").value = ""; $("rcFile").value = ""; $("rcPreview").textContent = "";
+    /* email otomatis ke member lewat Worker (Zoho) */
+    if(auto && MAIL_READY()){
+      try {
+        const tpl = tplRecap({ title: title.slice(0, 120), periodLabel: plabel(pk), url }, mem);
+        await sendMail(mem.email, tpl.subject, tpl.html);
+        toast("Rekap tersimpan dan email terkirim ke " + mem.email);
+      } catch(e){
+        console.error(e); toast("Rekap tersimpan, tapi email gagal: " + (e.message || "cek Worker") + ". Kirim manual dari daftar rekap.");
+      }
+    } else if(auto){
+      toast("Rekap tersimpan. Email otomatis belum aktif (Worker belum diatur), kirim manual dari daftar rekap.");
+    } else {
+      toast("Rekap tersimpan. Link aktif setelah deploy selesai.");
+    }
   } catch(e){
     console.error(e); toast("Gagal mengunggah: " + (e.message || "periksa pengaturan"));
   } finally {
@@ -1402,12 +1416,30 @@ function payMail(p){
     "\n\nRincian per artis:\n" + lines + "\n\n" + tail + "\n\nApabila ada pertanyaan, silakan balas email ini." + SIGN;
   mailTo(p.memberEmail, "Informasi Pembayaran Royalti - " + p.txNo, body);
 }
-function recapMail(r){
+/* TEMPLATE 3: rekap pendapatan tersedia */
+function tplRecap(r, m){
+  m = m || cur;
   const per = r.periodLabel || plabel(r.periodKey);
-  const body = "Yth. " + (cur.nama || "Bapak/Ibu") + ",\n\nSalam hormat dari " + COMPANY + ".\n\nRekap pendapatan Anda sudah tersedia.\n\nJudul: " + r.title + "\nPeriode laporan: " + per +
-    "\n\nUnduh rekap di tautan berikut:\n" + r.url + "\n\nRekap juga dapat dilihat di dashboard " + COMPANY + " pada menu Rekapan. Apabila tautan belum bisa dibuka, mohon coba lagi beberapa menit kemudian.\n\nApabila ada pertanyaan, silakan balas email ini." + SIGN;
-  mailTo(cur.email, "Rekap Pendapatan " + per + " - " + COMPANY, body);
+  const F = "font-family:Arial,Helvetica,sans-serif;";
+  const p = "margin:0 0 14px;font-size:14px;line-height:22px;color:#14141a;" + F;
+  const html = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f3f3f8" style="background:#f3f3f8"><tr><td align="center" style="padding:24px 12px">' +
+    '<table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:560px;max-width:100%;background:#ffffff;border:1px solid #e6e6ee">' +
+    '<tr><td bgcolor="#0d0d12" style="background:#0d0d12;padding:20px 24px;font-size:16px;font-weight:bold;color:#ffffff;' + F + '">' + esc(COMPANY) + '</td></tr>' +
+    '<tr><td style="padding:24px;' + F + 'color:#14141a">' +
+    '<p style="margin:0 0 14px;font-size:20px;line-height:26px;font-weight:bold;color:#14141a;' + F + '">Rekap Pendapatan Sudah Tersedia</p>' +
+    '<p style="' + p + '">Yth. ' + esc(m.nama || "Bapak/Ibu") + ',</p>' +
+    '<p style="' + p + '">Rekap pendapatan Anda untuk periode <b>' + esc(per) + '</b> sudah tersedia.</p>' +
+    '<p style="' + p + '">Judul: <b>' + esc(r.title) + '</b></p>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 18px"><tr><td bgcolor="#14141a" style="background:#14141a;padding:13px 26px">' +
+    '<a href="' + esc(r.url) + '" target="_blank" style="font-size:14px;font-weight:bold;color:#ffffff;text-decoration:none;' + F + '">Unduh Rekap</a></td></tr></table>' +
+    '<p style="margin:0 0 14px;font-size:13px;line-height:21px;color:#3b3d49;' + F + '">Rekap juga dapat dilihat di dashboard ' + esc(COMPANY) + ' pada menu <b>Rekapan</b>. Apabila tombol belum bisa dibuka, mohon coba lagi beberapa menit kemudian. Apabila ada pertanyaan, silakan balas email ini.</p>' +
+    '<p style="margin:20px 0 0;font-size:13px;line-height:21px;color:#14141a;' + F + '">Hormat kami,<br>Tim ' + esc(COMPANY) + '</p>' +
+    '</td></tr></table></td></tr></table>';
+  const text = "Yth. " + (m.nama || "Bapak/Ibu") + ",\n\nRekap pendapatan Anda untuk periode " + per + " sudah tersedia.\n\nJudul: " + r.title +
+    "\n\nUnduh rekap di tautan berikut:\n" + r.url + "\n\nRekap juga dapat dilihat di dashboard " + COMPANY + " pada menu Rekapan. Apabila tautan belum bisa dibuka, mohon coba lagi beberapa menit kemudian. Apabila ada pertanyaan, silakan balas email ini." + SIGN;
+  return { subject: "Rekap Pendapatan " + per + " - " + COMPANY, html, text };
 }
+function recapMail(r){ doSend(tplRecap(r, cur), "Rekap pendapatan - " + (r.periodLabel || plabel(r.periodKey))); }
 $("payHist").addEventListener("click", e => {
   const b = e.target.closest("[data-pmail]"); if(!b) return;
   const p = payRows.find(x => x.k === b.dataset.pmail); if(!p) return;
