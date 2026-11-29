@@ -114,11 +114,22 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .exp{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 .exp .btn{flex:1;min-width:150px;height:44px}
 .fgrid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.rk{margin-top:12px}
-.rk .rt2{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:600}
-.rk .rt2 span{color:var(--muted);font-weight:500;white-space:nowrap}
-.rk .rb2{height:8px;border-radius:999px;background:var(--bg);margin-top:6px;overflow:hidden}
-.rk .rb2 i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.acc{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.acc-h{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;text-align:left}
+.acc-h b{display:block;font-size:14px;font-weight:700}
+.acc-h small{display:block;margin-top:2px;font-size:12px;color:var(--muted);font-weight:500}
+.acc-h .i{color:var(--muted);transition:transform .25s var(--ease)}
+.acc.open .acc-h .i{transform:rotate(90deg)}
+.acc-b{display:none;padding:0 16px 16px}
+.acc.open .acc-b{display:block}
+.tr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tr:last-child{border-bottom:0;padding-bottom:0}
+.tr .n{width:28px;height:28px;border-radius:10px;background:var(--bg);color:var(--muted);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tr:first-child .n{background:var(--ink);color:#fff}
+.tr .tb{flex:1;min-width:0}
+.tr .tb b{display:block;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.tr .tb small{display:block;margin-top:2px;font-size:12px;color:var(--muted);font-weight:500}
+.tr strong{font-size:14px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .row.clk{cursor:pointer}
 .mact{display:flex;gap:10px;margin:14px 0 4px}
 .mact .btn{flex:1;height:42px}
@@ -753,18 +764,26 @@ function trendChart(entries){
         (pc === 0 ? "tidak berubah" : (pc > 0 ? "naik " : "turun ") + Math.abs(pc) + "%") + " dibanding " + esc(shortMonth(keys[keys.length - 2])) + '</div>';
     }
   }
-  return '<div class="chart"><div class="chart-h"><b>Grafik pendapatan per periode</b><div class="legend"><span><i style="background:#22c55e"></i>Dibayar</span><span><i style="background:var(--accent-2)"></i>Belum dibayar</span><span><i style="background:var(--ink);height:3px"></i>Total</span></div></div>' +
+  return '<div class="legend" style="margin-bottom:14px;flex-wrap:wrap"><span><i style="background:#22c55e"></i>Dibayar</span><span><i style="background:var(--accent-2)"></i>Belum dibayar</span><span><i style="background:var(--ink);height:3px"></i>Total</span></div>' +
     '<div class="cstats"><div class="cs"><small>Rata-rata per periode</small><b>Rp' + compact(avg) + '</b></div><div class="cs"><small>Tertinggi</small><b>Rp' + compact(hiV) + '</b><small>' + esc(shortMonth(keys[hi])) + '</small></div><div class="cs"><small>Sudah dibayar</small><b>' + share + '%</b></div></div>' +
     '<div class="cscroll">' + svg + '</div>' + dl +
-    '<p class="help">' + (keys.length >= 12 ? "Menampilkan 12 periode terakhir. " : "") + 'Ketuk satu periode untuk melihat nominal lengkap.</p></div>';
+    '<p class="help">' + (keys.length >= 12 ? "Menampilkan 12 periode terakhir. " : "") + 'Ketuk satu periode untuk melihat nominal lengkap.</p>';
+}
+
+/* bagian yang ditutup dulu, dibuka lewat ketukan; status buka/tutup diingat saat data refresh */
+const openAcc = {};
+function accBox(k, title, sub, body){
+  if(!body) return "";
+  const on = !!openAcc[k];
+  return '<div class="acc' + (on ? " open" : "") + '" data-k="' + k + '"><button type="button" class="acc-h" aria-expanded="' + on + '"><div><b>' + title + '</b><small>' + sub + '</small></div><svg class="i"><use href="#i-right"/></svg></button><div class="acc-b">' + body + '</div></div>';
 }
 
 function topArtists(arts, total){
   const t = arts.slice().sort((x, y) => y.total - x.total).slice(0, 5);
   if(t.length < 2) return "";
-  const mx = t[0].total || 1;
-  return '<div class="chart ysum"><div class="chart-h"><b>Artis dengan pendapatan terbesar</b></div>' + t.map(x =>
-    '<div class="rk"><div class="rt2"><b>' + esc(x.name) + '</b><span>' + esc(rupiah(x.total)) + ' \u2022 ' + (total ? Math.round(x.total / total * 100) : 0) + '%</span></div><div class="rb2"><i style="width:' + Math.round(x.total / mx * 100) + '%"></i></div></div>').join("") + '</div>';
+  const body = t.map((x, i) =>
+    '<div class="tr"><span class="n">' + (i + 1) + '</span><div class="tb"><b>' + esc(x.name) + '</b><small>' + (total ? Math.round(x.total / total * 100) : 0) + '% dari total</small></div><strong>' + esc(rupiah(x.total)) + '</strong></div>').join("");
+  return accBox("top", "Top 5 artis", "Pendapatan terbesar", body);
 }
 
 function yearSummary(entries){
@@ -772,16 +791,20 @@ function yearSummary(entries){
   entries.forEach(e => { const k = e.pk.slice(0, 4), o = y[k] || (y[k] = { t:0, p:0 }); o.t += e.amount; if(e.paid) o.p += e.amount; });
   const ks = Object.keys(y).sort().reverse();
   if(!ks.length) return "";
-  return '<div class="chart ysum"><div class="chart-h"><b>Ringkasan per tahun</b></div>' + ks.map(k =>
-    '<div class="kv"><span>' + k + '</span><b>' + esc(rupiah(y[k].t)) + '<br><small style="font-weight:500;color:var(--muted)">dibayar ' + esc(rupiah(y[k].p)) + '</small></b></div>').join("") + '</div>';
+  return accBox("year", "Ringkasan per tahun", "Total pendapatan tiap tahun", ks.map(k =>
+    '<div class="kv"><span>' + k + '</span><b>' + esc(rupiah(y[k].t)) + '<br><small style="font-weight:500;color:var(--muted)">dibayar ' + esc(rupiah(y[k].p)) + '</small></b></div>').join(""));
 }
 
 function viewRevIn(list){
   const d = royaltyData(false, true);
   $("stats").innerHTML = '<div class="rg two"><div class="stat"><small>Pendapatan masuk</small><strong>' + esc(rupiah(d.total)) + '</strong></div>' +
     '<div class="stat"><small>Pendapatan keluar</small><strong>' + esc(rupiah(d.paid)) + '</strong></div></div>' +
-    '<p class="help">Periode: ' + esc(rangeLabel()) + (d.latest ? ". Data terbaru: " + esc(plabel(d.latest)) : "") + '.</p>' + trendChart(d.entries) + topArtists(d.arts, d.total) + yearSummary(d.entries);
+    '<p class="help">Periode: ' + esc(rangeLabel()) + (d.latest ? ". Data terbaru: " + esc(plabel(d.latest)) : "") + '.</p>' + accBox("chart", "Grafik pendapatan", "Tren per periode", trendChart(d.entries)) + topArtists(d.arts, d.total) + yearSummary(d.entries);
   $("stats").querySelectorAll("[data-tip]").forEach(b => b.addEventListener("click", () => toast(b.dataset.tip)));
+  $("stats").querySelectorAll(".acc-h").forEach(h => h.addEventListener("click", () => {
+    const a = h.parentElement, on = a.classList.toggle("open");
+    openAcc[a.dataset.k] = on; h.setAttribute("aria-expanded", String(on));
+  }));
   const rc = (recaps || []).filter(r => !r.periodKey || inRange(r.periodKey));
   if(!rc.length){
     list.style.display = "block";
