@@ -125,7 +125,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .kpi-bar i{display:block;height:100%;background:var(--paid);transition:width .6s var(--ease)}
 .cur{font-size:.56em;font-weight:600;color:var(--muted);margin-right:.22em;letter-spacing:0}
 .sw{display:inline-block;width:8px;height:8px;border-radius:2px;flex-shrink:0}
-.sec{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.sec{margin-top:14px;padding:18px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 1px 2px rgba(20,20,40,.04),0 10px 26px -16px rgba(20,20,40,.12)}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;margin-bottom:14px}
 .sec-h h4{font-size:14px;font-weight:700;letter-spacing:-.01em}
 .sec-h .sm{font-size:12.5px;font-weight:500;color:var(--muted)}
@@ -157,7 +157,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .mini b{display:block;margin-top:3px;font-size:15px;font-weight:600;letter-spacing:-.01em}
 .mini em{display:block;margin-top:1px;font-style:normal;font-size:12px;font-weight:500;color:var(--muted)}
 /* dokumen rekap (daftar rapat) */
-.list.ledger{display:block;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.list.ledger{display:block;margin-top:0;padding:18px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 1px 2px rgba(20,20,40,.04),0 10px 26px -16px rgba(20,20,40,.12)}
 .lrow{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
 .lrow:last-child{border-bottom:0;padding-bottom:2px}
 .lic{width:36px;height:36px;border-radius:10px;background:var(--bg);color:var(--muted);display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -427,7 +427,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
 .list.stmt,.list.ledger,.list.tline{display:block}
 }
 @media(max-width:700px){
-.wrap{padding:0 14px}.panel{border-radius:22px}.bal{border-radius:22px}
+.wrap{padding:0 14px}.sec,.list.ledger{padding:16px}.panel{border-radius:22px}.bal{border-radius:22px}
 .row{padding:12px;gap:12px}.ico{width:46px;height:46px;border-radius:14px}
 .filter{grid-template-columns:1fr 1fr}.filter .btn{grid-column:1/-1;height:42px}
 .drawer{top:auto;width:100%;height:84dvh;border-radius:26px 26px 0 0;transform:translateY(102%)}
@@ -925,7 +925,7 @@ function trendChart(entries){
   const raw = mx / 3, pw = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / pw;
   const step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * pw, top = step * Math.ceil(mx / step);
   const L = 46, T = 8, H = 150, RR = 6;
-  const avail = Math.max(300, $("stats").clientWidth || 640);
+  const avail = Math.max(280, ($("stats").clientWidth || 640) - 40);
   const CW = Math.max(44, Math.min(76, (avail - L - RR) / keys.length));
   const W = Math.round(L + keys.length * CW + RR), Ht = T + H + 36, bw = Math.round(Math.min(30, CW * .5));
   const uid = "c" + (trendChart.n = (trendChart.n || 0) + 1);
