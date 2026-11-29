@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Home | Dynotic Distribution</title>
+<title>Home | Dynotic Collective</title>
 <meta name="theme-color" content="#f3f3f8">
 <meta name="robots" content="noindex, nofollow">
 
@@ -268,7 +268,7 @@ a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
 
 <!-- ================= SIDEBAR (desktop) ================= -->
 <aside class="sidebar">
-  <a href="../dashboard" class="logo"><img src="../assets/dynotic-distribution.png" alt="Dynotic Distribution"></a>
+  <a href="../dashboard" class="logo"><img src="../assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
 
   <a href="../catalog/releases/create" class="side-create">
     <svg class="i"><use href="#i-plus"/></svg>New Release
@@ -296,7 +296,7 @@ a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
 
 <!-- ================= TOPBAR ================= -->
 <header class="topbar" id="topbar">
-  <a href="../dashboard" class="logo-m"><img src="../assets/dynotic-distribution.png" alt="Dynotic Distribution"></a>
+  <a href="../dashboard" class="logo-m"><img src="../assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
   <h2 class="page-title">Home</h2>
 
   <div class="top-actions">
@@ -364,7 +364,7 @@ a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
       <span class="cur">Rp</span><span class="val sk" id="saldoValue">00.000</span>
     </div>
 
-    <p class="w-note">Total royalti yang tersedia di wallet kamu.</p>
+    <p class="w-note">Royalti yang sudah diinput dan belum dibayar. Sama dengan Saldo tersedia di Transaksi.</p>
   </section>
 
   <!-- TOOLS -->
@@ -384,10 +384,11 @@ a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
         <div class="ic g-blue"><svg class="i"><use href="#i-link"/></svg></div>
         <strong>Smartlink</strong>
       </div>
-      <a href="../artist-page" class="app d4" title="Artist Page">
+      <div class="app soon d4" title="Artist Page (segera hadir)" aria-disabled="true">
+        <span class="tag">Soon</span>
         <div class="ic g-amber"><svg class="i"><use href="#i-userpage"/></svg></div>
         <strong>Artist Page</strong>
-      </a>
+      </div>
     </div>
   </section>
 
@@ -447,6 +448,7 @@ let saldoHidden = false;
 let messages = [];
 let dataRef = null;
 let msgRef = null;
+let earnRef = null;
 
 /* ================= HELPERS ================= */
 
@@ -485,6 +487,7 @@ firebase.auth().onAuthStateChanged(user => {
   if(!user){
     if(dataRef) dataRef.off();
     if(msgRef) msgRef.off();
+    if(earnRef) earnRef.off();
     location.href = ROUTES.login;
     return;
   }
@@ -498,8 +501,9 @@ firebase.auth().onAuthStateChanged(user => {
   updateEye();
 
   loadMessages(user.uid);
+  loadSaldo(user.uid);
 
-  // realtime artist data
+  // realtime artist data (nama & foto)
   dataRef = db.ref("users/" + user.uid);
   dataRef.on("value", snap => {
 
@@ -513,19 +517,46 @@ firebase.auth().onAuthStateChanged(user => {
     $("profileName").textContent = nama;
     setAvatar(letter, d.foto);
 
-    currentSaldo = Number(d.saldo || 0);
-    $("saldoValue").classList.remove("sk");
-    animateSaldo(currentSaldo);
-
   }, error => {
     console.error("Gagal memuat data artist:", error);
-    $("saldoValue").classList.remove("sk");
     toast("Gagal memuat data. Coba muat ulang halaman.");
   });
 
 });
 
-/* ================= SALDO ================= */
+/* ================= SALDO (sama dengan "Saldo tersedia" di Transaksi) ================= */
+
+/* saldo = royalti yang sudah diinput admin dan belum punya paymentId.
+   Begitu admin membayar, entri dapat paymentId dan saldo otomatis berkurang. */
+function loadSaldo(uid){
+
+  earnRef = db.ref("royalty_earnings/" + uid);
+
+  earnRef.on("value", snap => {
+
+    let unpaid = 0;
+    const all = snap.val() || {};
+
+    Object.keys(all).forEach(aid => {
+      const src = all[aid] || {};
+      Object.keys(src).forEach(k => {
+        const e = src[k];
+        if(/^\d{4}-\d{2}(_\w+)?$/.test(k) && e && typeof e === "object" && !e.paymentId){
+          unpaid += Number(e.amount || 0);
+        }
+      });
+    });
+
+    currentSaldo = unpaid;
+    $("saldoValue").classList.remove("sk");
+    animateSaldo(unpaid);
+
+  }, error => {
+    console.error("Gagal memuat saldo:", error);
+    $("saldoValue").classList.remove("sk");
+    renderSaldo(0);
+  });
+}
 
 function renderSaldo(n){
   $("saldoValue").textContent = saldoHidden ? "••••••" : fmt(n);
