@@ -337,6 +337,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
       <p class="sub">Isi nominal final hak artis (setelah bagi hasil), bukan pendapatan kotor. Pilih periode, lalu klik nama artis untuk membuka form. Artis yang sudah diisi ada di tab &quot;Sudah diisi&quot;. Ketik angka saja, titik ribuan otomatis. Satu artis boleh punya beberapa entri di periode yang sama (misalnya dari agregator berbeda): isi kolom &quot;Tambah entri baru&quot; dan entri lama tidak berubah. Entri yang terkunci di pembayaran Pending tidak bisa diubah. Kotak &quot;Tampil di artis&quot; menunjukkan persis apa yang akan dilihat artis di tab Pendapatan artis.</p>
       <label class="lb" for="pk">Periode royalty</label>
       <input type="month" id="pk">
+      <p class="sub" id="pkGen"></p>
       <div class="lrow"><label class="lb" for="aSearch">Cari artis</label><button class="btn sm soft" id="addArtist" type="button" disabled><svg class="i"><use href="#i-uplus"/></svg>Tambah artis</button></div>
       <input type="text" id="aSearch" placeholder="Ketik nama artis..." autocomplete="off">
       <div id="artistForm"><div class="empty">Pilih member untuk menampilkan artisnya.</div></div>
@@ -379,6 +380,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
       <input type="text" id="rcTitle" placeholder="Contoh: Laporan pendapatan Juli 2026" maxlength="120">
       <label class="lb" for="rcPk">Periode laporan</label>
       <input type="month" id="rcPk">
+      <p class="sub" id="rcGen"></p>
       <label class="lb" for="rcFile">File laporan</label>
       <input type="file" id="rcFile" accept=".xlsx,.xls,.csv,.zip,.rar,.7z,.pdf">
       <p class="sub" id="rcPreview" style="overflow-wrap:anywhere"></p>
@@ -658,6 +660,18 @@ function mergeArtists(){
 const dget = (id, f, def) => (draft[id] && draft[id][f] !== undefined) ? draft[id][f] : def;
 const mqDesk = window.matchMedia("(min-width:1000px)");
 const perPage = () => 5;
+
+/* tanggal dibuat: paling awal entri di periode itu, atau hari ini kalau belum ada data */
+function updPkGen(){
+  const el = $("pkGen"), pk = $("pk").value; if(!el) return;
+  if(!pk){ el.textContent = ""; return; }
+  let min = 0;
+  Object.keys(earn || {}).forEach(aid => Object.keys(earn[aid] || {}).forEach(k => {
+    const e = earn[aid][k], t = Number((e || {}).createdAt || 0);
+    if(isEntry(k, e) && periodOf(k) === pk && t) min = min ? Math.min(min, t) : t;
+  }));
+  el.textContent = "Periode " + plabel(pk) + " \u2022 Tanggal dibuat: " + dayLabel(min || Date.now()) + (min ? "" : " (hari ini, tercatat otomatis saat disimpan)");
+}
 mqDesk.addEventListener("change", () => renderForm());
 
 /* pratinjau: apa yang akan dilihat artis untuk artis + periode ini (memakai ketikan yang belum disimpan) */
@@ -673,7 +687,8 @@ function previewHtml(a, pk){
   const nd = draft[a.id + "::new"], nr = nd ? digits(nd.amt || "") : "";
   if(nr) total += Number(nr);
   if(!total) return "";
-  return '<div class="prev"><span class="lbl">Tampil di artis</span><b>' + esc(plabel(pk)) + '</b><span>\u2022</span><b>' + rp(total) + '</b>' + sPill(cardState(paid, total)) + '</div>';
+  const crs = entriesOf(a.id, pk).map(e => Number(e.createdAt || 0)).filter(Boolean), cr = crs.length ? Math.min(...crs) : Date.now();
+  return '<div class="prev"><span class="lbl">Tampil di artis</span><b>' + esc(plabel(pk)) + '</b><span>\u2022</span><b>' + rp(total) + '</b>' + sPill(cardState(paid, total)) + '<span>\u2022</span><span>Dibuat <b>' + esc(dayLabel(cr)) + '</b></span></div>';
 }
 
 function artistRow(a, pk){
@@ -703,6 +718,7 @@ function artistRow(a, pk){
 const monthFilled = a => entriesOf(a.id, $("pk").value).length > 0;
 function renderForm(){
   const box = $("artistForm"), pg = $("pager"), pk = $("pk").value, sv = $("saveEarn");
+  updPkGen();
   sv.style.display = "none"; sv.disabled = true; pg.innerHTML = "";
   if(!cur){ box.innerHTML = '<div class="empty">Pilih member untuk menampilkan artisnya.</div>'; return; }
   if(!artists.length){ box.innerHTML = '<div class="empty">Member ini belum punya artis. Klik &quot;Tambah artis&quot; untuk menambahkannya.</div>'; return; }
@@ -879,16 +895,17 @@ function renderHist(){
   Object.keys(earn).forEach(aid => Object.keys(earn[aid] || {}).forEach(k => {
     const e = earn[aid][k]; if(!isEntry(k, e)) return;
     const pk = periodOf(k);
-    const x = g[pk] = g[pk] || { arts:{}, n:0, pn:0, total:0, paid:0, lock:0, up:0 };
+    const x = g[pk] = g[pk] || { arts:{}, n:0, pn:0, total:0, paid:0, lock:0, up:0, cr:0 };
     x.arts[aid] = 1; x.n++; x.total += Number(e.amount || 0);
     if(e.paymentId){ x.paid += Number(e.amount || 0); x.pn++; } else if(e.lock) x.lock++;
     x.up = Math.max(x.up, Number(e.updatedAt || 0));
+    const cv = Number(e.createdAt || 0); if(cv) x.cr = x.cr ? Math.min(x.cr, cv) : cv;
   }));
   const keys = Object.keys(g).sort().reverse();
   $("hist").innerHTML = keys.length ? keys.map(pk => {
     const x = g[pk], full = x.paid === x.total && x.total > 0, na = Object.keys(x.arts).length;
     return '<div class="item"><div class="ib"><div class="it">' + esc(plabel(pk)) + ' ' + (full ? sPill("paid") : (x.pn ? sPill("part") : "") + (x.lock ? sPill("lock") : "")) + '</div><div class="is">' +
-      na + ' artis \u2022 ' + x.n + ' entri (' + x.pn + ' dibayar) \u2022 Total ' + rp(x.total) + ' \u2022 Dibayar ' + rp(x.paid) + ' \u2022 Diperbarui ' + esc(fdate(x.up)) + '</div></div>' +
+      na + ' artis \u2022 ' + x.n + ' entri (' + x.pn + ' dibayar) \u2022 Total ' + rp(x.total) + ' \u2022 Dibayar ' + rp(x.paid) + ' \u2022 Dibuat ' + esc(x.cr ? dayLabel(x.cr) : "-") + ' \u2022 Diperbarui ' + esc(fdate(x.up)) + '</div></div>' +
       '<div class="acts">' +
       (full ? '' : '<button class="btn sm soft" type="button" data-avmail="' + esc(pk) + '">' + ic("mail") + 'Kirim email</button>') +
       '<button class="btn sm soft" type="button" data-edit="' + esc(pk) + '">' + ic("edit") + 'Edit</button>' +
@@ -968,10 +985,11 @@ function renderFilter(){
   Object.keys(earn).forEach(aid => Object.keys(earn[aid] || {}).forEach(k => {
     const e = earn[aid][k]; if(!isEntry(k, e)) return;
     const pk = periodOf(k), id = aid + "|" + pk;
-    const c = g[id] || (g[id] = { aid, pk, name:e.artistName || aid, total:0, paid:0, lockN:0, lockAmt:0, at:0, ents:[] });
+    const c = g[id] || (g[id] = { aid, pk, name:e.artistName || aid, total:0, paid:0, lockN:0, lockAmt:0, at:0, cr:0, ents:[] });
     const v = Number(e.amount || 0);
     c.total += v; if(e.paymentId) c.paid += v; else if(e.lock){ c.lockN++; c.lockAmt += v; }
     c.at = Math.max(c.at, Number(e.createdAt || e.updatedAt || 0));
+    { const cv = Number(e.createdAt || 0); if(cv) c.cr = c.cr ? Math.min(c.cr, cv) : cv; }
     c.ents.push({ ...e, key:k });
   }));
   const days = Number($("fIn").value), now = Date.now();
@@ -1010,7 +1028,7 @@ function renderFilter(){
     }).join("");
     return '<div class="pcard"><div class="pc-head"><div class="ring" style="--p:' + pct + '"><span>' + esc(String(c.name).trim().charAt(0).toUpperCase() || "A") + '</span></div>' +
       '<div class="pc-nm"><small>' + esc(plabel(c.pk)) + '</small><div class="lt">' + esc(c.name) + '</div></div><div class="pc-amt">' + mny(c.total) + '</div></div>' +
-      '<div class="pc-meta"><span>Dibayar <b>' + esc(rp(c.paid)) + '</b></span><span>Sisa <b>' + esc(rp(c.unpaid)) + '</b></span><div class="pc-st">' + sPill(cardState(c.paid, c.total)) + '</div></div>' +
+      '<div class="pc-meta"><span>Dibuat <b>' + esc(c.cr ? dayLabel(c.cr) : "-") + '</b></span><span>Dibayar <b>' + esc(rp(c.paid)) + '</b></span><span>Sisa <b>' + esc(rp(c.unpaid)) + '</b></span><div class="pc-st">' + sPill(cardState(c.paid, c.total)) + '</div></div>' +
       '<div class="els">' + els + '</div></div>';
   }).join("") + (rows.length > fLimit ? '<div style="text-align:center"><button class="btn line" type="button" data-fmore="1">Tampilkan lebih banyak (' + (rows.length - fLimit) + ' lagi)</button></div>' : '');
 }
@@ -1164,11 +1182,14 @@ $("saveRecap").addEventListener("click", async () => {
   }
 });
 
+const updRcGen = () => { const el = $("rcGen"), v = $("rcPk").value; if(el) el.textContent = v ? "Periode " + plabel(v) + " \u2022 Tanggal dibuat: " + dayLabel(Date.now()) : ""; };
+$("rcPk").addEventListener("change", updRcGen);
+
 function renderRecaps(){
   $("recapList").innerHTML = recaps.length ? recaps.map(r =>
     '<div class="item"><div class="ib"><div class="it">' + esc(r.title) + '</div><div class="is">' + esc(r.periodLabel || plabel(r.periodKey)) + ' \u2022 ' + esc(r.fileName) +
     (r.size ? ' \u2022 ' + (r.size / 1048576).toFixed(2) + ' MB' : '') +
-    '<br>Diunggah ' + esc(fdate(r.uploadedAt)) + ' oleh ' + esc((r.uploadedBy || {}).email || "-") + (r.updatedAt ? ' \u2022 Diedit ' + esc(fdate(r.updatedAt)) : '') + '</div></div>' +
+    '<br>Dibuat ' + esc(fdate(r.uploadedAt)) + ' oleh ' + esc((r.uploadedBy || {}).email || "-") + (r.updatedAt ? ' \u2022 Diedit ' + esc(fdate(r.updatedAt)) : '') + '</div></div>' +
     '<div class="acts"><a class="btn sm line" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + ic("down") + 'Unduh</a>' +
     '<button class="btn sm soft" type="button" data-rcmail="' + esc(r.k) + '">' + ic("mail") + 'Kirim email</button>' +
     '<button class="btn sm soft" type="button" data-rcedit="' + esc(r.k) + '">' + ic("edit") + 'Edit</button>' +
@@ -1288,7 +1309,7 @@ function renderPayHist(){
     const names = Object.values(p.items || {}).map(a => String(a.artistName || "?").trim().charAt(0).toUpperCase());
     const stack = names.slice(0, 3).map(c => '<span>' + esc(c) + '</span>').join("") + (names.length > 3 ? '<span class="more">+' + (names.length - 3) + '</span>' : "");
     html += '<div class="tli" style="--c:' + col + '"><div class="tl-rail"><i></i></div><div class="tcard">' +
-      '<div class="tc-top"><div><div class="lt">' + esc(p.txNo) + '</div><div class="ls">' + esc(dayLabel(p.paidAt || p.createdAt)) + '</div></div>' + pill(lb.toUpperCase(), col) + '</div>' +
+      '<div class="tc-top"><div><div class="lt">' + esc(p.txNo) + '</div><div class="ls">' + esc('Dibuat ' + dayLabel(p.createdAt || p.paidAt) + (p.paidAt ? ' \u2022 Dibayar ' + dayLabel(p.paidAt) : '')) + '</div></div>' + pill(lb.toUpperCase(), col) + '</div>' +
       '<div class="tc-amt">' + mny(p.total) + '</div>' +
       '<div class="tc-foot"><div class="stack">' + stack + '</div><span>' + names.length + ' artis</span><div class="acts"><button class="btn sm soft" type="button" data-pmail="' + esc(p.k) + '">' + ic("mail") + 'Kirim email</button>' + acts + '</div></div></div></div>';
   });
@@ -1345,7 +1366,7 @@ async function statementPdf(p){
   d.setFont("helvetica", "bold"); d.setFontSize(18); d.text("Royalty Payment Statement", M, y);
   d.setFont("helvetica", "normal"); d.setFontSize(10); d.setTextColor(110); d.text(p.company || COMPANY, R, y, { align:"right" });
   y += 6; d.setDrawColor(20); d.setLineWidth(.6); d.line(M, y, R, y); y += 9;
-  [["Akun member", p.memberName], ["Nomor transaksi", p.txNo], ["Tanggal pembayaran", day(p.paidAt)],
+  [["Akun member", p.memberName], ["Nomor transaksi", p.txNo], ["Tanggal dibuat", day(p.createdAt || p.paidAt)], ["Tanggal pembayaran", day(p.paidAt)],
    ["Periode pembayaran", lab(p.periodFrom) + (p.periodFrom === p.periodTo ? "" : " - " + lab(p.periodTo))],
    ["Status pembayaran", "SUCCESS"], ["Total pembayaran", money(p.total)]].forEach(r => {
     d.setFont("helvetica", "normal"); d.setTextColor(110); d.text(r[0], M, y);
@@ -1516,7 +1537,7 @@ function tplAvailable(pk){
     subject: title + " - " + BRAND,
     html: mailShell(title, intro, items, total, cur, {
       totalLabel: "Total royalti tersedia",
-      hero: { label: "Royalti " + plabel(pk) + " sudah tersedia", amount: rp(total), stats: [["Periode", plabel(pk)], ["Jumlah artis", String(items.length)]] },
+      hero: { label: "Royalti " + plabel(pk) + " sudah tersedia", amount: rp(total), stats: [["Periode", plabel(pk)], ["Tanggal dibuat", dayLabel(Date.now())], ["Jumlah artis", String(items.length)]] },
       pill: ["• TERSEDIA", "#ebeaf6", "#5b5499"],
       steps: ["Cek rincian pendapatan Anda di menu <b>Pendapatan</b> pada dashboard.", "Pembayaran diproses setelah total royalti mencapai minimum payout <b>" + esc(rp(minPay)) + "</b>.", "Kami mengabari Anda lewat email setelah pembayaran dikirim."]
     }),
@@ -1536,11 +1557,11 @@ function tplPaid(p){
     subject: "Pembayaran Royalti Telah Dikirim - " + p.txNo,
     html: mailShell("Pembayaran Royalti Telah Dikirim", intro, items, p.total, cur, {
       totalLabel: "Total dibayarkan",
-      hero: { label: "Total pembayaran royalti", amount: rp(p.total), stats: [["Nomor transaksi", p.txNo], ["Tanggal pembayaran", tgl]] },
+      hero: { label: "Total pembayaran royalti", amount: rp(p.total), stats: [["Nomor transaksi", p.txNo], ["Tanggal dibuat", dayLabel(p.createdAt || p.paidAt)], ["Tanggal pembayaran", tgl]] },
       pill: ["✓ BERHASIL", "#dcfce7", "#166534"],
       note: tailH
     }),
-    text: mailText("Pembayaran royalti Anda telah berhasil dikirim.\n\nNomor transaksi: " + p.txNo + "\nTanggal pembayaran: " + tgl + "\nPeriode royalti: " + per + "\n\nRincian per artis:",
+    text: mailText("Pembayaran royalti Anda telah berhasil dikirim.\n\nNomor transaksi: " + p.txNo + "\nTanggal dibuat: " + dayLabel(p.createdAt || p.paidAt) + "\nTanggal pembayaran: " + tgl + "\nPeriode royalti: " + per + "\n\nRincian per artis:",
       items, "Total dibayarkan", p.total, tailT)
   };
 }
