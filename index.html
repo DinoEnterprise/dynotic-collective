@@ -1,1011 +1,875 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rilisan | Dynotic Collective</title>
-<meta name="theme-color" content="#f3f3f8">
-<meta name="robots" content="noindex, nofollow">
 
-<link rel="icon" type="image/png" href="https://dynoticcollective.com/assets/favicon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="https://dynoticcollective.com/assets/favicon-android.png">
-<link rel="apple-touch-icon" sizes="180x180" href="https://dynoticcollective.com/assets/favicon-iphone.png">
+<title>Dynotic Collective | Independent Music Community</title>
+<meta name="description" content="A community built to support independent artists through music distribution, catalog management, and collaboration.">
+<meta name="theme-color" content="#0d0d12">
+<link rel="canonical" href="https://dynoticcollective.com/">
+
+<meta property="og:title" content="Dynotic Collective | Independent Music Community">
+<meta property="og:description" content="Your Music. Your Journey. Our Community.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dynoticcollective.com/">
+<meta property="og:image" content="https://dynoticcollective.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-android.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-iphone.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Dynotic Collective","url":"https://dynoticcollective.com/","logo":"https://dynoticcollective.com/assets/dynotic-distribution.png","email":"support@dynoticcollective.com","sameAs":["https://instagram.com/dynoticcollective"]}
+</script>
+
 <style>
-:root{--bg:#f3f3f8;--paper:#fff;--ink:#14141a;--muted:#6f7280;--line:#e6e6ee;--dark:#0d0d12;--accent:#7772a8;--accent-2:#a9a3f2;--red:#ef4444;--side:260px;--ease:cubic-bezier(.16,1,.3,1)}
+:root{
+  --bg:#f3f3f8;
+  --paper:#ffffff;
+  --ink:#14141a;
+  --muted:#6f7280;
+  --line:#e6e6ee;
+  --dark:#0d0d12;
+  --dark-2:#16161e;
+  --accent:#5f5a94;
+  --accent-2:#a9a3f2;
+  --radius:24px;
+  --pad:clamp(18px,4vw,40px);
+  --max:1180px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
 *{margin:0;padding:0;box-sizing:border-box;font-family:"Outfit",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
-body{background:var(--bg);color:var(--ink);min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;padding-bottom:110px}
-body.lock{overflow:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.menu-open{overflow:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+img{max-width:100%;display:block}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:10px}
+
 .i{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.wrap{width:100%;max-width:calc(var(--max) + var(--pad)*2);margin:0 auto;padding:0 var(--pad)}
 
-/* SIDEBAR */
-.sidebar{display:none;position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--dark);color:#fff;padding:26px 18px 20px;flex-direction:column;z-index:60;overflow-y:auto}
-.sidebar .logo img{height:32px;width:auto;max-width:180px;object-fit:contain;filter:brightness(0) invert(1);display:block;margin:0 8px 30px}
-.side-nav{display:flex;flex-direction:column;gap:4px}
-.side-nav a{display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:14px;font-size:14px;font-weight:500;color:rgba(255,255,255,.62);transition:background .2s,color .2s}
-.side-nav a .i{width:19px;height:19px}
-.side-nav a:hover{background:rgba(255,255,255,.07);color:#fff}
-.side-nav a.active{background:rgba(255,255,255,.1);color:#fff;font-weight:700}
-.side-create{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 18px;height:48px;border-radius:14px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;transition:transform .25s var(--ease),box-shadow .25s}
-.side-create:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,255,255,.14)}
-.side-create .i{width:18px;height:18px}
-.side-foot{margin-top:auto;padding-top:20px}
-.side-help{padding:16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
-.side-help strong{display:block;font-size:13px;font-weight:700}
-.side-help span{display:block;margin-top:3px;font-size:12px;line-height:1.6;color:rgba(255,255,255,.5)}
-.side-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:13px}
-.side-help a{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--accent-2)}
-.side-help a .i{width:14px;height:14px}
-.side-help a.wa{height:36px;padding:0 14px;border-radius:999px;background:#fff;color:var(--ink);transition:transform .25s var(--ease)}
-.side-help a.wa:hover{transform:translateY(-2px)}
-
-/* TOPBAR */
-.topbar{position:sticky;top:0;z-index:50;height:68px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;background:rgba(243,243,248,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .2s}
-.topbar.scrolled{border-bottom-color:var(--line)}
-.topbar .logo-m img{height:30px;width:auto;max-width:170px;object-fit:contain;display:block}
-.page-title{display:none;font-size:20px;font-weight:800;letter-spacing:-.03em}
-.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
-.icon-btn{position:relative;width:42px;height:42px;border-radius:14px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .2s var(--ease),border-color .2s}
-.icon-btn:hover{border-color:#cfcfdb}
-.icon-btn:active{transform:scale(.93)}
-.icon-btn .i{width:19px;height:19px}
-.badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);border:2px solid var(--bg);color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center}
-.avatar-btn{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);transition:transform .2s var(--ease)}
-.avatar-btn:active{transform:scale(.93)}
-.has-img{background-size:cover;background-position:center;background-repeat:no-repeat;color:transparent}
-.has-img .av-letter{visibility:hidden}
-
-/* LAYOUT */
-.wrap{width:100%;max-width:960px;margin:0 auto;padding:6px 16px 0}
-.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:10px 2px 18px}
-.head small{display:block;font-size:13px;color:var(--muted);font-weight:500}
-.head h1{margin-top:2px;font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.04em;line-height:1.1}
-.head .new{display:none}
-.panel{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:clamp(14px,2.4vw,24px);animation:up .6s var(--ease) .1s both}
-
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;margin-bottom:18px;background:var(--bg);border-radius:18px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 16px;border-radius:14px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
-.tab .i{width:16px;height:16px}
-.tab:hover{color:var(--ink)}
-.tab.active{background:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(20,20,26,.2)}
-
-.toolbar{display:flex;gap:10px;margin-bottom:12px}
-.search{position:relative;flex:1;min-width:0}
-.search>.i{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#a3a5b0;pointer-events:none}
-.search input{width:100%;height:48px;padding:0 44px;border-radius:15px;border:1.5px solid var(--line);background:#fafafd;font-size:16px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
-.search input::-webkit-search-cancel-button{display:none}
-.search input::placeholder{color:#b3b5c0}
-.search input:focus{border-color:var(--ink);background:#fff;box-shadow:0 0 0 4px rgba(119,114,168,.14)}
-.search .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:10px;display:none;align-items:center;justify-content:center;color:#8a8d9a}
-.search .clear:hover{background:var(--bg)}
-.search .clear.show{display:flex}
-.search .clear .i{width:15px;height:15px}
-.sort{position:relative;flex-shrink:0}
-.sort select{appearance:none;-webkit-appearance:none;height:48px;padding:0 38px 0 16px;border-radius:15px;border:1.5px solid var(--line);background:#fafafd;font-size:13px;font-weight:600;color:var(--ink);outline:none;cursor:pointer}
-.sort select:focus{border-color:var(--ink)}
-.sort::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:2px solid #8a8d9a;border-bottom:2px solid #8a8d9a;transform:translateY(-70%) rotate(45deg);pointer-events:none}
-
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex-shrink:0;display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:12px;font-weight:600;color:#575a67;white-space:nowrap;transition:all .2s}
-.chip:hover{border-color:#cfcfdb}
-.chip .c{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--bg);font-size:10px;font-weight:700;color:var(--muted)}
-.chip .d{width:7px;height:7px;border-radius:50%;background:var(--dot,#858891)}
-.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
-.chip.active .c{background:rgba(255,255,255,.18);color:#fff}
-
-/* RELEASES */
-.rel-list{display:grid;grid-template-columns:1fr;gap:12px}
-.rel{display:flex;gap:14px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:20px;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;animation:up .5s var(--ease) both;min-width:0}
-.rel:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(20,20,40,.08);border-color:#d3d1e6}
-.rel:active{transform:scale(.985)}
-.cover{width:84px;height:84px;border-radius:14px;background:linear-gradient(135deg,#ebeaf6,#dcdaee);flex-shrink:0;overflow:hidden;position:relative}
-.cover img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(10px);opacity:.5;transform:scale(1.08);transition:filter .4s,opacity .4s,transform .4s}
-.cover img.loaded{filter:none;opacity:1;transform:none}
-.rel:hover .cover img.loaded{transform:scale(1.05)}
-.rel-body{flex:1;min-width:0;display:flex;flex-direction:column}
-.rel-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.rel-title{font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.rel-artist{margin-top:3px;font-size:13px;color:var(--muted);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rel-artist b{color:#3b3d49;font-weight:600}
-.pill{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff);border:1px solid color-mix(in srgb,var(--c) 28%,#fff)}
-.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
-.pill.process::before{animation:blink 1.2s infinite}
-.meta{margin-top:auto;padding-top:11px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
-.meta div{min-width:0}
-.meta small{display:block;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#a3a5b0}
-.meta span{display:block;font-size:12px;font-weight:500;color:#3b3d49;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-.sk{background:linear-gradient(90deg,#eeeef4,#f7f7fb,#eeeef4);background-size:200% 100%;animation:sh 1.3s linear infinite;border-radius:12px}
-.rel.skel{pointer-events:none}
-.rel.skel .cover{background:none}
-.sk-line{height:12px;margin-bottom:10px}
-
-.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:clamp(34px,6vw,60px) 20px}
-.empty .ic{width:60px;height:60px;border-radius:20px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:8px}
-.empty .ic .i{width:26px;height:26px}
-.empty h3{font-size:17px;font-weight:700;letter-spacing:-.02em}
-.empty p{max-width:320px;font-size:13px;line-height:1.7;color:var(--muted)}
-.empty .btn{margin-top:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 22px;border-radius:999px;font-size:13px;font-weight:700;background:var(--ink);color:#fff;white-space:nowrap;transition:transform .25s var(--ease),box-shadow .25s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(20,20,26,.2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;transition:transform .25s var(--ease),background .25s,box-shadow .25s,border-color .25s}
 .btn .i{width:16px;height:16px}
-.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.btn.line:hover{box-shadow:none;border-color:#cfcfdb}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{box-shadow:0 10px 30px rgba(255,255,255,.18)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{box-shadow:0 10px 28px rgba(20,20,26,.25)}
+.btn-ghost{border:1px solid rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.04)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}
+.btn-line{border:1px solid var(--line);background:#fff}
+.btn-line:hover{border-color:#cfcfdb}
 
-.pager{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px}
-.pager button{width:42px;height:42px;border-radius:14px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;transition:all .2s}
-.pager button:not(:disabled):hover{border-color:var(--ink)}
-.pager button:not(:disabled):active{transform:scale(.92)}
-.pager button:disabled{opacity:.35;cursor:default}
-.pager .i{width:17px;height:17px}
-.pager span{font-size:13px;font-weight:600;color:var(--muted);min-width:90px;text-align:center}
-.result-note{font-size:12px;color:var(--muted);margin:0 2px 12px}
+.nav{position:fixed;top:14px;left:0;width:100%;z-index:100;padding:0 var(--pad);pointer-events:none}
+.nav-inner{pointer-events:auto;max-width:var(--max);margin:0 auto;height:62px;padding:0 10px 0 22px;display:flex;align-items:center;gap:20px;border-radius:999px;background:rgba(18,18,26,.55);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);color:#fff;transition:background .3s,box-shadow .3s}
+.nav.scrolled .nav-inner{background:rgba(13,13,18,.88);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.logo{display:flex;align-items:center;flex-shrink:0}
+.logo img{height:30px;width:auto;max-width:170px;object-fit:contain;filter:brightness(0) invert(1)}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{padding:9px 15px;border-radius:999px;font-size:13px;font-weight:500;color:rgba(255,255,255,.72);transition:background .2s,color .2s}
+.nav-links a:hover,.nav-links a.active{background:rgba(255,255,255,.1);color:#fff}
+.nav-cta{display:flex;align-items:center;gap:8px}
+.nav-cta .btn{min-height:42px;padding:0 18px;font-size:13px}
+.burger{display:none;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);align-items:center;justify-content:center}
+.burger .i{width:19px;height:19px}
 
-/* BOTTOM NAV */
-.bottom{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100% - 28px);max-width:540px;height:70px;padding:0 8px;background:rgba(13,13,18,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:26px;box-shadow:0 18px 40px rgba(13,13,18,.3);display:flex;align-items:center;justify-content:space-around;z-index:70}
-.b-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;font-size:10px;font-weight:500;color:rgba(255,255,255,.5);transition:color .2s,transform .15s}
-.b-item .i{width:20px;height:20px}
-.b-item:active{transform:scale(.92)}
-.b-item.active{color:#fff;font-weight:700}
-.b-item.active .i{color:var(--accent-2)}
-.b-create{flex:1;display:flex;align-items:center;justify-content:center}
-.b-create span{width:54px;height:54px;border-radius:18px;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;margin-top:-30px;border:5px solid var(--bg);box-sizing:content-box;box-shadow:0 10px 24px rgba(0,0,0,.2);transition:transform .2s var(--ease)}
-.b-create:active span{transform:scale(.9)}
-.b-create .i{width:23px;height:23px}
+.sheet{position:fixed;inset:0;z-index:90;background:var(--dark);color:#fff;padding:96px var(--pad) 32px;display:flex;flex-direction:column;gap:6px;opacity:0;visibility:hidden;transform:translateY(-12px);transition:all .35s var(--ease);overflow-y:auto}
+.sheet.open{opacity:1;visibility:visible;transform:none}
+.sheet a.s-link{display:flex;align-items:center;justify-content:space-between;padding:17px 4px;font-size:26px;font-weight:700;letter-spacing:-.5px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sheet a.s-link .i{opacity:.4;width:20px;height:20px}
+.sheet .s-actions{margin-top:auto;padding-top:24px;display:grid;gap:10px}
+.sheet .s-actions .btn{width:100%;min-height:52px;font-size:15px}
 
-/* PROFILE POPUP */
-.pop{position:fixed;top:70px;right:14px;width:272px;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px rgba(20,20,40,.16);padding:10px;z-index:200;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:all .22s var(--ease)}
-.pop.show{opacity:1;visibility:visible;transform:none}
-.pop-info{display:flex;align-items:center;gap:12px;padding:10px 10px 14px}
-.pop-info .avatar{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
-.pop-info .nm{min-width:0}
-.pop-info strong{display:block;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pop-info span{display:block;margin-top:2px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pop .lbl{padding:8px 10px 4px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a3a5b0}
-.pop hr{border:0;height:1px;background:var(--line);margin:2px 4px 6px}
-.pop a,.pop button.opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 10px;border-radius:12px;font-size:13px;font-weight:500;text-align:left;transition:background .2s}
-.pop a:hover,.pop button.opt:hover{background:var(--bg)}
-.pop .i{width:17px;height:17px;color:var(--muted)}
-.pop .logout,.pop .logout .i{color:#d83a3a}
+.hero{position:relative;background:var(--dark);color:#fff;padding:clamp(130px,16vw,170px) 0 clamp(60px,8vw,100px);overflow:hidden;isolation:isolate;border-radius:0 0 clamp(28px,5vw,56px) clamp(28px,5vw,56px)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);z-index:-1;pointer-events:none}
+.hero::before{width:620px;height:620px;background:rgba(119,114,168,.45);top:-220px;right:-120px}
+.hero::after{width:460px;height:460px;background:rgba(79,70,160,.35);bottom:-200px;left:-120px}
+.hero-grid{position:absolute;inset:0;z-index:-1;opacity:.35;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 25%,transparent 75%)}
+.hero-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:500;color:rgba(255,255,255,.85)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#7ee2a8;box-shadow:0 0 0 4px rgba(126,226,168,.18);animation:pulse 2s infinite}
+.hero h1{margin-top:24px;font-size:clamp(44px,7.2vw,92px);line-height:.98;letter-spacing:-.045em;font-weight:800}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--accent-2),#fff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin-top:24px;max-width:480px;font-size:clamp(15px,1.6vw,17px);line-height:1.8;color:rgba(255,255,255,.62)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-actions .btn{min-height:52px;padding:0 26px;font-size:15px}
+.hero-note{margin-top:20px;font-size:12px;color:rgba(255,255,255,.42)}
 
-/* NOTIFICATION DRAWER */
-.overlay{position:fixed;inset:0;background:rgba(13,13,18,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:300;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
-.overlay.show{opacity:1;visibility:visible}
-.drawer{position:fixed;right:0;top:0;bottom:0;width:420px;max-width:100%;background:var(--paper);z-index:310;display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s;box-shadow:-20px 0 60px rgba(0,0,0,.12)}
-.drawer.show{transform:none;visibility:visible}
-.d-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 20px 14px}
-.d-head h3{font-size:20px;font-weight:800;letter-spacing:-.03em}
-.d-head .acts{display:flex;align-items:center;gap:8px}
-.d-all{font-size:12px;font-weight:700;color:var(--accent);padding:8px 12px;border-radius:999px;transition:background .2s}
-.d-all:hover{background:#e9e8f4}
-.d-all:disabled{opacity:.4;cursor:default;background:none}
-.d-x{width:38px;height:38px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center}
-.d-x .i{width:17px;height:17px}
-.d-list{flex:1;overflow-y:auto;padding:0 12px 24px;overscroll-behavior:contain}
-.d-item{border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px;background:var(--paper);transition:border-color .2s}
-.d-item.unread{border-color:#d3d1e6;background:#fbfbfe}
-.d-item .row{display:flex;align-items:flex-start;gap:10px}
-.d-item .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:6px;flex-shrink:0}
-.d-item.read .dot{background:#d5d6de}
-.d-item strong{display:block;font-size:14px;font-weight:700;line-height:1.4}
-.d-item.read strong{color:#4a4c58;font-weight:600}
-.d-item p{margin-top:6px;font-size:13px;line-height:1.7;color:#5a5d6a;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
-.d-item .mark{margin-top:12px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--accent);padding:6px 11px;border-radius:999px;background:#eeedf7;transition:background .2s}
-.d-item .mark:hover{background:#e2e0f1}
-.d-item .mark .i{width:13px;height:13px}
-.d-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:40px 20px;text-align:center;color:var(--muted);font-size:13px}
-.d-empty .ic{width:46px;height:46px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.stage{position:relative;height:clamp(360px,44vw,480px);width:100%;max-width:470px;margin-left:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+.glass{position:absolute;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 60px rgba(0,0,0,.35);padding:18px}
+.disc{position:relative;flex-shrink:0;width:clamp(230px,28vw,310px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#12121a 0 2px,#1b1b27 2px 4px);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);animation:spin 16s linear infinite}
+.disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,0),rgba(255,255,255,.13) 12%,rgba(255,255,255,0) 25%,rgba(255,255,255,0) 50%,rgba(255,255,255,.13) 62%,rgba(255,255,255,0) 75%)}
+.disc .label{position:absolute;inset:31%;border-radius:50%;background:conic-gradient(from 210deg at 50% 50%,#a9a3f2,#5a52b8,#2b2760,#a9a3f2);box-shadow:0 0 0 5px rgba(255,255,255,.1)}
+.disc .label::after{content:"";position:absolute;inset:41%;border-radius:50%;background:var(--dark);box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+.eq{display:flex;align-items:flex-end;gap:4px;height:40px;width:min(210px,50%)}
+.eq span{flex:1;border-radius:4px;background:linear-gradient(to top,#7772a8,var(--accent-2));height:var(--h);transform-origin:bottom;animation:eq 1.1s ease-in-out infinite}
+.eq span:nth-child(2n){animation-delay:.18s}
+.eq span:nth-child(3n){animation-delay:.36s}
+.eq span:nth-child(5n){animation-delay:.52s}
+.c-pill{padding:10px 16px;display:flex;align-items:center;gap:9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.c-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,#7ee2a8)}
+.p1{left:0;top:5%;--c:#7ee2a8;animation:float 6s ease-in-out infinite}
+.p2{right:0;top:34%;--c:#a9a3f2;animation:float 7s ease-in-out -2s infinite}
+.p3{left:2%;bottom:3%;--c:#ff8fb1;animation:float 5.5s ease-in-out -1s infinite}
 
-/* TOAST */
-.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:#fff;font-size:13px;font-weight:500;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:all .25s var(--ease);z-index:500;max-width:calc(100% - 32px);text-align:center}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.marquee{padding:44px 0 6px;overflow:hidden}
+.marquee-label{text-align:center;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:22px;padding:0 var(--pad)}
+.track{display:flex;width:max-content;gap:14px;animation:slide 32s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:15px;font-weight:600;color:#3b3d49}
+.mq-fade{-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes sh{to{background-position:-200% 0}}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+section{padding:clamp(56px,8vw,100px) 0 0}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.h2{margin-top:12px;font-size:clamp(30px,4.6vw,54px);line-height:1.05;letter-spacing:-.04em;font-weight:800;max-width:760px}
+.sub{margin-top:14px;max-width:520px;color:var(--muted);font-size:clamp(14px,1.5vw,16px);line-height:1.8}
+.head{margin-bottom:clamp(28px,4vw,48px)}
 
-/* DESKTOP */
-@media(min-width:1000px){
-  body{padding-bottom:40px;padding-left:var(--side)}
-  .sidebar{display:flex}
-  .bottom{display:none}
-  .topbar{height:78px;padding:0 36px}
-  .topbar .logo-m{display:none}
-  .page-title{display:block}
-  .wrap{padding:6px 36px 0}
-  .pop{top:76px;right:34px}
-  .toast{bottom:30px}
-  .head .new{display:inline-flex}
-  .rel-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.tile{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,2.6vw,32px);min-height:230px;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.tile:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(20,20,40,.08);border-color:#d6d6e4}
+.tile .ico{width:48px;height:48px;border-radius:15px;background:var(--bg);display:flex;align-items:center;justify-content:center;margin-bottom:auto;color:var(--accent);transition:transform .3s,background .3s}
+.tile .ico .i{width:22px;height:22px}
+.tile:hover .ico{transform:scale(1.08) rotate(-4deg);background:#ebeaf6}
+.tile h3{margin-top:34px;font-size:clamp(18px,2vw,22px);font-weight:700;letter-spacing:-.02em}
+.tile p{margin-top:8px;font-size:14px;line-height:1.75;color:var(--muted);max-width:420px}
+.t-3{grid-column:span 3}
+.t-2{grid-column:span 2}
+.t-6{grid-column:span 6;min-height:0}
+.tile.dark{background:var(--dark);border-color:var(--dark);color:#fff}
+.tile.dark .ico{background:rgba(255,255,255,.1);color:var(--accent-2)}
+.tile.dark p{color:rgba(255,255,255,.6)}
+.tile.dark::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:-100px;top:-120px;background:radial-gradient(circle,rgba(119,114,168,.55),transparent 70%);pointer-events:none}
+.tile.tint{background:linear-gradient(135deg,#7772a8,#5a5496);border-color:transparent;color:#fff}
+.tile.tint .ico{background:rgba(255,255,255,.16);color:#fff}
+.tile.tint p{color:rgba(255,255,255,.78)}
+.t-6{flex-direction:row;align-items:center;gap:24px}
+.t-6 .ico{margin:0}
+.t-6 h3{margin:0}
+.t-6 .txt{flex:1}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{position:relative;padding:26px 24px 28px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+.step .n{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.1em}
+.step h3{margin-top:30px;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.step p{margin-top:6px;font-size:13px;line-height:1.75;color:var(--muted)}
+
+.about{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,70px);align-items:start}
+.about .big{font-size:clamp(26px,3.6vw,44px);line-height:1.15;letter-spacing:-.035em;font-weight:700}
+.about .big em{font-style:normal;color:var(--accent)}
+.about .body{margin-top:20px;max-width:520px;color:var(--muted);line-height:1.85;font-size:15px}
+.values{display:grid;gap:12px}
+.value{display:flex;gap:14px;align-items:flex-start;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:20px;transition:transform .3s var(--ease),border-color .3s}
+.value:hover{transform:translateX(5px);border-color:#d3d1e6}
+.value .ck{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.value .ck .i{width:16px;height:16px}
+.value h3{font-size:16px;font-weight:700}
+.value p{margin-top:3px;font-size:13px;line-height:1.7;color:var(--muted)}
+
+.cta{position:relative;overflow:hidden;isolation:isolate;border-radius:clamp(26px,4vw,44px);background:var(--dark);color:#fff;padding:clamp(40px,7vw,90px) clamp(22px,5vw,60px);text-align:center}
+.cta::before{content:"";position:absolute;inset:auto;width:700px;height:700px;border-radius:50%;left:50%;top:-420px;transform:translateX(-50%);background:radial-gradient(circle,rgba(119,114,168,.6),transparent 65%);z-index:-1}
+.cta .eyebrow{color:var(--accent-2)}
+.cta h2{margin:14px auto 0;font-size:clamp(34px,6vw,72px);line-height:1;letter-spacing:-.045em;font-weight:800;max-width:760px}
+.cta p{margin:18px auto 0;max-width:500px;color:rgba(255,255,255,.62);line-height:1.8;font-size:clamp(14px,1.5vw,16px)}
+.cta .btn{margin-top:30px;min-height:54px;padding:0 30px;font-size:15px}
+
+.faq{display:grid;gap:12px;max-width:820px}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:20px;transition:border-color .3s}
+.faq details[open]{border-color:#d3d1e6}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;font-size:16px;font-weight:700;letter-spacing:-.01em;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .i{width:18px;height:18px;color:var(--accent);transition:transform .3s var(--ease)}
+.faq details[open] summary .i{transform:rotate(45deg)}
+.faq details p{padding:0 22px 22px;font-size:14px;line-height:1.8;color:var(--muted);max-width:660px}
+
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.links{display:grid;gap:12px}
+.link{display:flex;align-items:center;gap:16px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-radius:20px;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.link:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(20,20,40,.07);border-color:#d3d1e6}
+.link .lic{width:46px;height:46px;border-radius:14px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--ink)}
+.link .lic .i{width:21px;height:21px}
+.link .lt{min-width:0;flex:1}
+.link strong{display:block;font-size:15px;font-weight:700}
+.link span.d{display:block;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.link .go{width:18px;height:18px;color:#a3a5b0;transition:transform .25s,color .25s}
+.link:hover .go{transform:translate(3px,-3px);color:var(--ink)}
+
+footer{margin-top:clamp(56px,8vw,100px);background:var(--dark);color:#fff;border-radius:clamp(28px,5vw,56px) clamp(28px,5vw,56px) 0 0;padding:clamp(40px,6vw,70px) 0 26px}
+.f-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:36px}
+.f-brand img{height:34px;width:auto;max-width:190px;object-fit:contain;filter:brightness(0) invert(1)}
+.f-brand p{margin-top:16px;max-width:300px;font-size:13px;line-height:1.8;color:rgba(255,255,255,.5)}
+.f-col h4{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:16px}
+.f-col a{display:flex;align-items:center;gap:9px;margin-bottom:12px;font-size:14px;color:rgba(255,255,255,.75);transition:color .2s,transform .2s}
+.f-col a:hover{color:#fff;transform:translateX(3px)}
+.f-col a .i{width:15px;height:15px;opacity:.6}
+.f-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:44px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.4)}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.show{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.intro{opacity:0;transform:translateY(30px);animation:up 1s var(--ease) forwards}
+.i1{animation-delay:.05s}.i2{animation-delay:.15s}.i3{animation-delay:.27s}.i4{animation-delay:.39s}.i5{animation-delay:.5s}
+
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes eq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(126,226,168,.18)}50%{box-shadow:0 0 0 8px rgba(126,226,168,0)}}
+
+@media(min-width:1001px){
+  main > section:not(.hero){min-height:calc(100vh - 90px);display:flex;align-items:center;padding:48px 0}
+  main > section:not(.hero) > .wrap{width:100%}
+  main > section#faq{align-items:flex-start}
+}
+@media(max-width:1000px){
+  .hero-layout{grid-template-columns:1fr;}
+  .stage{margin:10px auto 0;max-width:440px}
+  .nav-links{display:none}
+  .nav-inner{padding-right:8px}
+  .nav-cta{margin-left:auto}
+  .burger{display:flex}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .t-3,.t-2{grid-column:span 1}
+  .t-6{grid-column:span 2}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .about,.contact{grid-template-columns:1fr}
+  .f-top{grid-template-columns:1fr 1fr 1fr 1fr}
+  .f-brand{grid-column:1/-1}
+}
+@media(max-width:620px){
+  .nav{top:10px}
+  .nav-inner{height:56px;padding-left:16px}
+  .logo img{height:26px;max-width:140px}
+  .nav-cta .btn{min-height:38px;padding:0 15px;font-size:12px}
+  .nav-cta .nav-join{display:none}
+  .burger{width:38px;height:38px}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{width:100%}
+  .stage{height:380px}
+  .glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(40,38,64,.85)}
+  .bento{grid-template-columns:1fr;gap:12px}
+  .t-3,.t-2,.t-6{grid-column:span 1}
+  .tile{min-height:0}
+  .tile h3{margin-top:26px}
+  .t-6{flex-direction:column;align-items:flex-start;gap:0}
+  .t-6 h3{margin-top:26px}
+  .steps{grid-template-columns:1fr;gap:12px}
+  .step h3{margin-top:18px}
+  .track span{min-height:44px;padding:0 22px;font-size:13px}
+  .f-top{grid-template-columns:1fr 1fr;gap:30px 18px}
+  .f-bottom{flex-direction:column}
+  .link{padding:15px}
+  .faq summary{padding:17px 18px;font-size:15px}
+  .faq details p{padding:0 18px 18px}
 }
 
-/* MOBILE */
-@media(max-width:700px){
-  .wrap{padding:0 14px}
-  .panel{border-radius:22px}
-  .toolbar{flex-direction:column}
-  .sort,.sort select{width:100%}
-  .cover{width:72px;height:72px;border-radius:12px}
-  .rel{padding:12px;gap:12px}
-  .rel-top{flex-direction:column;gap:6px}
-  .pill{order:-1;height:24px}
-  .tab{padding:0 14px}
-  .drawer{top:auto;width:100%;height:84dvh;border-radius:26px 26px 0 0;transform:translateY(102%);box-shadow:0 -20px 60px rgba(0,0,0,.2)}
-  .drawer.show{transform:none}
-  .pop{right:12px;top:66px}
-}
+/* ===== Language + theme toggles ===== */
+.tool{display:inline-flex;align-items:center;justify-content:center;height:38px;min-width:38px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;transition:background .2s}
+.tool:hover{background:rgba(255,255,255,.2)}
+.tool .i{width:17px;height:17px}
+.sheet .s-tools{display:flex;gap:10px;padding-top:20px}
+.sheet .s-tools .tool{height:48px;flex:1}
+@media(max-width:620px){.nav-cta .tool{display:none}}
+@media(min-width:621px){.sheet .s-tools{display:none}}
 
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv,.intro{opacity:1!important;transform:none!important}
 }
 </style>
+<noscript><style>.rv,.intro{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 
 <body>
 
-<!-- ICON SPRITE -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10.5 9-7.5 9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
-  <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
-  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></symbol>
-  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8.5 9.5c.3 2.4 2.6 4.7 5 5l1.4-1.2-1.8-1-.8.7c-.9-.4-1.6-1.2-2-2l.7-.8-1-1.8z"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
-  <symbol id="i-group" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
-  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="i-life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 14l2 2 4-4"/></symbol>
 </svg>
 
-<!-- SIDEBAR (desktop) -->
-<aside class="sidebar">
-  <a href="https://app.dynoticcollective.com/dashboard" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo"><img src="/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
 
-  <a href="https://app.dynoticcollective.com/catalog/releases/create" class="side-create">
-    <svg class="i"><use href="#i-plus"/></svg>Rilis Baru
-  </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#ctm">Cover to Master</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-  <nav class="side-nav" aria-label="Navigasi utama">
-    <a href="https://app.dynoticcollective.com/dashboard"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-    <a href="https://app.dynoticcollective.com/catalog/releases" class="active"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-    <a href="https://app.dynoticcollective.com/transactions"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-    <a href="https://app.dynoticcollective.com/analytics"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
-    <a href="https://app.dynoticcollective.com/account"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
-  </nav>
-
-  <div class="side-foot">
-    <div class="side-help">
-      <strong>Butuh bantuan?</strong>
-      <span>Tim kami siap membantu soal distribusi, rilis, dan katalog.</span>
-      <div class="side-acts">
-        <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" class="wa"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
-      </div>
+    <div class="nav-cta">
+      <button class="tool tool-lang" type="button" aria-label="Change language">EN</button>
+      <a href="https://app.dynoticcollective.com/login" class="btn btn-ghost">Login</a>
+      <a href="https://app.dynoticcollective.com/register" class="btn btn-light nav-join">Get Started</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">
+        <svg class="i"><use href="#i-menu"/></svg>
+      </button>
     </div>
-  </div>
-</aside>
-
-<!-- TOPBAR -->
-<header class="topbar" id="topbar">
-  <a href="https://app.dynoticcollective.com/dashboard" class="logo-m"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
-  <h2 class="page-title">Rilisan</h2>
-
-  <div class="top-actions">
-    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi">
-      <svg class="i"><use href="#i-bell"/></svg>
-      <span class="badge" id="notifBadge">0</span>
-    </button>
-    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false">
-      <span class="av-letter" id="avatarLetter">A</span>
-    </button>
   </div>
 </header>
 
-<!-- PROFILE POPUP -->
-<div class="pop" id="profilePopup" role="menu">
-  <div class="pop-info">
-    <div class="avatar" id="popAvatar"><span class="av-letter" id="popLetter">A</span></div>
-    <div class="nm">
-      <strong id="profileName">Artis</strong>
-      <span id="profileEmail">-</span>
-    </div>
+<div class="sheet" id="sheet">
+  <a class="s-link" href="#features">Features <svg class="i"><use href="#i-arrow-r"/></svg></a>
+  <a class="s-link" href="#ctm">Cover to Master <svg class="i"><use href="#i-arrow-r"/></svg></a>
+  <a class="s-link" href="#how">How it works <svg class="i"><use href="#i-arrow-r"/></svg></a>
+  <a class="s-link" href="#about">About <svg class="i"><use href="#i-arrow-r"/></svg></a>
+  <a class="s-link" href="#faq">FAQ <svg class="i"><use href="#i-arrow-r"/></svg></a>
+  <a class="s-link" href="#contact">Contact <svg class="i"><use href="#i-arrow-r"/></svg></a>
+
+  <div class="s-tools">
+    <button class="tool tool-lang" type="button" aria-label="Change language">EN</button>
   </div>
-  <hr>
-  <a href="https://app.dynoticcollective.com/account" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
-  <div class="lbl">Bantuan</div>
-  <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" role="menuitem"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
-  <hr>
-  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
+
+  <div class="s-actions">
+    <a href="https://app.dynoticcollective.com/register" class="btn btn-light">Get Started <svg class="i"><use href="#i-arrow-ur"/></svg></a>
+    <a href="https://app.dynoticcollective.com/login" class="btn btn-ghost">Login to Artist Portal</a>
+  </div>
 </div>
 
-<!-- NOTIFICATION DRAWER -->
-<div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Notifikasi" aria-hidden="true">
-  <div class="d-head">
-    <h3>Notifikasi</h3>
-    <div class="acts">
-      <button class="d-all" id="markAll" type="button">Tandai semua dibaca</button>
-      <button class="d-x" id="drawerClose" type="button" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+<main>
+
+<section class="hero" style="padding-bottom:clamp(60px,8vw,100px)">
+  <div class="hero-grid"></div>
+
+  <div class="wrap">
+    <div class="hero-layout">
+
+      <div>
+        <span class="pill intro i1"><span class="dot"></span>Independent Music Community</span>
+
+        <h1 class="intro i2">
+          Your Music.
+          Your Journey.
+          <span>Our Community.</span>
+        </h1>
+
+        <p class="lead intro i3">
+          A place where independent artists grow, share their work,
+          and build their musical journey together.
+          Simple, honest, and independent.
+        </p>
+
+        <div class="hero-actions intro i4">
+          <a href="https://app.dynoticcollective.com/register" class="btn btn-light">
+            Get Started <svg class="i"><use href="#i-arrow-ur"/></svg>
+          </a>
+          <a href="#about" class="btn btn-ghost">Discover Dynotic</a>
+        </div>
+
+        <p class="hero-note intro i5">Free distribution. Open for independent artists everywhere.</p>
+      </div>
+
+      <div class="stage intro i4" aria-hidden="true">
+
+        <div class="disc"><span class="label"></span></div>
+
+        <div class="eq">
+          <span style="--h:55%"></span><span style="--h:80%"></span><span style="--h:45%"></span>
+          <span style="--h:95%"></span><span style="--h:60%"></span><span style="--h:75%"></span>
+          <span style="--h:40%"></span><span style="--h:100%"></span><span style="--h:65%"></span>
+          <span style="--h:85%"></span><span style="--h:50%"></span><span style="--h:70%"></span>
+        </div>
+
+        <div class="glass c-pill p1">Spotify</div>
+        <div class="glass c-pill p2">Apple Music</div>
+        <div class="glass c-pill p3">TikTok</div>
+
+      </div>
+
     </div>
   </div>
-  <div class="d-list" id="drawerList"></div>
-</aside>
+</section>
 
-<!-- MAIN -->
-<main class="wrap">
-
-  <div class="head">
-    <div>
-      <small>Manajemen Katalog</small>
-      <h1>Rilisan musik kamu</h1>
+<div class="marquee rv" id="platforms">
+  <p class="marquee-label">Reach listeners on</p>
+  <p class="sr-only">Spotify, Apple Music, YouTube Music, TikTok, Amazon Music, and more</p>
+  <div class="mq-fade" aria-hidden="true">
+    <div class="track">
+      <span>Spotify</span><span>Apple Music</span><span>YouTube Music</span><span>TikTok</span><span>Amazon Music</span><span>Other</span>
+      <span>Spotify</span><span>Apple Music</span><span>YouTube Music</span><span>TikTok</span><span>Amazon Music</span><span>Other</span>
+      <span>Spotify</span><span>Apple Music</span><span>YouTube Music</span><span>TikTok</span><span>Amazon Music</span><span>Other</span>
+      <span>Spotify</span><span>Apple Music</span><span>YouTube Music</span><span>TikTok</span><span>Amazon Music</span><span>Other</span>
     </div>
-    <a href="https://app.dynoticcollective.com/catalog/releases/create" class="btn new">
-      <svg class="i"><use href="#i-plus"/></svg>Rilis Baru
-    </a>
   </div>
+</div>
 
-  <section class="panel">
+<section id="features">
+  <div class="wrap">
 
-    <nav class="tabs" aria-label="Bagian katalog">
-      <a class="tab active" href="https://app.dynoticcollective.com/catalog/releases" aria-current="page"><svg class="i"><use href="#i-disc"/></svg>Rilisan</a>
-      <a class="tab" href="https://app.dynoticcollective.com/catalog/artists"><svg class="i"><use href="#i-users"/></svg>Artis</a>
-      <button class="tab soon" type="button" data-soon="Label"><svg class="i"><use href="#i-tag"/></svg>Label</button>
-      <button class="tab soon" type="button" data-soon="Partisipan"><svg class="i"><use href="#i-group"/></svg>Partisipan</button>
-      <button class="tab soon" type="button" data-soon="Dokumen"><svg class="i"><use href="#i-file"/></svg>Dokumen</button>
-      <button class="tab soon" type="button" data-soon="Contoh"><svg class="i"><use href="#i-book"/></svg>Contoh</button>
-    </nav>
-
-    <div class="toolbar">
-      <div class="search">
-        <svg class="i"><use href="#i-search"/></svg>
-        <input type="search" id="searchInput" placeholder="Cari judul, artis, label, UPC…" autocomplete="off" enterkeyhint="search">
-        <button class="clear" id="clearSearch" type="button" aria-label="Hapus pencarian"><svg class="i"><use href="#i-x"/></svg></button>
-      </div>
-      <div class="sort">
-        <select id="sortSelect" aria-label="Urutkan">
-          <option value="new">Terbaru</option>
-          <option value="old">Terlama</option>
-          <option value="title">Judul A–Z</option>
-        </select>
-      </div>
+    <div class="head rv">
+      <p class="eyebrow">What we offer</p>
+      <h2 class="h2">More than just music distribution.</h2>
+      <p class="sub">A supportive environment where artists and their creative journeys matter.</p>
     </div>
 
-    <div class="chips" id="chips" role="tablist" aria-label="Filter status"></div>
+    <div class="bento">
 
-    <div id="resultNote" class="result-note" hidden></div>
-    <div id="releaseList" class="rel-list"></div>
-    <div id="pager"></div>
+      <article class="tile dark t-3 rv">
+        <div class="ico"><svg class="i"><use href="#i-music"/></svg></div>
+        <h3>Music Distribution</h3>
+        <p>Free music distribution to digital streaming platforms, helping artists reach listeners around the world.</p>
+      </article>
 
-  </section>
+      <article class="tile t-3 rv d1">
+        <div class="ico"><svg class="i"><use href="#i-users"/></svg></div>
+        <h3>Artist Community</h3>
+        <p>A collaborative space where independent artists connect, share experiences, and support one another.</p>
+      </article>
+
+      <article class="tile t-2 rv">
+        <div class="ico"><svg class="i"><use href="#i-folder"/></svg></div>
+        <h3>Catalog Management</h3>
+        <p>Organized tools to help you maintain and manage your distributed music.</p>
+      </article>
+
+      <article class="tile t-2 rv d1">
+        <div class="ico"><svg class="i"><use href="#i-life"/></svg></div>
+        <h3>Artist Support</h3>
+        <p>Help with distribution questions, release issues, and other technical matters.</p>
+      </article>
+
+      <article class="tile t-2 rv d2">
+        <div class="ico"><svg class="i"><use href="#i-chart"/></svg></div>
+        <h3>Royalty Information</h3>
+        <p>Original releases earn 80% royalties for the artist. Reports and revenue information are available in your dashboard.</p>
+      </article>
+
+      <article class="tile tint t-6 rv">
+        <div class="ico"><svg class="i"><use href="#i-heart"/></svg></div>
+        <div class="txt">
+          <h3>Independent Spirit</h3>
+          <p>Supporting independent creativity through a community built on collaboration and mutual respect.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="ctm">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Cover to Master</p>
+      <h2 class="h2">Cover or remix licensed songs. Legally.</h2>
+      <p class="sub">Choose from the Dynotic Licensed Song list and release your own cover or remix with royalties already cleared.</p>
+    </div>
+    <div class="bento">
+      <article class="tile dark t-3 rv">
+        <div class="ico"><svg class="i"><use href="#i-music"/></svg></div>
+        <h3>How it works</h3>
+        <p>Pick a song from the licensed list, submit your cover or remix, and we handle the rest. Review time varies, with no official estimate.</p>
+      </article>
+      <article class="tile t-3 rv d1">
+        <div class="ico"><svg class="i"><use href="#i-chart"/></svg></div>
+        <h3>60 / 30 / 10 split</h3>
+        <p>60% to the artist, 30% to the rights holder, and 10% to Dynotic.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+
+    <div class="head rv">
+      <p class="eyebrow">How it works</p>
+      <h2 class="h2">From sign-up to release, kept simple.</h2>
+    </div>
+
+    <div class="steps">
+      <div class="step rv"><span class="n">01</span><h3>Create your account</h3><p>Sign up to join the Dynotic community and start your artist journey.</p></div>
+      <div class="step rv d1"><span class="n">02</span><h3>Log in to the portal</h3><p>Sign in to your artist dashboard and set up your profile.</p></div>
+      <div class="step rv d2"><span class="n">03</span><h3>Create a release</h3><p>Upload your music and details, then submit it for distribution.</p></div>
+      <div class="step rv d3"><span class="n">04</span><h3>Track your catalog</h3><p>Manage your releases and follow your royalty information in one place.</p></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about">
+
+      <div class="rv">
+        <p class="eyebrow">About Dynotic</p>
+        <h2 class="big" style="margin-top:12px">
+          Built around artists.<br>
+          <em>Driven by music.</em>
+        </h2>
+        <p class="body">
+          Dynotic Collective is an independent music community focused on
+          supporting artists and their musical projects. We believe that music
+          should be a journey built through creativity, collaboration, and
+          trust — not just numbers.
+        </p>
+      </div>
+
+      <div class="values">
+        <div class="value rv">
+          <div class="ck"><svg class="i"><use href="#i-check"/></svg></div>
+          <div><h3>Artist-centered</h3><p>Putting artists and their creative journey at the heart of our community.</p></div>
+        </div>
+        <div class="value rv d1">
+          <div class="ck"><svg class="i"><use href="#i-check"/></svg></div>
+          <div><h3>Simple &amp; transparent</h3><p>Clear communication and a straightforward approach to working together.</p></div>
+        </div>
+        <div class="value rv d2">
+          <div class="ck"><svg class="i"><use href="#i-check"/></svg></div>
+          <div><h3>Independent by nature</h3><p>A community that values independent creativity and collaboration.</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="cta rv">
+      <p class="eyebrow">Join us</p>
+      <h2>Ready to release your music?</h2>
+      <p>
+        Create your account, upload your first release, and become part of
+        a community built around independent artists.
+      </p>
+      <a href="https://app.dynoticcollective.com/register" class="btn btn-light">
+        Get Started <svg class="i"><use href="#i-arrow-ur"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+
+    <div class="head rv">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="h2">Quick answers.</h2>
+    </div>
+
+    <div class="faq rv">
+
+      <details>
+        <summary>Who can join Dynotic Collective? <svg class="i"><use href="#i-plus"/></svg></summary>
+        <p>Dynotic is open to independent artists. You must own or hold the rights to the music you release. Create an account to get started, and reach out to support if you need help.</p>
+      </details>
+
+      <details>
+        <summary>Is distribution free? <svg class="i"><use href="#i-plus"/></svg></summary>
+        <p>Yes. Music distribution through Dynotic is free. Original releases earn 80% royalties for the artist.</p>
+      </details>
+
+      <details>
+        <summary>What can I do in the artist portal? <svg class="i"><use href="#i-plus"/></svg></summary>
+        <p>Set up your profile, create and submit releases for distribution, manage your catalog, and follow the royalty reports and revenue information available for your releases.</p>
+      </details>
+
+      <details>
+        <summary>What is Cover to Master? <svg class="i"><use href="#i-plus"/></svg></summary>
+        <p>A way to release covers or remixes of songs from the Dynotic Licensed Song list. Royalties are split 60% artist, 30% rights holder, 10% Dynotic.</p>
+      </details>
+
+      <details>
+        <summary>How long until my release goes live? <svg class="i"><use href="#i-plus"/></svg></summary>
+        <p>Original releases usually go live within 7-14 days, depending on each platform. Cover to Master submissions have no official estimate. Some are approved quickly, others take longer.</p>
+      </details>
+
+      <details>
+        <summary>Where can I see my royalties? <svg class="i"><use href="#i-plus"/></svg></summary>
+        <p>Royalty reports and revenue information appear in your artist dashboard once received from the platforms. There is no fixed reporting schedule. For questions about a specific report or payment, reach out to support.</p>
+      </details>
+
+      <details>
+        <summary>How do I get help? <svg class="i"><use href="#i-plus"/></svg></summary>
+        <p>Email support@dynoticcollective.com or message us on Instagram at @dynoticcollective for distribution questions, release issues, and technical matters.</p>
+      </details>
+
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+
+      <div class="rv">
+        <p class="eyebrow">Get in touch</p>
+        <h2 class="h2">Let's stay connected.</h2>
+        <p class="sub">
+          Questions about Dynotic Collective, music distribution, or your
+          existing catalog? Reach out through our official channels.
+        </p>
+      </div>
+
+      <div class="links">
+
+        <a href="mailto:support@dynoticcollective.com" class="link rv">
+          <span class="lic"><svg class="i"><use href="#i-mail"/></svg></span>
+          <span class="lt"><strong>Email Support</strong><span class="d">support@dynoticcollective.com</span></span>
+          <svg class="i go"><use href="#i-arrow-ur"/></svg>
+        </a>
+
+        <a href="https://instagram.com/dynoticcollective" target="_blank" rel="noopener noreferrer" class="link rv d1">
+          <span class="lic"><svg class="i"><use href="#i-instagram"/></svg></span>
+          <span class="lt"><strong>Instagram</strong><span class="d">@dynoticcollective</span></span>
+          <svg class="i go"><use href="#i-arrow-ur"/></svg>
+        </a>
+
+        <a href="https://app.dynoticcollective.com/login" class="link rv d2">
+          <span class="lic"><svg class="i"><use href="#i-dash"/></svg></span>
+          <span class="lt"><strong>Artist Portal</strong><span class="d">Access your artist dashboard</span></span>
+          <svg class="i go"><use href="#i-arrow-ur"/></svg>
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+</section>
 
 </main>
 
-<!-- BOTTOM NAV (mobile) -->
-<nav class="bottom" aria-label="Navigasi utama">
-  <a href="https://app.dynoticcollective.com/dashboard" class="b-item"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-  <a href="https://app.dynoticcollective.com/catalog/releases" class="b-item active"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create" class="b-create" aria-label="Buat rilis baru"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
-  <a href="https://app.dynoticcollective.com/transactions" class="b-item"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-  <a href="https://app.dynoticcollective.com/analytics" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
-</nav>
+<footer>
+  <div class="wrap">
 
-<div class="toast" id="toast" role="status"></div>
+    <div class="f-top">
 
-<!-- FIREBASE -->
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+      <div class="f-brand">
+        <a href="/" class="logo"><img src="/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
+        <p>An independent music community supporting artists and their creative journeys through collaboration, creativity, and mutual respect.</p>
+      </div>
+
+      <div class="f-col">
+        <h4>Explore</h4>
+        <a href="#features">Features</a>
+        <a href="#ctm">Cover to Master</a>
+        <a href="#how">How it works</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="f-col">
+        <h4>Artist Portal</h4>
+        <a href="https://app.dynoticcollective.com/login">Login</a>
+        <a href="https://app.dynoticcollective.com/register">Get Started</a>
+      </div>
+
+      <div class="f-col">
+        <h4>Legal</h4>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </div>
+
+      <div class="f-col">
+        <h4>Contact</h4>
+        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
+        <a href="https://instagram.com/dynoticcollective" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-instagram"/></svg>Instagram</a>
+      </div>
+
+    </div>
+
+    <div class="f-bottom">
+      <p>© <span id="yr">2026</span> Dynotic Collective. All rights reserved.</p>
+      <p>Simple. Honest. Independent.</p>
+    </div>
+
+  </div>
+</footer>
 
 <script>
-/* ================= ROUTES ================= */
-const ROUTES = {
-  create: "https://app.dynoticcollective.com/catalog/releases/create",
-  detail: "https://app.dynoticcollective.com/catalog/releases/release-details",
-  login:  "https://app.dynoticcollective.com/login/"
-};
+(function(){
 
-const DEFAULT_COVER = "https://dynoticcollective.com/assets/cover-default.png";
-const PER_PAGE = 8;
+  var nav = document.getElementById("nav");
+  var burger = document.getElementById("burger");
+  var sheet = document.getElementById("sheet");
+  var main = document.querySelector("main");
+  var footer = document.querySelector("footer");
 
-/* ================= FIREBASE ================= */
-firebase.initializeApp({
-  apiKey: "AIzaSyBRSkmZXbTPNupefSmjXvlKLDNsaeQ2zag",
-  authDomain: "dynopay-2513c.firebaseapp.com",
-  databaseURL: "https://dynopay-2513c-default-rtdb.asia-southeast1.firebasedatabase.app"
-});
+  document.getElementById("yr").textContent = new Date().getFullYear();
 
-const db = firebase.database();
-const $ = id => document.getElementById(id);
+  function onScroll(){ nav.classList.toggle("scrolled", window.scrollY > 20); }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive:true });
 
-let currentUser = null;
-let allReleases = [];
-let filtered = [];
-let currentPage = 1;
-let activeStatus = "all";
-let sortMode = "new";
-let query = "";
-let loaded = false;
-let releaseRef = null;
-let msgRef = null;
-let dataRef = null;
-let messages = [];
+  function setMenu(open){
+    sheet.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+    main.inert = open;
+    footer.inert = open;
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    burger.innerHTML = '<svg class="i"><use href="#' + (open ? "i-x" : "i-menu") + '"/></svg>';
+  }
 
-/* ================= HELPERS ================= */
+  burger.addEventListener("click", function(){ setMenu(!sheet.classList.contains("open")); });
+  sheet.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") setMenu(false); });
+  window.addEventListener("resize", function(){ if(window.innerWidth > 1000) setMenu(false); });
 
-function esc(v){
-  return String(v ?? "")
-    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;").replace(/'/g,"&#039;");
-}
-
-function toast(text){
-  const t = $("toast");
-  t.textContent = text;
-  t.classList.add("show");
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.classList.remove("show"), 2200);
-}
-
-function debounce(fn, ms){
-  let t;
-  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
-}
-
-/* foto profil (disimpan dari account.html di users/{uid}/foto) */
-function setAvatar(letter, foto){
-  $("avatarLetter").textContent = letter;
-  $("popLetter").textContent = letter;
-  [$("profileBtn"), $("popAvatar")].forEach(el => {
-    const ok = typeof foto === "string" && /^(https?:|data:image\/)/i.test(foto);
-    el.style.backgroundImage = ok ? "url(" + JSON.stringify(foto) + ")" : "";
-    el.classList.toggle("has-img", ok);
+  var links = document.querySelectorAll(".nav-links a");
+  var secs = [];
+  links.forEach(function(a){
+    var s = document.querySelector(a.getAttribute("href"));
+    if(s) secs.push({ a:a, s:s });
   });
-}
 
-/* lepas semua listener Firebase (cegah listener dobel & error saat logout) */
-function detachAll(){
-  if(releaseRef){ releaseRef.off(); releaseRef = null; }
-  if(msgRef){ msgRef.off(); msgRef = null; }
-  if(dataRef){ dataRef.off(); dataRef = null; }
-}
+  if("IntersectionObserver" in window){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id); });
+        }
+      });
+    }, { rootMargin:"-45% 0px -50% 0px" });
+    secs.forEach(function(x){ spy.observe(x.s); });
 
-/* ================= AUTH ================= */
-
-firebase.auth().onAuthStateChanged(user => {
-
-  detachAll();
-
-  if(!user){
-    location.href = ROUTES.login;
-    return;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("show"); io.unobserve(en.target); }
+      });
+    }, { threshold:0.08, rootMargin:"0px 0px -30px 0px" });
+    document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("show"); });
   }
 
-  currentUser = user;
-  loaded = false;
-  $("profileEmail").textContent = user.email || "-";
-
-  loadMessages(user.uid);
-  loadReleases(user.uid);
-
-  // data artis realtime (nama & foto)
-  dataRef = db.ref("users/" + user.uid);
-  dataRef.on("value", snap => {
-
-    if(!snap.exists()) return;
-
-    const d = snap.val();
-    const nama = d.nama || "Artis";
-    const letter = nama.trim().charAt(0).toUpperCase() || "A";
-
-    $("profileName").textContent = nama;
-    setAvatar(letter, d.foto);
-
-  }, error => console.error("Gagal memuat data artis:", error));
-});
-
-/* ================= PROFILE POPUP ================= */
-
-const popup = $("profilePopup");
-const profileBtn = $("profileBtn");
-
-function setProfile(open){
-  popup.classList.toggle("show", open);
-  profileBtn.setAttribute("aria-expanded", String(open));
-}
-
-profileBtn.addEventListener("click", e => {
-  e.stopPropagation();
-  setProfile(!popup.classList.contains("show"));
-});
-
-document.addEventListener("click", e => {
-  if(!popup.contains(e.target) && !profileBtn.contains(e.target)) setProfile(false);
-});
-
-$("logoutBtn").addEventListener("click", () => {
-  detachAll();
-  firebase.auth().signOut()
-    .then(() => { location.href = ROUTES.login; })
-    .catch(e => { console.error("Logout gagal:", e); toast("Logout gagal, coba lagi."); });
-});
-
-/* ================= TABS ================= */
-
-document.querySelectorAll(".tab.soon").forEach(t => {
-  t.addEventListener("click", () => toast(t.dataset.soon + " segera hadir."));
-});
-
-const activeTab = document.querySelector(".tab.active");
-if(activeTab) activeTab.scrollIntoView({ inline:"center", block:"nearest" });
-
-/* ================= STATUS ================= */
-
-const STATUS_MAP = {
-  proses:"process", processing:"process", process:"process",
-  proposal:"proposal", schedule:"schedule", approved:"approved",
-  live:"live", rejected:"rejected"
-};
-
-const STATUS_STYLE = {
-  proposal:{ label:"PROPOSAL",  color:"#f59e0b" },
-  process: { label:"PROSES",    color:"#3b82f6" },
-  schedule:{ label:"TERJADWAL", color:"#8b5cf6" },
-  approved:{ label:"DISETUJUI", color:"#10b981" },
-  live:    { label:"LIVE",      color:"#22c55e" },
-  rejected:{ label:"DITOLAK",   color:"#ef4444" }
-};
-
-const STATUS_ORDER = ["proposal","process","schedule","approved","live","rejected"];
-
-function parseDate(v){
-  if(!v) return null;
-  if(typeof v === "number") return new Date(v);
-  const s = String(v);
-  const d = new Date(s + (s.length === 10 ? "T00:00:00" : ""));
-  return isNaN(d.getTime()) ? null : d;
-}
-
-function getReleaseStatus(r){
-
-  let status = String(r.status || "process").toLowerCase().trim();
-  status = STATUS_MAP[status] || status;
-
-  if(status === "approved"){
-    const d = parseDate(r.releaseDate || r.date);
-    if(d && new Date() >= d) return "live";
-    return "approved";
-  }
-
-  return status;
-}
-
-function statusInfo(status){
-  return STATUS_STYLE[status] || { label:String(status).toUpperCase(), color:"#858891" };
-}
-
-function formatDate(r){
-  const d = parseDate(r.releaseDate || r.date);
-  if(!d) return "-";
-  return d.toLocaleDateString("id-ID", { year:"numeric", month:"long", day:"numeric" });
-}
-
-/* ================= LOAD RELEASES (realtime) ================= */
-
-function loadReleases(uid){
-
-  renderSkeleton();
-
-  releaseRef = db.ref("releases/" + uid);
-
-  releaseRef.on("value", snap => {
-
-    allReleases = [];
-
-    snap.forEach(i => {
-      const r = i.val() || {};
-      r._key = i.key;
-      r._status = getReleaseStatus(r);
-      allReleases.push(r);
-    });
-
-    loaded = true;
-    renderChips();
-    applyFilters(false);
-
-  }, error => {
-    console.error("Gagal memuat rilisan:", error);
-    $("releaseList").style.display = "block";
-    $("releaseList").innerHTML =
-      '<div class="empty"><div class="ic"><svg class="i"><use href="#i-alert"/></svg></div>' +
-      '<h3>Gagal memuat rilisan</h3><p>Periksa koneksi internet kamu lalu coba lagi.</p>' +
-      '<button type="button" class="btn line" onclick="location.reload()">Muat ulang</button></div>';
-  });
-}
-
-function renderSkeleton(){
-  let html = "";
-  for(let n = 0; n < 4; n++){
-    html += '<div class="rel skel"><div class="cover sk"></div><div class="rel-body">' +
-            '<div class="sk sk-line" style="width:70%"></div>' +
-            '<div class="sk sk-line" style="width:45%"></div>' +
-            '<div class="sk sk-line" style="width:85%;margin-top:auto"></div></div></div>';
-  }
-  $("releaseList").innerHTML = html;
-}
-
-/* ================= CHIPS ================= */
-
-function countBy(status){
-  return allReleases.filter(r => r._status === status).length;
-}
-
-function renderChips(){
-
-  const box = $("chips");
-  box.innerHTML = "";
-
-  const make = (key, label, count, color) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "chip" + (activeStatus === key ? " active" : "");
-    b.setAttribute("role", "tab");
-    b.setAttribute("aria-selected", String(activeStatus === key));
-    if(color) b.style.setProperty("--dot", color);
-    b.innerHTML = (color ? '<span class="d"></span>' : "") + esc(label) + '<span class="c">' + count + "</span>";
-    b.addEventListener("click", () => {
-      activeStatus = key;
-      renderChips();
-      applyFilters(true);
-    });
-    box.appendChild(b);
+  /* ===== Language (EN/ID) ===== */
+  var ID = {
+"Features":"Fitur","How it works":"Cara kerja","About":"Tentang","Contact":"Kontak",
+"Login":"Masuk","Get Started":"Mulai Sekarang","Login to Artist Portal":"Masuk ke Portal Artis",
+"Independent Music Community":"Komunitas Musik Independen",
+"Your Music. Your Journey.":"Musikmu. Perjalananmu.","Our Community.":"Komunitas Kita.",
+"A place where independent artists grow, share their work, and build their musical journey together. Simple, honest, and independent.":"Tempat artis independen bertumbuh, membagikan karya, dan membangun perjalanan bermusik bersama. Sederhana, jujur, dan independen.",
+"Discover Dynotic":"Kenali Dynotic",
+"Free distribution. Open for independent artists everywhere.":"Distribusi gratis. Terbuka untuk artis independen di mana saja.",
+"Reach listeners on":"Jangkau pendengar di",
+"What we offer":"Yang kami tawarkan","More than just music distribution.":"Lebih dari sekadar distribusi musik.",
+"A supportive environment where artists and their creative journeys matter.":"Lingkungan yang suportif, tempat artis dan perjalanan kreatifnya dihargai.",
+"Music Distribution":"Distribusi Musik",
+"Free music distribution to digital streaming platforms, helping artists reach listeners around the world.":"Distribusi musik gratis ke platform streaming digital, membantu artis menjangkau pendengar di seluruh dunia.",
+"Artist Community":"Komunitas Artis",
+"A collaborative space where independent artists connect, share experiences, and support one another.":"Ruang kolaboratif tempat artis independen terhubung, berbagi pengalaman, dan saling mendukung.",
+"Catalog Management":"Manajemen Katalog",
+"Organized tools to help you maintain and manage your distributed music.":"Alat terorganisir untuk merawat dan mengelola musik yang sudah didistribusikan.",
+"Artist Support":"Dukungan Artis",
+"Help with distribution questions, release issues, and other technical matters.":"Bantuan untuk pertanyaan distribusi, masalah rilis, dan kendala teknis lainnya.",
+"Royalty Information":"Informasi Royalti",
+"Original releases earn 80% royalties for the artist. Reports and revenue information are available in your dashboard.":"Rilisan original memberi artis royalti 80%. Laporan dan informasi pendapatan tersedia di dashboard.",
+"Independent Spirit":"Semangat Independen",
+"Supporting independent creativity through a community built on collaboration and mutual respect.":"Mendukung kreativitas independen lewat komunitas yang dibangun atas kolaborasi dan saling menghormati.",
+"Cover or remix licensed songs. Legally.":"Cover atau remix lagu berlisensi. Secara legal.",
+"Choose from the Dynotic Licensed Song list and release your own cover or remix with royalties already cleared.":"Pilih dari daftar Lagu Berlisensi Dynotic dan rilis cover atau remix-mu dengan royalti yang sudah beres.",
+"Pick a song from the licensed list, submit your cover or remix, and we handle the rest. Review time varies, with no official estimate.":"Pilih lagu dari daftar berlisensi, kirim cover atau remix-mu, sisanya kami urus. Waktu review bervariasi, tanpa estimasi resmi.",
+"60 / 30 / 10 split":"Pembagian 60 / 30 / 10",
+"60% to the artist, 30% to the rights holder, and 10% to Dynotic.":"60% untuk artis, 30% untuk pemegang hak, dan 10% untuk Dynotic.",
+"From sign-up to release, kept simple.":"Dari pendaftaran sampai rilis, dibuat sederhana.",
+"Create your account":"Buat akunmu","Sign up to join the Dynotic community and start your artist journey.":"Daftar untuk bergabung dengan komunitas Dynotic dan mulai perjalanan artismu.",
+"Log in to the portal":"Masuk ke portal","Sign in to your artist dashboard and set up your profile.":"Masuk ke dashboard artis dan atur profilmu.",
+"Create a release":"Buat rilisan","Upload your music and details, then submit it for distribution.":"Unggah musik dan detailnya, lalu kirim untuk distribusi.",
+"Track your catalog":"Pantau katalogmu","Manage your releases and follow your royalty information in one place.":"Kelola rilisan dan ikuti informasi royalti di satu tempat.",
+"About Dynotic":"Tentang Dynotic","Built around artists.":"Dibangun untuk artis.","Driven by music.":"Digerakkan oleh musik.",
+"Dynotic Collective is an independent music community focused on supporting artists and their musical projects. We believe that music should be a journey built through creativity, collaboration, and trust — not just numbers.":"Dynotic Collective adalah komunitas musik independen yang fokus mendukung artis dan proyek musik mereka. Kami percaya musik adalah perjalanan yang dibangun lewat kreativitas, kolaborasi, dan kepercayaan, bukan sekadar angka.",
+"Artist-centered":"Berpusat pada artis","Putting artists and their creative journey at the heart of our community.":"Menempatkan artis dan perjalanan kreatifnya di jantung komunitas kami.",
+"Simple & transparent":"Sederhana & transparan","Clear communication and a straightforward approach to working together.":"Komunikasi yang jelas dan cara kerja yang lugas.",
+"Independent by nature":"Independen sejak awal","A community that values independent creativity and collaboration.":"Komunitas yang menghargai kreativitas dan kolaborasi independen.",
+"Join us":"Bergabunglah","Ready to release your music?":"Siap merilis musikmu?",
+"Create your account, upload your first release, and become part of a community built around independent artists.":"Buat akun, unggah rilisan pertamamu, dan jadi bagian dari komunitas yang dibangun untuk artis independen.",
+"Quick answers.":"Jawaban singkat.",
+"Who can join Dynotic Collective?":"Siapa yang bisa bergabung di Dynotic Collective?",
+"Dynotic is open to independent artists. You must own or hold the rights to the music you release. Create an account to get started, and reach out to support if you need help.":"Dynotic terbuka untuk artis independen. Kamu harus memiliki atau memegang hak atas musik yang dirilis. Buat akun untuk memulai, dan hubungi support jika butuh bantuan.",
+"Is distribution free?":"Apakah distribusinya gratis?",
+"Yes. Music distribution through Dynotic is free. Original releases earn 80% royalties for the artist.":"Ya. Distribusi musik lewat Dynotic gratis. Rilisan original memberi artis royalti 80%.",
+"What can I do in the artist portal?":"Apa yang bisa dilakukan di portal artis?",
+"Set up your profile, create and submit releases for distribution, manage your catalog, and follow the royalty reports and revenue information available for your releases.":"Mengatur profil, membuat dan mengirim rilisan untuk distribusi, mengelola katalog, serta mengikuti laporan royalti dan informasi pendapatan rilisanmu.",
+"What is Cover to Master?":"Apa itu Cover to Master?",
+"A way to release covers or remixes of songs from the Dynotic Licensed Song list. Royalties are split 60% artist, 30% rights holder, 10% Dynotic.":"Cara merilis cover atau remix lagu dari daftar Lagu Berlisensi Dynotic. Royalti dibagi 60% artis, 30% pemegang hak, 10% Dynotic.",
+"How long until my release goes live?":"Berapa lama sampai rilisanku tayang?",
+"Original releases usually go live within 7-14 days, depending on each platform. Cover to Master submissions have no official estimate. Some are approved quickly, others take longer.":"Rilisan original biasanya tayang dalam 7-14 hari, tergantung tiap platform. Pengajuan Cover to Master tidak punya estimasi resmi. Ada yang disetujui cepat, ada yang lebih lama.",
+"Where can I see my royalties?":"Di mana saya bisa melihat royalti?",
+"Royalty reports and revenue information appear in your artist dashboard once received from the platforms. There is no fixed reporting schedule. For questions about a specific report or payment, reach out to support.":"Laporan royalti dan informasi pendapatan muncul di dashboard artis setelah diterima dari platform. Tidak ada jadwal laporan tetap. Untuk pertanyaan soal laporan atau pembayaran tertentu, hubungi support.",
+"How do I get help?":"Bagaimana cara mendapat bantuan?",
+"Email support@dynoticcollective.com or message us on Instagram at @dynoticcollective for distribution questions, release issues, and technical matters.":"Email support@dynoticcollective.com atau kirim pesan di Instagram @dynoticcollective untuk pertanyaan distribusi, masalah rilis, dan kendala teknis.",
+"Get in touch":"Hubungi kami","Let's stay connected.":"Tetap terhubung.",
+"Questions about Dynotic Collective, music distribution, or your existing catalog? Reach out through our official channels.":"Ada pertanyaan soal Dynotic Collective, distribusi musik, atau katalogmu? Hubungi lewat kanal resmi kami.",
+"Artist Portal":"Portal Artis","Access your artist dashboard":"Akses dashboard artismu",
+"An independent music community supporting artists and their creative journeys through collaboration, creativity, and mutual respect.":"Komunitas musik independen yang mendukung artis dan perjalanan kreatifnya lewat kolaborasi, kreativitas, dan saling menghormati.",
+"Explore":"Jelajahi","Privacy Policy":"Kebijakan Privasi","Terms of Service":"Ketentuan Layanan",
+"Dynotic Collective. All rights reserved.":"Dynotic Collective. Hak cipta dilindungi.",
+"Simple. Honest. Independent.":"Sederhana. Jujur. Independen."
   };
+  var META = {
+    title:["Dynotic Collective | Independent Music Community","Dynotic Collective | Komunitas Musik Independen"],
+    desc:["A community built to support independent artists through music distribution, catalog management, and collaboration.","Komunitas untuk mendukung artis independen lewat distribusi musik, manajemen katalog, dan kolaborasi."]
+  };
+  function norm(s){ return s.replace(/\s+/g," ").trim(); }
 
-  make("all", "Semua", allReleases.length);
-
-  // status dikenal + status lain yang ada di database
-  const extra = [...new Set(allReleases.map(r => r._status))].filter(s => !STATUS_ORDER.includes(s));
-
-  const list = STATUS_ORDER.concat(extra);
-  if(activeStatus !== "all" && !list.includes(activeStatus)) list.push(activeStatus);
-
-  list.forEach(s => {
-    const n = countBy(s);
-    if(n > 0 || activeStatus === s){
-      const info = statusInfo(s);
-      make(s, info.label.charAt(0) + info.label.slice(1).toLowerCase(), n, info.color);
+  var nodes = [];
+  var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode:function(n){
+      var p = n.parentNode.nodeName;
+      if(p==="SCRIPT"||p==="STYLE"||!norm(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
     }
   });
-}
+  while(tw.nextNode()){ nodes.push({ n:tw.currentNode, o:tw.currentNode.nodeValue }); }
 
-/* ================= FILTER / SORT ================= */
-
-function applyFilters(resetPage){
-
-  const q = query.toLowerCase().trim();
-
-  filtered = allReleases.filter(r => {
-    const hay = [r.title, r.artist, r.label, r.ean, r.upc, r.featuring, r.genre]
-      .map(v => String(v || "").toLowerCase());
-
-    const matchSearch = !q || hay.some(h => h.includes(q));
-    const matchStatus = activeStatus === "all" || r._status === activeStatus;
-
-    return matchSearch && matchStatus;
-  });
-
-  filtered.sort((a, b) => {
-    if(sortMode === "title") return String(a.title || "").localeCompare(String(b.title || ""), "id");
-    const diff = Number(b.time || 0) - Number(a.time || 0);
-    return sortMode === "old" ? -diff : diff;
-  });
-
-  if(resetPage !== false) currentPage = 1;
-  renderReleases();
-  saveState();
-}
-
-$("searchInput").addEventListener("input", debounce(e => {
-  query = e.target.value;
-  $("clearSearch").classList.toggle("show", query.length > 0);
-  applyFilters(true);
-}, 180));
-
-$("clearSearch").addEventListener("click", () => {
-  $("searchInput").value = "";
-  query = "";
-  $("clearSearch").classList.remove("show");
-  applyFilters(true);
-  $("searchInput").focus();
-});
-
-$("sortSelect").addEventListener("change", e => {
-  sortMode = e.target.value;
-  applyFilters(true);
-});
-
-/* simpan pencarian, filter, urutan & halaman (tetap ada setelah buka detail lalu kembali) */
-const STATE_KEY = "dyn_catalog_state";
-
-function saveState(){
-  try{
-    sessionStorage.setItem(STATE_KEY, JSON.stringify({ q:query, s:activeStatus, o:sortMode, p:currentPage }));
-  }catch(e){}
-}
-
-function restoreState(){
-  try{
-    const st = JSON.parse(sessionStorage.getItem(STATE_KEY) || "null");
-    if(!st) return;
-    query = String(st.q || "");
-    activeStatus = String(st.s || "all");
-    sortMode = ["new","old","title"].includes(st.o) ? st.o : "new";
-    currentPage = Math.max(1, parseInt(st.p, 10) || 1);
-  }catch(e){}
-  $("searchInput").value = query;
-  $("clearSearch").classList.toggle("show", query.length > 0);
-  $("sortSelect").value = sortMode;
-}
-
-restoreState();
-
-/* ================= RENDER ================= */
-
-function renderReleases(){
-
-  const list = $("releaseList");
-  const pager = $("pager");
-  const note = $("resultNote");
-
-  list.innerHTML = "";
-  list.style.display = "";
-  pager.innerHTML = "";
-
-  if(!loaded) return;
-
-  const hasFilter = query.trim() || activeStatus !== "all";
-
-  if(filtered.length === 0){
-
-    note.hidden = true;
-    list.style.display = "block";
-
-    list.innerHTML = hasFilter
-      ? '<div class="empty"><div class="ic"><svg class="i"><use href="#i-search"/></svg></div>' +
-        '<h3>Tidak ditemukan</h3><p>Coba kata kunci lain atau ubah filter status.</p></div>'
-      : '<div class="empty"><div class="ic"><svg class="i"><use href="#i-disc"/></svg></div>' +
-        '<h3>Belum ada rilisan</h3><p>Mulai distribusikan musik kamu dengan membuat rilisan pertama.</p>' +
-        '<a class="btn" href="' + ROUTES.create + '"><svg class="i"><use href="#i-plus"/></svg>Buat rilisan</a></div>';
-
-    return;
-  }
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
-  if(currentPage > totalPages) currentPage = totalPages;
-
-  const start = (currentPage - 1) * PER_PAGE;
-  const items = filtered.slice(start, start + PER_PAGE);
-
-  note.hidden = !hasFilter;
-  if(hasFilter) note.textContent = filtered.length + " rilisan ditemukan";
-
-  items.forEach((r, idx) => {
-
-    const st = statusInfo(r._status);
-    const feat = r.featuring ? " · feat. " + esc(r.featuring) : "";
-
-    const a = document.createElement("a");
-    a.className = "rel";
-    a.style.animationDelay = (idx * 0.05) + "s";
-    a.href = ROUTES.detail + "?rid=" + encodeURIComponent(r._key);
-
-    a.innerHTML =
-      '<div class="cover"><img alt="" loading="lazy" decoding="async"></div>' +
-      '<div class="rel-body">' +
-        '<div class="rel-top">' +
-          '<div style="min-width:0">' +
-            '<div class="rel-title">' + esc(r.title || "-") + '</div>' +
-            '<div class="rel-artist"><b>' + esc(r.artist || "-") + '</b>' + feat + '</div>' +
-          '</div>' +
-          '<span class="pill ' + (r._status === "process" ? "process" : "") + '" style="--c:' + st.color + '">' + esc(st.label) + '</span>' +
-        '</div>' +
-        '<div class="meta">' +
-          '<div><small>Tanggal rilis</small><span>' + esc(formatDate(r)) + '</span></div>' +
-          '<div><small>UPC</small><span>' + esc(r.ean || r.upc || "-") + '</span></div>' +
-          '<div><small>Label</small><span>' + esc(r.label || "Dynotic") + '</span></div>' +
-          '<div><small>Genre</small><span>' + esc(r.genre || "-") + '</span></div>' +
-        '</div>' +
-      '</div>';
-
-    // cover diset lewat JS agar URL tidak pernah diparse sebagai markup
-    const img = a.querySelector("img");
-    img.addEventListener("load", () => img.classList.add("loaded"));
-    img.addEventListener("error", () => {
-      if(!img.dataset.fb){ img.dataset.fb = "1"; img.src = DEFAULT_COVER; }
-      else { img.classList.add("loaded"); }
+  function setLang(l){
+    nodes.forEach(function(x){
+      var t = (l==="id") ? ID[norm(x.o)] : null;
+      if(t){
+        var m = x.o.match(/^(\s*)[\s\S]*?(\s*)$/);
+        x.n.nodeValue = m[1] + t + m[2];
+      } else {
+        x.n.nodeValue = x.o;
+      }
     });
-    img.src = r.cover || DEFAULT_COVER;
+    var i = l==="id" ? 1 : 0;
+    document.documentElement.lang = l;
+    document.title = META.title[i];
+    document.querySelector('meta[name="description"]').setAttribute("content", META.desc[i]);
+    document.querySelectorAll(".tool-lang").forEach(function(b){ b.textContent = l==="id" ? "ID" : "EN"; });
+    try{ localStorage.setItem("dc-lang", l); }catch(e){}
+  }
 
-    list.appendChild(a);
+  var lang = "en";
+  try{ lang = localStorage.getItem("dc-lang") || ((navigator.language||"").toLowerCase().indexOf("id")===0 ? "id" : "en"); }catch(e){}
+  setLang(lang);
+
+  document.querySelectorAll(".tool-lang").forEach(function(b){
+    b.addEventListener("click", function(){ lang = lang==="en" ? "id" : "en"; setLang(lang); });
   });
 
-  /* pagination */
-  if(totalPages > 1){
-
-    const wrap = document.createElement("div");
-    wrap.className = "pager";
-
-    const prev = document.createElement("button");
-    prev.type = "button";
-    prev.setAttribute("aria-label", "Halaman sebelumnya");
-    prev.innerHTML = '<svg class="i"><use href="#i-left"/></svg>';
-    prev.disabled = currentPage === 1;
-    prev.addEventListener("click", () => goPage(currentPage - 1));
-
-    const label = document.createElement("span");
-    label.textContent = "Halaman " + currentPage + " / " + totalPages;
-
-    const next = document.createElement("button");
-    next.type = "button";
-    next.setAttribute("aria-label", "Halaman berikutnya");
-    next.innerHTML = '<svg class="i"><use href="#i-right"/></svg>';
-    next.disabled = currentPage === totalPages;
-    next.addEventListener("click", () => goPage(currentPage + 1));
-
-    wrap.append(prev, label, next);
-    pager.appendChild(wrap);
-  }
-}
-
-function goPage(n){
-  currentPage = n;
-  renderReleases();
-  saveState();
-  document.querySelector(".panel").scrollIntoView({ behavior:"smooth", block:"start" });
-}
-
-/* ================= MESSAGES ================= */
-
-function loadMessages(uid){
-
-  msgRef = db.ref("messages_inbox/" + uid);
-
-  msgRef.on("value", snap => {
-
-    messages = [];
-
-    snap.forEach(i => {
-      const m = i.val();
-      if(m) messages.push({ ...m, key: i.key });
-    });
-
-    // terbaru di atas (key Firebase berurutan waktu), belum dibaca lebih dulu
-    messages.reverse();
-    messages.sort((a, b) => (a.read ? 1 : 0) - (b.read ? 1 : 0));
-
-    renderBadge();
-    renderDrawer();
-
-  }, error => console.error("Gagal memuat notifikasi:", error));
-}
-
-function renderBadge(){
-  const n = messages.filter(m => !m.read).length;
-  const b = $("notifBadge");
-  b.style.display = n > 0 ? "flex" : "none";
-  b.textContent = n > 99 ? "99+" : n;
-  $("markAll").disabled = n === 0;
-}
-
-function renderDrawer(){
-
-  const list = $("drawerList");
-  list.innerHTML = "";
-
-  if(messages.length === 0){
-    list.innerHTML = '<div class="d-empty"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div>Belum ada notifikasi.</div>';
-    return;
-  }
-
-  messages.slice(0, 50).forEach(m => {
-
-    const item = document.createElement("div");
-    item.className = "d-item " + (m.read ? "read" : "unread");
-    item.innerHTML = '<div class="row"><span class="dot"></span><div><strong></strong><p></p></div></div>';
-    item.querySelector("strong").textContent = m.subject || "-";
-    item.querySelector("p").textContent = m.body || "-";
-
-    if(!m.read){
-      const mark = document.createElement("button");
-      mark.type = "button";
-      mark.className = "mark";
-      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Tandai dibaca';
-      mark.addEventListener("click", () => markRead(m.key));
-      item.querySelector(".row > div").appendChild(mark);
-    }
-
-    list.appendChild(item);
-  });
-}
-
-function markRead(key){
-  if(!currentUser) return;
-  db.ref("messages_inbox/" + currentUser.uid + "/" + key + "/read").set(true)
-    .catch(() => toast("Gagal menandai pesan."));
-}
-
-$("markAll").addEventListener("click", () => {
-  if(!currentUser) return;
-  const updates = {};
-  messages.forEach(m => { if(!m.read) updates[m.key + "/read"] = true; });
-  if(Object.keys(updates).length === 0) return;
-
-  db.ref("messages_inbox/" + currentUser.uid).update(updates)
-    .then(() => toast("Semua pesan ditandai dibaca."))
-    .catch(() => toast("Gagal menandai pesan."));
-});
-
-/* ================= DRAWER ================= */
-
-const drawer = $("drawer");
-const overlay = $("overlay");
-
-function openDrawer(){
-  setProfile(false);
-  drawer.classList.add("show");
-  overlay.classList.add("show");
-  drawer.setAttribute("aria-hidden", "false");
-  document.body.classList.add("lock");
-  setTimeout(() => $("drawerClose").focus({ preventScroll:true }), 60);
-}
-
-function closeDrawer(){
-  if(!drawer.classList.contains("show")) return;
-  drawer.classList.remove("show");
-  overlay.classList.remove("show");
-  drawer.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("lock");
-  $("notifBtn").focus({ preventScroll:true });
-}
-
-$("notifBtn").addEventListener("click", openDrawer);
-$("drawerClose").addEventListener("click", closeDrawer);
-overlay.addEventListener("click", closeDrawer);
-
-document.addEventListener("keydown", e => {
-  if(e.key === "Escape"){
-    closeDrawer();
-    setProfile(false);
-  }
-});
-
-/* ================= TOPBAR SCROLL ================= */
-
-const topbar = $("topbar");
-function onScroll(){ topbar.classList.toggle("scrolled", window.scrollY > 6); }
-onScroll();
-window.addEventListener("scroll", onScroll, { passive:true });
+})();
 </script>
 
 </body>
