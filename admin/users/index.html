@@ -334,7 +334,6 @@ const $ = id => document.getElementById(id);
 
 const LOGIN_URL = "../login";
 const DETAIL_URL = "/user-details";
-const ACTIVATION_MAIL_URL = "https://dynotic-activation-mail.dynotic-bot.workers.dev";
 
 let isRegistering = false;
 
@@ -706,26 +705,72 @@ async function saveSaldo(){
   });
 }
 
-/* ---------- EMAIL AKTIVASI OTOMATIS (via Cloudflare Worker) ---------- */
+/* ===== EMAIL BERDESAIN UNGU (sama seperti halaman Releases) ===== */
+const MAIL_BRAND = "Dynotic Collective";
+const MAIL_LOGO = "https://dynoticcollective.com/assets/logo/logo2.png";
+const MAIL_F = "font-family:Arial,Helvetica,sans-serif;";
+/* URL Cloudflare Worker pengirim email Zoho (sama seperti halaman Releases) */
+const MAIL_API = "https://dynotic-mail.dynotic-bot.workers.dev";
+/* ganti kalau link login artis berbeda */
+const MAIL_LOGIN_URL = "https://dynoticcollective.com/";
+
+function activationMailHtml(nama){
+  const P = "margin:0 0 18px;font-size:14px;line-height:24px;color:#3b3d49;" + MAIL_F;
+  const pill = ["\u2713 AKUN AKTIF", "#dcfce7", "#166534"];
+  const subject = "Akun Dynotic Anda Telah Diaktifkan";
+  const body =
+    '<p style="' + P + '">Halo <b>' + esc(nama || "Artis") + '</b>,</p>' +
+    '<p style="' + P + '">Kabar baik! Akun Anda di ' + MAIL_BRAND + ' sudah disetujui dan diaktifkan. Sekarang Anda bisa login dan mulai mengelola rilisan serta royalti Anda.</p>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 22px"><tr><td bgcolor="#14141a" style="background:#14141a;border-radius:12px">' +
+    '<a href="' + MAIL_LOGIN_URL + '" target="_blank" style="display:inline-block;padding:14px 26px;font-size:14px;font-weight:bold;color:#ffffff;text-decoration:none;' + MAIL_F + '">Masuk ke Akun</a>' +
+    '</td></tr></table>' +
+    '<p style="' + P + '">Jika ada pertanyaan, cukup balas email ini.</p>';
+  const sigHtml = '<b style="font-size:15px">Tim ' + MAIL_BRAND + '</b>';
+  const logo = '<img src="' + MAIL_LOGO + '" alt="' + MAIL_BRAND + '" height="30" style="display:block;border:0;height:30px;width:auto;max-width:200px;font-size:15px;font-weight:bold;color:#ffffff;' + MAIL_F + '">';
+
+  const html =
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eceaf5" style="background:#eceaf5"><tr><td align="center" style="padding:28px 12px">' +
+    '<table role="presentation" width="580" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:580px;max-width:100%;background:#ffffff;border:1px solid #dcd9ee">' +
+    '<tr><td bgcolor="#5b5499" style="background:#5b5499;background-image:radial-gradient(circle at 92% -10%,rgba(169,163,242,.55) 0%,rgba(169,163,242,0) 55%),linear-gradient(135deg,#7772a8 0%,#4a4388 100%);padding:0">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
+    '<tr><td style="padding:30px 34px 22px">' + logo + '</td></tr>' +
+    '<tr><td style="padding:0 34px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" bgcolor="#8d88bd" style="height:1px;line-height:1px;font-size:1px;background:#8d88bd">&nbsp;</td></tr></table></td></tr>' +
+    '<tr><td style="padding:28px 34px 34px">' +
+      '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px"><tr><td bgcolor="' + pill[1] + '" style="background:' + pill[1] + ';border-radius:20px;padding:6px 13px;font-size:11px;line-height:14px;font-weight:bold;letter-spacing:1.2px;color:' + pill[2] + ';' + MAIL_F + '">' + pill[0] + '</td></tr></table>' +
+      '<p style="margin:0;font-size:26px;line-height:33px;font-weight:bold;letter-spacing:-.5px;color:#ffffff;' + MAIL_F + '">' + esc(subject) + '</p></td></tr></table></td></tr>' +
+    '<tr><td style="padding:34px;' + MAIL_F + 'color:#14141a">' + body +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 0;border-top:1px solid #ececf3"><tr><td style="padding:22px 0 0;font-size:14px;line-height:22px;color:#14141a;' + MAIL_F + '">Salam hormat,<br>' + sigHtml + '</td></tr></table></td></tr>' +
+    '<tr><td bgcolor="#14141a" style="background:#14141a;padding:24px 34px;' + MAIL_F + '">' +
+    '<p style="margin:0 0 6px;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#ffffff;' + MAIL_F + '">' + MAIL_BRAND + '</p>' +
+    '<p style="margin:0 0 10px;font-size:11px;line-height:17px;color:#9a9db0;' + MAIL_F + '">Email ini dikirim dari ' + MAIL_BRAND + '. Apabila ada pertanyaan, cukup balas email ini.</p>' +
+    '<p style="margin:0;font-size:11px;line-height:16px;color:#6f7280;' + MAIL_F + '">&copy; ' + new Date().getFullYear() + ' ' + MAIL_BRAND + '</p></td></tr>' +
+    '</table></td></tr></table>';
+
+  return { subject, html };
+}
+
+/* ---------- EMAIL AKTIVASI (via Worker dynotic-mail, sama seperti Releases) ---------- */
 async function sendActivationEmail(uid){
   const u = auth.currentUser;
   if(!u) throw new Error("Sesi admin tidak ditemukan. Silakan login kembali.");
-  const idToken = await u.getIdToken(true);
-  const res = await fetch(ACTIVATION_MAIL_URL, {
+
+  const snap = await db.ref("users/" + uid).once("value");
+  if(!snap.exists()) throw new Error("Data user tidak ditemukan.");
+  const d = snap.val() || {};
+  const to = String(d.email || "").trim();
+  if(!to || to === "-") throw new Error("Email user kosong.");
+
+  const { subject, html } = activationMailHtml(d.nama);
+  const token = await u.getIdToken();
+
+  const r = await fetch(MAIL_API, {
     method: "POST",
-    headers: { "Content-Type":"application/json", "Authorization":"Bearer " + idToken },
-    body: JSON.stringify({ uid })
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+    body: JSON.stringify({ to, subject, html })
   });
-  const text = await res.text();
-  let data;
-  try{ data = JSON.parse(text); }
-  catch{ data = { success:false, error:"Response worker bukan JSON.", detail:text }; }
-  if(!res.ok || !data.success){
-    let detail = "";
-    if(data.detail) detail = "\n\n" + (typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail));
-    throw new Error((data.error || "HTTP " + res.status) + detail);
-  }
-  return data;
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+  return { email: to };
 }
 
 async function resendActivation(uid, nama){
