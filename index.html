@@ -62,8 +62,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .rpl{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.16;transform:translate(-50%,-50%) scale(0);animation:rpl .75s ease-out forwards}
 @keyframes rpl{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
 
-/* tombol: isi menyapu dari kiri saat hover */
-.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;transition:color .35s,border-color .25s,transform .25s var(--ease)}
+/* tombol: isi menyapu dari kiri saat hover (+ magnetik lewat translate) */
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;transition:color .35s,border-color .25s,transform .25s var(--ease),translate .35s var(--ease)}
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:translateX(-101%);transition:transform .5s var(--ease);background:var(--sweep,var(--accent-2))}
 .btn:hover::before{transform:none}
 .btn .i{width:16px;height:16px;transition:transform .4s var(--ease)}
@@ -215,7 +215,8 @@ section{padding:clamp(56px,8vw,100px) 0 0}
 .tile.play p{max-width:none}
 .pl-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:24px}
 .pl-lab{font-size:13px;font-weight:600;color:var(--muted)}
-.pl-top .val{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1}
+.pl-top .val{font-size:clamp(24px,3.6vw,40px);font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1}
+.pl-rate{margin-top:6px;font-size:12px;color:var(--muted);min-height:1em}
 input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:30px;margin-top:10px;background:transparent;cursor:pointer;--f:9%}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--accent-2) var(--f),var(--line) var(--f))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--ink);border:4px solid #fff;box-shadow:0 4px 14px rgba(20,20,40,.3);transition:transform .25s var(--ease)}
@@ -232,6 +233,21 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .show .bar i{width:var(--w)}
 .ry{display:flex;align-items:baseline;justify-content:space-between;font-size:12px;color:var(--muted)}
 .ry .val{font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+
+/* section Play: pad beat + visualizer */
+.padbox{position:relative;overflow:hidden;isolation:isolate;background:var(--dark);color:#fff;border-radius:clamp(26px,4vw,44px);padding:clamp(18px,3vw,36px)}
+.padbox::before{content:"";position:absolute;z-index:-1;width:520px;height:520px;border-radius:50%;right:-160px;top:-260px;background:radial-gradient(circle,rgba(119,114,168,.5),transparent 70%)}
+#viz{display:block;width:100%;height:110px}
+.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.6vw,14px);margin-top:16px}
+.pad{position:relative;aspect-ratio:1.25;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:14px;border-radius:20px;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .4s,box-shadow .4s,transform .4s var(--ease),color .3s}
+.pad b{font-size:clamp(14px,1.8vw,17px);font-weight:700}
+.pad i{font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.1);opacity:.6}
+.pad.hit{transition:none;background:var(--c);color:#14141a;box-shadow:0 0 44px var(--c);transform:scale(.94)}
+.pbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.pbar .btn.on{background:var(--accent-2);color:#14141a;border-color:transparent}
+.khint{font-size:12px;font-weight:600;letter-spacing:.12em;color:rgba(255,255,255,.4)}
+.nb{position:fixed;z-index:150;pointer-events:none}
+.nb .i{width:20px;height:20px}
 
 /* langkah: garis penghubung terisi saat scroll */
 .steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px;--p:0}
@@ -389,6 +405,8 @@ body.ld .intro,body.ld .hero h1 .w,body.ld .hero h1 .w.g::after,body.ld .stk,bod
   .link{padding:15px}
   .faq summary{padding:17px 18px;font-size:15px}
   .faq details p{padding:0 18px 18px}
+  .pad{aspect-ratio:1.1;padding:11px}
+  .khint{display:none}
 }
 
 .tool{display:inline-flex;align-items:center;justify-content:center;height:38px;min-width:38px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;transition:background .2s}
@@ -650,22 +668,41 @@ body.ld .intro,body.ld .hero h1 .w,body.ld .hero h1 .w.g::after,body.ld .stk,bod
         <div>
           <h3 id="plh">Try the split</h3>
           <p>Slide to see what you keep from a release's earnings.</p>
-          <div class="pl-top"><span class="pl-lab">If a release earns</span><b class="val" id="vE" data-v="1,000"></b></div>
+          <div class="pl-top"><span class="pl-lab">If a release earns</span><b class="val" id="vE" data-v="$1,000"></b></div>
           <input id="rng" type="range" min="100" max="10000" step="100" value="1000" aria-labelledby="plh">
+          <p class="pl-rate" id="rate"></p>
         </div>
         <div>
           <div class="res">
             <div class="rh"><span>Original</span><small>80%</small></div>
             <div class="bar" aria-hidden="true"><i style="--w:80%"></i></div>
-            <div class="ry"><span>You keep</span><b class="val" id="vO" data-v="800"></b></div>
+            <div class="ry"><span>You keep</span><b class="val" id="vO" data-v="$800"></b></div>
           </div>
           <div class="res">
             <div class="rh"><span>Cover to Master</span><small>60%</small></div>
             <div class="bar" aria-hidden="true"><i style="--w:60%"></i></div>
-            <div class="ry"><span>You keep</span><b class="val" id="vC" data-v="600"></b></div>
+            <div class="ry"><span>You keep</span><b class="val" id="vC" data-v="$600"></b></div>
           </div>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section id="play">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Play</p>
+      <h2 class="h2">Make a beat. Right here.</h2>
+      <p class="sub">Tap the pads or use your keyboard. No sign-up needed.</p>
+    </div>
+    <div class="padbox rv zoom">
+      <canvas id="viz" aria-hidden="true"></canvas>
+      <div class="pads" id="pads"></div>
+      <div class="pbar">
+        <button class="btn btn-ghost" id="auto" type="button">Auto beat</button>
+        <span class="khint" aria-hidden="true">A S D F · J K L ;</span>
+      </div>
     </div>
   </div>
 </section>
@@ -944,14 +981,19 @@ body.ld .intro,body.ld .hero h1 .w,body.ld .hero h1 .w.g::after,body.ld .stk,bod
     requestAnimationFrame(step);
   }
 
-  /* playground pembagian royalti */
-  var rng = document.getElementById("rng"), vE = document.getElementById("vE"), vO = document.getElementById("vO"), vC = document.getElementById("vC");
+  /* playground pembagian royalti: USD untuk EN, Rupiah untuk ID */
+  var RATE = 16000; /* kurs perkiraan 1 USD = Rp16.000, ubah di sini */
+  var lang = "en";
+  var rng = document.getElementById("rng"), vE = document.getElementById("vE"), vO = document.getElementById("vO"), vC = document.getElementById("vC"), rateEl = document.getElementById("rate");
   var cur = 1000, tgt = 1000, plRun = false;
-  function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+  function fmt(n){
+    return lang === "id" ? "Rp" + Math.round(n * RATE).toLocaleString("id-ID") : "$" + Math.round(n).toLocaleString("en-US");
+  }
   function paint(){
     vE.setAttribute("data-v", fmt(cur));
     vO.setAttribute("data-v", fmt(cur * .8));
     vC.setAttribute("data-v", fmt(cur * .6));
+    rateEl.textContent = lang === "id" ? "Kurs perkiraan: US$1 ≈ Rp" + RATE.toLocaleString("id-ID") : "";
   }
   function plStep(){
     cur += (tgt - cur) * .22;
@@ -1158,6 +1200,136 @@ body.ld .intro,body.ld .hero h1 .w,body.ld .hero h1 .w.g::after,body.ld .stk,bod
     })(performance.now());
   }
 
+  /* ===== Play: pad beat (Web Audio) + visualizer ===== */
+  var AC = null, M = null, AN = null;
+  function ac(){
+    if(!AC){
+      try{
+        AC = new (window.AudioContext || window.webkitAudioContext)();
+        M = AC.createGain(); M.gain.value = .8;
+        AN = AC.createAnalyser(); AN.fftSize = 128; AN.smoothingTimeConstant = .75;
+        M.connect(AN); AN.connect(AC.destination);
+      }catch(e){ AC = null; }
+    }
+    if(AC && AC.state === "suspended") AC.resume();
+    return AC;
+  }
+  function tone(f,t,type,g,dur,f2){
+    var o = AC.createOscillator(), v = AC.createGain();
+    o.type = type; o.frequency.setValueAtTime(f,t);
+    if(f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    v.gain.setValueAtTime(g,t); v.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(v); v.connect(M); o.start(t); o.stop(t + dur + .03);
+  }
+  function noise(t,dur,g,hp){
+    var n = Math.floor(AC.sampleRate * dur), b = AC.createBuffer(1,n,AC.sampleRate), d = b.getChannelData(0);
+    for(var i=0;i<n;i++) d[i] = Math.random()*2-1;
+    var s = AC.createBufferSource(), f = AC.createBiquadFilter(), v = AC.createGain();
+    s.buffer = b; f.type = "highpass"; f.frequency.value = hp;
+    v.gain.setValueAtTime(g,t); v.gain.exponentialRampToValueAtTime(.001, t + dur);
+    s.connect(f); f.connect(v); v.connect(M); s.start(t);
+  }
+  var PADS = [
+    ["Kick","A","#a9a3f2",function(t){ tone(160,t,"sine",1,.32,40); }],
+    ["Snare","S","#ff8fb1",function(t){ noise(t,.18,.5,1500); tone(210,t,"triangle",.35,.12); }],
+    ["Hat","D","#7ee2a8",function(t){ noise(t,.05,.32,7000); }],
+    ["Clap","F","#ffd479",function(t){ noise(t,.04,.45,1200); noise(t+.02,.04,.45,1200); noise(t+.045,.14,.4,1200); }],
+    ["Bass","J","#8fb8ff",function(t){ tone(55,t,"sawtooth",.4,.5,48); }],
+    ["Chord","K","#c9a3ff",function(t){ [262,330,392].forEach(function(f){ tone(f,t,"triangle",.2,.7); }); }],
+    ["Zap","L","#ff9d6b",function(t){ tone(1400,t,"square",.14,.25,180); }],
+    ["Bell",";","#6be3e0",function(t){ tone(880,t,"sine",.3,.9); tone(1320,t,"sine",.15,.7); }]
+  ];
+  var padsEl = document.getElementById("pads"), padEls = [];
+  PADS.forEach(function(p,k){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "pad"; b.style.setProperty("--c",p[2]);
+    b.innerHTML = "<b>" + p[0] + "</b><i>" + p[1] + "</i>";
+    b.addEventListener("pointerdown", function(e){ e.preventDefault(); hit(k); });
+    padsEl.appendChild(b); padEls.push(b);
+  });
+  function hit(k){
+    if(!ac()) return;
+    PADS[k][3](AC.currentTime);
+    var el = padEls[k]; el.classList.add("hit");
+    setTimeout(function(){ el.classList.remove("hit"); }, 110);
+  }
+  document.addEventListener("keydown", function(e){
+    if(e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target; if(t && /INPUT|TEXTAREA|SELECT/.test(t.nodeName)) return;
+    var key = e.key.toUpperCase(), k = -1;
+    PADS.forEach(function(p,i){ if(p[1] === key) k = i; });
+    if(k < 0 && /^[1-8]$/.test(e.key)) k = +e.key - 1;
+    if(k >= 0) hit(k);
+  });
+
+  /* auto beat: pola 8 langkah, tetap bisa ditimpa dengan ketukanmu */
+  var PAT = [[0,2,4],[2],[1,2],[2,7],[0,2],[2,5],[1,2,3],[2,6]], autoBtn = document.getElementById("auto"), autoT = null, stp = 0;
+  function autoToggle(off){
+    if(autoT || off === true){ clearInterval(autoT); autoT = null; autoBtn.classList.remove("on"); return; }
+    if(!ac()) return;
+    autoBtn.classList.add("on");
+    autoT = setInterval(function(){ PAT[stp % PAT.length].forEach(hit); stp++; }, 190);
+  }
+  autoBtn.addEventListener("click", function(){ autoToggle(); });
+
+  var cv = document.getElementById("viz"), cx = cv.getContext("2d"), vizOn = false, dpr = 1;
+  function size(){ dpr = window.devicePixelRatio || 1; cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr; }
+  function draw(){
+    if(!vizOn) return;
+    var W = cv.width, H = cv.height, n = 32, bw = W / n, a = null;
+    cx.clearRect(0,0,W,H);
+    if(AN){ a = new Uint8Array(AN.frequencyBinCount); AN.getByteFrequencyData(a); }
+    for(var i=0;i<n;i++){
+      var v = a ? a[i] / 255 : 0, h = Math.max(5 * dpr, v * H * .95);
+      cx.fillStyle = "hsl(" + (250 + i * 3) + ",80%," + (66 + v * 10) + "%)";
+      cx.beginPath();
+      if(cx.roundRect) cx.roundRect(i*bw + 2*dpr, H - h, bw - 4*dpr, h, 4*dpr); else cx.rect(i*bw + 2*dpr, H - h, bw - 4*dpr, h);
+      cx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener("resize", function(){ if(vizOn) size(); });
+  var playSec = document.getElementById("play");
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){
+      var on = es[0].isIntersecting;
+      if(on && !vizOn){ vizOn = true; size(); draw(); }
+      if(!on){ vizOn = false; autoToggle(true); }
+    }, { threshold:.15 }).observe(playSec);
+  } else { vizOn = true; size(); draw(); }
+
+  /* ketuk di mana saja: not musik meletup */
+  document.addEventListener("pointerdown", function(e){
+    if(still || e.target.closest("a,button,input,summary,.deck,.stk,.pad")) return;
+    for(var k=0;k<6;k++){
+      var n = document.createElement("span");
+      n.className = "nb";
+      n.innerHTML = '<svg class="i"><use href="#i-music"/></svg>';
+      n.style.left = e.clientX + "px"; n.style.top = e.clientY + "px";
+      n.style.color = k % 2 ? "#ff8fb1" : "#a9a3f2";
+      document.body.appendChild(n);
+      var a = -Math.PI/2 + (Math.random() - .5) * 2.4, d = 50 + Math.random() * 70;
+      (function(n,a,d){
+        var an = n.animate([
+          { transform:"translate(-50%,-50%) scale(.6)", opacity:1 },
+          { transform:"translate(calc(-50% + " + Math.cos(a)*d + "px),calc(-50% + " + Math.sin(a)*d + "px)) scale(1.1) rotate(" + (Math.random()*60 - 30) + "deg)", opacity:0 }
+        ], { duration:800 + Math.random()*400, easing:"cubic-bezier(.16,1,.3,1)" });
+        an.onfinish = function(){ n.remove(); };
+      })(n,a,d);
+    }
+  });
+
+  /* tombol magnetik (desktop) */
+  if(!still && window.matchMedia("(hover:hover)").matches){
+    document.querySelectorAll(".btn").forEach(function(b){
+      b.addEventListener("pointermove", function(e){
+        var r = b.getBoundingClientRect();
+        b.style.translate = ((e.clientX - r.left - r.width/2) * .18) + "px " + ((e.clientY - r.top - r.height/2) * .28) + "px";
+      });
+      b.addEventListener("pointerleave", function(){ b.style.translate = "0 0"; });
+    });
+  }
+
   /* ===== Language (EN/ID) ===== */
   var ID = {
 "Features":"Fitur","How it works":"Cara kerja","About":"Tentang","Contact":"Kontak",
@@ -1190,8 +1362,12 @@ body.ld .intro,body.ld .hero h1 .w,body.ld .hero h1 .w.g::after,body.ld .stk,bod
 "60% to the artist, 30% to the rights holder, and 10% to Dynotic.":"60% untuk artis, 30% untuk pemegang hak, dan 10% untuk Dynotic.",
 "Try the split":"Coba hitung pembagian",
 "Slide to see what you keep from a release's earnings.":"Geser untuk melihat bagian yang kamu terima dari pendapatan rilisan.",
-"If a release earns":"Jika rilisan menghasilkan",
+"If a release earns":"Rilisanmu menghasilkan",
 "You keep":"Bagianmu",
+"Play":"Mainkan",
+"Make a beat. Right here.":"Bikin beat. Langsung di sini.",
+"Tap the pads or use your keyboard. No sign-up needed.":"Ketuk pad atau pakai keyboard. Tanpa perlu daftar.",
+"Auto beat":"Beat otomatis",
 "From sign-up to release, kept simple.":"Dari pendaftaran sampai rilis, dibuat sederhana.",
 "Create your account":"Buat akunmu","Sign up to join the Dynotic community and start your artist journey.":"Daftar untuk bergabung dengan komunitas Dynotic dan mulai perjalanan artismu.",
 "Log in to the portal":"Masuk ke portal","Sign in to your artist dashboard and set up your profile.":"Masuk ke dashboard artis dan atur profilmu.",
@@ -1244,6 +1420,7 @@ body.ld .intro,body.ld .hero h1 .w,body.ld .hero h1 .w.g::after,body.ld .stk,bod
   while(tw.nextNode()){ nodes.push({ n:tw.currentNode, o:tw.currentNode.nodeValue }); }
 
   function setLang(l){
+    lang = l;
     nodes.forEach(function(x){
       var tr = (l==="id") ? ID[norm(x.o)] : null;
       if(tr){
@@ -1258,15 +1435,16 @@ body.ld .intro,body.ld .hero h1 .w,body.ld .hero h1 .w.g::after,body.ld .stk,bod
     document.title = META.title[i];
     document.querySelector('meta[name="description"]').setAttribute("content", META.desc[i]);
     document.querySelectorAll(".tool-lang").forEach(function(b){ b.textContent = l==="id" ? "ID" : "EN"; });
+    paint(); /* mata uang ikut bahasa */
     try{ localStorage.setItem("dc-lang", l); }catch(e){}
   }
 
-  var lang = "en";
-  try{ lang = localStorage.getItem("dc-lang") || ((navigator.language||"").toLowerCase().indexOf("id")===0 ? "id" : "en"); }catch(e){}
-  setLang(lang);
+  var startLang = "en";
+  try{ startLang = localStorage.getItem("dc-lang") || ((navigator.language||"").toLowerCase().indexOf("id")===0 ? "id" : "en"); }catch(e){}
+  setLang(startLang);
 
   document.querySelectorAll(".tool-lang").forEach(function(b){
-    b.addEventListener("click", function(){ lang = lang==="en" ? "id" : "en"; setLang(lang); });
+    b.addEventListener("click", function(){ setLang(lang==="en" ? "id" : "en"); });
   });
 
 })();
