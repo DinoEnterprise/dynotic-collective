@@ -480,14 +480,20 @@ function setAvatar(letter, foto){
   });
 }
 
+/* lepas semua listener Firebase (cegah listener dobel & error saat logout) */
+function detachAll(){
+  if(dataRef){ dataRef.off(); dataRef = null; }
+  if(msgRef){ msgRef.off(); msgRef = null; }
+  if(earnRef){ earnRef.off(); earnRef = null; }
+}
+
 /* ================= AUTH ================= */
 
 firebase.auth().onAuthStateChanged(user => {
 
+  detachAll();
+
   if(!user){
-    if(dataRef) dataRef.off();
-    if(msgRef) msgRef.off();
-    if(earnRef) earnRef.off();
     location.href = ROUTES.login;
     return;
   }
@@ -629,6 +635,7 @@ document.addEventListener("click", e => {
 });
 
 $("logoutBtn").addEventListener("click", () => {
+  detachAll();
   firebase.auth().signOut()
     .then(() => { location.href = ROUTES.login; })
     .catch(error => {
