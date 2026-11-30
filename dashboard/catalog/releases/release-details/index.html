@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rilisan | Dynotic Collective</title>
+<title>Detail Rilisan | Dynotic Collective</title>
 <meta name="theme-color" content="#f3f3f8">
 <meta name="robots" content="noindex, nofollow">
 
@@ -78,78 +78,117 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .tab:hover{color:var(--ink)}
 .tab.active{background:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(20,20,26,.2)}
 
-.toolbar{display:flex;gap:10px;margin-bottom:12px}
-.search{position:relative;flex:1;min-width:0}
-.search>.i{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#a3a5b0;pointer-events:none}
-.search input{width:100%;height:48px;padding:0 44px;border-radius:15px;border:1.5px solid var(--line);background:#fafafd;font-size:16px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
-.search input::-webkit-search-cancel-button{display:none}
-.search input::placeholder{color:#b3b5c0}
-.search input:focus{border-color:var(--ink);background:#fff;box-shadow:0 0 0 4px rgba(119,114,168,.14)}
-.search .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:10px;display:none;align-items:center;justify-content:center;color:#8a8d9a}
-.search .clear:hover{background:var(--bg)}
-.search .clear.show{display:flex}
-.search .clear .i{width:15px;height:15px}
-.sort{position:relative;flex-shrink:0}
-.sort select{appearance:none;-webkit-appearance:none;height:48px;padding:0 38px 0 16px;border-radius:15px;border:1.5px solid var(--line);background:#fafafd;font-size:13px;font-weight:600;color:var(--ink);outline:none;cursor:pointer}
-.sort select:focus{border-color:var(--ink)}
-.sort::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:2px solid #8a8d9a;border-bottom:2px solid #8a8d9a;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.crumb{display:inline-flex;align-items:center;gap:6px;margin:10px 2px 14px;font-size:13px;font-weight:600;color:var(--muted);transition:color .2s}
+.crumb:hover{color:var(--ink)}
+.crumb .i{width:16px;height:16px}
 
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex-shrink:0;display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:12px;font-weight:600;color:#575a67;white-space:nowrap;transition:all .2s}
-.chip:hover{border-color:#cfcfdb}
-.chip .c{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--bg);font-size:10px;font-weight:700;color:var(--muted)}
-.chip .d{width:7px;height:7px;border-radius:50%;background:var(--dot,#858891)}
-.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
-.chip.active .c{background:rgba(255,255,255,.18);color:#fff}
-
-/* RELEASES */
-.rel-list{display:grid;grid-template-columns:1fr;gap:12px}
-.rel{display:flex;gap:14px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:20px;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;animation:up .5s var(--ease) both;min-width:0}
-.rel:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(20,20,40,.08);border-color:#d3d1e6}
-.rel:active{transform:scale(.985)}
-.cover{width:84px;height:84px;border-radius:14px;background:linear-gradient(135deg,#ebeaf6,#dcdaee);flex-shrink:0;overflow:hidden;position:relative}
-.cover img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(10px);opacity:.5;transform:scale(1.08);transition:filter .4s,opacity .4s,transform .4s}
+/* HERO */
+.hero{position:relative;overflow:hidden;isolation:isolate;display:flex;gap:24px;border-radius:28px;background:var(--dark);color:#fff;padding:clamp(22px,4vw,34px);animation:up .6s var(--ease) both}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);z-index:-1;pointer-events:none}
+.hero::before{width:360px;height:360px;background:rgba(119,114,168,.6);top:-160px;right:-80px}
+.hero::after{width:300px;height:300px;background:rgba(79,70,160,.4);bottom:-170px;left:-80px}
+.hero-grid{position:absolute;inset:0;z-index:-1;opacity:.25;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 80% 20%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 80% 20%,#000 10%,transparent 70%)}
+.cover{width:190px;height:190px;border-radius:20px;background:linear-gradient(135deg,#2a2a36,#1b1b24);flex-shrink:0;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(12px);opacity:.5;transform:scale(1.08);transition:filter .4s,opacity .4s,transform .4s}
 .cover img.loaded{filter:none;opacity:1;transform:none}
-.rel:hover .cover img.loaded{transform:scale(1.05)}
-.rel-body{flex:1;min-width:0;display:flex;flex-direction:column}
-.rel-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.rel-title{font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.rel-artist{margin-top:3px;font-size:13px;color:var(--muted);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rel-artist b{color:#3b3d49;font-weight:600}
-.pill{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff);border:1px solid color-mix(in srgb,var(--c) 28%,#fff)}
-.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+.h-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;background:rgba(255,255,255,.1);color:#fff}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
 .pill.process::before{animation:blink 1.2s infinite}
-.meta{margin-top:auto;padding-top:11px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
-.meta div{min-width:0}
-.meta small{display:block;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#a3a5b0}
-.meta span{display:block;font-size:12px;font-weight:500;color:#3b3d49;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h-title{font-size:clamp(26px,5vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.1;overflow-wrap:anywhere}
+.h-artist{font-size:14px;font-weight:500;color:rgba(255,255,255,.65);overflow-wrap:anywhere}
+.h-artist b{color:#fff;font-weight:600}
+.h-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.h-links a{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-size:12px;font-weight:600;transition:background .2s}
+.h-links a:hover{background:rgba(255,255,255,.18)}
+.h-links a .i{width:12px;height:12px;opacity:.7}
+.h-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 
-.sk{background:linear-gradient(90deg,#eeeef4,#f7f7fb,#eeeef4);background-size:200% 100%;animation:sh 1.3s linear infinite;border-radius:12px}
-.rel.skel{pointer-events:none}
-.rel.skel .cover{background:none}
-.sk-line{height:12px;margin-bottom:10px}
-
-.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:clamp(34px,6vw,60px) 20px}
-.empty .ic{width:60px;height:60px;border-radius:20px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:8px}
-.empty .ic .i{width:26px;height:26px}
-.empty h3{font-size:17px;font-weight:700;letter-spacing:-.02em}
-.empty p{max-width:320px;font-size:13px;line-height:1.7;color:var(--muted)}
-.empty .btn{margin-top:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 22px;border-radius:999px;font-size:13px;font-weight:700;background:var(--ink);color:#fff;white-space:nowrap;transition:transform .25s var(--ease),box-shadow .25s}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 18px;border-radius:999px;font-size:13px;font-weight:700;background:var(--ink);color:#fff;transition:transform .25s var(--ease),box-shadow .25s,background .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(20,20,26,.2)}
+.btn:active{transform:scale(.96)}
 .btn .i{width:16px;height:16px}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.hero .btn{background:#fff;color:var(--ink)}
+.hero .btn:hover{box-shadow:0 10px 26px rgba(255,255,255,.16)}
+.hero .btn.ghost{background:rgba(255,255,255,.1);color:#fff}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.18);box-shadow:none}
 .btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .btn.line:hover{box-shadow:none;border-color:#cfcfdb}
+.btn.full{width:100%;margin-top:10px}
 
-.pager{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px}
-.pager button{width:42px;height:42px;border-radius:14px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;transition:all .2s}
-.pager button:not(:disabled):hover{border-color:var(--ink)}
-.pager button:not(:disabled):active{transform:scale(.92)}
-.pager button:disabled{opacity:.35;cursor:default}
-.pager .i{width:17px;height:17px}
-.pager span{font-size:13px;font-weight:600;color:var(--muted);min-width:90px;text-align:center}
-.result-note{font-size:12px;color:var(--muted);margin:0 2px 12px}
+.note{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:14px 16px;border-radius:18px;background:#eeedf7;border:1px solid #d3d1e6;font-size:13px;line-height:1.65;color:#3b3d49}
+.note .i{color:var(--accent);margin-top:2px}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,22px);margin-top:12px}
+.card h2{font-size:15px;font-weight:700;letter-spacing:-.01em;margin-bottom:14px}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-head h2{margin:0}
+.more{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--accent);padding:7px 12px;border-radius:999px;transition:background .2s}
+.more:hover{background:#e9e8f4}
+.more .i{width:14px;height:14px;transition:transform .25s}
+.more.open .i{transform:rotate(180deg)}
+
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+.info div{min-width:0}
+.info small{display:block;font-size:11px;font-weight:600;color:#a3a5b0}
+.info span,.info button{display:block;margin-top:3px;font-size:14px;font-weight:500;color:var(--ink);overflow-wrap:anywhere;text-align:left}
+.info button{display:inline-flex;align-items:center;gap:7px}
+.info button .i{width:14px;height:14px;color:var(--muted)}
+.info .wide{grid-column:1/-1}
+.info .lyr{max-height:220px;overflow-y:auto;white-space:pre-wrap;line-height:1.7;padding:12px 14px;border-radius:14px;background:#fafafd;border:1px solid var(--line);font-size:13px}
+.info-more{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.info-more.show{display:grid;animation:up .35s var(--ease) both}
+.trk{display:flex;gap:10px;padding:9px 0;font-size:14px;font-weight:500;border-bottom:1px solid var(--line)}
+.trk:last-child{border-bottom:0}
+.trk em{font-style:normal;color:#a3a5b0;width:20px;flex-shrink:0}
+.trk small{display:block;margin:0;color:var(--muted);font-weight:400;font-size:12px}
+
+/* TAB RILISAN (menimpa gaya tab katalog) */
+.tabs{display:flex;gap:8px;margin:22px 0 0;overflow-x:auto;padding:2px;background:none;border-radius:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:flex-start;gap:8px;height:42px;padding:0 16px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.tab:hover{border-color:#cfcfdb;color:var(--ink)}
+.tab.active{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:none}
+.tab .i{width:16px;height:16px}
+.soon{font-size:9px;font-weight:700;padding:3px 7px;border-radius:999px;background:#eeedf7;color:var(--accent)}
+.tab.active .soon{background:rgba(255,255,255,.18);color:#fff}
+.panel{margin-top:12px;background:none;border:0;border-radius:0;padding:0;animation:none}
+.panel .card{margin-top:0}
+
+.plat{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.plat:last-child{border-bottom:0;padding-bottom:0}
+.plat:first-child{padding-top:0}
+.plat img{width:34px;height:34px;object-fit:contain;border-radius:9px;background:var(--bg);flex-shrink:0}
+.plat b{flex:1;min-width:0;font-size:14px;font-weight:600}
+.tag{height:24px;padding:0 10px;display:inline-flex;align-items:center;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff);border:1px solid color-mix(in srgb,var(--c) 28%,#fff)}
+
+.sl{display:flex;align-items:center;gap:8px;height:48px;padding:0 6px 0 14px;border-radius:15px;border:1.5px solid var(--line);background:#fafafd}
+.sl span{flex:1;min-width:0;font-size:13px;color:#575a67;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl button{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.sl button:hover{background:var(--bg)}
+.sl button .i{width:17px;height:17px}
+
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:26px 10px}
+.empty .ic{width:50px;height:50px;border-radius:17px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:6px}
+.empty .ic .i{width:22px;height:22px}
+.empty h3{font-size:15px;font-weight:700}
+.empty p{max-width:300px;font-size:13px;line-height:1.7;color:var(--muted)}
+.sk{background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.2),rgba(255,255,255,.08));background-size:200% 100%;animation:sh 1.3s linear infinite;border-radius:12px}
+
+/* MODAL HAPUS */
+.modal{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(13,13,18,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.modal.show{opacity:1;visibility:visible}
+.m-box{width:100%;max-width:360px;padding:24px;background:var(--paper);border-radius:24px;text-align:center;transform:translateY(12px) scale(.97);transition:transform .3s var(--ease)}
+.modal.show .m-box{transform:none}
+.m-box .ic{width:52px;height:52px;margin:0 auto 14px;border-radius:18px;background:#fdecec;color:#d83a3a;display:flex;align-items:center;justify-content:center}
+.m-box .ic .i{width:24px;height:24px}
+.m-box h3{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.m-box p{margin-top:6px;font-size:13px;line-height:1.7;color:var(--muted)}
+.m-acts{display:flex;gap:10px;margin-top:20px}
+.m-acts .btn{flex:1;padding:0 10px}
+.m-acts .btn.red{background:#d83a3a}
 
 /* BOTTOM NAV */
 .bottom{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100% - 28px);max-width:540px;height:70px;padding:0 8px;background:rgba(13,13,18,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:26px;box-shadow:0 18px 40px rgba(13,13,18,.3);display:flex;align-items:center;justify-content:space-around;z-index:70}
@@ -225,21 +264,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .wrap{padding:6px 36px 0}
   .pop{top:76px;right:34px}
   .toast{bottom:30px}
-  .head .new{display:inline-flex}
-  .rel-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 /* MOBILE */
 @media(max-width:700px){
   .wrap{padding:0 14px}
-  .panel{border-radius:22px}
-  .toolbar{flex-direction:column}
-  .sort,.sort select{width:100%}
-  .cover{width:72px;height:72px;border-radius:12px}
-  .rel{padding:12px;gap:12px}
-  .rel-top{flex-direction:column;gap:6px}
-  .pill{order:-1;height:24px}
-  .tab{padding:0 14px}
+  .hero{flex-direction:column;gap:18px;border-radius:24px}
+  .cover{width:min(100%,240px);height:auto;aspect-ratio:1}
+  .h-acts .btn{flex:1 1 140px}
+  .card{border-radius:20px}
   .drawer{top:auto;width:100%;height:84dvh;border-radius:26px 26px 0 0;transform:translateY(102%);box-shadow:0 -20px 60px rgba(0,0,0,.2)}
   .drawer.show{transform:none}
   .pop{right:12px;top:66px}
@@ -276,6 +309,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2s1.3 1.8 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></symbol>
 </svg>
 
 <!-- SIDEBAR (desktop) -->
@@ -309,7 +352,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <!-- TOPBAR -->
 <header class="topbar" id="topbar">
   <a href="https://app.dynoticcollective.com/dashboard" class="logo-m"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
-  <h2 class="page-title">Rilisan</h2>
+  <h2 class="page-title">Detail Rilisan</h2>
 
   <div class="top-actions">
     <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi">
@@ -355,52 +398,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 
 <!-- MAIN -->
 <main class="wrap">
-
-  <div class="head">
-    <div>
-      <small>Manajemen Katalog</small>
-      <h1>Rilisan musik kamu</h1>
+  <a class="crumb" href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-left"/></svg>Kembali ke Katalog</a>
+  <div id="view">
+    <div class="hero">
+      <div class="hero-grid"></div>
+      <div class="cover sk"></div>
+      <div class="h-body">
+        <div class="sk" style="height:28px;width:90px;border-radius:999px"></div>
+        <div class="sk" style="height:34px;width:70%;margin-top:8px"></div>
+        <div class="sk" style="height:16px;width:40%;margin-top:6px"></div>
+      </div>
     </div>
-    <a href="https://app.dynoticcollective.com/catalog/releases/create" class="btn new">
-      <svg class="i"><use href="#i-plus"/></svg>Rilis Baru
-    </a>
   </div>
-
-  <section class="panel">
-
-    <nav class="tabs" aria-label="Bagian katalog">
-      <a class="tab active" href="https://app.dynoticcollective.com/catalog/releases" aria-current="page"><svg class="i"><use href="#i-disc"/></svg>Rilisan</a>
-      <a class="tab" href="https://app.dynoticcollective.com/catalog/artists"><svg class="i"><use href="#i-users"/></svg>Artis</a>
-      <button class="tab soon" type="button" data-soon="Label"><svg class="i"><use href="#i-tag"/></svg>Label</button>
-      <button class="tab soon" type="button" data-soon="Partisipan"><svg class="i"><use href="#i-group"/></svg>Partisipan</button>
-      <button class="tab soon" type="button" data-soon="Dokumen"><svg class="i"><use href="#i-file"/></svg>Dokumen</button>
-      <button class="tab soon" type="button" data-soon="Contoh"><svg class="i"><use href="#i-book"/></svg>Contoh</button>
-    </nav>
-
-    <div class="toolbar">
-      <div class="search">
-        <svg class="i"><use href="#i-search"/></svg>
-        <input type="search" id="searchInput" placeholder="Cari judul, artis, label, UPC…" autocomplete="off" enterkeyhint="search">
-        <button class="clear" id="clearSearch" type="button" aria-label="Hapus pencarian"><svg class="i"><use href="#i-x"/></svg></button>
-      </div>
-      <div class="sort">
-        <select id="sortSelect" aria-label="Urutkan">
-          <option value="new">Terbaru</option>
-          <option value="old">Terlama</option>
-          <option value="title">Judul A–Z</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="chips" id="chips" role="tablist" aria-label="Filter status"></div>
-
-    <div id="resultNote" class="result-note" hidden></div>
-    <div id="releaseList" class="rel-list"></div>
-    <div id="pager"></div>
-
-  </section>
-
 </main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="m-box">
+    <div class="ic"><svg class="i"><use href="#i-trash"/></svg></div>
+    <h3 id="mTitle">Hapus rilisan ini?</h3>
+    <p>Rilisan akan dihapus permanen dan tidak bisa dikembalikan.</p>
+    <div class="m-acts">
+      <button class="btn line" type="button" id="mCancel">Batal</button>
+      <button class="btn red" type="button" id="mConfirm">Hapus</button>
+    </div>
+  </div>
+</div>
 
 <!-- BOTTOM NAV (mobile) -->
 <nav class="bottom" aria-label="Navigasi utama">
@@ -419,15 +441,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
 <script>
-/* ================= ROUTES ================= */
+/* ================= CONFIG ================= */
+const ASSETS = "https://dynoticcollective.com/assets/";
 const ROUTES = {
-  create: "https://app.dynoticcollective.com/catalog/releases/create",
-  detail: "https://app.dynoticcollective.com/catalog/releases/release-details",
-  login:  "https://app.dynoticcollective.com/login/"
+  catalog: "https://app.dynoticcollective.com/catalog/releases",
+  edit:    "https://app.dynoticcollective.com/edit-release",
+  login:   "https://app.dynoticcollective.com/login/"
+};
+const TAKEDOWN_EMAIL = "support@dynoticcollective.com";
+const DEFAULT_COVER = ASSETS + "cover-default.png";
+
+const PLATFORMS = {
+  "Spotify":"spotify.png","Tidal":"tidal.png","Amazon":"amazon.png","Apple Music":"apple.png",
+  "Tiktok":"tiktok.png","YouTube Music":"youtube.png","YouTube Content ID":"contentid.png",
+  "META":"meta.png","SoundCloud":"soundcloud.png","Tencent":"tencent.png"
 };
 
-const DEFAULT_COVER = "https://dynoticcollective.com/assets/cover-default.png";
-const PER_PAGE = 8;
+const TABS = [
+  { id:"analytics", label:"Analitik Rilisan", icon:"i-chart", soon:true },
+  { id:"sales",     label:"Penjualan",        icon:"i-coin",  soon:true },
+  { id:"smartlink", label:"Smartlink",        icon:"i-link" },
+  { id:"stores",    label:"Toko & Layanan",   icon:"i-store" }
+];
 
 /* ================= FIREBASE ================= */
 firebase.initializeApp({
@@ -439,18 +474,18 @@ firebase.initializeApp({
 const db = firebase.database();
 const $ = id => document.getElementById(id);
 
+const rid = new URLSearchParams(location.search).get("rid");
+
 let currentUser = null;
-let allReleases = [];
-let filtered = [];
-let currentPage = 1;
-let activeStatus = "all";
-let sortMode = "new";
-let query = "";
-let loaded = false;
 let releaseRef = null;
 let msgRef = null;
 let dataRef = null;
+let artistsRef = null;
 let messages = [];
+let current = null;
+let artistsList = [];
+let activeTab = "stores";
+let moreOpen = true;
 
 /* ================= HELPERS ================= */
 
@@ -489,6 +524,7 @@ function detachAll(){
   if(releaseRef){ releaseRef.off(); releaseRef = null; }
   if(msgRef){ msgRef.off(); msgRef = null; }
   if(dataRef){ dataRef.off(); dataRef = null; }
+  if(artistsRef){ artistsRef.off(); artistsRef = null; }
 }
 
 /* ================= AUTH ================= */
@@ -503,11 +539,11 @@ firebase.auth().onAuthStateChanged(user => {
   }
 
   currentUser = user;
-  loaded = false;
   $("profileEmail").textContent = user.email || "-";
 
   loadMessages(user.uid);
-  loadReleases(user.uid);
+  loadArtists(user.uid);
+  loadRelease(user.uid);
 
   // data artis realtime (nama & foto)
   dataRef = db.ref("users/" + user.uid);
@@ -551,338 +587,391 @@ $("logoutBtn").addEventListener("click", () => {
     .catch(e => { console.error("Logout gagal:", e); toast("Logout gagal, coba lagi."); });
 });
 
-/* ================= TABS ================= */
+/* ================= HELPERS DETAIL ================= */
 
-document.querySelectorAll(".tab.soon").forEach(t => {
-  t.addEventListener("click", () => toast(t.dataset.soon + " segera hadir."));
-});
+function safeUrl(u){
+  try{
+    const x = new URL(String(u).trim());
+    return /^https?:$/.test(x.protocol) ? x.href : "";
+  }catch(e){ return ""; }
+}
 
-const activeTab = document.querySelector(".tab.active");
-if(activeTab) activeTab.scrollIntoView({ inline:"center", block:"nearest" });
+function copyText(text, msg){
+  if(!text) return;
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
+    .then(() => toast(msg))
+    .catch(() => toast("Gagal menyalin."));
+}
+
+const val = v => (v === undefined || v === null || v === "") ? "-" : v;
+const toArr = v => Array.isArray(v) ? v.filter(Boolean) : (v && typeof v === "object" ? Object.values(v).filter(Boolean) : (v ? [v] : []));
+const yesNo = (v, y, n) => v === true ? y : v === false ? n : "-";
+const isBlank = v => v === undefined || v === null || String(v).trim() === "" || String(v).trim() === "-";
 
 /* ================= STATUS ================= */
 
-const STATUS_MAP = {
-  proses:"process", processing:"process", process:"process",
-  proposal:"proposal", schedule:"schedule", approved:"approved",
-  live:"live", rejected:"rejected"
-};
+const STATUS_MAP = { proses:"process", processing:"process", process:"process", proposal:"proposal", schedule:"schedule", approved:"approved", live:"live", rejected:"rejected" };
 
 const STATUS_STYLE = {
-  proposal:{ label:"PROPOSAL",  color:"#f59e0b" },
-  process: { label:"PROSES",    color:"#3b82f6" },
-  schedule:{ label:"TERJADWAL", color:"#8b5cf6" },
-  approved:{ label:"DISETUJUI", color:"#10b981" },
-  live:    { label:"LIVE",      color:"#22c55e" },
-  rejected:{ label:"DITOLAK",   color:"#ef4444" }
+  proposal:{ label:"Proposal",  color:"#f59e0b", note:"Rilisan masih berupa proposal. Kamu masih bisa mengedit atau menghapusnya sebelum diajukan." },
+  process: { label:"Proses",    color:"#60a5fa", note:"Rilisan sedang ditinjau tim kami. Selama proses ini, rilisan dikunci dan tidak bisa diedit." },
+  schedule:{ label:"Terjadwal", color:"#a9a3f2", note:"Rilisan sudah dijadwalkan dan sedang dikirim ke platform. Rilisan dikunci sampai tanggal rilis." },
+  approved:{ label:"Disetujui", color:"#34d399", note:"Rilisan disetujui dan akan tayang pada tanggal rilis." },
+  live:    { label:"Live",      color:"#4ade80", note:"Rilisan sudah tayang. Untuk menurunkan rilisan, ajukan takedown ke tim kami." },
+  rejected:{ label:"Ditolak",   color:"#f87171", note:"Rilisan ditolak. Periksa pesan di Notifikasi untuk melihat alasannya." }
 };
 
-const STATUS_ORDER = ["proposal","process","schedule","approved","live","rejected"];
+const PLAT_LABEL = { approved:"DISETUJUI", unavailable:"TIDAK TERSEDIA", process:"PROSES", processing:"PROSES", pending:"MENUNGGU" };
 
+/* mendukung string tanggal (YYYY-MM-DD) maupun timestamp angka (field "time") */
 function parseDate(v){
   if(!v) return null;
-  if(typeof v === "number") return new Date(v);
+  if(typeof v === "number" || /^\d{12,}$/.test(String(v))){
+    const t = new Date(Number(v));
+    return isNaN(t.getTime()) ? null : t;
+  }
   const s = String(v);
   const d = new Date(s + (s.length === 10 ? "T00:00:00" : ""));
   return isNaN(d.getTime()) ? null : d;
 }
 
-function getReleaseStatus(r){
-
-  let status = String(r.status || "process").toLowerCase().trim();
-  status = STATUS_MAP[status] || status;
-
-  if(status === "approved"){
+function getStatus(r){
+  let s = String(r.status || "process").toLowerCase().trim();
+  s = STATUS_MAP[s] || s;
+  if(s === "approved"){
     const d = parseDate(r.releaseDate || r.date);
     if(d && new Date() >= d) return "live";
-    return "approved";
   }
-
-  return status;
+  return s;
 }
 
-function statusInfo(status){
-  return STATUS_STYLE[status] || { label:String(status).toUpperCase(), color:"#858891" };
+function statusInfo(s){ return STATUS_STYLE[s] || { label:String(s), color:"#9ca3af", note:"" }; }
+
+function fmtDate(v){
+  const d = parseDate(v);
+  return d ? d.toLocaleDateString("id-ID", { year:"numeric", month:"long", day:"numeric" }) : "-";
 }
 
-function formatDate(r){
-  const d = parseDate(r.releaseDate || r.date);
-  if(!d) return "-";
-  return d.toLocaleDateString("id-ID", { year:"numeric", month:"long", day:"numeric" });
+function fmtClock(s){
+  const n = Number(s);
+  if(s === undefined || s === null || s === "" || isNaN(n)) return "-";
+  return String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0");
 }
 
-/* ================= LOAD RELEASES (realtime) ================= */
+/* ================= ARTIS (link Spotify / Apple Music di bawah nama artis) =================
+   Data: artists/{uid}/{artistId} -> name, spotify, apple
+   Dicocokkan lewat artistId/artistKey (jika ada di rilisan), kalau tidak lewat nama artis. */
 
-function loadReleases(uid){
-
-  renderSkeleton();
-
-  releaseRef = db.ref("releases/" + uid);
-
-  releaseRef.on("value", snap => {
-
-    allReleases = [];
-
+function loadArtists(uid){
+  artistsRef = db.ref("artists/" + uid);
+  artistsRef.on("value", snap => {
+    artistsList = [];
     snap.forEach(i => {
-      const r = i.val() || {};
-      r._key = i.key;
-      r._status = getReleaseStatus(r);
-      allReleases.push(r);
+      const a = i.val() || {};
+      a._key = i.key;
+      artistsList.push(a);
     });
-
-    loaded = true;
-    renderChips();
-    applyFilters(false);
-
-  }, error => {
-    console.error("Gagal memuat rilisan:", error);
-    $("releaseList").style.display = "block";
-    $("releaseList").innerHTML =
-      '<div class="empty"><div class="ic"><svg class="i"><use href="#i-alert"/></svg></div>' +
-      '<h3>Gagal memuat rilisan</h3><p>Periksa koneksi internet kamu lalu coba lagi.</p>' +
-      '<button type="button" class="btn line" onclick="location.reload()">Muat ulang</button></div>';
-  });
+    if(current) render(current);
+  }, e => console.error("Gagal memuat artis:", e));
 }
 
-function renderSkeleton(){
-  let html = "";
-  for(let n = 0; n < 4; n++){
-    html += '<div class="rel skel"><div class="cover sk"></div><div class="rel-body">' +
-            '<div class="sk sk-line" style="width:70%"></div>' +
-            '<div class="sk sk-line" style="width:45%"></div>' +
-            '<div class="sk sk-line" style="width:85%;margin-top:auto"></div></div></div>';
+function findArtist(d){
+  if(!artistsList.length) return null;
+  const key = d.artistId || d.artistKey;
+  if(key){
+    const byKey = artistsList.find(a => a._key === key);
+    if(byKey) return byKey;
   }
-  $("releaseList").innerHTML = html;
+  const n = String(d.artist || "").trim().toLowerCase();
+  if(!n) return null;
+  return artistsList.find(a => String(a.name || "").trim().toLowerCase() === n) || null;
 }
 
-/* ================= CHIPS ================= */
-
-function countBy(status){
-  return allReleases.filter(r => r._status === status).length;
+function artistLinksHtml(d){
+  const a = findArtist(d);
+  if(!a) return "";
+  const items = [["Spotify", safeUrl(a.spotify)], ["Apple Music", safeUrl(a.apple)]].filter(x => x[1]);
+  if(!items.length) return "";
+  return '<div class="h-links">' + items.map(x =>
+    '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener noreferrer">' + x[0] +
+    '<svg class="i"><use href="#i-ext"/></svg></a>'
+  ).join("") + '</div>';
 }
 
-function renderChips(){
+/* ================= RILISAN ================= */
 
-  const box = $("chips");
-  box.innerHTML = "";
-
-  const make = (key, label, count, color) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "chip" + (activeStatus === key ? " active" : "");
-    b.setAttribute("role", "tab");
-    b.setAttribute("aria-selected", String(activeStatus === key));
-    if(color) b.style.setProperty("--dot", color);
-    b.innerHTML = (color ? '<span class="d"></span>' : "") + esc(label) + '<span class="c">' + count + "</span>";
-    b.addEventListener("click", () => {
-      activeStatus = key;
-      renderChips();
-      applyFilters(true);
-    });
-    box.appendChild(b);
-  };
-
-  make("all", "Semua", allReleases.length);
-
-  // status dikenal + status lain yang ada di database
-  const extra = [...new Set(allReleases.map(r => r._status))].filter(s => !STATUS_ORDER.includes(s));
-
-  const list = STATUS_ORDER.concat(extra);
-  if(activeStatus !== "all" && !list.includes(activeStatus)) list.push(activeStatus);
-
-  list.forEach(s => {
-    const n = countBy(s);
-    if(n > 0 || activeStatus === s){
-      const info = statusInfo(s);
-      make(s, info.label.charAt(0) + info.label.slice(1).toLowerCase(), n, info.color);
-    }
-  });
+function showError(title, text){
+  $("view").innerHTML =
+    '<div class="card"><div class="empty"><div class="ic"><svg class="i"><use href="#i-alert"/></svg></div>' +
+    '<h3>' + esc(title) + '</h3><p>' + esc(text) + '</p>' +
+    '<a class="btn line" style="margin-top:12px" href="' + ROUTES.catalog + '"><svg class="i"><use href="#i-left"/></svg>Kembali ke Katalog</a></div></div>';
 }
 
-/* ================= FILTER / SORT ================= */
+function loadRelease(uid){
 
-function applyFilters(resetPage){
-
-  const q = query.toLowerCase().trim();
-
-  filtered = allReleases.filter(r => {
-    const hay = [r.title, r.artist, r.label, r.ean, r.upc, r.featuring, r.genre]
-      .map(v => String(v || "").toLowerCase());
-
-    const matchSearch = !q || hay.some(h => h.includes(q));
-    const matchStatus = activeStatus === "all" || r._status === activeStatus;
-
-    return matchSearch && matchStatus;
-  });
-
-  filtered.sort((a, b) => {
-    if(sortMode === "title") return String(a.title || "").localeCompare(String(b.title || ""), "id");
-    const diff = Number(b.time || 0) - Number(a.time || 0);
-    return sortMode === "old" ? -diff : diff;
-  });
-
-  if(resetPage !== false) currentPage = 1;
-  renderReleases();
-  saveState();
-}
-
-$("searchInput").addEventListener("input", debounce(e => {
-  query = e.target.value;
-  $("clearSearch").classList.toggle("show", query.length > 0);
-  applyFilters(true);
-}, 180));
-
-$("clearSearch").addEventListener("click", () => {
-  $("searchInput").value = "";
-  query = "";
-  $("clearSearch").classList.remove("show");
-  applyFilters(true);
-  $("searchInput").focus();
-});
-
-$("sortSelect").addEventListener("change", e => {
-  sortMode = e.target.value;
-  applyFilters(true);
-});
-
-/* simpan pencarian, filter, urutan & halaman (tetap ada setelah buka detail lalu kembali) */
-const STATE_KEY = "dyn_catalog_state";
-
-function saveState(){
-  try{
-    sessionStorage.setItem(STATE_KEY, JSON.stringify({ q:query, s:activeStatus, o:sortMode, p:currentPage }));
-  }catch(e){}
-}
-
-function restoreState(){
-  try{
-    const st = JSON.parse(sessionStorage.getItem(STATE_KEY) || "null");
-    if(!st) return;
-    query = String(st.q || "");
-    activeStatus = String(st.s || "all");
-    sortMode = ["new","old","title"].includes(st.o) ? st.o : "new";
-    currentPage = Math.max(1, parseInt(st.p, 10) || 1);
-  }catch(e){}
-  $("searchInput").value = query;
-  $("clearSearch").classList.toggle("show", query.length > 0);
-  $("sortSelect").value = sortMode;
-}
-
-restoreState();
-
-/* ================= RENDER ================= */
-
-function renderReleases(){
-
-  const list = $("releaseList");
-  const pager = $("pager");
-  const note = $("resultNote");
-
-  list.innerHTML = "";
-  list.style.display = "";
-  pager.innerHTML = "";
-
-  if(!loaded) return;
-
-  const hasFilter = query.trim() || activeStatus !== "all";
-
-  if(filtered.length === 0){
-
-    note.hidden = true;
-    list.style.display = "block";
-
-    list.innerHTML = hasFilter
-      ? '<div class="empty"><div class="ic"><svg class="i"><use href="#i-search"/></svg></div>' +
-        '<h3>Tidak ditemukan</h3><p>Coba kata kunci lain atau ubah filter status.</p></div>'
-      : '<div class="empty"><div class="ic"><svg class="i"><use href="#i-disc"/></svg></div>' +
-        '<h3>Belum ada rilisan</h3><p>Mulai distribusikan musik kamu dengan membuat rilisan pertama.</p>' +
-        '<a class="btn" href="' + ROUTES.create + '"><svg class="i"><use href="#i-plus"/></svg>Buat rilisan</a></div>';
-
+  // id rilisan = push key Firebase; tolak karakter lain agar path tidak bisa dimanipulasi lewat URL
+  if(!rid || !/^[-\w]+$/.test(rid)){
+    showError("Rilisan tidak ditemukan", "Link rilisan tidak valid. Buka lagi dari halaman Katalog.");
     return;
   }
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
-  if(currentPage > totalPages) currentPage = totalPages;
+  releaseRef = db.ref("releases/" + uid + "/" + rid);
 
-  const start = (currentPage - 1) * PER_PAGE;
-  const items = filtered.slice(start, start + PER_PAGE);
-
-  note.hidden = !hasFilter;
-  if(hasFilter) note.textContent = filtered.length + " rilisan ditemukan";
-
-  items.forEach((r, idx) => {
-
-    const st = statusInfo(r._status);
-    const feat = r.featuring ? " · feat. " + esc(r.featuring) : "";
-
-    const a = document.createElement("a");
-    a.className = "rel";
-    a.style.animationDelay = (idx * 0.05) + "s";
-    a.href = ROUTES.detail + "?rid=" + encodeURIComponent(r._key);
-
-    a.innerHTML =
-      '<div class="cover"><img alt="" loading="lazy" decoding="async"></div>' +
-      '<div class="rel-body">' +
-        '<div class="rel-top">' +
-          '<div style="min-width:0">' +
-            '<div class="rel-title">' + esc(r.title || "-") + '</div>' +
-            '<div class="rel-artist"><b>' + esc(r.artist || "-") + '</b>' + feat + '</div>' +
-          '</div>' +
-          '<span class="pill ' + (r._status === "process" ? "process" : "") + '" style="--c:' + st.color + '">' + esc(st.label) + '</span>' +
-        '</div>' +
-        '<div class="meta">' +
-          '<div><small>Tanggal rilis</small><span>' + esc(formatDate(r)) + '</span></div>' +
-          '<div><small>UPC</small><span>' + esc(r.ean || r.upc || "-") + '</span></div>' +
-          '<div><small>Label</small><span>' + esc(r.label || "Dynotic") + '</span></div>' +
-          '<div><small>Genre</small><span>' + esc(r.genre || "-") + '</span></div>' +
-        '</div>' +
-      '</div>';
-
-    // cover diset lewat JS agar URL tidak pernah diparse sebagai markup
-    const img = a.querySelector("img");
-    img.addEventListener("load", () => img.classList.add("loaded"));
-    img.addEventListener("error", () => {
-      if(!img.dataset.fb){ img.dataset.fb = "1"; img.src = DEFAULT_COVER; }
-      else { img.classList.add("loaded"); }
-    });
-    img.src = r.cover || DEFAULT_COVER;
-
-    list.appendChild(a);
+  releaseRef.on("value", snap => {
+    const d = snap.val();
+    if(!d){
+      if(current) return;
+      showError("Rilisan tidak ditemukan", "Rilisan ini tidak ada atau sudah dihapus.");
+      return;
+    }
+    current = d;
+    render(d);
+  }, err => {
+    console.error("Gagal memuat rilisan:", err);
+    showError("Gagal memuat rilisan", "Periksa koneksi internet kamu lalu muat ulang halaman.");
   });
-
-  /* pagination */
-  if(totalPages > 1){
-
-    const wrap = document.createElement("div");
-    wrap.className = "pager";
-
-    const prev = document.createElement("button");
-    prev.type = "button";
-    prev.setAttribute("aria-label", "Halaman sebelumnya");
-    prev.innerHTML = '<svg class="i"><use href="#i-left"/></svg>';
-    prev.disabled = currentPage === 1;
-    prev.addEventListener("click", () => goPage(currentPage - 1));
-
-    const label = document.createElement("span");
-    label.textContent = "Halaman " + currentPage + " / " + totalPages;
-
-    const next = document.createElement("button");
-    next.type = "button";
-    next.setAttribute("aria-label", "Halaman berikutnya");
-    next.innerHTML = '<svg class="i"><use href="#i-right"/></svg>';
-    next.disabled = currentPage === totalPages;
-    next.addEventListener("click", () => goPage(currentPage + 1));
-
-    wrap.append(prev, label, next);
-    pager.appendChild(wrap);
-  }
 }
 
-function goPage(n){
-  currentPage = n;
-  renderReleases();
-  saveState();
-  document.querySelector(".panel").scrollIntoView({ behavior:"smooth", block:"start" });
+function emptyBox(icon, title, text){
+  return '<div class="empty"><div class="ic"><svg class="i"><use href="#' + icon + '"/></svg></div><h3>' + esc(title) + '</h3><p>' + esc(text) + '</p></div>';
+}
+
+/* daftar lagu: dukung array atau object (ISRC sengaja tidak dibaca) */
+function tracksHtml(d){
+  let t = d.tracks || d.trackList;
+  if(!t) return "";
+  t = Array.isArray(t) ? t : Object.values(t);
+  t = t.filter(Boolean);
+  if(!t.length) return "";
+  return t.map((x, n) => {
+    const title = typeof x === "string" ? x : (x.title || x.name || "-");
+    const sub = typeof x === "object" ? (x.artist || "") : "";
+    return '<div class="trk"><em>' + (n + 1) + '</em><div>' + esc(title) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div></div>';
+  }).join("");
+}
+
+function panelHtml(d, status, smart){
+
+  if(activeTab === "analytics") return '<section class="card">' + emptyBox("i-chart", "Analitik Rilisan segera hadir", "Statistik streaming dan pendengar untuk rilisan ini akan muncul di sini.") + '</section>';
+  if(activeTab === "sales") return '<section class="card">' + emptyBox("i-coin", "Penjualan segera hadir", "Rincian pendapatan per rilisan akan muncul di sini.") + '</section>';
+
+  if(activeTab === "smartlink"){
+    return '<section class="card"><h2>Smartlink</h2>' + (smart
+      ? '<div class="sl"><span>' + esc(smart) + '</span><button type="button" id="copySmart" aria-label="Salin smartlink"><svg class="i"><use href="#i-copy"/></svg></button></div>' +
+        '<a class="btn full" href="' + esc(smart) + '" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-ext"/></svg>Buka Smartlink</a>'
+      : emptyBox("i-link", "Smartlink belum tersedia", "Link akan muncul di sini setelah rilisan tayang.")) + '</section>';
+  }
+
+  /* toko & layanan */
+  const raw = String(d.status || "").toLowerCase().trim();
+  const showPlat = ["approved","schedule","live"].includes(status) || raw === "approved";
+  let plat = "";
+  if(showPlat){
+    const data = d.platformStatus || {};
+    Object.keys(PLATFORMS).forEach(p => {
+      const s = data[p];
+      if(!s) return;
+      const key = String(s).toLowerCase();
+      const color = key === "approved" ? "#10b981" : key === "unavailable" ? "#ef4444" : "#f59e0b";
+      plat += '<div class="plat"><img src="' + ASSETS + PLATFORMS[p] + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
+              '<b>' + esc(p) + '</b><span class="tag" style="--c:' + color + '">' + esc(PLAT_LABEL[key] || String(s).toUpperCase()) + '</span></div>';
+    });
+  }
+  return '<section class="card"><h2>Toko &amp; Layanan</h2>' +
+    (plat || emptyBox("i-store", "Platform belum tersedia", "Status per platform muncul setelah rilisan disetujui.")) + '</section>';
+}
+
+function render(d){
+
+  const status = getStatus(d);
+  const st = statusInfo(status);
+  const feat = d.featuring ? " · feat. " + esc(d.featuring) : "";
+  const smart = safeUrl(d.smartlink || "");
+
+  const canEdit = status === "proposal";
+  const canTakedown = status === "live";
+
+  let acts = "";
+  if(canEdit){
+    acts += '<button class="btn" type="button" id="editBtn"><svg class="i"><use href="#i-edit"/></svg>Edit</button>';
+    acts += '<button class="btn ghost" type="button" id="deleteBtn"><svg class="i"><use href="#i-trash"/></svg>Hapus</button>';
+  }
+  acts += '<button class="btn ghost" type="button" id="takedownBtn"' + (canTakedown ? '' : ' disabled title="Takedown tersedia setelah rilisan tayang"') + '><svg class="i"><use href="#i-down"/></svg>Takedown</button>';
+
+  const tracks = tracksHtml(d);
+
+  /* semua field mengikuti data yang disimpan form Original Asset.
+     ISRC dan UPC dari form sengaja TIDAK dibaca; UPC hanya diambil dari EAN.
+     Link Spotify/Apple Music artis tampil di bawah nama artis (hero), bukan di sini.
+     Field yang kosong atau bernilai "-" tidak ditampilkan sama sekali. */
+  const composer = toArr(d.composer), lyricist = toArr(d.lyricist), legacyNames = toArr(d.fullname);
+  const composerTxt = composer.length ? composer.join(", ") : (!lyricist.length ? legacyNames.join(", ") : "");
+  const typeLabel = { single:"Single", ep:"EP", album:"Album" }[String(d.releaseType || "").toLowerCase()] || d.releaseType;
+  const genreTxt = [d.genre, d.genre2].filter(Boolean).join(", ");
+  const cell = (l, v, wide) => isBlank(v) ? "" : '<div' + (wide ? ' class="wide"' : '') + '><small>' + l + '</small><span>' + v + '</span></div>';
+  const lyrics = String(d.lyrics || "").trim();
+
+  const moreItems = [
+    cell("Tipe rilisan", esc(val(typeLabel))),
+    cell("Versi", esc(val(d.version))),
+    cell("Featuring", esc(val(d.featuring))),
+    cell("Genre kedua", esc(val(d.genre2))),
+    cell("Sudah pernah dirilis", esc(yesNo(d.previouslyReleased, "Sudah", "Belum"))),
+    cell("Tanggal rilis asli", esc(d.previouslyReleased ? fmtDate(d.originalReleaseDate) : "-")),
+    cell("Konten explicit", esc(yesNo(d.explicit, "Ya", "Tidak"))),
+    cell("Jenis audio", esc(yesNo(d.instrumental, "Instrumental", "Ada vokal"))),
+    cell("Bahasa audio", esc(val(d.audioLanguage))),
+    cell("Bahasa judul", esc(val(d.titleLanguage))),
+    cell("Preview TikTok", esc(fmtClock(d.tiktokPreviewStart))),
+    cell("Producer", esc(val(d.producer))),
+    cell("Composer", esc(val(composerTxt)), true),
+    cell("Lyricist", esc(val(lyricist.join(", "))), true),
+    cell("℗ (P-line)", esc(val(d.pLine))),
+    cell("© (C-line)", esc(val(d.cLine))),
+    cell("Hak original dinyatakan", esc(yesNo(d.rightsConfirmed, "Ya", "Tidak"))),
+    cell("Ketentuan disetujui", esc(d.termsAccepted ? (d.termsAcceptedAt ? "Ya, " + fmtDate(d.termsAcceptedAt) : "Ya") : "-")),
+    cell("Diajukan", esc(fmtDate(d.time || d.createdAt || d.submittedAt))),
+    cell("ID rilisan", esc(rid)),
+    lyrics ? '<div class="wide"><small>Lirik</small><div class="lyr">' + esc(lyrics) + '</div></div>' : "",
+    cell("Catatan", esc(d.notes || d.description || ""), true),
+    tracks ? '<div class="wide"><small>Daftar lagu</small>' + tracks + '</div>' : ""
+  ].filter(Boolean);
+
+  const hasMore = moreItems.length > 0;
+  const showMore = hasMore && moreOpen;
+  const moreHtml = hasMore ? '<div class="info info-more' + (showMore ? ' show' : '') + '" id="infoMore">' + moreItems.join("") + '</div>' : "";
+  const moreBtn = hasMore
+    ? '<button class="more' + (showMore ? ' open' : '') + '" type="button" id="moreBtn"><span>' + (showMore ? 'Sembunyikan' : 'Lihat lengkap') + '</span><svg class="i"><use href="#i-chev"/></svg></button>'
+    : "";
+
+  /* ringkasan utama juga hanya tampil jika terisi */
+  const relDate = fmtDate(d.releaseDate || d.date);
+  const topItems = [
+    isBlank(relDate) ? "" : '<div><small>Tanggal rilis</small><span>' + esc(relDate) + '</span></div>',
+    isBlank(d.ean) ? "" : '<div><small>UPC</small><button type="button" id="copyUpc">' + esc(d.ean) + '<svg class="i"><use href="#i-copy"/></svg></button></div>',
+    isBlank(d.label) ? "" : '<div><small>Label</small><span>' + esc(d.label) + '</span></div>',
+    isBlank(genreTxt) ? "" : '<div><small>Genre</small><span>' + esc(genreTxt) + '</span></div>'
+  ].filter(Boolean);
+
+  $("view").innerHTML =
+    '<section class="hero"><div class="hero-grid"></div>' +
+      '<div class="cover"><img alt="Cover ' + esc(d.title || "") + '" id="coverImg"></div>' +
+      '<div class="h-body">' +
+        '<span class="pill ' + (status === "process" ? "process" : "") + '" style="--c:' + st.color + '">' + esc(st.label) + '</span>' +
+        '<h1 class="h-title">' + esc(d.title || "-") + (d.version ? ' <span style="font-weight:500;opacity:.6;font-size:.5em;letter-spacing:0">(' + esc(d.version) + ')</span>' : '') + '</h1>' +
+        '<div class="h-artist"><b>' + esc(d.artist || "-") + '</b>' + feat + '</div>' +
+        artistLinksHtml(d) +
+        '<div class="h-acts">' + acts + '</div>' +
+      '</div>' +
+    '</section>' +
+    (st.note ? '<div class="note"><svg class="i"><use href="#i-info"/></svg><span>' + esc(st.note) + '</span></div>' : '') +
+
+    '<section class="card"><div class="card-head"><h2>Informasi rilisan</h2>' + moreBtn + '</div>' +
+      (topItems.length ? '<div class="info">' + topItems.join("") + '</div>' : '') + moreHtml +
+    '</section>' +
+
+    '<nav class="tabs" role="tablist" aria-label="Menu rilisan">' +
+      TABS.map(t =>
+        '<button class="tab' + (t.id === activeTab ? ' active' : '') + '" type="button" role="tab" aria-selected="' + (t.id === activeTab) + '" data-tab="' + t.id + '">' +
+        '<svg class="i"><use href="#' + t.icon + '"/></svg>' + esc(t.label) + (t.soon ? '<span class="soon">Segera</span>' : '') + '</button>'
+      ).join("") +
+    '</nav>' +
+    '<div class="panel" id="panel">' + panelHtml(d, status, smart) + '</div>';
+
+  // cover diset lewat JS agar URL tidak pernah diparse sebagai markup
+  const img = $("coverImg");
+  img.addEventListener("load", () => img.classList.add("loaded"));
+  img.addEventListener("error", () => {
+    if(!img.dataset.fb){ img.dataset.fb = "1"; img.src = DEFAULT_COVER; }
+    else { img.classList.add("loaded"); }
+  });
+  img.src = safeUrl(d.cover || "") || DEFAULT_COVER;
+
+  const on = (id, fn) => { const el = $(id); if(el) el.addEventListener("click", fn); };
+  on("copyUpc", () => copyText(d.ean, "UPC disalin."));
+  on("copySmart", () => copyText(smart, "Smartlink disalin."));
+  on("editBtn", () => { location.href = ROUTES.edit + "?rid=" + encodeURIComponent(rid); });
+  on("deleteBtn", () => openModal());
+  on("takedownBtn", () => { if(canTakedown) takedown(d); });
+  on("moreBtn", () => {
+    moreOpen = !moreOpen;
+    $("infoMore").classList.toggle("show", moreOpen);
+    $("moreBtn").classList.toggle("open", moreOpen);
+    $("moreBtn").firstElementChild.textContent = moreOpen ? "Sembunyikan" : "Lihat lengkap";
+  });
+
+  document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
+    activeTab = b.dataset.tab;
+    document.querySelectorAll(".tab").forEach(x => {
+      const a = x === b;
+      x.classList.toggle("active", a);
+      x.setAttribute("aria-selected", String(a));
+    });
+    $("panel").innerHTML = panelHtml(d, status, smart);
+    const cs = $("copySmart");
+    if(cs) cs.addEventListener("click", () => copyText(smart, "Smartlink disalin."));
+  }));
+}
+
+/* ================= HAPUS ================= */
+
+function openModal(){
+  $("modal").classList.add("show");
+  setTimeout(() => $("mCancel").focus({ preventScroll:true }), 60);
+}
+function closeModal(){ $("modal").classList.remove("show"); }
+
+$("mCancel").addEventListener("click", closeModal);
+$("modal").addEventListener("click", e => { if(e.target === $("modal")) closeModal(); });
+
+$("mConfirm").addEventListener("click", () => {
+  if(!currentUser || !rid) return;
+  $("mConfirm").disabled = true;
+  if(releaseRef){ releaseRef.off(); releaseRef = null; }
+
+  db.ref("releases/" + currentUser.uid + "/" + rid).remove()
+    .then(() => {
+      closeModal();
+      toast("Rilisan dihapus.");
+      setTimeout(() => { location.href = ROUTES.catalog; }, 800);
+    })
+    .catch(() => {
+      $("mConfirm").disabled = false;
+      closeModal();
+      toast("Gagal menghapus, coba lagi.");
+      loadRelease(currentUser.uid);
+    });
+});
+
+/* ================= TAKEDOWN =================
+   Dikirim ke support@dynoticcollective.com lewat aplikasi email milik pengguna (mailto).
+   Teks ditulis seperti email biasa dari manusia: subjek jelas dan spesifik, tanpa link,
+   tanpa huruf kapital semua, tanpa tanda seru, dan memuat detail rilisan supaya tidak
+   terbaca sebagai pesan massal oleh filter spam. */
+
+function takedown(d){
+  const lines = [
+    "Halo tim Dynotic Support,",
+    "",
+    "Saya ingin mengajukan penurunan (takedown) untuk rilisan berikut.",
+    "",
+    "Judul lagu: " + (d.title || "-"),
+    "Nama artis: " + (d.artist || "-"),
+    "UPC: " + (d.ean || "-"),
+    "ID rilisan: " + (rid || "-"),
+    "Email akun: " + ((currentUser && currentUser.email) || "-"),
+    "",
+    "Alasan takedown:",
+    "(mohon tuliskan alasan Anda di sini)",
+    "",
+    "Mohon konfirmasi jika permintaan ini sudah diterima.",
+    "",
+    "Terima kasih."
+  ];
+  const subject = "Permintaan takedown rilisan: " + (d.title || "-") + " - " + (d.artist || "-");
+  location.href = "mailto:" + TAKEDOWN_EMAIL +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(lines.join("\r\n"));
 }
 
 /* ================= MESSAGES ================= */
@@ -997,6 +1086,7 @@ document.addEventListener("keydown", e => {
   if(e.key === "Escape"){
     closeDrawer();
     setProfile(false);
+    $("modal").classList.remove("show");
   }
 });
 
