@@ -1059,7 +1059,7 @@ function viewRevIn(list){
   }
   const items = pageOf(rc);
   list.innerHTML = head + items.map((r, n) =>
-    '<div class="lrow"><div class="lic"><svg class="i"><use href="#i-file"/></svg></div><div class="lb"><div class="lt">' + esc(r.title) + '</div><div class="ls">' + esc(r.periodLabel || plabel(r.periodKey)) +
+    '<div class="lrow"><div class="lic"><svg class="i"><use href="#i-file"/></svg></div><div class="lb"><div class="lt">' + esc(r.title) + '</div><div class="ls">' + esc(r.periodLabel || plabel(r.periodKey)) + (r.uploadedAt ? " \u2022 Dibuat " + esc(dayLabel(r.uploadedAt)) : "") +
     '</div></div><button class="lbtn" type="button" data-rc="' + n + '" aria-label="Unduh rekap"><svg class="i"><use href="#i-down"/></svg>Unduh</button></div>').join("");
   list.querySelectorAll("[data-rc]").forEach(b => b.addEventListener("click", () => safeOpen(items[b.dataset.rc].url)));
 }
@@ -1069,7 +1069,7 @@ function viewArtists(list){
   const d = royaltyData(), g = {};
   d.entries.forEach(e => {
     const k = e.aid + "|" + e.pk, r = g[k] || (g[k] = { aid:e.aid, name:e.name, pk:e.pk, total:0, paid:0, at:0, ms:[], notes:[] });
-    r.total += e.amount; if(e.paid) r.paid += e.amount; r.at = Math.max(r.at, e.at); r.ms.push(e);
+    r.total += e.amount; if(e.paid) r.paid += e.amount; r.at = Math.max(r.at, e.at); if(e.at) r.cr = r.cr ? Math.min(r.cr, e.at) : e.at; r.ms.push(e);
     if(e.note && !r.notes.includes(e.note)) r.notes.push(e.note);
   });
   let rows = Object.values(g);
@@ -1103,7 +1103,7 @@ function viewArtists(list){
   list.innerHTML = items.map(r => {
     const pl = r.unpaid === 0 ? cpill("DIBAYAR", "#22c55e") : r.paid === 0 ? cpill("BELUM DIBAYAR", "#f59e0b") : cpill("SEBAGIAN", "#3b82f6");
     const pc = r.total ? Math.round(r.paid / r.total * 100) : 0;
-    const note = (r.notes.length ? r.notes.join(", ") : "") + (r.at ? (r.notes.length ? " \u2022 " : "") + "Diinput " + dayLabel(r.at) : "");
+    const note = (r.notes.length ? r.notes.join(", ") : "") + (r.cr ? (r.notes.length ? " \u2022 " : "") + "Dibuat " + dayLabel(r.cr) : "");
     return '<button class="pcard" type="button" data-art="' + esc(r.aid) + '" data-pk="' + esc(r.pk) + '">' +
       '<div class="pc-head"><div class="ring" style="--p:' + pc + '"><span>' + esc(String(r.name).trim().charAt(0).toUpperCase() || "A") + '</span></div>' +
       '<div class="pc-nm"><small>' + esc(plabel(r.pk)) + '</small><div class="lt">' + esc(r.name) + '</div></div><div class="pc-amt">' + mny(r.total) + '</div></div>' +
@@ -1138,7 +1138,7 @@ function viewPayments(list){
     const names = Object.values(p.items || {}).map(a => String(a.artistName || "?").trim().charAt(0).toUpperCase());
     const stack = names.slice(0, 3).map(c => '<span>' + esc(c) + '</span>').join("") + (names.length > 3 ? '<span class="more">+' + (names.length - 3) + '</span>' : "");
     html += '<div class="tli" style="--c:' + CT[cat(p)][1] + '"><div class="tl-rail"><i></i></div><div class="tcard" data-pd="' + n + '">' +
-      '<div class="tc-top"><div><div class="lt">' + esc(p.txNo) + '</div><div class="ls">' + esc(dayLabel(p.paidAt || p.createdAt)) + '</div></div>' + pill(p.status) + '</div>' +
+      '<div class="tc-top"><div><div class="lt">' + esc(p.txNo) + '</div><div class="ls">' + esc("Dibuat " + dayLabel(p.createdAt || p.paidAt) + (p.paidAt ? " \u2022 Dibayar " + dayLabel(p.paidAt) : "")) + '</div></div>' + pill(p.status) + '</div>' +
       '<div class="tc-amt">' + mny(p.total) + '</div>' +
       '<div class="tc-foot"><div class="stack">' + stack + '</div><span>' + names.length + ' artis</span>' +
       (p.status === "SUCCESS" ? '<button class="act sm" type="button" data-pdf="' + n + '" aria-label="Unduh PDF"><svg class="i"><use href="#i-down"/></svg></button>' : "") + '</div></div></div>';
@@ -1184,7 +1184,7 @@ function openArtist(id, pk){
   const row = (k, v) => '<div class="kv"><span>' + k + '</span><b>' + v + '</b></div>';
   const st = unpaid === 0 ? cpill("DIBAYAR", "#22c55e") : paid === 0 ? cpill("BELUM DIBAYAR", "#f59e0b") : cpill("SEBAGIAN", "#3b82f6");
   $("detailTitle").textContent = a.name;
-  $("detailBody").innerHTML = row("Periode", esc(plabel(pk))) + row("Status", st) + row("Total", esc(rupiah(total))) +
+  $("detailBody").innerHTML = row("Periode", esc(plabel(pk))) + row("Tanggal dibuat", esc((c => isFinite(c) ? dayLabel(c) : "-")(Math.min(...ms.map(m => m.at || Infinity))))) + row("Status", st) + row("Total", esc(rupiah(total))) +
     row(sw("var(--paid)") + " Sudah dibayar", esc(rupiah(paid))) + row(sw("var(--unp)") + " Belum dibayar", esc(rupiah(unpaid))) + tbar(paid, total, true) +
     (ms.length > 1 || ms[0].note ? '<div class="sub-t">Rincian entri</div>' +
       ms.map((m, i) => {
@@ -1213,7 +1213,7 @@ function openPayment(p){
   const row = (k, v) => '<div class="kv"><span>' + k + '</span><b>' + v + '</b></div>';
   const its = Object.values(p.items || {});
   $("detailTitle").textContent = p.txNo || "Pembayaran";
-  $("detailBody").innerHTML = timeline(p) + row("Status", pill(p.status)) + row("Total", esc(rupiah(p.total))) + row("Tanggal", esc(dayLabel(p.paidAt || p.createdAt))) +
+  $("detailBody").innerHTML = timeline(p) + row("Status", pill(p.status)) + row("Total", esc(rupiah(p.total))) + row("Tanggal dibuat", esc(dayLabel(p.createdAt || p.paidAt))) + (p.paidAt ? row("Tanggal dibayar", esc(dayLabel(p.paidAt))) : "") +
     row("Periode", esc(plabel(p.periodFrom) + (p.periodTo && p.periodTo !== p.periodFrom ? " - " + plabel(p.periodTo) : ""))) +
     its.map(a => {
       const nt = a.notes || {};
