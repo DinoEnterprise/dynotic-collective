@@ -784,30 +784,30 @@ function getTemplates(kind,c){
   if(kind==="approve")return[
     {id:"original",ic:"check",name:"Original",desc:"Approve standar. Rilisan diproses untuk distribusi.",
      subject:`Rilisan Disetujui - ${c.title}`,
-     body:`Halo,\n\nKabar baik! Rilisan Anda telah disetujui dan diproses untuk distribusi.\n\n${d}\n\nMohon menunggu selagi rilisan Anda kami proses.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nSalam hormat,\n${SIGN_DEFAULT}`},
+     body:`Halo,\n\nKabar baik! Rilisan Anda telah disetujui dan diproses untuk distribusi.\n\n${d}\n\nMohon menunggu selagi rilisan Anda kami proses.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nHormat kami,\n${SIGN_DEFAULT}`},
     {id:"rescheduled",ic:"cal",name:"Dijadwalkan Ulang",desc:"Approve dengan tanggal rilis yang disesuaikan.",
      subject:`Pembaruan Jadwal Rilis - ${c.title}`,
-     body:`Halo,\n\nRilisan Anda telah disetujui, dengan penyesuaian jadwal rilis.\n\n${d}\n\nTanggal rilis di atas mengikuti jadwal terbaru yang tercatat di sistem kami.\n\nKami mohon maaf atas ketidaknyamanan ini dan terima kasih atas pengertian Anda.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nSalam hormat,\n${SIGN_DEFAULT}`},
+     body:`Halo,\n\nRilisan Anda telah disetujui, dengan penyesuaian jadwal rilis.\n\n${d}\n\nTanggal rilis di atas mengikuti jadwal terbaru yang tercatat di sistem kami.\n\nKami mohon maaf atas ketidaknyamanan ini dan terima kasih atas pengertian Anda.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nHormat kami,\n${SIGN_DEFAULT}`},
     {id:"publisher",ic:"info",name:"Publisher (Cover to Master)",desc:"Pengajuan lagu disetujui oleh publisher yang dipilih.",pub:true,
      subject:`Cover to Master Approval – ${c.title}`,
-     body:`Salam Dynotic Collective,\n\nKami informasikan bahwa pengajuan penggunaan lagu dengan judul "${c.title}" telah disetujui oleh publisher ${c.publisher}.\n\nUntuk informasi mengenai jadwal rilis, akan kami informasikan melalui email setelah proses penjadwalan selesai dilakukan.\n\nJika ada pertanyaan, silakan hubungi kami melalui email:\nadmin@dynotic.web.id\n\nSalam hormat,\n${SIGN_C2M}`}
+     body:`Salam Dynotic Collective,\n\nKami informasikan bahwa pengajuan penggunaan lagu dengan judul "${c.title}" telah disetujui oleh publisher ${c.publisher}.\n\nUntuk informasi mengenai jadwal rilis, akan kami informasikan melalui email setelah proses penjadwalan selesai dilakukan.\n\nJika ada pertanyaan, silakan hubungi kami melalui email:\nadmin@dynotic.web.id\n\nHormat kami,\n${SIGN_C2M}`}
   ];
   return[
     {id:"license",ic:"disc",name:"Lagu tidak ada di daftar Songs Licensed",desc:"Lagu belum terdaftar di daftar Songs Licensed kami (Cover to Master).",
      subject:`Rilisan Ditolak - Lagu Tidak Tersedia di Daftar Songs Licensed - ${c.title}`,
-     body:`Halo,\n\nMohon maaf, pengajuan rilisan Anda belum dapat kami setujui karena lagu yang diajukan tidak tersedia di daftar Songs Licensed kami.\n\n${d}\n\nHarap mengecek daftar Songs Licensed melalui link di bawah ini:\n${SONG_LICENSE_URL}\n\nAnda dapat mengajukan kembali setelah memastikan lagu tersebut tersedia di daftar tersebut.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nSalam hormat,\n${SIGN_C2M}`},
+     body:`Halo,\n\nMohon maaf, pengajuan rilisan Anda belum dapat kami setujui karena lagu yang diajukan tidak tersedia di daftar Songs Licensed kami.\n\n${d}\n\nHarap mengecek daftar Songs Licensed melalui link di bawah ini:\n${SONG_LICENSE_URL}\n\nAnda dapat mengajukan kembali setelah memastikan lagu tersebut tersedia di daftar tersebut.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nHormat kami,\n${SIGN_C2M}`},
     {id:"samename",ic:"info",name:"Judul sama, lagu berbeda",desc:"Judul ada di daftar Songs Licensed, tetapi itu lagu yang berbeda (Cover to Master).",
      subject:`Rilisan Ditolak - Judul Sama, Lagu Berbeda - ${c.title}`,
-     body:`Halo,\n\nMohon maaf, pengajuan rilisan Anda belum dapat kami setujui. Judul lagu yang diajukan memang ada di daftar Songs Licensed kami, tetapi lagu tersebut berbeda dengan lagu yang Anda ajukan (komposer dan versinya tidak sama). Dengan begitu, lagu yang Anda ajukan belum terdaftar di daftar Songs Licensed kami.\n\n${detailsBlock(c)}\n\nMohon periksa kembali daftar Songs Licensed melalui link di bawah ini, dan pastikan judul serta komposer lagunya sesuai dengan lagu yang Anda maksud:\n${SONG_LICENSE_URL}\n\nAnda dapat mengajukan kembali setelah memastikan lagu yang dimaksud tersedia di daftar tersebut.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nSalam hormat,\n${SIGN_C2M}`},
+     body:`Halo,\n\nMohon maaf, pengajuan rilisan Anda belum dapat kami setujui. Judul lagu yang diajukan memang ada di daftar Songs Licensed kami, tetapi lagu tersebut berbeda dengan lagu yang Anda ajukan (komposer dan versinya tidak sama). Dengan begitu, lagu yang Anda ajukan belum terdaftar di daftar Songs Licensed kami.\n\n${detailsBlock(c)}\n\nMohon periksa kembali daftar Songs Licensed melalui link di bawah ini, dan pastikan judul serta komposer lagunya sesuai dengan lagu yang Anda maksud:\n${SONG_LICENSE_URL}\n\nAnda dapat mengajukan kembali setelah memastikan lagu yang dimaksud tersedia di daftar tersebut.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nHormat kami,\n${SIGN_C2M}`},
     {id:"composer",ic:"users",name:"Komposer tidak tersedia",desc:"Komposer tidak tersedia atau sudah tidak bekerja sama lagi (Cover to Master).",
      subject:`Rilisan Ditolak - Komposer Tidak Tersedia - ${c.title}`,
-     body:`Halo,\n\nMohon maaf, pengajuan rilisan Anda belum dapat kami setujui karena komposer dari lagu yang diajukan tidak tersedia, atau sudah tidak bekerja sama lagi dengan kami.\n\n${d}\n\nSilakan memilih lagu lain dari komposer yang masih bekerja sama dengan kami, lalu ajukan kembali.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nSalam hormat,\n${SIGN_C2M}`},
+     body:`Halo,\n\nMohon maaf, pengajuan rilisan Anda belum dapat kami setujui karena komposer dari lagu yang diajukan tidak tersedia, atau sudah tidak bekerja sama lagi dengan kami.\n\n${d}\n\nSilakan memilih lagu lain dari komposer yang masih bekerja sama dengan kami, lalu ajukan kembali.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nHormat kami,\n${SIGN_C2M}`},
     {id:"copyright",ic:"alert",name:"Hak cipta / lisensi",desc:"Reject umum karena potensi pelanggaran hak cipta atau masalah lisensi.",
      subject:`Rilisan Ditolak - ${c.title}`,
-     body:`Halo,\n\nMohon maaf, rilisan Anda tidak dapat kami setujui karena berpotensi melanggar hak cipta atau terdapat masalah lisensi.\n\n${d}\n\nSilakan tinjau kembali rilisan Anda dan hubungi tim support kami jika membutuhkan penjelasan lebih lanjut.\n\nSalam hormat,\n${SIGN_DEFAULT}`},
+     body:`Halo,\n\nMohon maaf, rilisan Anda tidak dapat kami setujui karena berpotensi melanggar hak cipta atau terdapat masalah lisensi.\n\n${d}\n\nSilakan tinjau kembali rilisan Anda dan hubungi tim support kami jika membutuhkan penjelasan lebih lanjut.\n\nHormat kami,\n${SIGN_DEFAULT}`},
     {id:"other",ic:"chat",name:"Alasan lain (tulis sendiri)",desc:"Template kosong, isi alasan penolakan secara manual.",
      subject:`Rilisan Ditolak - ${c.title}`,
-     body:`Halo,\n\nMohon maaf, rilisan Anda belum dapat kami setujui dengan alasan berikut:\n\n[Tulis alasan penolakan di sini]\n\n${d}\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nSalam hormat,\n${SIGN_DEFAULT}`}
+     body:`Halo,\n\nMohon maaf, rilisan Anda belum dapat kami setujui dengan alasan berikut:\n\n[Tulis alasan penolakan di sini]\n\n${d}\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nHormat kami,\n${SIGN_DEFAULT}`}
   ];
 }
 
@@ -1009,7 +1009,7 @@ const MAIL_API = "https://dynotic-mail.dynotic-bot.workers.dev";
 function mailHtml(subject, body){
   const rejected = /ditolak/i.test(subject);
   const pill = rejected ? ["\u2022 DITOLAK", "#fee2e2", "#b91c1c"] : ["\u2713 DISETUJUI", "#dcfce7", "#166534"];
-  const parts = String(body).split(/\n*Salam hormat,\n/);
+  const parts = String(body).split(/\n*Hormat kami,\n/);
   const main = parts[0], sig = (parts[1] || "").split("\n").filter(Boolean);
   const link = t => esc(t).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" style="color:#5b5499;font-weight:bold">$1</a>');
   const P = "margin:0 0 18px;font-size:14px;line-height:24px;color:#3b3d49;" + MAIL_F;
@@ -1040,7 +1040,7 @@ function mailHtml(subject, body){
       '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px"><tr><td bgcolor="' + pill[1] + '" style="background:' + pill[1] + ';border-radius:20px;padding:6px 13px;font-size:11px;line-height:14px;font-weight:bold;letter-spacing:1.2px;color:' + pill[2] + ';' + MAIL_F + '">' + pill[0] + '</td></tr></table>' +
       '<p style="margin:0;font-size:26px;line-height:33px;font-weight:bold;letter-spacing:-.5px;color:#ffffff;' + MAIL_F + '">' + esc(subject) + '</p></td></tr></table></td></tr>' +
     '<tr><td style="padding:34px;' + MAIL_F + 'color:#14141a">' + html +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 0;border-top:1px solid #ececf3"><tr><td style="padding:22px 0 0;font-size:14px;line-height:22px;color:#14141a;' + MAIL_F + '">Salam hormat,<br>' + sigHtml + '</td></tr></table></td></tr>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 0;border-top:1px solid #ececf3"><tr><td style="padding:22px 0 0;font-size:14px;line-height:22px;color:#14141a;' + MAIL_F + '">Hormat kami,<br>' + sigHtml + '</td></tr></table></td></tr>' +
     '<tr><td bgcolor="#14141a" style="background:#14141a;padding:24px 34px;' + MAIL_F + '">' +
     '<p style="margin:0 0 6px;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#ffffff;' + MAIL_F + '">' + MAIL_BRAND + '</p>' +
     '<p style="margin:0 0 10px;font-size:11px;line-height:17px;color:#9a9db0;' + MAIL_F + '">Email ini dikirim dari ' + MAIL_BRAND + '. Apabila ada pertanyaan, cukup balas email ini.</p>' +
