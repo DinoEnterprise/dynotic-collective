@@ -242,6 +242,23 @@ body{padding-bottom:40px;padding-left:var(--side)}
 .modal{align-items:flex-end;padding:0}.sheet{max-width:none;border-radius:26px 26px 0 0}
 .pop{right:12px;top:66px}
 }
+/* accordion menu */
+.acc{padding:0}
+.acc-h{display:flex;align-items:center;gap:12px;width:100%;padding:clamp(14px,2vw,18px) clamp(14px,2.4vw,22px);text-align:left;border-radius:24px}
+.acc-ic{width:42px;height:42px;border-radius:14px;background:#eeedf7;color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s,color .2s}
+.acc-ic .i{width:20px;height:20px}
+.acc-t{flex:1;min-width:0}
+.acc-t b{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.acc-t small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--muted)}
+.acc-c{color:var(--muted);width:20px;height:20px;transition:transform .25s var(--ease)}
+.acc.open .acc-c{transform:rotate(180deg)}
+.acc.open .acc-ic{background:var(--ink);color:#fff}
+.acc-b{display:none;padding:0 clamp(16px,2.4vw,24px) clamp(16px,2.4vw,24px)}
+.acc.open .acc-b{display:block}
+/* daftar artis: bisa di-scroll, 5 per halaman */
+.alist{max-height:320px;overflow-y:auto;overscroll-behavior:contain;margin:0 -4px;padding:0 4px 4px;scrollbar-width:thin}
+.lrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 6px}
+.lrow label.lb{margin:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -263,6 +280,9 @@ body{padding-bottom:40px;padding-left:var(--side)}
 <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
 <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-uplus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 12V8a2 2 0 0 0-2-2H5a2 2 0 0 1 0-4h13M3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></symbol>
+<symbol id="i-hist" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></symbol>
 </svg>
 
 <aside class="sidebar">
@@ -311,19 +331,22 @@ body{padding-bottom:40px;padding-left:var(--side)}
 
   <!-- ARTIST EARNINGS -->
   <section class="pane on" id="p-earn">
-    <div class="card">
-      <h2>Input royalty artis</h2>
+    <div class="card acc open" id="acc-input">
+      <button class="acc-h" type="button" aria-expanded="true" aria-controls="accb-input"><span class="acc-ic"><svg class="i"><use href="#i-wallet"/></svg></span><span class="acc-t"><b>Input royalty artis</b><small>Isi nominal royalti per periode</small></span><svg class="i acc-c"><use href="#i-chev"/></svg></button>
+      <div class="acc-b" id="accb-input">
       <p class="sub">Isi nominal final hak artis (setelah bagi hasil), bukan pendapatan kotor. Pilih periode, lalu klik nama artis untuk membuka form. Artis yang sudah diisi ada di tab &quot;Sudah diisi&quot;. Ketik angka saja, titik ribuan otomatis. Satu artis boleh punya beberapa entri di periode yang sama (misalnya dari agregator berbeda): isi kolom &quot;Tambah entri baru&quot; dan entri lama tidak berubah. Entri yang terkunci di pembayaran Pending tidak bisa diubah. Kotak &quot;Tampil di artis&quot; menunjukkan persis apa yang akan dilihat artis di tab Pendapatan artis.</p>
       <label class="lb" for="pk">Periode royalty</label>
       <input type="month" id="pk">
-      <label class="lb" for="aSearch">Cari artis</label>
+      <div class="lrow"><label class="lb" for="aSearch">Cari artis</label><button class="btn sm soft" id="addArtist" type="button" disabled><svg class="i"><use href="#i-uplus"/></svg>Tambah artis</button></div>
       <input type="text" id="aSearch" placeholder="Ketik nama artis..." autocomplete="off">
       <div id="artistForm"><div class="empty">Pilih member untuk menampilkan artisnya.</div></div>
       <div id="pager"></div>
       <button class="btn" id="saveEarn" type="button" disabled style="display:none">Simpan semua</button>
+      </div>
     </div>
-    <div class="card">
-      <h2>Pendapatan artis (tampilan artis)</h2>
+    <div class="card acc" id="acc-earn">
+      <button class="acc-h" type="button" aria-expanded="false" aria-controls="accb-earn"><span class="acc-ic"><svg class="i"><use href="#i-chart"/></svg></span><span class="acc-t"><b>Pendapatan artis</b><small>Tampilan seperti yang dilihat artis</small></span><svg class="i acc-c"><use href="#i-chev"/></svg></button>
+      <div class="acc-b" id="accb-earn">
       <p class="sub">Persis seperti yang dilihat artis: satu kartu per artis per periode, entri dari beberapa agregator digabung. Rincian entri ada di dalam kartu untuk edit atau hapus.</p>
       <div class="picker" style="margin-top:14px">
         <input type="search" id="fQ" placeholder="Cari atau pilih artis..." autocomplete="off" aria-label="Cari artis">
@@ -336,11 +359,14 @@ body{padding-bottom:40px;padding-left:var(--side)}
       <div class="achips" id="sChips"><button type="button" class="achip active" data-f="">Semua</button><button type="button" class="achip" data-f="open">Belum dibayar</button><button type="button" class="achip" data-f="lock">Terkunci</button><button type="button" class="achip" data-f="paid">Lunas</button></div>
       <div id="fSum"></div>
       <div id="fList"><div class="empty">Pilih member.</div></div>
+      </div>
     </div>
-    <div class="card">
-      <h2>Riwayat input per periode</h2>
+    <div class="card acc" id="acc-hist">
+      <button class="acc-h" type="button" aria-expanded="false" aria-controls="accb-hist"><span class="acc-ic"><svg class="i"><use href="#i-hist"/></svg></span><span class="acc-t"><b>Riwayat</b><small>Riwayat input per periode</small></span><svg class="i acc-c"><use href="#i-chev"/></svg></button>
+      <div class="acc-b" id="accb-hist">
       <p class="sub">Edit memuat periode ke form di atas. Hapus menghapus semua data periode itu (kecuali yang terkunci di pembayaran Pending). Kirim email memberi tahu member bahwa royalti periode itu sudah tersedia.</p>
       <div id="hist"><div class="empty">Pilih member.</div></div>
+      </div>
     </div>
   </section>
 
@@ -453,8 +479,8 @@ const SC = { paid:["DIBAYAR", "#22c55e"], open:["BELUM DIBAYAR", "#f59e0b"], par
 const sPill = k => pill(SC[k][0], SC[k][1]);
 const cardState = (paid, total) => total > 0 && paid >= total ? "paid" : paid === 0 ? "open" : "part";
 
-let me = null, members = [], cur = null, artists = [], earn = {}, recaps = [], payRows = [], minPay = 100000;
-let earnRef = null, recapRef = null, payRef = null, firstEarn = true;
+let me = null, members = [], cur = null, artists = [], relArtists = [], custArtists = [], earn = {}, recaps = [], payRows = [], minPay = 100000;
+let earnRef = null, recapRef = null, payRef = null, artRef = null, firstEarn = true;
 
 /* ---------- dialog ---------- */
 let dlgCancel = null;
@@ -514,6 +540,14 @@ function loadMembers(){
       if(l.length) m[u.key] = l;
     });
     memArt = m;
+    return db.ref("royalty_artists").once("value");
+  }).then(sn => {
+    if(!sn) return;
+    sn.forEach(u => u.forEach(c => {
+      const n = String((c.val() || {}).name || "").trim(); if(!n) return;
+      const l = memArt[u.key] = memArt[u.key] || [];
+      if(!l.some(x => slug(x) === slug(n))) l.push(n);
+    }));
   }).catch(() => {});
 }
 function showMembers(q){
@@ -549,14 +583,14 @@ document.addEventListener("click", e => {
 
 async function setMember(m){
   cur = m;
-  if(earnRef) earnRef.off(); if(recapRef) recapRef.off(); if(payRef) payRef.off();
-  earn = {}; artists = []; recaps = []; payRows = []; firstEarn = true;
+  if(earnRef) earnRef.off(); if(recapRef) recapRef.off(); if(payRef) payRef.off(); if(artRef) artRef.off();
+  earn = {}; artists = []; relArtists = []; custArtists = []; recaps = []; payRows = []; firstEarn = true;
   selA = ""; showDone = false; draft = {}; page = 0; aq = ""; $("aSearch").value = "";
   fLimit = 20; fq = ""; fFromP = ""; fToP = ""; fS = ""; $("fQ").value = ""; setChip("");
   renderFilter();
   $("mChip").style.display = "inline-flex";
   $("mChip").textContent = m.nama + " \u2022 " + m.email;
-  $("saveRecap").disabled = false;
+  $("saveRecap").disabled = false; $("addArtist").disabled = false;
   $("artistForm").innerHTML = '<div class="empty">Memuat artis...</div>';
   try {
     const s = await db.ref("releases/" + m.uid).once("value");
@@ -565,8 +599,17 @@ async function setMember(m){
       const name = String((c.val() || {}).artist || "").trim();
       if(name && !map[slug(name)]) map[slug(name)] = name;
     });
-    artists = Object.keys(map).map(id => ({ id, name: map[id] })).sort((a, b) => a.name.localeCompare(b.name));
+    relArtists = Object.keys(map).map(id => ({ id, name: map[id] }));
+    mergeArtists();
   } catch(e){ toast("Artis gagal dimuat."); }
+
+  /* artis tambahan yang dibuat admin (untuk member yang belum punya artis di rilisan) */
+  artRef = db.ref("royalty_artists/" + m.uid);
+  artRef.on("value", s => {
+    custArtists = [];
+    s.forEach(c => { const n = String((c.val() || {}).name || "").trim(); if(n) custArtists.push({ id:c.key, name:n, custom:true }); });
+    mergeArtists(); renderForm();
+  }, () => toast("Artis tambahan gagal dimuat. Periksa Security Rules."));
 
   earnRef = db.ref("royalty_earnings/" + m.uid);
   earnRef.on("value", s => {
@@ -607,6 +650,11 @@ function entriesOf(aid, pk){
 }
 
 let draft = {}, page = 0, aq = "", selA = "", showDone = false;
+function mergeArtists(){
+  const m = {};
+  relArtists.concat(custArtists).forEach(a => { if(!m[a.id]) m[a.id] = a; });
+  artists = Object.values(m).sort((a, b) => a.name.localeCompare(b.name));
+}
 const dget = (id, f, def) => (draft[id] && draft[id][f] !== undefined) ? draft[id][f] : def;
 const mqDesk = window.matchMedia("(min-width:1000px)");
 const perPage = () => 5;
@@ -657,7 +705,7 @@ function renderForm(){
   const box = $("artistForm"), pg = $("pager"), pk = $("pk").value, sv = $("saveEarn");
   sv.style.display = "none"; sv.disabled = true; pg.innerHTML = "";
   if(!cur){ box.innerHTML = '<div class="empty">Pilih member untuk menampilkan artisnya.</div>'; return; }
-  if(!artists.length){ box.innerHTML = '<div class="empty">Member ini belum punya artis di data rilisan.</div>'; return; }
+  if(!artists.length){ box.innerHTML = '<div class="empty">Member ini belum punya artis. Klik &quot;Tambah artis&quot; untuk menambahkannya.</div>'; return; }
   if(!pk){ box.innerHTML = '<div class="empty">Pilih periode royalty dulu.</div>'; return; }
   const sel = artists.find(a => a.id === selA);
   if(sel){
@@ -675,7 +723,7 @@ function renderForm(){
     const sub = ents.length ? rp(tot) + " \u2022 " + ents.length + " entri" : "Belum diisi";
     return '<button type="button" class="apick" data-sel="' + esc(a.id) + '"><span class="an">' + esc(a.name) + '</span><span class="as">' + esc(sub) + '</span>' + ic("right") + '</button>';
   }).join("");
-  box.innerHTML = chips + (rows || '<div class="empty">' + (showDone ? "Belum ada artis yang diisi di periode ini." : (aq ? "Artis tidak ditemukan." : "Semua artis sudah diisi untuk periode ini.")) + '</div>');
+  box.innerHTML = chips + (rows ? '<div class="alist">' + rows + '</div>' : '<div class="empty">' + (showDone ? "Belum ada artis yang diisi di periode ini." : (aq ? "Artis tidak ditemukan." : "Semua artis sudah diisi untuk periode ini.")) + '</div>');
   if(pages > 1){
     pg.innerHTML = '<div class="pager"><button type="button" class="btn sm line" data-pg="-1"' + (page === 0 ? " disabled" : "") + '>\u2039 Sebelumnya</button>' +
       '<span>Halaman ' + (page + 1) + ' dari ' + pages + '<br>' + list.length + ' artis</span>' +
@@ -696,6 +744,48 @@ $("pager").addEventListener("click", e => {
   page += Number(b.dataset.pg); renderForm();
   $("artistForm").scrollIntoView({ behavior:"smooth", block:"start" });
 });
+
+/* tambah artis baru (kalau member belum punya artis) */
+function openAddArtist(){
+  if(!cur) return toast("Pilih member dulu.");
+  $("dlgT").textContent = "Tambah artis";
+  $("dlgB").innerHTML = '<p class="dp">Artis ditambahkan ke akun ' + esc(cur.nama) + ' dan langsung bisa diisi royaltinya.</p>' +
+    '<label class="lb" for="newArtName">Nama artis</label><input type="text" id="newArtName" maxlength="80" autocomplete="off" placeholder="Contoh: Nama Artis">';
+  $("dlgA").innerHTML = '<button class="btn line" id="dNo" type="button">Batal</button><button class="btn" id="dYes" type="button">' + ic("uplus") + 'Tambah</button>';
+  dlgCancel = null;
+  const save = async () => {
+    const name = $("newArtName").value.replace(/\s+/g, " ").trim();
+    if(!name) return toast("Nama artis wajib diisi.");
+    const id = slug(name);
+    if(artists.some(a => a.id === id || a.name.toLowerCase() === name.toLowerCase())) return toast("Artis dengan nama itu sudah ada.");
+    const btn = $("dYes"); btn.disabled = true;
+    try {
+      await db.ref("royalty_artists/" + cur.uid + "/" + id).set({ name, createdAt: TS, createdBy: who() });
+      const l = memArt[cur.uid] = memArt[cur.uid] || []; l.push(name);
+      closeDlg(); toast("Artis \"" + name + "\" ditambahkan.");
+      setAcc("input", true); showDone = false; aq = ""; $("aSearch").value = ""; page = 0;
+      if($("pk").value) selA = id;
+      renderForm();
+    } catch(e){
+      console.error(e); btn.disabled = false; toast("Gagal menambah artis. Periksa Security Rules.");
+    }
+  };
+  $("dNo").onclick = () => closeDlg();
+  $("dYes").onclick = save;
+  $("newArtName").addEventListener("keydown", e => { if(e.key === "Enter") save(); });
+  openDlg(); $("newArtName").focus();
+}
+$("addArtist").addEventListener("click", openAddArtist);
+
+/* menu lipat: klik judul untuk buka / tutup */
+function setAcc(id, open){
+  const c = $("acc-" + id); if(!c) return;
+  c.classList.toggle("open", open);
+  c.querySelector(".acc-h").setAttribute("aria-expanded", String(open));
+}
+document.querySelectorAll(".acc-h").forEach(h => h.addEventListener("click", () => {
+  const c = h.closest(".acc"); setAcc(c.id.slice(4), !c.classList.contains("open"));
+}));
 
 /* simpan ketikan (termasuk di halaman lain) + format titik otomatis + perbarui pratinjau */
 $("artistForm").addEventListener("input", e => {
@@ -808,6 +898,7 @@ function renderHist(){
 $("hist").addEventListener("click", async e => {
   const ed = e.target.closest("[data-edit]"), dp = e.target.closest("[data-delp]");
   if(ed){
+    setAcc("input", true);
     $("pk").value = ed.dataset.edit; resetPeriod();
     $("pk").scrollIntoView({ behavior:"smooth", block:"center" });
     toast("Periode " + plabel(ed.dataset.edit) + " dimuat di form.");
@@ -1296,7 +1387,7 @@ const BRAND = "Dynotic Collective";
 const PRODUCT = COMPANY;
 const SIGNER = "Nazwa Patricia";
 const LOGO_URL = "https://dynoticcollective.com/assets/logo/logo2.png";
-const SIGN = "\n\nHormat kami,\n" + SIGNER + "\n" + BRAND;
+const SIGN = "\n\nHormat kami,\n" + BRAND;
 
 async function sendMail(to, subject, html){
   if(!to) throw new Error("Email member kosong.");
@@ -1341,7 +1432,7 @@ function mailFrame(inner, o){
     '<tr><td style="padding:0 34px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" bgcolor="#8d88bd" style="height:1px;line-height:1px;font-size:1px;background:#8d88bd">&nbsp;</td></tr></table></td></tr>' +
     '<tr><td style="padding:28px 34px 34px">' + head + '</td></tr></table></td></tr>' +
     '<tr><td style="padding:34px;' + MF + 'color:#14141a">' + inner +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:30px 0 0;border-top:1px solid #ececf3"><tr><td style="padding:22px 0 0;font-size:14px;line-height:22px;color:#14141a;' + MF + '">Hormat kami,<br><b style="font-size:15px">' + esc(SIGNER) + '</b><br><span style="color:#5b5499;font-weight:bold">' + esc(BRAND) + '</span></td></tr></table>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:30px 0 0;border-top:1px solid #ececf3"><tr><td style="padding:22px 0 0;font-size:14px;line-height:22px;color:#14141a;' + MF + '">Hormat kami,<br><span style="color:#5b5499;font-weight:bold">' + esc(BRAND) + '</span></td></tr></table>' +
     '</td></tr>' +
     '<tr><td bgcolor="#14141a" style="background:#14141a;padding:24px 34px;' + MF + '">' +
     '<p style="margin:0 0 6px;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#ffffff;' + MF + '">' + esc(BRAND) + '</p>' +
