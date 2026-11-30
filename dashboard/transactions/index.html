@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Transaksi | Dynotic Distribution</title>
+<title>Transaksi | Dynotic Collective</title>
 <meta name="theme-color" content="#f3f3f8">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="https://dynoticcollective.com/assets/favicon.png">
@@ -16,7 +16,7 @@
 :root{--bg:#f3f3f8;--paper:#fff;--ink:#14141a;--muted:#6f7280;--line:#e6e6ee;--dark:#0d0d12;--accent:#7772a8;--accent-2:#a9a3f2;--red:#ef4444;--side:260px;--ease:cubic-bezier(.16,1,.3,1);--paid:#1c1a33;--unp:#cfcbf2}
 *{margin:0;padding:0;box-sizing:border-box;font-family:"Outfit",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
-body{background:var(--bg);color:var(--ink);min-height:100dvh;-webkit-font-smoothing:antialiased;padding-bottom:110px}
+body{background:var(--bg);color:var(--ink);min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;padding-bottom:110px}
 body.lock{overflow:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
@@ -24,34 +24,39 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .i{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 /* sidebar */
 .sidebar{display:none;position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--dark);color:#fff;padding:26px 18px 20px;flex-direction:column;z-index:60;overflow-y:auto}
-.sidebar .logo img{height:32px;max-width:180px;object-fit:contain;filter:brightness(0) invert(1);display:block;margin:0 8px 30px}
+.sidebar .logo img{height:32px;width:auto;max-width:180px;object-fit:contain;filter:brightness(0) invert(1);display:block;margin:0 8px 30px}
 .side-nav{display:flex;flex-direction:column;gap:4px}
 .side-nav a{display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:14px;font-size:14px;font-weight:500;color:rgba(255,255,255,.62);transition:background .2s,color .2s}
 .side-nav a .i{width:19px;height:19px}
 .side-nav a:hover{background:rgba(255,255,255,.07);color:#fff}
 .side-nav a.active{background:rgba(255,255,255,.1);color:#fff;font-weight:700}
-.side-create{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:18px;height:48px;border-radius:14px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;transition:transform .25s var(--ease)}
-.side-create:hover{transform:translateY(-2px)}
+.side-create{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 18px;height:48px;border-radius:14px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;transition:transform .25s var(--ease),box-shadow .25s}
+.side-create:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,255,255,.14)}
 .side-create .i{width:18px;height:18px}
 .side-foot{margin-top:auto;padding-top:20px}
 .side-help{padding:16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
-.side-help strong{display:block;font-size:13px}
+.side-help strong{display:block;font-size:13px;font-weight:700}
 .side-help span{display:block;margin-top:3px;font-size:12px;line-height:1.6;color:rgba(255,255,255,.5)}
 .side-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:13px}
 .side-help a{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--accent-2)}
 .side-help a .i{width:14px;height:14px}
-.side-help a.wa{height:36px;padding:0 14px;border-radius:999px;background:#fff;color:var(--ink)}
+.side-help a.wa{height:36px;padding:0 14px;border-radius:999px;background:#fff;color:var(--ink);transition:transform .25s var(--ease)}
+.side-help a.wa:hover{transform:translateY(-2px)}
 /* topbar */
-.topbar{position:sticky;top:0;z-index:50;height:68px;padding:0 16px;display:flex;align-items:center;gap:12px;background:rgba(243,243,248,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .2s}
+.topbar{position:sticky;top:0;z-index:50;height:68px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;background:rgba(243,243,248,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .2s}
 .topbar.scrolled{border-bottom-color:var(--line)}
-.logo-m img{height:30px;max-width:170px;object-fit:contain;display:block}
+.logo-m img{height:30px;width:auto;max-width:170px;object-fit:contain;display:block}
 .page-title{display:none;font-size:20px;font-weight:800;letter-spacing:-.03em}
 .top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
-.icon-btn{position:relative;width:42px;height:42px;border-radius:14px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .2s var(--ease)}
-.icon-btn:active,.avatar-btn:active{transform:scale(.93)}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:14px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .2s var(--ease),border-color .2s}
+.icon-btn:hover{border-color:#cfcfdb}
+.icon-btn:active{transform:scale(.93)}
 .icon-btn .i{width:19px;height:19px}
-.badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);border:2px solid var(--bg);color:#fff;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center}
-.avatar-btn{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line)}
+.badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);border:2px solid var(--bg);color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center}
+.avatar-btn{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);transition:transform .2s var(--ease)}
+.avatar-btn:active{transform:scale(.93)}
+.has-img{background-size:cover;background-position:center;background-repeat:no-repeat;color:transparent}
+.has-img .av-letter{visibility:hidden}
 /* layout */
 .wrap{width:100%;max-width:960px;margin:0 auto;padding:6px 16px 0}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:10px 2px 18px}
@@ -355,13 +360,14 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .info b{display:block;font-size:14px;color:var(--ink)}
 /* bottom nav */
 .bottom{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100% - 28px);max-width:540px;height:70px;padding:0 8px;background:rgba(13,13,18,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:26px;box-shadow:0 18px 40px rgba(13,13,18,.3);display:flex;align-items:center;justify-content:space-around;z-index:70}
-.b-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;font-size:11px;font-weight:500;color:rgba(255,255,255,.5);transition:color .2s,transform .15s}
+.b-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;font-size:10px;font-weight:500;color:rgba(255,255,255,.5);transition:color .2s,transform .15s}
 .b-item .i{width:20px;height:20px}
 .b-item:active{transform:scale(.92)}
 .b-item.active{color:#fff;font-weight:700}
 .b-item.active .i{color:var(--accent-2)}
 .b-create{flex:1;display:flex;align-items:center;justify-content:center}
-.b-create span{width:54px;height:54px;border-radius:18px;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;margin-top:-30px;border:5px solid var(--bg);box-sizing:content-box;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.b-create span{width:54px;height:54px;border-radius:18px;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;margin-top:-30px;border:5px solid var(--bg);box-sizing:content-box;box-shadow:0 10px 24px rgba(0,0,0,.2);transition:transform .2s var(--ease)}
+.b-create:active span{transform:scale(.9)}
 .b-create .i{width:23px;height:23px}
 /* popup */
 .pop{position:fixed;top:70px;right:14px;width:272px;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px rgba(20,20,40,.16);padding:10px;z-index:200;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:all .22s var(--ease)}
@@ -369,11 +375,11 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .pop-info{display:flex;align-items:center;gap:12px;padding:10px 10px 14px}
 .pop-info .avatar{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
 .pop-info .nm{min-width:0}
-.pop-info strong{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pop-info strong{display:block;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pop-info span{display:block;margin-top:2px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pop .lbl{padding:8px 10px 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a3a5b0}
+.pop .lbl{padding:8px 10px 4px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a3a5b0}
 .pop hr{border:0;height:1px;background:var(--line);margin:2px 4px 6px}
-.pop a,.pop button.opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 10px;border-radius:12px;font-size:13px;font-weight:500;text-align:left}
+.pop a,.pop button.opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 10px;border-radius:12px;font-size:13px;font-weight:500;text-align:left;transition:background .2s}
 .pop a:hover,.pop button.opt:hover{background:var(--bg)}
 .pop .i{width:17px;height:17px;color:var(--muted)}
 .pop .logout,.pop .logout .i{color:#d83a3a}
@@ -385,21 +391,22 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .d-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 20px 14px}
 .d-head h3{font-size:20px;font-weight:800;letter-spacing:-.03em}
 .d-head .acts{display:flex;align-items:center;gap:8px}
-.d-all{font-size:12px;font-weight:700;color:var(--accent);padding:8px 12px;border-radius:999px}
+.d-all{font-size:12px;font-weight:700;color:var(--accent);padding:8px 12px;border-radius:999px;transition:background .2s}
 .d-all:hover{background:#e9e8f4}
 .d-all:disabled{opacity:.4;cursor:default;background:none}
 .d-x{width:38px;height:38px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center}
 .d-x .i{width:17px;height:17px}
 .d-list{flex:1;overflow-y:auto;padding:0 12px 24px;overscroll-behavior:contain}
-.d-item{border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px}
+.d-item{border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px;background:var(--paper);transition:border-color .2s}
 .d-item.unread{border-color:#d3d1e6;background:#fbfbfe}
 .d-item .row2{display:flex;align-items:flex-start;gap:10px}
 .d-item .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:6px;flex-shrink:0}
 .d-item.read .dot{background:#d5d6de}
-.d-item strong{display:block;font-size:14px;line-height:1.4}
+.d-item strong{display:block;font-size:14px;font-weight:700;line-height:1.4}
 .d-item.read strong{color:#4a4c58;font-weight:600}
-.d-item p{margin-top:6px;font-size:13px;line-height:1.7;color:#5a5d6a;white-space:pre-wrap;overflow-wrap:anywhere}
-.d-item .mark{margin-top:12px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--accent);padding:6px 11px;border-radius:999px;background:#eeedf7}
+.d-item p{margin-top:6px;font-size:13px;line-height:1.7;color:#5a5d6a;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.d-item .mark{margin-top:12px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--accent);padding:6px 11px;border-radius:999px;background:#eeedf7;transition:background .2s}
+.d-item .mark:hover{background:#e2e0f1}
 .d-item .mark .i{width:13px;height:13px}
 .d-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:40px 20px;text-align:center;color:var(--muted);font-size:13px}
 .d-empty .ic{width:46px;height:46px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--accent)}
@@ -469,7 +476,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
 </svg>
 
 <aside class="sidebar">
-  <a href="https://app.dynoticcollective.com/home/" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Distribution"></a>
+  <a href="https://app.dynoticcollective.com/home/" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
   <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="side-create"><svg class="i"><use href="#i-plus"/></svg>Rilis Baru</a>
   <nav class="side-nav" aria-label="Navigasi utama">
     <a href="https://app.dynoticcollective.com/home/"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
@@ -489,16 +496,16 @@ body{padding-bottom:40px;padding-left:var(--side)}
 </aside>
 
 <header class="topbar" id="topbar">
-  <a href="https://app.dynoticcollective.com/home/" class="logo-m"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Distribution"></a>
+  <a href="https://app.dynoticcollective.com/home/" class="logo-m"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
   <h2 class="page-title">Transaksi</h2>
   <div class="top-actions">
     <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
-    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false"><span id="avatarLetter">A</span></button>
+    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false"><span class="av-letter" id="avatarLetter">A</span></button>
   </div>
 </header>
 
 <div class="pop" id="profilePopup" role="menu">
-  <div class="pop-info"><div class="avatar" id="popAvatar">A</div><div class="nm"><strong id="profileName">Artis</strong><span id="profileEmail">-</span></div></div>
+  <div class="pop-info"><div class="avatar" id="popAvatar"><span class="av-letter" id="popLetter">A</span></div><div class="nm"><strong id="profileName">Artis</strong><span id="profileEmail">-</span></div></div>
   <hr>
   <a href="https://app.dynoticcollective.com/account/" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
   <div class="lbl">Bantuan</div>
@@ -600,8 +607,9 @@ const loadErr = { earn:false, recap:false, pay:false };
 let pq = "", pst = "", sortBy = "new", unpOnly = "";
 const refs = [];
 
-/* dibuka dari QR di invoice: langsung ke tab Pembayaran */
-if(new URLSearchParams(location.search).get("tx")){
+/* dibuka dari QR di invoice: langsung ke tab Pembayaran dan membuka transaksinya */
+let txOpen = new URLSearchParams(location.search).get("tx") || "";
+if(txOpen){
   tab = "payments";
   document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x.dataset.tab === "payments"));
 }
@@ -631,22 +639,43 @@ const pill = s => { const [l, c] = stInfo(s); return '<span class="pill" style="
 const cpill = (t, c) => '<span class="pill" style="--c:' + c + '">' + esc(t) + '</span>';
 
 /* ---------- auth & data ---------- */
-firebase.auth().onAuthStateChanged(u => {
-  if(!u){ refs.forEach(r => r.off()); location.href = LOGIN; return; }
-  if(started) return;
-  started = true; user = u;
-  $("profileEmail").textContent = u.email || "-";
+function listen(ref, cb, err){ refs.push(ref); ref.on("value", cb, err); }
+
+/* lepas semua listener Firebase (cegah error permission-denied saat logout) */
+function detachAll(){
+  refs.forEach(r => r.off());
+  refs.length = 0;
+}
+
+function startAll(){
+  started = true;
   loadUser(); loadPayout(); loadMessages(); loadRoyalty();
   render();
+}
+
+firebase.auth().onAuthStateChanged(u => {
+  if(!u){ detachAll(); location.href = LOGIN; return; }
+  if(started) return;
+  user = u;
+  $("profileEmail").textContent = u.email || "-";
+  startAll();
 });
 
-function listen(ref, cb, err){ refs.push(ref); ref.on("value", cb, err); }
+/* foto profil (disimpan dari halaman Akun di users/{uid}/foto) */
+function setAvatar(letter, foto){
+  $("avatarLetter").textContent = letter;
+  $("popLetter").textContent = letter;
+  [$("profileBtn"), $("popAvatar")].forEach(el => {
+    el.style.backgroundImage = foto ? 'url("' + foto + '")' : "";
+    el.classList.toggle("has-img", !!foto);
+  });
+}
 
 function loadUser(){
   listen(db.ref("users/" + user.uid), snap => {
     const d = snap.val() || {};
     const nama = d.nama || "Artis", l = nama.trim().charAt(0).toUpperCase() || "A";
-    $("profileName").textContent = nama; $("avatarLetter").textContent = l; $("popAvatar").textContent = l;
+    $("profileName").textContent = nama; setAvatar(l, d.foto);
     profileNama = nama; renderPayout();
   }, () => {});
 }
@@ -701,6 +730,12 @@ function loadRoyalty(){
     pays = []; s.forEach(c => { const p = c.val(); if(p) pays.push({ ...p, k:c.key }); });
     pays.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); loadErr.pay = false;
     loaded.pay = true; render();
+    /* dibuka dari QR: tampilkan detail transaksinya sekali saja */
+    if(txOpen){
+      const hit = pays.find(x => x.txNo === txOpen);
+      txOpen = "";
+      if(hit) openPayment(hit); else toast("Transaksi tidak ditemukan di akun ini.");
+    }
   }, e => { console.warn("royalty_payments:", e); loadErr.pay = true; pays = []; loaded.pay = true; render(); });
 }
 
@@ -1210,7 +1245,7 @@ async function recapPdf(arts){
   const ink = [20,20,26], mut = [111,114,128], line = [230,230,238];
   const tot = arts.reduce((s, a) => s + a.total, 0), pd = arts.reduce((s, a) => s + a.paid, 0);
   d.setFillColor(13,13,18); d.rect(0, 0, 210, 40, "F");
-  d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(169,163,242); d.text("DYNOTIC DISTRIBUTION", M, 17);
+  d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(169,163,242); d.text("DYNOTIC COLLECTIVE", M, 17);
   d.setFontSize(20); d.setTextColor(255,255,255); d.text("Rekap Royalti Artis", M, 28);
   d.setFont("helvetica","normal"); d.setFontSize(9.5); d.setTextColor(180,182,194); d.text("Periode: " + rangeLabel() + "  |  Dibuat " + dayLabel(Date.now()), M, 35);
   let y = 50;
@@ -1259,7 +1294,7 @@ function safeOpen(url){
 }
 
 /* ---------- Laporan Pembayaran Royalti (PDF + QR) ---------- */
-const COMPANY = "Dynotic Distribution", SITE = "dynoticcollective.com", SUPPORT = "support@dynoticcollective.com";
+const COMPANY = "Dynotic Collective", SITE = "dynoticcollective.com", SUPPORT = "support@dynoticcollective.com";
 
 function loadScript(src){
   return new Promise((ok, no) => {
@@ -1312,7 +1347,7 @@ async function statementPdf(p){
   /* header */
   d.setFillColor(13,13,18); d.rect(0, 0, 210, 46, "F");
   d.setFillColor(169,163,242); d.rect(M, 13, 10, 1.2, "F");
-  d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(169,163,242); d.text("DYNOTIC DISTRIBUTION", M, 21);
+  d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(169,163,242); d.text("DYNOTIC COLLECTIVE", M, 21);
   d.setFontSize(21); d.setTextColor(255,255,255); d.text("Laporan Pembayaran Royalti", M, 32);
   d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(180,182,194); d.text("No. " + p.txNo, M, 40);
   d.setFillColor(34,197,94); d.roundedRect(R - 30, 15, 30, 9, 4.5, 4.5, "F");
@@ -1428,7 +1463,11 @@ function setProfile(o){ popup.classList.toggle("show", o); profileBtn.setAttribu
 profileBtn.addEventListener("click", e => { e.stopPropagation(); setProfile(!popup.classList.contains("show")); });
 document.addEventListener("click", e => { if(!popup.contains(e.target) && !profileBtn.contains(e.target)) setProfile(false); });
 $("logoutBtn").addEventListener("click", () => {
-  firebase.auth().signOut().then(() => { location.href = LOGIN; }).catch(() => toast("Gagal keluar, coba lagi."));
+  detachAll();
+  firebase.auth().signOut().then(() => { location.href = LOGIN; }).catch(() => {
+    toast("Gagal keluar, coba lagi.");
+    if(user) startAll();
+  });
 });
 
 /* ---------- notifications ---------- */
