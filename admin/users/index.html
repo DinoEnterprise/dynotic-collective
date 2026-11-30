@@ -93,13 +93,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .detail-btn{height:36px;padding:0 12px;border-radius:11px;border:1.5px solid var(--line);font-size:12px;font-weight:700;display:inline-flex;align-items:center}
 .detail-btn:hover{border-color:var(--ink)}
 .menu-wrap{position:relative}
-.menu-btn{width:36px;height:36px;border-radius:11px;font-size:18px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
-.menu-btn:hover{background:var(--bg);color:var(--ink)}
-.menu-dropdown{display:none;position:absolute;right:0;top:40px;min-width:160px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(20,20,40,.16);padding:6px;z-index:90}
-.menu-dropdown.show{display:block}
-.menu-dropdown button{display:block;width:100%;padding:11px 12px;border-radius:10px;font-size:13px;font-weight:500;text-align:left}
+.menu-btn{width:36px;height:36px;border-radius:11px;font-size:18px;display:flex;align-items:center;justify-content:center;color:var(--muted);background:var(--bg);transition:background .2s,transform .2s var(--ease)}
+.menu-btn:hover{background:#e9e9f1;color:var(--ink)}
+.menu-btn:active{transform:scale(.92)}
+.menu-btn .i{width:18px;height:18px}
+.menu-dropdown{display:none;position:absolute;right:0;top:44px;width:248px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 28px 70px rgba(20,20,40,.22);padding:8px;z-index:90;transform-origin:top right}
+.menu-dropdown.up{top:auto;bottom:44px;transform-origin:bottom right}
+.menu-dropdown.show{display:block;animation:menu .22s var(--ease)}
+.menu-dropdown button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:14px;text-align:left;transition:background .15s}
 .menu-dropdown button:hover{background:var(--bg)}
-.menu-dropdown .danger{color:#d83a3a;font-weight:700}
+.menu-dropdown .mi{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.menu-dropdown .mi .i{width:17px;height:17px}
+.menu-dropdown b{display:block;font-size:13px;font-weight:700}
+.menu-dropdown small{display:block;margin-top:1px;font-size:11px;color:var(--muted);font-weight:500}
+.menu-dropdown hr{border:0;height:1px;background:var(--line);margin:6px 8px}
+.menu-dropdown .danger b{color:#c02a2a}
+.tone-info{background:linear-gradient(135deg,#efedfb,#dedbf3);color:#5b55a0}
+.tone-success{background:linear-gradient(135deg,#e2f8ec,#c4efd6);color:#15803d}
+.tone-warn{background:linear-gradient(135deg,#fff4dc,#fde5b3);color:#b7791f}
+.tone-danger{background:linear-gradient(135deg,#fee8e8,#fbcfcf);color:#c02a2a}
+@keyframes menu{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
 .pager .btn{flex:1;height:44px}
 /* bottom nav */
@@ -159,6 +172,11 @@ body{padding-bottom:40px;padding-left:var(--side)}
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></symbol>
 <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10M18.4 6.6a9 9 0 1 1-12.8 0"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
 </svg>
 
@@ -504,6 +522,24 @@ function statusBadge(s){
   return '<span class="status st-off">Non-Active</span>';
 }
 
+/* ---------- SALDO = royalti belum dibayar (otomatis dari Royalty Management) ---------- */
+let balCache = {};
+function calcSaldo(earn){
+  let t = 0;
+  Object.keys(earn || {}).forEach(aid => {
+    const m = earn[aid] || {};
+    Object.keys(m).forEach(k => {
+      const e = m[k];
+      if(/^\d{4}-\d{2}(_\w+)?$/.test(k) && e && typeof e === "object" && !e.paymentId) t += Number(e.amount || 0);
+    });
+  });
+  return t;
+}
+function loadSaldo(uid){
+  if(uid in balCache) return Promise.resolve(balCache[uid]);
+  return db.ref("royalty_earnings/" + uid).once("value").then(s => (balCache[uid] = calcSaldo(s.val())));
+}
+
 function userRow(key, d){
   const el = document.createElement("div");
   el.className = "user";
@@ -513,33 +549,39 @@ function userRow(key, d){
     '<div class="u-info">' +
       '<div class="u-name">' + esc(nama) + '</div>' +
       '<div class="u-email">' + esc(d.email || "-") + '</div>' +
-      '<div class="u-meta"><span class="u-bal">' + rupiah(d.saldo) + '</span>' + statusBadge(d.status) + '</div>' +
+      '<div class="u-meta"><span class="u-bal" title="Royalti belum dibayar (otomatis dari Royalty Management)">Rp …</span>' + statusBadge(d.status) + '</div>' +
     '</div>' +
     '<div class="u-actions">' +
       '<a class="detail-btn" href="' + DETAIL_URL + '?uid=' + encodeURIComponent(key) + '">Detail</a>' +
       '<div class="menu-wrap">' +
-        '<button class="menu-btn" type="button" aria-label="Menu">⋮</button>' +
+        '<button class="menu-btn" type="button" aria-label="Menu aksi"><svg class="i"><use href="#i-dots"/></svg></button>' +
         '<div class="menu-dropdown">' +
-          '<button type="button" data-a="status">' + (d.status === "active" ? "Disable" : "Activate") + '</button>' +
-          '<button type="button" data-a="saldo">Edit Saldo</button>' +
-          '<button type="button" data-a="email">Ganti Email</button>' +
-          '<button type="button" data-a="delete" class="danger">Hapus</button>' +
+          (d.status === "active"
+            ? '<button type="button" data-a="status"><i class="mi tone-warn"><svg class="i"><use href="#i-power"/></svg></i><span><b>Disable</b><small>Nonaktifkan akun</small></span></button>'
+            : '<button type="button" data-a="status"><i class="mi tone-success"><svg class="i"><use href="#i-check"/></svg></i><span><b>Activate</b><small>Aktifkan akun</small></span></button>') +
+          '<button type="button" data-a="email"><i class="mi tone-info"><svg class="i"><use href="#i-mail"/></svg></i><span><b>Ganti Email</b><small>Ubah email login</small></span></button>' +
+          '<hr>' +
+          '<button type="button" data-a="delete" class="danger"><i class="mi tone-danger"><svg class="i"><use href="#i-trash"/></svg></i><span><b>Hapus</b><small>Hapus permanen</small></span></button>' +
         '</div>' +
       '</div>' +
     '</div>';
+
+  loadSaldo(key).then(v => { el.querySelector(".u-bal").textContent = rupiah(v); })
+    .catch(() => { el.querySelector(".u-bal").textContent = "-"; });
 
   const dd = el.querySelector(".menu-dropdown");
   el.querySelector(".menu-btn").addEventListener("click", e => {
     e.stopPropagation();
     const wasOpen = dd.classList.contains("show");
     closeMenus();
+    dd.classList.remove("up");
     dd.classList.toggle("show", !wasOpen);
+    if(!wasOpen && dd.getBoundingClientRect().bottom > innerHeight - 90) dd.classList.add("up");
   });
   dd.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
     closeMenus();
     const a = b.dataset.a;
     if(a === "status") toggleStatus(key, d.status);
-    if(a === "saldo") editSaldo(key);
     if(a === "email") changeEmail(key, d.email || "");
     if(a === "delete") deleteMember(key);
   }));
@@ -552,6 +594,7 @@ document.addEventListener("click", closeMenus);
 function loadMembers(direction = "init"){
   const list = $("userList");
   list.innerHTML = "";
+  balCache = {};
 
   if(searchTerm){
     $("pager").style.display = "none";
@@ -605,7 +648,7 @@ function loadMembers(direction = "init"){
   });
 }
 
-/* ---------- EDIT SALDO ---------- */
+/* ---------- EDIT SALDO (manual, tidak lagi dipakai di menu) ---------- */
 let saldoEditingUid = null, saldoCurrentValue = 0;
 
 function editSaldo(uid){
