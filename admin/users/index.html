@@ -334,6 +334,7 @@ const $ = id => document.getElementById(id);
 
 const LOGIN_URL = "../login";
 const DETAIL_URL = "/user-details";
+const ACTIVATION_MAIL_URL = "https://dynotic-activation-mail.dynotic-bot.workers.dev";
 
 let isRegistering = false;
 
@@ -559,6 +560,9 @@ function userRow(key, d){
           (d.status === "active"
             ? '<button type="button" data-a="status"><i class="mi tone-warn"><svg class="i"><use href="#i-power"/></svg></i><span><b>Disable</b><small>Nonaktifkan akun</small></span></button>'
             : '<button type="button" data-a="status"><i class="mi tone-success"><svg class="i"><use href="#i-check"/></svg></i><span><b>Activate</b><small>Aktifkan akun</small></span></button>') +
+          (d.status === "active"
+            ? '<button type="button" data-a="resend"><i class="mi tone-info"><svg class="i"><use href="#i-mail"/></svg></i><span><b>Kirim Ulang Email</b><small>Email aktivasi akun</small></span></button>'
+            : '') +
           '<button type="button" data-a="email"><i class="mi tone-info"><svg class="i"><use href="#i-mail"/></svg></i><span><b>Ganti Email</b><small>Ubah email login</small></span></button>' +
           '<hr>' +
           '<button type="button" data-a="delete" class="danger"><i class="mi tone-danger"><svg class="i"><use href="#i-trash"/></svg></i><span><b>Hapus</b><small>Hapus permanen</small></span></button>' +
@@ -582,6 +586,7 @@ function userRow(key, d){
     closeMenus();
     const a = b.dataset.a;
     if(a === "status") toggleStatus(key, d.status);
+    if(a === "resend") resendActivation(key, d.nama);
     if(a === "email") changeEmail(key, d.email || "");
     if(a === "delete") deleteMember(key);
   }));
@@ -701,6 +706,47 @@ async function saveSaldo(){
   });
 }
 
+/* ---------- EMAIL AKTIVASI OTOMATIS (via Cloudflare Worker) ---------- */
+async function sendActivationEmail(uid){
+  const u = auth.currentUser;
+  if(!u) throw new Error("Sesi admin tidak ditemukan. Silakan login kembali.");
+  const idToken = await u.getIdToken(true);
+  const res = await fetch(ACTIVATION_MAIL_URL, {
+    method: "POST",
+    headers: { "Content-Type":"application/json", "Authorization":"Bearer " + idToken },
+    body: JSON.stringify({ uid })
+  });
+  const text = await res.text();
+  let data;
+  try{ data = JSON.parse(text); }
+  catch{ data = { success:false, error:"Response worker bukan JSON.", detail:text }; }
+  if(!res.ok || !data.success){
+    let detail = "";
+    if(data.detail) detail = "\n\n" + (typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail));
+    throw new Error((data.error || "HTTP " + res.status) + detail);
+  }
+  return data;
+}
+
+async function resendActivation(uid, nama){
+  const ok = await showConfirm(
+    "Email pemberitahuan aktivasi akan dikirim ulang ke " + (nama || "user ini") + ".",
+    "Kirim Ulang Email Aktivasi", "@", "Kirim"
+  );
+  if(!ok) return;
+
+  showLoading("Mengirim email...");
+  try{
+    const r = await sendActivationEmail(uid);
+    hideLoading();
+    showAlert("Email aktivasi terkirim ke:\n" + r.email, "Email Terkirim", "✓");
+  }catch(err){
+    hideLoading();
+    console.error("Resend activation error:", err);
+    showAlert("Gagal mengirim email.\n\n" + err.message, "Gagal Mengirim Email", "!");
+  }
+}
+
 /* ---------- TOGGLE STATUS + EMAIL AKTIVASI ---------- */
 async function toggleStatus(uid, currentStatus){
   const isActivation = currentStatus === "unverified";
@@ -709,7 +755,7 @@ async function toggleStatus(uid, currentStatus){
 
   const ok = await showConfirm(
     isActivation
-      ? "Akun ini akan diaktifkan. Setelah berhasil, aplikasi email akan terbuka dengan pesan pemberitahuan yang sudah disiapkan."
+      ? "Akun ini akan diaktifkan dan email pemberitahuan akan dikirim otomatis ke user."
       : "Yakin ingin " + text + " user ini?",
     newStatus === "active" ? "Aktifkan User" : "Nonaktifkan User",
     newStatus === "active" ? "✓" : "!",
@@ -726,42 +772,38 @@ async function toggleStatus(uid, currentStatus){
     const userData = snap.val();
 
     await db.ref("users/" + uid + "/status").set(newStatus);
-    hideLoading();
     loadMembers();
 
     if(isActivation){
       const email = String(userData.email || "").trim();
-      const nama = String(userData.nama || "Artist").trim();
 
       if(!email || email === "-"){
+        hideLoading();
         showAlert("Akun berhasil diaktifkan, tetapi alamat email user tidak tersedia.", "Aktivasi Berhasil", "!");
         return;
       }
 
-      const subject = "Akun Dynotic Distribution Telah Diaktifkan";
-      const body =
-`Halo ${nama},
-
-Kami ingin menginformasikan bahwa akun Dynotic Distribution kamu telah berhasil diaktifkan oleh admin.
-
-Sekarang kamu sudah dapat login dan menggunakan layanan Dynotic Distribution.
-
-Terima kasih telah bergabung bersama Dynotic Collective.
-
-Salam,
-Dynotic Distribution
-Support Team`;
-
-      const mailto = "mailto:" + encodeURIComponent(email) + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-
-      showAlert(
-        "Akun berhasil diaktifkan.\n\nAplikasi email akan dibuka dengan pesan pemberitahuan yang sudah disiapkan. Silakan periksa dan tekan Kirim.",
-        "User Berhasil Diaktifkan", "✓"
-      );
-      $("alertActionButton").onclick = () => { closeCustomAlert(); window.location.href = mailto; };
+      showLoading("Mengirim email aktivasi...");
+      try{
+        const r = await sendActivationEmail(uid);
+        hideLoading();
+        showAlert(
+          "Akun berhasil diaktifkan dan email pemberitahuan terkirim ke:\n" + r.email,
+          "User Berhasil Diaktifkan", "✓"
+        );
+      }catch(err){
+        hideLoading();
+        console.error("Activation email error:", err);
+        showAlert(
+          "Akun berhasil diaktifkan, tetapi email gagal terkirim.\n\n" + err.message +
+          "\n\nKamu bisa kirim ulang lewat menu titik tiga > Kirim Ulang Email.",
+          "Aktivasi Berhasil, Email Gagal", "!"
+        );
+      }
       return;
     }
 
+    hideLoading();
     showAlert(
       newStatus === "active" ? "User berhasil diaktifkan." : "User berhasil dinonaktifkan.",
       newStatus === "active" ? "User Diaktifkan" : "User Dinonaktifkan",
