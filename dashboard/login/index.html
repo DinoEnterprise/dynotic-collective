@@ -400,6 +400,9 @@ passInput.addEventListener("blur", () => $("caps").classList.remove("show"));
 
 // ---------- VALIDATE ACCOUNT ----------
 
+// Situs ini. Di login Sixthgrade Labs ganti jadi "sixthgrade".
+const SITE = "dynotic";
+
 async function validateAccount(user){
 
   const snapshot = await db.ref("users/" + user.uid).once("value");
@@ -431,6 +434,18 @@ async function validateAccount(user){
       "danger",
       "Akun Dinonaktifkan",
       "Akun kamu sedang dinonaktifkan. Silakan hubungi admin jika membutuhkan bantuan."
+    );
+    return false;
+  }
+
+  // user lama (tanpa field access) hanya boleh masuk Dynotic
+  const access = data.access || { dynotic:true, sixthgrade:false };
+  if(access[SITE] !== true){
+    await auth.signOut();
+    showNotification(
+      "danger",
+      "Tidak Punya Akses",
+      "Akun kamu tidak punya akses untuk masuk di situs ini. Silakan hubungi admin."
     );
     return false;
   }
