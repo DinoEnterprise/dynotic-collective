@@ -89,6 +89,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .st-active{background:#d9f5e8;color:#15803d}
 .st-pending{background:#fff1d6;color:#b7791f}
 .st-off{background:#fde2e2;color:#b91c1c}
+.lbl{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#ece6ff;color:#5b21b6}
+.acc{font-size:11px;font-weight:600;color:#6b6a80}
+.acc b{font-weight:700}
+.acc .on{color:#15803d}.acc .off{color:#b91c1c}
 .u-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .detail-btn{height:36px;padding:0 12px;border-radius:11px;border:1.5px solid var(--line);font-size:12px;font-weight:700;display:inline-flex;align-items:center}
 .detail-btn:hover{border-color:var(--ink)}
@@ -484,7 +488,7 @@ function addUser(){
       const uid = res.user.uid;
       return res.user.sendEmailVerification()
         .catch(err => console.error("Verification email error:", err))
-        .then(() => db.ref("users/" + uid).set({ email, nama:name, saldo:balance, status, createdAt:Date.now() }));
+        .then(() => db.ref("users/" + uid).set({ email, nama:name, saldo:balance, status, access:{ dynotic:true, sixthgrade:false }, createdAt:Date.now() }));
     })
     .then(() => {
       msg.style.color = "#15803d";
@@ -540,6 +544,28 @@ function loadSaldo(uid){
   return db.ref("royalty_earnings/" + uid).once("value").then(s => (balCache[uid] = calcSaldo(s.val())));
 }
 
+function getAccess(d){
+  // user lama (daftar lewat Dynotic) belum punya field access: anggap hanya Dynotic
+  const a = d.access || {};
+  return d.access ? { dynotic: a.dynotic === true, sixthgrade: a.sixthgrade === true } : { dynotic:true, sixthgrade:false };
+}
+function accessChips(d){
+  const a = getAccess(d);
+  const c = (n, ok) => '<span class="' + (ok ? "on" : "off") + '">' + n + (ok ? " ✓" : " ✗") + '</span>';
+  return '<span class="acc"><b>Login:</b> ' + c("Dynotic", a.dynotic) + ' · ' + c("Sixthgrade", a.sixthgrade) + '</span>';
+}
+async function toggleAccess(uid, site){
+  try{
+    const snap = await db.ref("users/" + uid).once("value");
+    if(!snap.exists()) throw new Error("Data user tidak ditemukan.");
+    const a = getAccess(snap.val());
+    a[site] = !a[site];
+    await db.ref("users/" + uid + "/access").set(a);
+    loadMembers();
+  }catch(err){
+    showAlert("Gagal mengubah akses login.\n\n" + err.message, "Gagal", "!");
+  }
+}
 function userRow(key, d){
   const el = document.createElement("div");
   el.className = "user";
@@ -549,7 +575,7 @@ function userRow(key, d){
     '<div class="u-info">' +
       '<div class="u-name">' + esc(nama) + '</div>' +
       '<div class="u-email">' + esc(d.email || "-") + '</div>' +
-      '<div class="u-meta"><span class="u-bal" title="Royalti belum dibayar (otomatis dari Royalty Management)">Rp …</span>' + statusBadge(d.status) + '</div>' +
+      '<div class="u-meta"><span class="u-bal" title="Royalti belum dibayar (otomatis dari Royalty Management)">Rp …</span>' + statusBadge(d.status) + (d.labelId ? '<span class="lbl">' + esc(d.labelName || d.labelId) + '</span>' : '') + accessChips(d) + '</div>' +
     '</div>' +
     '<div class="u-actions">' +
       '<a class="detail-btn" href="' + DETAIL_URL + '?uid=' + encodeURIComponent(key) + '">Detail</a>' +
@@ -562,6 +588,8 @@ function userRow(key, d){
           (d.status === "active"
             ? '<button type="button" data-a="resend"><i class="mi tone-info"><svg class="i"><use href="#i-mail"/></svg></i><span><b>Kirim Ulang Email</b><small>Email aktivasi akun</small></span></button>'
             : '') +
+          '<button type="button" data-a="acc-dynotic"><i class="mi tone-info"><svg class="i"><use href="#i-check"/></svg></i><span><b>' + (getAccess(d).dynotic ? 'Cabut' : 'Beri') + ' akses Dynotic</b><small>Login di app Dynotic</small></span></button>' +
+          '<button type="button" data-a="acc-sixthgrade"><i class="mi tone-info"><svg class="i"><use href="#i-check"/></svg></i><span><b>' + (getAccess(d).sixthgrade ? 'Cabut' : 'Beri') + ' akses Sixthgrade</b><small>Login di Sixthgrade Labs</small></span></button>' +
           '<button type="button" data-a="email"><i class="mi tone-info"><svg class="i"><use href="#i-mail"/></svg></i><span><b>Ganti Email</b><small>Ubah email login</small></span></button>' +
           '<hr>' +
           '<button type="button" data-a="delete" class="danger"><i class="mi tone-danger"><svg class="i"><use href="#i-trash"/></svg></i><span><b>Hapus</b><small>Hapus permanen</small></span></button>' +
@@ -585,6 +613,8 @@ function userRow(key, d){
     closeMenus();
     const a = b.dataset.a;
     if(a === "status") toggleStatus(key, d.status);
+    if(a === "acc-dynotic") toggleAccess(key, "dynotic");
+    if(a === "acc-sixthgrade") toggleAccess(key, "sixthgrade");
     if(a === "resend") resendActivation(key, d.nama);
     if(a === "email") changeEmail(key, d.email || "");
     if(a === "delete") deleteMember(key);
