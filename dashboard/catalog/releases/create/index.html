@@ -79,30 +79,79 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .tab.active{background:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(20,20,26,.2)}
 
 .wrap{max-width:960px}
-.head{display:block;padding:10px 2px 18px}
+.head{display:block;padding:10px 2px 4px}
 .head p{margin-top:8px;font-size:14px;color:var(--muted)}
 .side-create[aria-current]{box-shadow:0 0 0 3px rgba(169,163,242,.5)}
 
-.opts{display:grid;grid-template-columns:1fr;gap:12px}
-.opt{position:relative;display:flex;flex-direction:column;gap:18px;min-height:210px;padding:clamp(18px,3vw,26px);background:var(--paper);border:1px solid var(--line);border-radius:26px;overflow:hidden;isolation:isolate;animation:up .6s var(--ease) both;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+/* LANGKAH */
+.steps{display:flex;align-items:center;gap:10px;margin:16px 2px 20px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#a3a5b0;white-space:nowrap}
+.step .n{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.step.on{color:var(--ink)}
+.step.on .n{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 0 0 4px rgba(119,114,168,.18)}
+.step-sep{flex:0 0 22px;height:2px;border-radius:2px;background:var(--line)}
+
+/* LANJUTKAN PROPOSAL */
+.resume{display:none;align-items:center;gap:14px;padding:14px 16px;margin-bottom:14px;border-radius:20px;background:#eeedf7;border:1px solid #d3d1e6}
+.resume.show{display:flex;animation:up .5s var(--ease) both}
+.resume .ic{width:42px;height:42px;border-radius:14px;background:#fff;color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.resume .ic .i{width:19px;height:19px}
+.resume b{display:block;font-size:14px}
+.resume small{display:block;margin-top:2px;font-size:12px;color:#575a67}
+.resume .btn{margin-left:auto}
+
+/* PILIHAN TIPE */
+.opts{display:grid;grid-template-columns:1fr;gap:14px}
+.opt{--mx:50%;--my:0%;position:relative;display:flex;flex-direction:column;gap:18px;min-height:280px;padding:clamp(20px,3vw,28px);background:var(--paper);border:1px solid var(--line);border-radius:28px;overflow:hidden;isolation:isolate;animation:up .6s var(--ease) both;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
 .opt:nth-child(2){animation-delay:.08s}
-.opt:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(20,20,40,.08);border-color:#d3d1e6}
+.opt::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(119,114,168,.17),transparent 60%)}
+.opt:hover::before{opacity:1}
+.opt:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(20,20,40,.1);border-color:#d3d1e6}
 .opt:active{transform:scale(.985)}
-.opt .ico{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#ebeaf6,#dcdaee);color:var(--accent);display:flex;align-items:center;justify-content:center}
-.opt .ico .i{width:26px;height:26px}
-.opt h2{font-size:clamp(20px,3.5vw,24px);font-weight:800;letter-spacing:-.03em}
-.opt p{margin-top:6px;font-size:14px;line-height:1.7;color:var(--muted);max-width:380px}
+.opt-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ico{width:58px;height:58px;border-radius:19px;background:linear-gradient(135deg,#ebeaf6,#dcdaee);color:var(--accent);display:flex;align-items:center;justify-content:center;transition:transform .35s var(--ease)}
+.ico .i{width:27px;height:27px}
+.opt:hover .ico{transform:scale(1.08) rotate(-4deg)}
+.chips2{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip2{height:26px;padding:0 11px;display:inline-flex;align-items:center;border-radius:999px;background:var(--bg);font-size:11px;font-weight:700;color:#575a67}
+.opt h2{font-size:clamp(21px,3.5vw,26px);font-weight:800;letter-spacing:-.03em}
+.opt p{margin-top:6px;font-size:14px;line-height:1.7;color:var(--muted);max-width:400px}
+.feat{list-style:none;display:grid;gap:9px;margin-top:14px}
+.feat li{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:500;color:#3b3d49}
+.feat .i{width:16px;height:16px;color:var(--accent)}
 .go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700}
-.go span{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:14px;border:1.5px solid var(--line);transition:background .25s,color .25s,border-color .25s}
-.go .i{width:17px;height:17px}
+.go span{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:15px;border:1.5px solid var(--line);transition:background .25s,color .25s,border-color .25s}
+.go .i{width:17px;height:17px;transition:transform .3s var(--ease)}
 .opt:hover .go span{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt:hover .go .i{transform:translateX(3px)}
+
 .opt.dark{background:var(--dark);border-color:var(--dark);color:#fff}
-.opt.dark::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:-80px;top:-100px;background:radial-gradient(circle,rgba(119,114,168,.55),transparent 70%);z-index:-1}
+.opt.dark::before{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(169,163,242,.3),transparent 60%)}
+.opt.dark::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-110px;background:radial-gradient(circle,rgba(119,114,168,.6),transparent 70%);z-index:-1}
+.opt-grid{position:absolute;inset:0;z-index:-1;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(ellipse at 85% 10%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 85% 10%,#000 10%,transparent 70%)}
 .opt.dark .ico{background:rgba(255,255,255,.1);color:#fff}
-.opt.dark p{color:rgba(255,255,255,.6)}
+.opt.dark p{color:rgba(255,255,255,.62)}
+.opt.dark .chip2{background:rgba(255,255,255,.1);color:#fff}
+.opt.dark .feat li{color:rgba(255,255,255,.82)}
+.opt.dark .feat .i{color:var(--accent-2)}
 .opt.dark .go span{border-color:rgba(255,255,255,.25)}
-.opt.dark:hover{border-color:var(--dark)}
+.opt.dark:hover{border-color:var(--dark);box-shadow:0 22px 44px rgba(13,13,18,.3)}
 .opt.dark:hover .go span{background:#fff;color:var(--ink);border-color:#fff}
+
+/* TIPS */
+.tips{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.tip{display:flex;align-items:center;gap:14px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:22px}
+.tip .ic{width:44px;height:44px;border-radius:15px;background:var(--bg);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tip .ic .i{width:20px;height:20px}
+.tip b{display:block;font-size:14px}
+.tip small{display:block;margin-top:2px;font-size:12px;line-height:1.55;color:var(--muted)}
+.tip .btn{margin-left:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;font-size:12px;font-weight:700;background:var(--ink);color:#fff;white-space:nowrap;flex-shrink:0;transition:transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,20,26,.2)}
+.btn .i{width:15px;height:15px}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.line:hover{box-shadow:none;border-color:#cfcfdb}
 .back{display:inline-flex;align-items:center;gap:8px;margin-top:18px;height:44px;padding:0 18px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:13px;font-weight:700;transition:border-color .2s}
 .back:hover{border-color:#cfcfdb}
 .back .i{width:15px;height:15px}
@@ -182,13 +231,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .pop{top:76px;right:34px}
   .toast{bottom:30px}
   .opts{grid-template-columns:1fr 1fr}
-  .opt{min-height:300px}
+  .opt{min-height:340px}
+  .tips{grid-template-columns:1fr 1fr}
 }
 
 /* MOBILE */
 @media(max-width:700px){
   .wrap{padding:0 14px}
-  .opt{border-radius:22px}
+  .opt{border-radius:24px}
+  .step span:last-child{display:none}
+  .step.on span:last-child{display:inline}
+  .resume{flex-wrap:wrap}
+  .resume .btn{width:100%;margin:0}
+  .tip{flex-wrap:wrap}
+  .tip .btn{width:100%;margin:0}
   .drawer{top:auto;width:100%;height:84dvh;border-radius:26px 26px 0 0;transform:translateY(102%);box-shadow:0 -20px 60px rgba(0,0,0,.2)}
   .drawer.show{transform:none}
   .pop{right:12px;top:66px}
@@ -227,22 +283,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
   <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
 </svg>
 
 <!-- SIDEBAR (desktop) -->
 <aside class="sidebar">
-  <a href="/dashboard" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
+  <a href="https://app.dynoticcollective.com/dashboard" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
 
-  <a href="/catalog/releases/create" class="side-create" aria-current="page">
+  <a href="https://app.dynoticcollective.com/catalog/releases/create" class="side-create" aria-current="page">
     <svg class="i"><use href="#i-plus"/></svg>Rilis Baru
   </a>
 
   <nav class="side-nav" aria-label="Navigasi utama">
-    <a href="/dashboard"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-    <a href="/catalog/releases"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-    <a href="/transactions"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-    <a href="/analytics"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
-    <a href="/account"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
+    <a href="https://app.dynoticcollective.com/dashboard"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
+    <a href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
+    <a href="https://app.dynoticcollective.com/transactions"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
+    <a href="https://app.dynoticcollective.com/analytics"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
+    <a href="https://app.dynoticcollective.com/account"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
   </nav>
 
   <div class="side-foot">
@@ -259,7 +316,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 
 <!-- TOPBAR -->
 <header class="topbar" id="topbar">
-  <a href="/dashboard" class="logo-m"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
+  <a href="https://app.dynoticcollective.com/dashboard" class="logo-m"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
   <h2 class="page-title">Rilis Baru</h2>
 
   <div class="top-actions">
@@ -313,17 +370,68 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
     <p>Pilih jenis musik yang ingin kamu distribusikan.</p>
   </div>
 
+  <div class="steps" aria-label="Langkah membuat rilisan">
+    <div class="step on"><span class="n">1</span><span>Pilih tipe</span></div>
+    <div class="step-sep"></div>
+    <div class="step"><span class="n">2</span><span>Isi detail rilisan</span></div>
+    <div class="step-sep"></div>
+    <div class="step"><span class="n">3</span><span>Kirim untuk ditinjau</span></div>
+  </div>
+
+  <button class="resume" id="resume" type="button">
+    <span class="ic"><svg class="i"><use href="#i-edit"/></svg></span>
+    <span><b id="resumeTitle">Kamu punya proposal yang belum diajukan</b><small>Lanjutkan dulu sebelum membuat rilisan baru.</small></span>
+    <span class="btn">Lanjutkan<svg class="i"><use href="#i-right"/></svg></span>
+  </button>
+
   <div class="opts">
     <a class="opt dark" href="https://app.dynoticcollective.com/catalog/releases/original-asset/">
-      <div class="ico"><svg class="i"><use href="#i-note"/></svg></div>
-      <div><h2>Original Asset</h2><p>Rilis musik orisinal yang kamu ciptakan dan kamu miliki sepenuhnya.</p></div>
+      <i class="opt-grid"></i>
+      <div class="opt-top">
+        <div class="ico"><svg class="i"><use href="#i-note"/></svg></div>
+        <div class="chips2"><span class="chip2">Single</span><span class="chip2">EP</span><span class="chip2">Album</span></div>
+      </div>
+      <div>
+        <h2>Original Asset</h2>
+        <p>Rilis musik orisinal yang kamu ciptakan dan kamu miliki sepenuhnya.</p>
+        <ul class="feat">
+          <li><svg class="i"><use href="#i-check"/></svg>Untuk single, EP, maupun album</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Hak karya sepenuhnya milikmu</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Isi detail lalu kirim untuk ditinjau</li>
+        </ul>
+      </div>
       <div class="go">Mulai rilis<span><svg class="i"><use href="#i-right"/></svg></span></div>
     </a>
+
     <a class="opt" href="https://app.dynoticcollective.com/catalog/releases/licensed-songs/">
-      <div class="ico"><svg class="i"><use href="#i-layers"/></svg></div>
-      <div><h2>Cover to Master</h2><p>Jelajahi lagu berlisensi yang tersedia untuk pengajuan cover dan remix.</p></div>
+      <div class="opt-top">
+        <div class="ico"><svg class="i"><use href="#i-layers"/></svg></div>
+        <div class="chips2"><span class="chip2">Cover</span><span class="chip2">Remix</span></div>
+      </div>
+      <div>
+        <h2>Cover to Master</h2>
+        <p>Jelajahi lagu berlisensi yang tersedia untuk pengajuan cover dan remix.</p>
+        <ul class="feat">
+          <li><svg class="i"><use href="#i-check"/></svg>Pilih dari daftar lagu berlisensi</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Ajukan cover atau remix</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Ditinjau oleh tim kami</li>
+        </ul>
+      </div>
       <div class="go">Lihat lagu<span><svg class="i"><use href="#i-right"/></svg></span></div>
     </a>
+  </div>
+
+  <div class="tips">
+    <div class="tip">
+      <span class="ic"><svg class="i"><use href="#i-users"/></svg></span>
+      <div><b>Artis belum ada?</b><small>Tambahkan artis dulu agar bisa dipilih saat membuat rilisan.</small></div>
+      <a class="btn line" href="https://app.dynoticcollective.com/catalog/artists/create/">Tambah artis</a>
+    </div>
+    <div class="tip">
+      <span class="ic"><svg class="i"><use href="#i-whatsapp"/></svg></span>
+      <div><b>Bingung memilih tipe?</b><small>Tim kami siap membantu menentukan yang paling cocok.</small></div>
+      <a class="btn line" href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer">Tanya tim</a>
+    </div>
   </div>
 
   <a class="back" href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-left"/></svg>Kembali ke Katalog</a>
@@ -349,6 +457,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <script>
 /* ================= ROUTES ================= */
 const ROUTES = {
+  catalog: "https://app.dynoticcollective.com/catalog/releases",
   login:  "https://app.dynoticcollective.com/login/"
 };
 
@@ -422,6 +531,7 @@ firebase.auth().onAuthStateChanged(user => {
   $("profileEmail").textContent = user.email || "-";
 
   loadMessages(user.uid);
+  loadProposals(user.uid);
 
   // data artis realtime (nama & foto)
   dataRef = db.ref("users/" + user.uid);
@@ -473,6 +583,43 @@ document.querySelectorAll(".tab.soon").forEach(t => {
 
 const activeTab = document.querySelector(".tab.active");
 if(activeTab) activeTab.scrollIntoView({ inline:"center", block:"nearest" });
+
+/* ================= LANJUTKAN PROPOSAL =================
+   Hitung rilisan berstatus "proposal" milik user. Kalau ada, tampilkan banner
+   yang membuka Katalog dengan filter Proposal sudah aktif. */
+
+function loadProposals(uid){
+  db.ref("releases/" + uid).once("value").then(snap => {
+    let n = 0;
+    snap.forEach(i => {
+      const r = i.val() || {};
+      if(String(r.status || "").toLowerCase().trim() === "proposal") n++;
+    });
+    if(!n) return;
+    $("resumeTitle").textContent = n === 1
+      ? "Kamu punya 1 proposal yang belum diajukan"
+      : "Kamu punya " + n + " proposal yang belum diajukan";
+    $("resume").classList.add("show");
+  }).catch(e => console.error("Gagal memeriksa proposal:", e));
+}
+
+$("resume").addEventListener("click", () => {
+  // pakai kunci yang sama dengan halaman Katalog agar filter Proposal langsung aktif
+  try{
+    sessionStorage.setItem("dyn_catalog_state", JSON.stringify({ q:"", s:"proposal", o:"new", p:1 }));
+  }catch(e){}
+  location.href = ROUTES.catalog;
+});
+
+/* ================= EFEK SOROT KARTU (mengikuti kursor) ================= */
+
+document.querySelectorAll(".opt").forEach(el => {
+  el.addEventListener("pointermove", e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    el.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+});
 
 /* ================= MESSAGES ================= */
 
