@@ -53,10 +53,9 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .icon-btn:active{transform:scale(.93)}
 .icon-btn .i{width:19px;height:19px}
 .badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);border:2px solid var(--bg);color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center}
-.avatar-btn{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);transition:transform .2s var(--ease)}
+.avatar-btn{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);overflow:hidden;transition:transform .2s var(--ease)}
 .avatar-btn:active{transform:scale(.93)}
-.has-img{background-size:cover;background-position:center;background-repeat:no-repeat;color:transparent}
-.has-img .av-letter{visibility:hidden}
+.avatar-btn img,.pop-info .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 /* layout */
 .wrap{width:100%;max-width:960px;margin:0 auto;padding:6px 16px 0}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:10px 2px 18px}
@@ -373,7 +372,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .pop{position:fixed;top:70px;right:14px;width:272px;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px rgba(20,20,40,.16);padding:10px;z-index:200;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:all .22s var(--ease)}
 .pop.show{opacity:1;visibility:visible;transform:none}
 .pop-info{display:flex;align-items:center;gap:12px;padding:10px 10px 14px}
-.pop-info .avatar{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.pop-info .avatar{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;overflow:hidden}
 .pop-info .nm{min-width:0}
 .pop-info strong{display:block;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pop-info span{display:block;margin-top:2px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -500,12 +499,12 @@ body{padding-bottom:40px;padding-left:var(--side)}
   <h2 class="page-title">Transaksi</h2>
   <div class="top-actions">
     <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
-    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false"><span class="av-letter" id="avatarLetter">A</span></button>
+    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false">A</button>
   </div>
 </header>
 
 <div class="pop" id="profilePopup" role="menu">
-  <div class="pop-info"><div class="avatar" id="popAvatar"><span class="av-letter" id="popLetter">A</span></div><div class="nm"><strong id="profileName">Artis</strong><span id="profileEmail">-</span></div></div>
+  <div class="pop-info"><div class="avatar" id="popAvatar">A</div><div class="nm"><strong id="profileName">Artis</strong><span id="profileEmail">-</span></div></div>
   <hr>
   <a href="https://app.dynoticcollective.com/account/" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
   <div class="lbl">Bantuan</div>
@@ -661,14 +660,22 @@ firebase.auth().onAuthStateChanged(u => {
   startAll();
 });
 
-/* foto profil (disimpan dari halaman Akun di users/{uid}/foto) */
+/* foto profil: <img> object-fit cover, sama seperti halaman Akun */
+function paintAvatar(el, foto, letter){
+  el.textContent = "";
+  if(foto){
+    const img = document.createElement("img");
+    img.alt = "";
+    img.referrerPolicy = "no-referrer";
+    img.onerror = () => { el.textContent = letter; };
+    img.src = foto;
+    el.appendChild(img);
+  }else{
+    el.textContent = letter;
+  }
+}
 function setAvatar(letter, foto){
-  $("avatarLetter").textContent = letter;
-  $("popLetter").textContent = letter;
-  [$("profileBtn"), $("popAvatar")].forEach(el => {
-    el.style.backgroundImage = foto ? 'url("' + foto + '")' : "";
-    el.classList.toggle("has-img", !!foto);
-  });
+  [$("profileBtn"), $("popAvatar")].forEach(el => paintAvatar(el, foto, letter));
 }
 
 function loadUser(){
