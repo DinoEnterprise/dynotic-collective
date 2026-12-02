@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Change Password | Dynotic Distribution</title>
+<title>Ganti Password | Dynotic Collective</title>
 <meta name="theme-color" content="#f3f3f8">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="https://dynoticcollective.com/assets/favicon.png">
@@ -48,7 +48,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .topbar{position:sticky;top:0;z-index:50;height:68px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;background:rgba(243,243,248,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .2s}
 .topbar.scrolled{border-bottom-color:var(--line)}
 .topbar .logo-m img{height:30px;width:auto;max-width:170px;object-fit:contain;display:block}
-.page-title{display:none;font-size:20px;font-weight:800;letter-spacing:-.03em}
+.page-title{min-width:0;font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-d{display:none}
+.back-m{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex-shrink:0;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.back-m .i{width:18px;height:18px}
 .top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
 .icon-btn{position:relative;width:42px;height:42px;border-radius:14px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .2s var(--ease)}
 .icon-btn:active{transform:scale(.93)}
@@ -195,7 +198,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .bottom{display:none}
   .topbar{height:78px;padding:0 36px}
   .topbar .logo-m{display:none}
-  .page-title{display:block}
+  .page-title{font-size:20px;letter-spacing:-.03em}
+  .pt-m{display:none}.pt-d{display:inline}
+  .back-m{display:none}
   .wrap{padding:6px 36px 0}
   .pop{top:76px;right:34px}
   .toast{bottom:30px}
@@ -207,6 +212,17 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .drawer{top:auto;width:100%;height:84dvh;border-radius:26px 26px 0 0;transform:translateY(102%)}
   .drawer.show{transform:none}
   .pop{right:12px;top:66px}
+}
+/* mobile & tablet: tanpa menu bawah, tombol ubah menempel di bawah layar */
+@media(max-width:999px){
+  .crumb{display:none}
+  #notifBtn{display:none}
+  .head{padding-top:14px}
+  body{padding-bottom:24px}
+  #form .acts{position:sticky;bottom:var(--kb,0px);z-index:30;flex-wrap:nowrap;margin:18px calc(-1 * clamp(16px,2.4vw,24px)) calc(-1 * clamp(16px,2.4vw,24px));padding:12px clamp(16px,2.4vw,24px) calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);border-radius:0 0 22px 22px}
+  #form .acts .btn.main{flex:1 1 auto}
+  #form .acts .btn.line{flex:0 0 auto;padding:0 20px}
+  .toast{bottom:96px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -239,22 +255,22 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
 <!-- SIDEBAR -->
 <aside class="sidebar">
-  <a href="https://app.dynoticcollective.com/home/" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Distribution"></a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="side-create"><svg class="i"><use href="#i-plus"/></svg>New Release</a>
-  <nav class="side-nav" aria-label="Main navigation">
-    <a href="https://app.dynoticcollective.com/home/"><svg class="i"><use href="#i-home"/></svg>Home</a>
-    <a href="https://app.dynoticcollective.com/catalog/"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
-    <a href="https://app.dynoticcollective.com/transactions/"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
-    <a href="https://app.dynoticcollective.com/analytics/"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
-    <a href="https://app.dynoticcollective.com/account/" class="active"><svg class="i"><use href="#i-gear"/></svg>Account</a>
+  <a href="https://app.dynoticcollective.com/home/" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
+  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="side-create"><svg class="i"><use href="#i-plus"/></svg>Rilis Baru</a>
+  <nav class="side-nav" aria-label="Navigasi utama">
+    <a href="https://app.dynoticcollective.com/home/"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
+    <a href="https://app.dynoticcollective.com/catalog/"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
+    <a href="https://app.dynoticcollective.com/transactions/"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
+    <a href="https://app.dynoticcollective.com/analytics/"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
+    <a href="https://app.dynoticcollective.com/account/" class="active"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
   </nav>
   <div class="side-foot">
     <div class="side-help">
-      <strong>Need help?</strong>
+      <strong>Butuh bantuan?</strong>
       <span>Tim kami siap membantu soal distribusi, rilis, dan katalog.</span>
       <div class="side-acts">
         <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" class="wa"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
+        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
       </div>
     </div>
   </div>
@@ -262,8 +278,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
 <!-- TOPBAR -->
 <header class="topbar" id="topbar">
-  <a href="https://app.dynoticcollective.com/home/" class="logo-m"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Distribution"></a>
-  <h2 class="page-title">Account</h2>
+  <a class="back-m" href="https://app.dynoticcollective.com/account/" aria-label="Kembali ke Akun"><svg class="i"><use href="#i-left"/></svg></a>
+  <h2 class="page-title"><span class="pt-m">Ganti password</span><span class="pt-d">Akun</span></h2>
   <div class="top-actions">
     <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
     <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false"><span id="avatarLetter">A</span></button>
@@ -274,15 +290,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <div class="pop" id="profilePopup" role="menu">
   <div class="pop-info">
     <div class="avatar" id="popAvatar">A</div>
-    <div class="nm"><strong id="profileName">Artist</strong><span id="profileEmail">-</span></div>
+    <div class="nm"><strong id="profileName">Artis</strong><span id="profileEmail">-</span></div>
   </div>
   <hr>
-  <a href="https://app.dynoticcollective.com/account/" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Account Settings</a>
-  <div class="lbl">Help</div>
+  <a href="https://app.dynoticcollective.com/account/" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
+  <div class="lbl">Bantuan</div>
   <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" role="menuitem"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
+  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
   <hr>
-  <button class="opt2 logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Logout</button>
+  <button class="opt2 logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
 </div>
 
 <!-- NOTIFICATION DRAWER -->
@@ -301,11 +317,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <!-- MAIN -->
 <main class="wrap">
 
-  <a class="crumb" href="https://app.dynoticcollective.com/account/"><svg class="i"><use href="#i-left"/></svg>Kembali ke Account</a>
+  <a class="crumb" href="https://app.dynoticcollective.com/account/"><svg class="i"><use href="#i-left"/></svg>Kembali ke Akun</a>
 
   <div class="head">
-    <small>Account Settings</small>
-    <h1>Change password</h1>
+    <small>Pengaturan Akun</small>
+    <h1>Ganti password</h1>
   </div>
 
   <div class="grid">
@@ -362,8 +378,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         <h2>Password berhasil diubah</h2>
         <p>Gunakan password baru saat login berikutnya. Kamu tetap masuk di perangkat ini.</p>
         <div class="acts" style="margin-top:18px">
-          <a class="btn main" href="https://app.dynoticcollective.com/account/">Kembali ke Account</a>
-          <a class="btn line" href="https://app.dynoticcollective.com/home/">Ke Home</a>
+          <a class="btn main" href="https://app.dynoticcollective.com/account/">Kembali ke Akun</a>
+          <a class="btn line" href="https://app.dynoticcollective.com/home/">Ke Beranda</a>
         </div>
       </section>
     </div>
@@ -377,21 +393,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
       </ul>
       <div class="warn">
         <svg class="i"><use href="#i-info"/></svg>
-        <span>Lupa password saat ini? Logout lalu pakai "Forgot password" di halaman login untuk membuat password baru lewat email.</span>
+        <span>Lupa password saat ini? Keluar lalu pakai "Lupa password" di halaman login untuk membuat password baru lewat email.</span>
       </div>
     </section>
 
   </div>
 </main>
-
-<!-- BOTTOM NAV -->
-<nav class="bottom" aria-label="Main navigation">
-  <a href="https://app.dynoticcollective.com/home/" class="b-item"><svg class="i"><use href="#i-home"/></svg>Home</a>
-  <a href="https://app.dynoticcollective.com/catalog/" class="b-item"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="b-create" aria-label="Create new release"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
-  <a href="https://app.dynoticcollective.com/transactions/" class="b-item"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
-  <a href="https://app.dynoticcollective.com/analytics/" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
-</nav>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -454,7 +461,7 @@ auth.onAuthStateChanged(user => {
 function loadProfile(uid){
   db.ref("users/" + uid).once("value").then(snap => {
     if(!snap.exists()) return;
-    const nama = snap.val().nama || "Artist";
+    const nama = snap.val().nama || "Artis";
     const l = nama.trim().charAt(0).toUpperCase() || "A";
     $("profileName").textContent = nama;
     $("avatarLetter").textContent = l;
@@ -574,7 +581,7 @@ async function changePassword(){
       case "auth/requires-recent-login":
       case "auth/invalid-user-token":
       case "auth/user-token-expired":
-        showAlert("Sesi login sudah tidak valid. Silakan logout, login kembali, lalu coba lagi."); break;
+        showAlert("Sesi login sudah tidak valid. Silakan keluar, masuk kembali, lalu coba lagi."); break;
       case "auth/too-many-requests":
         showAlert("Terlalu banyak percobaan. Coba lagi beberapa saat."); break;
       case "auth/network-request-failed":
@@ -597,7 +604,7 @@ document.addEventListener("click", e => { if(!popup.contains(e.target) && !profi
 $("logoutBtn").addEventListener("click", () => {
   auth.signOut()
     .then(() => { location.href = ROUTES.login; })
-    .catch(e => { console.error("Logout gagal:", e); toast("Logout gagal, coba lagi."); });
+    .catch(e => { console.error("Gagal keluar:", e); toast("Gagal keluar, coba lagi."); });
 });
 
 /* ================= MESSAGES ================= */
@@ -678,6 +685,12 @@ overlay.addEventListener("click", closeDrawer);
 document.addEventListener("keydown", e => {
   if(e.key === "Escape"){ closeDrawer(); setProfile(false); }
 });
+
+if(window.visualViewport){
+  const vv = window.visualViewport;
+  const kb = () => document.documentElement.style.setProperty("--kb", (vv.scale > 1.01 ? 0 : Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop))) + "px");
+  vv.addEventListener("resize", kb); vv.addEventListener("scroll", kb); kb();
+}
 
 /* ================= TOPBAR SCROLL ================= */
 const topbar = $("topbar");
