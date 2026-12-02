@@ -58,10 +58,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .icon-btn:active{transform:scale(.93)}
 .icon-btn .i{width:19px;height:19px}
 .badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);border:2px solid var(--bg);color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center}
-.avatar-btn{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);transition:transform .2s var(--ease)}
+.avatar-btn{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);overflow:hidden;transition:transform .2s var(--ease)}
 .avatar-btn:active{transform:scale(.93)}
-.has-img{background-size:cover;background-position:center;background-repeat:no-repeat;color:transparent}
-.has-img .av-letter{visibility:hidden}
+.avatar-btn img,.pop-info .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* LAYOUT */
 .wrap{width:100%;max-width:960px;margin:0 auto;padding:6px 16px 0}
@@ -90,15 +89,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .step.on{color:var(--ink)}
 .step.on .n{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 0 0 4px rgba(119,114,168,.18)}
 .step-sep{flex:0 0 22px;height:2px;border-radius:2px;background:var(--line)}
-
-/* LANJUTKAN PROPOSAL */
-.resume{display:none;align-items:center;gap:14px;padding:14px 16px;margin-bottom:14px;border-radius:20px;background:#eeedf7;border:1px solid #d3d1e6}
-.resume.show{display:flex;animation:up .5s var(--ease) both}
-.resume .ic{width:42px;height:42px;border-radius:14px;background:#fff;color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.resume .ic .i{width:19px;height:19px}
-.resume b{display:block;font-size:14px}
-.resume small{display:block;margin-top:2px;font-size:12px;color:#575a67}
-.resume .btn{margin-left:auto}
 
 /* PILIHAN TIPE */
 .opts{display:grid;grid-template-columns:1fr;gap:14px}
@@ -172,7 +162,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .pop{position:fixed;top:70px;right:14px;width:272px;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px rgba(20,20,40,.16);padding:10px;z-index:200;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:all .22s var(--ease)}
 .pop.show{opacity:1;visibility:visible;transform:none}
 .pop-info{display:flex;align-items:center;gap:12px;padding:10px 10px 14px}
-.pop-info .avatar{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.pop-info .avatar{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;overflow:hidden}
 .pop-info .nm{min-width:0}
 .pop-info strong{display:block;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pop-info span{display:block;margin-top:2px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -238,11 +228,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 /* MOBILE */
 @media(max-width:700px){
   .wrap{padding:0 14px}
-  .otype{border-radius:24px}
+  .head{padding:4px 2px 0}
+  .head h1{font-size:24px}
+  .head p{display:none}
+  .steps{margin:10px 2px 12px}
+  .opts{gap:10px}
+  .otype{min-height:0;gap:10px;padding:16px;border-radius:22px}
+  .otype .ico{width:44px;height:44px;border-radius:15px}
+  .otype .ico .i{width:21px;height:21px}
+  .chip2{height:24px;padding:0 10px;font-size:10.5px}
+  .otype h2{font-size:19px}
+  .otype p{margin-top:3px;font-size:13px;line-height:1.5;max-width:none}
+  .otype .opt-top+div{padding-right:50px}
+  .feat{display:none}
+  .go{position:absolute;right:16px;bottom:16px;margin:0;font-size:0}
+  .go span{width:40px;height:40px;border-radius:13px}
+  .tips{margin-top:12px}
   .step span:last-child{display:none}
   .step.on span:last-child{display:inline}
-  .resume{flex-wrap:wrap}
-  .resume .btn{width:100%;margin:0}
   .tip{flex-wrap:wrap}
   .tip .btn{width:100%;margin:0}
   .drawer{top:auto;width:100%;height:84dvh;border-radius:26px 26px 0 0;transform:translateY(102%);box-shadow:0 -20px 60px rgba(0,0,0,.2)}
@@ -283,7 +286,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
   <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
-  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
 </svg>
 
 <!-- SIDEBAR (desktop) -->
@@ -324,16 +326,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       <svg class="i"><use href="#i-bell"/></svg>
       <span class="badge" id="notifBadge">0</span>
     </button>
-    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false">
-      <span class="av-letter" id="avatarLetter">A</span>
-    </button>
+    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false">A</button>
   </div>
 </header>
 
 <!-- PROFILE POPUP -->
 <div class="pop" id="profilePopup" role="menu">
   <div class="pop-info">
-    <div class="avatar" id="popAvatar"><span class="av-letter" id="popLetter">A</span></div>
+    <div class="avatar" id="popAvatar">A</div>
     <div class="nm">
       <strong id="profileName">Artis</strong>
       <span id="profileEmail">-</span>
@@ -377,12 +377,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
     <div class="step-sep"></div>
     <div class="step"><span class="n">3</span><span>Kirim untuk ditinjau</span></div>
   </div>
-
-  <button class="resume" id="resume" type="button">
-    <span class="ic"><svg class="i"><use href="#i-edit"/></svg></span>
-    <span><b id="resumeTitle">Kamu punya proposal yang belum diajukan</b><small>Lanjutkan dulu sebelum membuat rilisan baru.</small></span>
-    <span class="btn">Lanjutkan<svg class="i"><use href="#i-right"/></svg></span>
-  </button>
 
   <div class="opts">
     <a class="otype dark" href="https://app.dynoticcollective.com/catalog/releases/original-asset/">
@@ -498,15 +492,23 @@ function debounce(fn, ms){
   return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
 }
 
-/* foto profil (disimpan dari account.html di users/{uid}/foto) */
+/* foto profil: <img> object-fit cover, sama seperti halaman Akun */
+function paintAvatar(el, foto, letter){
+  el.textContent = "";
+  const ok = typeof foto === "string" && /^(https?:|data:image\/)/i.test(foto);
+  if(ok){
+    const img = document.createElement("img");
+    img.alt = "";
+    img.referrerPolicy = "no-referrer";
+    img.onerror = () => { el.textContent = letter; };
+    img.src = foto;
+    el.appendChild(img);
+  }else{
+    el.textContent = letter;
+  }
+}
 function setAvatar(letter, foto){
-  $("avatarLetter").textContent = letter;
-  $("popLetter").textContent = letter;
-  [$("profileBtn"), $("popAvatar")].forEach(el => {
-    const ok = typeof foto === "string" && /^(https?:|data:image\/)/i.test(foto);
-    el.style.backgroundImage = ok ? "url(" + JSON.stringify(foto) + ")" : "";
-    el.classList.toggle("has-img", ok);
-  });
+  [$("profileBtn"), $("popAvatar")].forEach(el => paintAvatar(el, foto, letter));
 }
 
 /* lepas semua listener Firebase (cegah listener dobel & error saat logout) */
@@ -531,7 +533,6 @@ firebase.auth().onAuthStateChanged(user => {
   $("profileEmail").textContent = user.email || "-";
 
   loadMessages(user.uid);
-  loadProposals(user.uid);
 
   // data artis realtime (nama & foto)
   dataRef = db.ref("users/" + user.uid);
@@ -583,33 +584,6 @@ document.querySelectorAll(".tab.soon").forEach(t => {
 
 const activeTab = document.querySelector(".tab.active");
 if(activeTab) activeTab.scrollIntoView({ inline:"center", block:"nearest" });
-
-/* ================= LANJUTKAN PROPOSAL =================
-   Hitung rilisan berstatus "proposal" milik user. Kalau ada, tampilkan banner
-   yang membuka Katalog dengan filter Proposal sudah aktif. */
-
-function loadProposals(uid){
-  db.ref("releases/" + uid).once("value").then(snap => {
-    let n = 0;
-    snap.forEach(i => {
-      const r = i.val() || {};
-      if(String(r.status || "").toLowerCase().trim() === "proposal") n++;
-    });
-    if(!n) return;
-    $("resumeTitle").textContent = n === 1
-      ? "Kamu punya 1 proposal yang belum diajukan"
-      : "Kamu punya " + n + " proposal yang belum diajukan";
-    $("resume").classList.add("show");
-  }).catch(e => console.error("Gagal memeriksa proposal:", e));
-}
-
-$("resume").addEventListener("click", () => {
-  // pakai kunci yang sama dengan halaman Katalog agar filter Proposal langsung aktif
-  try{
-    sessionStorage.setItem("dyn_catalog_state", JSON.stringify({ q:"", s:"proposal", o:"new", p:1 }));
-  }catch(e){}
-  location.href = ROUTES.catalog;
-});
 
 /* ================= EFEK SOROT KARTU (mengikuti kursor) ================= */
 
