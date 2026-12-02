@@ -233,6 +233,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .pnone{padding:28px 10px;text-align:center;font-size:13px;color:var(--muted)}
 @media(min-width:701px){.pwrap{align-items:center}.psheet{border-radius:26px;padding-bottom:14px}}
 
+/* CROP FOTO */
+.crop-body{overflow-y:auto;overscroll-behavior:contain;padding:0 4px 2px}
+.crop-stage{position:relative;width:min(100%,50dvh);aspect-ratio:1;margin:0 auto;border-radius:20px;overflow:hidden;background:#0d0d12;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.crop-stage:active{cursor:grabbing}
+.crop-stage img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;pointer-events:none;-webkit-user-drag:none}
+.crop-ring{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 999px rgba(13,13,18,.55);border:2px solid rgba(255,255,255,.9);pointer-events:none}
+.crop-hint{margin:12px 2px 0;font-size:12px;line-height:1.6;color:var(--muted);text-align:center}
+.crop-zoom{display:flex;align-items:center;gap:12px;margin:14px 6px 0;font-size:18px;font-weight:700;color:var(--muted)}
+.crop-zoom input{flex:1;min-width:0;accent-color:var(--ink)}
+
 /* LEAVE MODAL */
 .modal{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(13,13,18,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .modal.show{opacity:1;visibility:visible}
@@ -247,7 +257,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 
 /* mobile & tablet: tanpa menu bawah, tombol simpan menempel di bawah layar */
 @media(max-width:999px){
-  #notifBtn{display:none}
+  #notifBtn{display:none!important}
   .head{padding-top:14px}
   .actions{position:sticky;bottom:var(--kb,0px);z-index:30;flex-wrap:nowrap;margin:-12px calc(-1 * clamp(16px,3vw,28px)) calc(-1 * clamp(16px,3vw,28px));padding:12px clamp(16px,3vw,28px) calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);border-radius:0 0 22px 22px}
   .actions .btn.line{display:none}
@@ -378,7 +388,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       <!-- FOTO -->
       <div class="sec">
         <h3>Foto artis</h3>
-        <p class="sub">Opsional. Foto otomatis dipotong persegi dan dikompres sebelum diunggah.</p>
+        <p class="sub">Opsional. Atur posisi dan zoom foto dulu sebelum dipasang. Foto dikompres sebelum diunggah.</p>
         <div class="photo">
           <div class="photo-prev" id="photoPrev"><svg class="i"><use href="#i-user"/></svg></div>
           <div class="photo-act">
@@ -494,6 +504,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
     <div class="ps-head"><h3 id="pkTitle">Pilih</h3><button class="d-x" type="button" id="pkX" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button></div>
     <div class="ps-search" id="pkSearchBox"><svg class="i"><use href="#i-search"/></svg><input id="pkSearch" type="search" placeholder="Cari..." autocomplete="off"></div>
     <div class="ps-list" id="pkList"></div>
+  </div>
+</div>
+
+<!-- CROP FOTO -->
+<div class="pwrap" id="cropWrap" role="dialog" aria-modal="true" aria-labelledby="cropTitle">
+  <div class="psheet">
+    <div class="ps-head"><h3 id="cropTitle">Atur foto</h3><button class="d-x" type="button" id="cropX" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="crop-body">
+      <div class="crop-stage" id="cropStage"><img id="cropImg" alt="" draggable="false"><div class="crop-ring"></div></div>
+      <p class="crop-hint">Geser foto untuk mengatur posisi. Bagian di luar lingkaran tidak tampil di avatar.</p>
+      <div class="crop-zoom"><span aria-hidden="true">&minus;</span><input id="cropZoom" type="range" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><span aria-hidden="true">+</span></div>
+      <div class="m-acts"><button class="btn line" type="button" id="cropCancel">Batal</button><button class="btn" type="button" id="cropOk">Pakai foto</button></div>
+    </div>
   </div>
 </div>
 
@@ -685,41 +708,149 @@ function resetPhoto(){
   $("pickLabel").textContent = "Tambahkan foto";
 }
 
-/* crop tengah jadi persegi, perkecil, kompres ke JPEG */
-function processImage(file){
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => {
-      try{
-        const side = Math.min(img.naturalWidth, img.naturalHeight);
-        const sx = (img.naturalWidth - side) / 2;
-        const sy = (img.naturalHeight - side) / 2;
-        const out = Math.min(PHOTO_SIZE, side);
+/* ===== crop foto: geser & zoom dulu, baru dipasang ===== */
+const MAX_ZOOM = 4;
+const crop = { img:null, url:null, w:0, h:0, zoom:1, cx:0, cy:0, S:0, ptrs:new Map(), lastDist:0 };
+const cropWrap = $("cropWrap"), cropStage = $("cropStage"), cropZoom = $("cropZoom"), cropImgEl = $("cropImg");
+const clampN = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
 
-        const c = document.createElement("canvas");
-        c.width = c.height = out;
-        const ctx = c.getContext("2d");
-        ctx.fillStyle = "#fff";
-        ctx.fillRect(0, 0, out, out);
-        ctx.drawImage(img, sx, sy, side, side, 0, 0, out, out);
+function cropScale(){ return (crop.S / Math.min(crop.w, crop.h)) * crop.zoom; }
 
-        c.toBlob(b => {
-          URL.revokeObjectURL(url);
-          b ? resolve(b) : reject(new Error("blob"));
-        }, "image/jpeg", 0.88);
-      }catch(e){ URL.revokeObjectURL(url); reject(e); }
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("decode")); };
-    img.src = url;
-  });
+function cropPaint(){
+  const sc = cropScale(), half = crop.S / 2 / sc;
+  crop.cx = clampN(crop.cx, half, crop.w - half);
+  crop.cy = clampN(crop.cy, half, crop.h - half);
+  cropImgEl.style.width = (crop.w * sc) + "px";
+  cropImgEl.style.height = (crop.h * sc) + "px";
+  cropImgEl.style.transform = "translate(" + (crop.S / 2 - crop.cx * sc) + "px," + (crop.S / 2 - crop.cy * sc) + "px)";
+  cropZoom.value = crop.zoom;
+}
+
+/* zoom mengitari titik (px,py) di dalam kotak crop; default tengah */
+function cropSetZoom(z, px, py){
+  if(px == null){ px = crop.S / 2; py = crop.S / 2; }
+  const old = cropScale();
+  const ix = crop.cx + (px - crop.S / 2) / old;
+  const iy = crop.cy + (py - crop.S / 2) / old;
+  crop.zoom = clampN(z, 1, MAX_ZOOM);
+  const sc = cropScale();
+  crop.cx = ix - (px - crop.S / 2) / sc;
+  crop.cy = iy - (py - crop.S / 2) / sc;
+  cropPaint();
+}
+
+function openCrop(file){
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    if(!img.naturalWidth || !img.naturalHeight){ URL.revokeObjectURL(url); photoError("Foto tidak bisa dibaca. Coba file lain."); photoInput.value = ""; return; }
+    crop.img = img; crop.url = url; crop.w = img.naturalWidth; crop.h = img.naturalHeight;
+    cropImgEl.src = url;
+    setProfile(false);
+    cropWrap.classList.add("show");
+    document.body.classList.add("lock");
+    crop.S = cropStage.clientWidth;
+    crop.zoom = 1; crop.cx = crop.w / 2; crop.cy = crop.h / 2;
+    cropPaint();
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); photoError("Foto tidak bisa dibaca. Coba file lain."); photoInput.value = ""; };
+  img.src = url;
+}
+
+function closeCrop(){
+  if(!cropWrap.classList.contains("show")) return;
+  cropWrap.classList.remove("show");
+  if(crop.url){ URL.revokeObjectURL(crop.url); crop.url = null; }
+  crop.img = null; crop.ptrs.clear(); crop.lastDist = 0;
+  cropImgEl.removeAttribute("src");
+  photoInput.value = "";
+  if(!$("drawer").classList.contains("show")) document.body.classList.remove("lock");
+}
+
+cropStage.addEventListener("pointerdown", e => {
+  cropStage.setPointerCapture(e.pointerId);
+  crop.ptrs.set(e.pointerId, { x:e.clientX, y:e.clientY });
+  crop.lastDist = 0;
+});
+cropStage.addEventListener("pointermove", e => {
+  const prev = crop.ptrs.get(e.pointerId);
+  if(!prev || !crop.img) return;
+  const cur = { x:e.clientX, y:e.clientY };
+  if(crop.ptrs.size === 1){
+    const sc = cropScale();
+    crop.cx -= (cur.x - prev.x) / sc;
+    crop.cy -= (cur.y - prev.y) / sc;
+    crop.ptrs.set(e.pointerId, cur);
+    cropPaint();
+  }else if(crop.ptrs.size === 2){
+    crop.ptrs.set(e.pointerId, cur);
+    const [a, b] = Array.from(crop.ptrs.values());
+    const dist = Math.hypot(a.x - b.x, a.y - b.y);
+    if(crop.lastDist){
+      const r = cropStage.getBoundingClientRect();
+      cropSetZoom(crop.zoom * dist / crop.lastDist, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
+    }
+    crop.lastDist = dist;
+  }
+});
+const cropEndPtr = e => { crop.ptrs.delete(e.pointerId); crop.lastDist = 0; };
+cropStage.addEventListener("pointerup", cropEndPtr);
+cropStage.addEventListener("pointercancel", cropEndPtr);
+cropStage.addEventListener("wheel", e => {
+  if(!crop.img) return;
+  e.preventDefault();
+  const r = cropStage.getBoundingClientRect();
+  cropSetZoom(crop.zoom * (e.deltaY < 0 ? 1.08 : 1 / 1.08), e.clientX - r.left, e.clientY - r.top);
+}, { passive:false });
+cropZoom.addEventListener("input", () => { if(crop.img) cropSetZoom(parseFloat(cropZoom.value)); });
+window.addEventListener("resize", () => {
+  if(!cropWrap.classList.contains("show") || !crop.img) return;
+  crop.S = cropStage.clientWidth;
+  cropPaint();
+});
+$("cropX").addEventListener("click", closeCrop);
+$("cropCancel").addEventListener("click", closeCrop);
+
+/* pasang hasil crop: persegi, maks PHOTO_SIZE px, JPEG */
+$("cropOk").addEventListener("click", () => {
+  if(!crop.img) return;
+  const sc = cropScale(), sw = crop.S / sc;
+  const sx = crop.cx - sw / 2, sy = crop.cy - sw / 2;
+  const out = Math.max(1, Math.min(PHOTO_SIZE, Math.floor(sw)));
+  const c = document.createElement("canvas");
+  c.width = c.height = out;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, out, out);
+  ctx.drawImage(crop.img, sx, sy, sw, sw, 0, 0, out, out);
+  c.toBlob(b => {
+    if(!b){ photoError("Foto tidak bisa diproses. Coba lagi."); closeCrop(); return; }
+    applyPhoto(b);
+    closeCrop();
+  }, "image/jpeg", 0.88);
+});
+
+function applyPhoto(blob){
+  if(photoUrl) URL.revokeObjectURL(photoUrl);
+  photoBlob = blob;
+  uploadedUrl = null; // foto berubah, unggahan sebelumnya tidak dipakai lagi
+  photoUrl = URL.createObjectURL(blob);
+
+  photoPrev.innerHTML = "";
+  const img = document.createElement("img");
+  img.alt = "Pratinjau foto";
+  img.src = photoUrl;
+  photoPrev.appendChild(img);
+
+  $("removePhoto").hidden = false;
+  $("pickLabel").textContent = "Ganti foto";
+  photoError("");
 }
 
 $("pickPhoto").addEventListener("click", () => photoInput.click());
 $("removePhoto").addEventListener("click", () => { resetPhoto(); photoError(""); });
 
-photoInput.addEventListener("change", async () => {
-
+photoInput.addEventListener("change", () => {
   const file = photoInput.files && photoInput.files[0];
   if(!file) return;
 
@@ -727,35 +858,16 @@ photoInput.addEventListener("change", async () => {
 
   if(!/^image\/(jpeg|png|webp)$/.test(file.type)){
     photoError("Format harus JPG, PNG, atau WebP.");
-    resetPhoto();
+    photoInput.value = "";
     return;
   }
   if(file.size > MAX_PHOTO_MB * 1024 * 1024){
     photoError("Ukuran file maksimal " + MAX_PHOTO_MB + " MB.");
-    resetPhoto();
+    photoInput.value = "";
     return;
   }
 
-  try{
-    const blob = await processImage(file);
-    if(photoUrl) URL.revokeObjectURL(photoUrl);
-    photoBlob = blob;
-    uploadedUrl = null; // foto berubah, unggahan sebelumnya tidak dipakai lagi
-    photoUrl = URL.createObjectURL(blob);
-
-    photoPrev.innerHTML = "";
-    const img = document.createElement("img");
-    img.alt = "Pratinjau foto";
-    img.src = photoUrl;
-    photoPrev.appendChild(img);
-
-    $("removePhoto").hidden = false;
-    $("pickLabel").textContent = "Ganti foto";
-  }catch(e){
-    console.error("Gagal memproses foto:", e);
-    photoError("Foto tidak bisa dibaca. Coba file lain.");
-    resetPhoto();
-  }
+  openCrop(file); // foto baru dipasang setelah user menekan "Pakai foto"
 });
 
 async function uploadPhoto(){
@@ -774,8 +886,7 @@ async function uploadPhoto(){
 
 /* ================= DROPDOWN KUSTOM (genre & negara) ================= */
 
-const GENRES = ["Pop","Hip-Hop / Rap","R&B / Soul","Rock","Indie / Alternative","Electronic / Dance",
-  "Dangdut","Jazz","Reggae","Folk / Acoustic","Country","Metal","Classical","Latin","K-Pop","Religi","Lainnya"];
+const GENRES = ["Alternative","Anime","Antiques & Collectibles","Blues","Bossa Nova","Childrens Music","Chill Out","Christian","Classical","Comedy","Country","Dance","Dancehall","Devotional","Disco","Easy Listening","Educational","Electronic","Fitness & Workout","Folk","Health & Fitness","Holiday Music","House","Indian","Industrial","Inspirational","Instructional","Jazz","Latin","Lo-fi","Metal","Motown","Oldies","Pop","Phonk","R&B/Soul","Rap/Hip-Hop","Reggae","Rock","Samba","Soundtrack","Spoken Word","Unknown","World"];
 
 const ISO = ("AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ " +
   "CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR " +
@@ -809,7 +920,7 @@ const hue = t => { let h = 0; for(const c of String(t)) h = (h * 31 + c.charCode
 /* nilai yang disimpan: genre = teks genre, negara = nama Inggris (sama seperti halaman Edit Profil) */
 const PICKERS = {
   genre: {
-    title:"Pilih genre", ph:"Pilih genre", btn:"genreBtn", search:false,
+    title:"Pilih genre", ph:"Pilih genre", btn:"genreBtn", search:true, searchPh:"Cari genre…",
     items: () => GENRES.map(g => ({ v:g, t:g, s:"", a:"" })),
     label: v => v
   },
@@ -1147,6 +1258,7 @@ overlay.addEventListener("click", closeDrawer);
 
 document.addEventListener("keydown", e => {
   if(e.key === "Escape"){
+    closeCrop();
     closePicker();
     closeLeave();
     closeDrawer();
