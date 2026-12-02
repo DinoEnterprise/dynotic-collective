@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ubah Pembayaran | Dynotic Collective</title>
+<title>Edit Pembayaran | Dynotic Collective</title>
 <meta name="theme-color" content="#f3f3f8">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="https://dynoticcollective.com/assets/favicon.png">
@@ -108,6 +108,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .hint{margin-top:7px;font-size:12px;line-height:1.5;color:var(--muted)}
 .field.bad .hint{display:none}
 
+.note{display:flex;gap:10px;margin-top:9px;padding:11px 13px;border-radius:14px;background:#f0effa;border:1px solid #dedbf2;color:#4c4880;font-size:12px;line-height:1.6;font-weight:500}
+.note .i{width:16px;height:16px;margin-top:1px;color:var(--accent)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 24px;border-radius:999px;font-size:14px;font-weight:700;background:var(--ink);color:#fff;transition:transform .25s var(--ease),box-shadow .25s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(20,20,26,.2)}
@@ -324,7 +326,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <!-- TOPBAR -->
 <header class="topbar" id="topbar">
   <a class="back-m" href="https://app.dynoticcollective.com/account/" aria-label="Kembali ke Akun"><svg class="i"><use href="#i-left"/></svg></a>
-  <h2 class="page-title"><span class="pt-m">Detail pembayaran</span><span class="pt-d">Akun</span></h2>
+  <h2 class="page-title"><span class="pt-m">Edit pembayaran</span><span class="pt-d">Akun</span></h2>
   <div class="top-actions">
     <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
     <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false"><span id="avatarLetter">A</span></button>
@@ -366,7 +368,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
   <div class="head">
     <small>Pengaturan Akun</small>
-    <h1>Detail pembayaran</h1>
+    <h1>Edit pembayaran</h1>
   </div>
 
   <div class="grid">
@@ -437,6 +439,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
               <input id="bankHolder" type="text" placeholder="Sesuai buku tabungan" autocomplete="off" maxlength="60"></div>
             <div class="fe"></div>
             <div class="hint">Wajib diisi, harus sesuai nama di buku tabungan.</div>
+            <div class="note"><svg class="i"><use href="#i-info"/></svg><span>Nama pemilik harus sama dengan nama di profil<b class="pf-name"></b>. Kalau berbeda, pencairan bisa ditolak.</span></div>
           </div>
         </div>
 
@@ -459,6 +462,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
               <input id="ewHolder" type="text" placeholder="Sesuai nama di aplikasi" autocomplete="off" maxlength="60"></div>
             <div class="fe"></div>
             <div class="hint">Wajib diisi, harus sesuai nama akun e-wallet.</div>
+            <div class="note"><svg class="i"><use href="#i-info"/></svg><span>Nama pemilik harus sama dengan nama di profil<b class="pf-name"></b>. Kalau berbeda, pencairan bisa ditolak.</span></div>
           </div>
         </div>
 
@@ -601,6 +605,7 @@ function loadProfile(uid){
     const nama = snap.val().nama || "Artis";
     const l = nama.trim().charAt(0).toUpperCase() || "A";
     $("profileName").textContent = nama;
+    if(snap.val().nama) document.querySelectorAll(".pf-name").forEach(el => { el.textContent = " (" + snap.val().nama + ")"; });
     $("avatarLetter").textContent = l;
     $("popAvatar").textContent = l;
   }).catch(e => console.error("Gagal memuat profil:", e));
