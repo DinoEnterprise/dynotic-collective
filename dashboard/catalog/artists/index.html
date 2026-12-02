@@ -113,6 +113,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .chip .i{width:13px;height:13px;color:var(--accent)}
 .chip.main{background:#eeedf7;color:#4f4a85}
 .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.art-stat{display:flex;align-items:center;gap:8px;font-size:13px;color:#4a4c58;font-weight:500}
+.art-stat .i{width:15px;height:15px;color:var(--accent)}
+.art-stat b{font-weight:800;color:var(--ink)}
+.art-stat.zero{color:var(--muted)}
 .art-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:1px dashed var(--line)}
 .links{display:flex;gap:6px;flex-wrap:wrap}
 .links a{height:30px;padding:0 12px;border-radius:999px;background:var(--bg);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:background .2s}
@@ -362,90 +366,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   <div class="d-list" id="drawerList"></div>
 </aside>
 
-<!-- EDIT ARTIS MODAL -->
-<div class="mbg" id="editBg" aria-hidden="true">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
-    <div class="m-head">
-      <div>
-        <h3 id="editTitle">Edit artis</h3>
-        <small id="editSub">Perbarui data artis kamu</small>
-      </div>
-      <button class="d-x" id="editClose" type="button" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
-    </div>
-
-    <form id="editForm" style="display:flex;flex-direction:column;min-height:0;flex:1" novalidate>
-      <div class="m-body">
-
-        <div class="m-sec">Profil</div>
-        <div class="fld">
-          <label for="eName">Nama artis <em>*</em></label>
-          <input id="eName" type="text" maxlength="80" autocomplete="off">
-          <div class="msg" id="mName"></div>
-        </div>
-        <div class="row2">
-          <div class="fld">
-            <label for="eGenre">Genre <em>*</em></label>
-            <input id="eGenre" type="text" maxlength="40" list="genreList" autocomplete="off">
-            <div class="msg" id="mGenre"></div>
-          </div>
-          <div class="fld">
-            <label for="eSub">Sub genre</label>
-            <input id="eSub" type="text" maxlength="40" autocomplete="off">
-          </div>
-        </div>
-        <div class="fld">
-          <label for="eCountry">Negara <em>*</em></label>
-          <input id="eCountry" type="text" maxlength="60" list="countryList" autocomplete="off">
-          <div class="msg" id="mCountry"></div>
-        </div>
-
-        <div class="m-sec">Link platform</div>
-        <div class="fld">
-          <label for="eSpotify">Spotify</label>
-          <input id="eSpotify" type="url" inputmode="url" placeholder="https://open.spotify.com/artist/…" autocomplete="off">
-          <div class="msg" id="mSpotify"></div>
-        </div>
-        <div class="fld">
-          <label for="eYoutube">YouTube</label>
-          <input id="eYoutube" type="url" inputmode="url" placeholder="https://youtube.com/@…" autocomplete="off">
-          <div class="msg" id="mYoutube"></div>
-        </div>
-        <div class="fld">
-          <label for="eApple">Apple Music</label>
-          <input id="eApple" type="url" inputmode="url" placeholder="https://music.apple.com/…" autocomplete="off">
-          <div class="msg" id="mApple"></div>
-        </div>
-
-        <div class="m-sec">Data privat</div>
-        <div class="fld">
-          <label for="eFull">Nama lengkap <em>*</em></label>
-          <input id="eFull" type="text" maxlength="100" autocomplete="off">
-          <div class="msg" id="mFull"></div>
-          <div class="hint">Data privat tidak ditampilkan di katalog.</div>
-        </div>
-        <div class="fld">
-          <label for="eEmail">Email <em>*</em></label>
-          <input id="eEmail" type="email" inputmode="email" maxlength="120" autocomplete="off">
-          <div class="msg" id="mEmail"></div>
-        </div>
-
-      </div>
-
-      <div class="m-foot">
-        <button class="btn line" type="button" id="editCancel">Batal</button>
-        <button class="btn" type="submit" id="editSave">Simpan</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<datalist id="genreList">
-  <option value="Pop"><option value="Rock"><option value="Hip-Hop/Rap"><option value="R&B/Soul"><option value="Electronic"><option value="Dance"><option value="Jazz"><option value="Folk"><option value="Dangdut"><option value="Indie"><option value="Alternative"><option value="Classical"><option value="Reggae"><option value="Country"><option value="Metal"><option value="Latin"><option value="J-Pop"><option value="K-Pop">
-</datalist>
-<datalist id="countryList">
-  <option value="Indonesia"><option value="Malaysia"><option value="Singapore"><option value="Brunei"><option value="Thailand"><option value="Philippines"><option value="Vietnam"><option value="Japan"><option value="South Korea"><option value="China"><option value="India"><option value="Australia"><option value="United States"><option value="United Kingdom"><option value="Germany"><option value="France"><option value="Netherlands"><option value="Brazil">
-</datalist>
-
 <!-- MAIN -->
 <main class="wrap">
 
@@ -509,6 +429,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 /* ================= ROUTES ================= */
 const ROUTES = {
   create: "https://app.dynoticcollective.com/catalog/artists/create/",
+  edit:   key => "https://app.dynoticcollective.com/catalog/artists/create/?edit=" + encodeURIComponent(key),
   login:  "https://app.dynoticcollective.com/login/"
 };
 
@@ -525,9 +446,8 @@ const $ = id => document.getElementById(id);
 let currentUser = null;
 let artists = [];
 let artQuery = "";
-let editingKey = null;
-let saving = false;
-let editOpener = null;
+let releases = [];
+let releaseRef = null;
 let loaded = false;
 let artistRef = null;
 let msgRef = null;
@@ -577,6 +497,7 @@ function setAvatar(letter, foto){
 /* lepas semua listener Firebase (cegah listener dobel & error saat logout) */
 function detachAll(){
   if(artistRef){ artistRef.off(); artistRef = null; }
+  if(releaseRef){ releaseRef.off(); releaseRef = null; }
   if(msgRef){ msgRef.off(); msgRef = null; }
   if(dataRef){ dataRef.off(); dataRef = null; }
 }
@@ -598,6 +519,7 @@ firebase.auth().onAuthStateChanged(user => {
 
   loadMessages(user.uid);
   loadArtists(user.uid);
+  loadReleases(user.uid);
 
   // data artis realtime (nama & foto)
   dataRef = db.ref("users/" + user.uid);
@@ -676,6 +598,56 @@ function svgIcon(id){
   u.setAttribute("href", "#" + id);
   s.appendChild(u);
   return s;
+}
+
+
+/* ================= JUMLAH RILISAN PER ARTIS =================
+   Data: releases/{uid}/{rid}, field artist (nama / objek / array).
+   Dicocokkan lewat nama artis (tidak peka huruf besar) atau key artis. */
+
+const LIVE_RE = /^(live|released|rilis|dirilis|published|tayang|aktif|active|distributed)/i;
+
+function norm(v){ return String(v == null ? "" : v).trim().toLowerCase(); }
+
+function releaseArtistTokens(r){
+  const out = new Set();
+  const add = v => {
+    if(v == null) return;
+    if(Array.isArray(v)){ v.forEach(add); return; }
+    if(typeof v === "object"){
+      ["name","nama","artist","artistName","id","key","artistId","_key"].forEach(k => { if(v[k] != null && typeof v[k] !== "object") out.add(norm(v[k])); });
+      Object.keys(v).forEach(k => { if(typeof v[k] === "object") add(v[k]); });
+      return;
+    }
+    out.add(norm(v));
+  };
+  ["artist","artists","artistName","artistId","artistKey","mainArtist"].forEach(k => add(r[k]));
+  out.delete("");
+  return out;
+}
+
+function loadReleases(uid){
+  releaseRef = db.ref("releases/" + uid);
+  releaseRef.on("value", snap => {
+    releases = [];
+    snap.forEach(i => {
+      const r = i.val();
+      if(r && typeof r === "object") releases.push({ status:norm(r.status), tokens:releaseArtistTokens(r) });
+    });
+    renderArtists();
+  }, error => { console.error("Gagal memuat rilisan:", error); });
+}
+
+function releaseStat(a){
+  const keys = [norm(a.name), norm(a._key)].filter(Boolean);
+  let total = 0, live = 0;
+  releases.forEach(r => {
+    if(keys.some(k => r.tokens.has(k))){
+      total++;
+      if(LIVE_RE.test(r.status)) live++;
+    }
+  });
+  return { total, live };
 }
 
 function loadArtists(uid){
@@ -776,6 +748,7 @@ function renderArtists(){
         '<div class="art-body"><div class="art-name"></div><div class="art-sub"></div></div>' +
       '</div>' +
       '<div class="chips"></div>' +
+      '<div class="art-stat"></div>' +
       '<div class="art-foot"><div class="links"></div></div>';
 
     // avatar (URL diset lewat JS, tidak pernah diparse sebagai markup)
@@ -797,12 +770,11 @@ function renderArtists(){
     const d = fmtDate(a.time);
     el.querySelector(".art-sub").textContent = d ? "Ditambahkan " + d : "Artis";
 
-    const eb = document.createElement("button");
-    eb.type = "button";
+    const eb = document.createElement("a");
+    eb.href = ROUTES.edit(a._key);
     eb.className = "edit-btn";
     eb.setAttribute("aria-label", "Edit " + (a.name || "artis"));
     eb.appendChild(svgIcon("i-edit"));
-    eb.addEventListener("click", () => openEdit(a._key));
     el.querySelector(".art-top").appendChild(eb);
 
     const chips = el.querySelector(".chips");
@@ -810,6 +782,26 @@ function renderArtists(){
     if(a.subGenre) chips.appendChild(makeChip(a.subGenre, null, false));
     if(a.country) chips.appendChild(makeChip(a.country, "i-pin", false));
     if(!chips.children.length) chips.remove();
+
+    const st = releaseStat(a);
+    const stEl = el.querySelector(".art-stat");
+    stEl.innerHTML = '<svg class="i"><use href="#i-disc"/></svg>';
+    const tx = document.createElement("span");
+    if(st.total === 0){
+      tx.textContent = "Belum ada rilisan";
+      stEl.classList.add("zero");
+    }else{
+      const b1 = document.createElement("b"); b1.textContent = st.total;
+      tx.appendChild(b1);
+      tx.appendChild(document.createTextNode(" lagu dirilis"));
+      if(st.live > 0 && st.live !== st.total){
+        tx.appendChild(document.createTextNode(" · "));
+        const b2 = document.createElement("b"); b2.textContent = st.live;
+        tx.appendChild(b2);
+        tx.appendChild(document.createTextNode(" sudah live"));
+      }
+    }
+    stEl.appendChild(tx);
 
     const links = el.querySelector(".links");
     [["Spotify", a.spotify], ["YouTube", a.youtube], ["Apple Music", a.apple]].forEach(([n, u]) => {
@@ -846,122 +838,6 @@ $("clearSearch").addEventListener("click", () => {
   $("clearSearch").classList.remove("show");
   renderArtists();
   $("artSearch").focus();
-});
-
-/* ================= EDIT ARTIS ================= */
-
-const editBg = $("editBg");
-
-const FIELDS = {
-  name:    { el:"eName",    msg:"mName",    required:"Nama artis wajib diisi." },
-  genre:   { el:"eGenre",   msg:"mGenre",   required:"Genre wajib diisi." },
-  subGenre:{ el:"eSub" },
-  country: { el:"eCountry", msg:"mCountry", required:"Negara wajib diisi." },
-  spotify: { el:"eSpotify", msg:"mSpotify", url:true },
-  youtube: { el:"eYoutube", msg:"mYoutube", url:true },
-  apple:   { el:"eApple",   msg:"mApple",   url:true },
-  fullName:{ el:"eFull",    msg:"mFull",    required:"Nama lengkap wajib diisi." },
-  email:   { el:"eEmail",   msg:"mEmail",   required:"Email wajib diisi.", email:true }
-};
-
-function setFieldError(key, text){
-  const f = FIELDS[key];
-  if(!f || !f.msg) return;
-  $(f.el).classList.toggle("err", !!text);
-  const m = $(f.msg);
-  m.textContent = text || "";
-  m.classList.toggle("show", !!text);
-}
-
-function clearErrors(){
-  Object.keys(FIELDS).forEach(k => setFieldError(k, ""));
-}
-
-function openEdit(key){
-  const a = artists.find(x => x._key === key);
-  if(!a) return;
-
-  editingKey = key;
-  editOpener = document.activeElement;
-  clearErrors();
-
-  Object.keys(FIELDS).forEach(k => { $(FIELDS[k].el).value = a[k] || ""; });
-  $("editSub").textContent = a.name || "Perbarui data artis kamu";
-
-  setProfile(false);
-  editBg.classList.add("show");
-  editBg.setAttribute("aria-hidden", "false");
-  document.body.classList.add("lock");
-  setTimeout(() => $("eName").focus({ preventScroll:true }), 120);
-}
-
-function closeEdit(){
-  if(saving) return;
-  editBg.classList.remove("show");
-  editBg.setAttribute("aria-hidden", "true");
-  if(!drawer.classList.contains("show")) document.body.classList.remove("lock");
-  editingKey = null;
-  if(editOpener && editOpener.focus) editOpener.focus({ preventScroll:true });
-  editOpener = null;
-}
-
-$("editClose").addEventListener("click", closeEdit);
-$("editCancel").addEventListener("click", closeEdit);
-editBg.addEventListener("click", e => { if(e.target === editBg) closeEdit(); });
-
-$("editForm").addEventListener("submit", e => {
-  e.preventDefault();
-  if(saving || !currentUser || !editingKey) return;
-
-  clearErrors();
-  const data = {};
-  let firstBad = null;
-
-  Object.keys(FIELDS).forEach(k => {
-    const f = FIELDS[k];
-    const v = $(f.el).value.trim();
-    data[k] = v;
-
-    let err = "";
-    if(f.required && !v) err = f.required;
-    else if(v && f.url && !/^https:\/\//i.test(v)) err = "Link harus diawali https://";
-    else if(v && f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) err = "Format email tidak valid.";
-
-    if(err){
-      setFieldError(k, err);
-      if(!firstBad) firstBad = f.el;
-    }
-  });
-
-  if(firstBad){
-    $(firstBad).focus();
-    return;
-  }
-
-  // kolom opsional yang dikosongkan dihapus dari database
-  const update = {};
-  Object.keys(data).forEach(k => { update[k] = data[k] === "" ? null : data[k]; });
-
-  saving = true;
-  const btn = $("editSave");
-  btn.disabled = true;
-  btn.textContent = "Menyimpan…";
-
-  db.ref("artists/" + currentUser.uid + "/" + editingKey).update(update)
-    .then(() => {
-      saving = false;
-      closeEdit();
-      toast("Perubahan artis disimpan.");
-    })
-    .catch(err => {
-      console.error("Gagal menyimpan artis:", err);
-      toast("Gagal menyimpan, coba lagi.");
-    })
-    .finally(() => {
-      saving = false;
-      btn.disabled = false;
-      btn.textContent = "Simpan";
-    });
 });
 
 /* ================= MESSAGES ================= */
@@ -1064,7 +940,7 @@ function closeDrawer(){
   drawer.classList.remove("show");
   overlay.classList.remove("show");
   drawer.setAttribute("aria-hidden", "true");
-  if(!editBg.classList.contains("show")) document.body.classList.remove("lock");
+  document.body.classList.remove("lock");
   $("notifBtn").focus({ preventScroll:true });
 }
 
@@ -1074,8 +950,7 @@ overlay.addEventListener("click", closeDrawer);
 
 document.addEventListener("keydown", e => {
   if(e.key === "Escape"){
-    if(editBg.classList.contains("show")) closeEdit();
-    else { closeDrawer(); setProfile(false); }
+    closeDrawer(); setProfile(false);
   }
 });
 
