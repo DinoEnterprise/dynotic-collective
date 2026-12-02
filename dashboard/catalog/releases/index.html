@@ -593,7 +593,7 @@ function getReleaseStatus(r){
   status = STATUS_MAP[status] || status;
 
   if(status === "approved"){
-    const d = parseDate(r.releaseDate || r.date);
+    const d = parseDate(r.date || r.releaseDate);
     if(d && new Date() >= d) return "live";
     return "approved";
   }
@@ -606,7 +606,7 @@ function statusInfo(status){
 }
 
 function formatDate(r){
-  const d = parseDate(r.releaseDate || r.date);
+  const d = parseDate(r.date || r.releaseDate);
   if(!d) return "-";
   return d.toLocaleDateString("id-ID", { year:"numeric", month:"long", day:"numeric" });
 }
