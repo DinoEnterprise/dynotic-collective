@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Original Asset | Dynotic Distribution</title>
+<title>Original Asset | Dynotic Collective</title>
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f3f3f8">
 <link rel="icon" type="image/png" href="https://dynoticcollective.com/assets/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://dynoticcollective.com/assets/favicon-android.png">
@@ -12,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f3f8;--paper:#fff;--ink:#14141a;--muted:#6f7280;--line:#e6e6ee;--dark:#0d0d12;--accent:#7772a8;--accent-2:#a9a3f2;--red:#e5484d;--green:#2f9e6b;--amber:#b7791f;--ease:cubic-bezier(.16,1,.3,1)}
+:root{--side:260px;--bg:#f3f3f8;--paper:#fff;--ink:#14141a;--muted:#6f7280;--line:#e6e6ee;--dark:#0d0d12;--accent:#7772a8;--accent-2:#a9a3f2;--red:#e5484d;--green:#2f9e6b;--amber:#b7791f;--ease:cubic-bezier(.16,1,.3,1)}
 *{margin:0;padding:0;box-sizing:border-box;font-family:"Outfit",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);min-height:100dvh;-webkit-font-smoothing:antialiased;padding-bottom:calc(128px + env(safe-area-inset-bottom))}
@@ -30,9 +31,6 @@ input,select,textarea{font:inherit}
 .icon-btn{width:44px;height:44px;border-radius:14px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(20,20,40,.05);transition:transform .2s var(--ease);flex-shrink:0}
 .icon-btn:active{transform:scale(.93)}
 .icon-btn .i{width:20px;height:20px}
-.page-title{display:none;font-size:20px;font-weight:800;letter-spacing:-.03em}
-.topbar .logo{margin-left:auto}
-.topbar .logo img{height:30px;width:auto;max-width:170px;object-fit:contain;display:block}
 
 .wrap{width:100%;max-width:640px;margin:0 auto;padding:6px 14px 0}
 .layout{display:flex;flex-direction:column;gap:16px}
@@ -141,46 +139,38 @@ textarea.input{height:auto;min-height:130px;padding:14px 16px;line-height:1.6;re
 .field.err .rights{border-color:var(--red);background:#fff8f8}
 
 /* upload */
-.up-grid{display:grid;grid-template-columns:1fr;gap:6px;margin-top:6px}
+.up-grid{display:grid;grid-template-columns:1fr;gap:4px;margin-top:6px}
 .up-grid > div{min-width:0}
-.drop{position:relative;display:block;cursor:pointer;border:2px dashed #b9b7d3;background:linear-gradient(180deg,#fcfcff,#f1f0fa);transition:border-color .2s,background .2s,transform .25s var(--ease),box-shadow .25s}
-.drop:hover,.drop.over{border-color:var(--accent);background:#f4f3fb;box-shadow:0 14px 30px -18px rgba(79,70,160,.45)}
+.drop{position:relative;display:flex;align-items:center;gap:14px;padding:14px;border:1.5px dashed #c3c1dc;border-radius:22px;background:#fafafd;cursor:pointer;overflow:hidden;transition:border-color .2s,background .2s,box-shadow .25s,transform .25s var(--ease)}
+.drop:hover,.drop.over{border-color:var(--accent);background:#f6f5fc;box-shadow:0 14px 30px -20px rgba(79,70,160,.5)}
 .drop.over{transform:scale(1.01)}
 .drop:focus-within{outline:2px solid var(--accent);outline-offset:2px}
-.drop.done{border-style:solid;border-color:#cfe9dd;background:#fbfffd}
+.drop.locked{cursor:default;border-style:solid;border-color:var(--line);background:#fff;box-shadow:none}
+.drop.done{border-color:#bfe3d0;background:#fbfffd}
 .drop.fail{border-color:var(--red);background:#fff8f8}
-.drop.locked{cursor:default}
-.drop.locked:hover{border-color:inherit;box-shadow:none}
-.drop.locked .up-pill,.drop.locked .cover-change{display:none!important}
-.up-ic{width:56px;height:56px;border-radius:18px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 12px 24px -12px rgba(13,13,18,.55)}
-.up-ic .i{width:26px;height:26px}
-.drop.done .up-ic{background:var(--green)}
-.drop.fail .up-ic{background:var(--red)}
-.up-pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 17px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;flex-shrink:0;white-space:nowrap}
+.drop.locked .up-pill{display:none}
+.thumb{position:relative;width:80px;height:80px;border-radius:18px;overflow:hidden;background:#eeedf7;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.thumb.sm{width:56px;height:56px;border-radius:16px}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.up-ic{display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.up-ic .i{width:28px;height:28px}
+.drop.done .up-ic{color:var(--green)}
+.drop.fail .up-ic{color:var(--red)}
+.thumb-busy{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(13,13,18,.58);color:#fff;font-size:14px;font-weight:800}
+.drop.busy .thumb-busy{display:flex}
+.up-info{min-width:0;flex:1;display:grid;gap:3px}
+.up-t{font-size:15px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up-s{font-size:12px;line-height:1.5;color:var(--muted)}
+.up-pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;flex-shrink:0;white-space:nowrap}
 .up-pill .i{width:15px;height:15px}
-.rm{position:absolute;top:10px;right:10px;z-index:5;width:40px;height:40px;border-radius:12px;background:rgba(13,13,18,.78);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .2s var(--ease),background .2s}
-.rm:hover{background:var(--red)}
+.rm{width:42px;height:42px;border-radius:13px;background:#f1f0f9;color:#4b4880;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s,color .2s,transform .2s var(--ease)}
+.rm:hover{background:#fdeaea;color:var(--red)}
 .rm:active{transform:scale(.92)}
 .rm .i{width:19px;height:19px}
-.audio-drop .rm{position:static;flex-shrink:0}
-.cover-drop{width:100%;max-width:300px;aspect-ratio:1/1;border-radius:26px;overflow:hidden}
-.cover-in{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:18px;text-align:center}
-.cover-in .up-ic{width:84px;height:84px;border-radius:26px;margin-bottom:12px}
-.cover-in .up-ic .i{width:42px;height:42px}
-.up-t{font-size:18px;font-weight:800;letter-spacing:-.02em}
-.up-s{font-size:12px;line-height:1.5;color:var(--muted);margin-bottom:12px}
-#coverPreview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cover-change{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:999px;background:rgba(13,13,18,.72);color:#fff;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none}
-.cover-change .i{width:14px;height:14px}
-.cover-bar,.audio-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(20,20,26,.12)}
-.cover-bar i,.audio-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
-.cover-shade{position:absolute;inset:0;background:rgba(13,13,18,.5);display:none;align-items:center;justify-content:center;color:#fff;font-size:26px;font-weight:800}
-.cover-drop.busy .cover-shade{display:flex}
-.audio-drop{border-radius:24px;padding:18px 18px 22px;display:flex;align-items:center;gap:16px;min-height:104px;overflow:hidden}
-.audio-info{min-width:0;flex:1}
-.audio-name{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.audio-sub{margin-top:3px;font-size:12px;color:var(--muted)}
-.u-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:13px;font-weight:600;color:var(--muted);min-height:22px}
+.up-bar{position:absolute;left:0;right:0;bottom:0;height:4px}
+.up-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.drop.done .up-bar i{background:var(--green)}
+.u-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:600;color:var(--muted);min-height:22px}
 .u-status .i{width:16px;height:16px}
 .u-status.ok{color:var(--green)}
 .u-status.bad{color:var(--red)}
@@ -239,8 +229,8 @@ audio{display:block;width:100%;height:44px;margin-top:14px}
 .sheet-btns{display:flex;gap:10px}
 .sheet-btns .btn{height:54px;padding:0 20px;font-size:15px}
 
-.done{position:fixed;inset:0;z-index:480;background:rgba(243,243,248,.92);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
-.done.show{opacity:1;visibility:visible}
+.sent{position:fixed;inset:0;z-index:480;background:rgba(243,243,248,.92);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.sent.show{opacity:1;visibility:visible}
 .done-card{width:100%;max-width:380px;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:34px 26px;text-align:center;box-shadow:0 30px 80px -20px rgba(13,13,18,.25)}
 .done-ic{width:68px;height:68px;margin:0 auto;border-radius:50%;background:#e9f6ef;color:var(--green);display:flex;align-items:center;justify-content:center}
 .done-ic .i{width:30px;height:30px;stroke-width:2.6}
@@ -252,6 +242,110 @@ audio{display:block;width:100%;height:44px;margin-top:14px}
 @keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .spin{animation:spin .8s linear infinite}
+
+/* ===== header & sidebar (disamakan dengan Tambah Artis) ===== */
+.sidebar{display:none;position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--dark);color:#fff;padding:26px 18px 20px;flex-direction:column;z-index:60;overflow-y:auto}
+.sidebar .logo img{height:32px;width:auto;max-width:180px;object-fit:contain;filter:brightness(0) invert(1);display:block;margin:0 8px 30px}
+.side-nav{display:flex;flex-direction:column;gap:4px}
+.side-nav a{display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:14px;font-size:14px;font-weight:500;color:rgba(255,255,255,.62);transition:background .2s,color .2s}
+.side-nav a .i{width:19px;height:19px}
+.side-nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+.side-nav a.active{background:rgba(255,255,255,.1);color:#fff;font-weight:700}
+.side-create{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 18px;height:48px;border-radius:14px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;transition:transform .25s var(--ease),box-shadow .25s}
+.side-create:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,255,255,.14)}
+.side-create .i{width:18px;height:18px}
+.side-foot{margin-top:auto;padding-top:20px}
+.side-help{padding:16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.side-help strong{display:block;font-size:13px;font-weight:700}
+.side-help span{display:block;margin-top:3px;font-size:12px;line-height:1.6;color:rgba(255,255,255,.5)}
+.side-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:13px}
+.side-help a{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--accent-2)}
+.side-help a .i{width:14px;height:14px}
+.side-help a.wa{height:36px;padding:0 14px;border-radius:999px;background:#fff;color:var(--ink);transition:transform .25s var(--ease)}
+.side-help a.wa:hover{transform:translateY(-2px)}
+.back-m{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex-shrink:0;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.back-m .i{width:18px;height:18px}
+.page-title{min-width:0;font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:14px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .2s var(--ease),border-color .2s}
+.icon-btn:hover{border-color:#cfcfdb}
+.icon-btn:active{transform:scale(.93)}
+.icon-btn .i{width:19px;height:19px}
+.badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);border:2px solid var(--bg);color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center}
+.avatar-btn{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);overflow:hidden;transition:transform .2s var(--ease)}
+.avatar-btn:active{transform:scale(.93)}
+.avatar-btn img,.pop-info .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.pop{position:fixed;top:70px;right:14px;width:272px;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px rgba(20,20,40,.16);padding:10px;z-index:200;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:all .22s var(--ease)}
+.pop.show{opacity:1;visibility:visible;transform:none}
+.pop-info{display:flex;align-items:center;gap:12px;padding:10px 10px 14px}
+.pop-info .avatar{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;overflow:hidden}
+.pop-info .nm{min-width:0}
+.pop-info strong{display:block;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pop-info span{display:block;margin-top:2px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pop .lbl{padding:8px 10px 4px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a3a5b0}
+.pop hr{border:0;height:1px;background:var(--line);margin:2px 4px 6px}
+.pop a,.pop button.opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 10px;border-radius:12px;font-size:13px;font-weight:500;text-align:left;transition:background .2s}
+.pop a:hover,.pop button.opt:hover{background:var(--bg)}
+.pop .i{width:17px;height:17px;color:var(--muted)}
+.pop .logout,.pop .logout .i{color:#d83a3a}
+.overlay{position:fixed;inset:0;background:rgba(13,13,18,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:300;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.overlay.show{opacity:1;visibility:visible}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:420px;max-width:100%;background:var(--paper);z-index:310;display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s;box-shadow:-20px 0 60px rgba(0,0,0,.12)}
+.drawer.show{transform:none;visibility:visible}
+.d-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 20px 14px}
+.d-head h3{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.d-head .acts{display:flex;align-items:center;gap:8px}
+.d-all{font-size:12px;font-weight:700;color:var(--accent);padding:8px 12px;border-radius:999px;transition:background .2s}
+.d-all:hover{background:#e9e8f4}
+.d-all:disabled{opacity:.4;cursor:default;background:none}
+.d-x{width:38px;height:38px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.d-x .i{width:17px;height:17px}
+.d-list{flex:1;overflow-y:auto;padding:0 12px 24px;overscroll-behavior:contain}
+.d-item{border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px;background:var(--paper);transition:border-color .2s}
+.d-item.unread{border-color:#d3d1e6;background:#fbfbfe}
+.d-item .row{display:flex;align-items:flex-start;gap:10px}
+.d-item .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:6px;flex-shrink:0}
+.d-item.read .dot{background:#d5d6de}
+.d-item strong{display:block;font-size:14px;font-weight:700;line-height:1.4}
+.d-item.read strong{color:#4a4c58;font-weight:600}
+.d-item p{margin-top:6px;font-size:13px;line-height:1.7;color:#5a5d6a;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.d-item .mark{margin-top:12px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--accent);padding:6px 11px;border-radius:999px;background:#eeedf7;transition:background .2s}
+.d-item .mark:hover{background:#e2e0f1}
+.d-item .mark .i{width:13px;height:13px}
+.d-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:40px 20px;text-align:center;color:var(--muted);font-size:13px}
+.d-empty .ic{width:46px;height:46px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.pop a{color:var(--ink)}
+.back-d{display:none;align-items:center;gap:7px;height:38px;padding:0 16px 0 12px;margin:10px 0 14px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:13px;font-weight:700;color:var(--ink);transition:border-color .2s}
+.back-d:hover{border-color:#cfcfdb}
+.back-d .i{width:15px;height:15px}
+@media(max-width:700px){
+  .drawer{top:auto;width:100%;height:84dvh;border-radius:26px 26px 0 0;transform:translateY(102%);box-shadow:0 -20px 60px rgba(0,0,0,.2)}
+  .drawer.show{transform:none}
+  .pop{right:12px;top:66px}
+}
+
+/* ===== accordion step 1 ===== */
+.acc{margin-top:12px;border:1px solid var(--line);border-radius:20px;background:var(--paper)}
+.acc-h{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;text-align:left;border-radius:20px}
+.acc-ic{width:40px;height:40px;border-radius:13px;background:#eeedf7;color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.acc-ic .i{width:19px;height:19px}
+.acc-t{min-width:0;flex:1}
+.acc-t b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.acc-t small{display:block;margin-top:1px;font-size:12px;color:var(--muted)}
+.acc-dot{display:none;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--red);flex-shrink:0}
+.acc-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.acc.has-err .acc-dot{display:flex}
+.acc-chev{width:18px;height:18px;color:var(--muted);flex-shrink:0;transition:transform .25s var(--ease)}
+.acc.open .acc-chev{transform:rotate(180deg)}
+.acc.open{border-color:#d9d8ea}
+.acc.open .acc-h{border-bottom:1px solid var(--line);border-radius:20px 20px 0 0}
+.acc-b{padding:2px 16px 20px}
+
+/* ===== modal keluar ===== */
+.lv-btns{display:grid;gap:10px}
+.lv-btns .btn{width:100%;height:52px;font-size:15px}
+.btn.danger{color:#d83a3a}
+.combo-list:focus{outline:none}
 
 @media(max-width:520px){
   .tiles{grid-template-columns:1fr}
@@ -265,12 +359,28 @@ audio{display:block;width:100%;height:44px;margin-top:14px}
   .modal{align-items:center;padding:24px}
   .sheet{border-radius:28px;max-height:86vh}
 }
-@media(min-width:960px){
-  body{padding-bottom:48px}
+@media(min-width:1000px){
+  body{padding-bottom:48px;padding-left:var(--side)}
+  .sidebar{display:flex}
   .topbar{height:78px;padding:0 36px}
-  .page-title{display:block}
-  .wrap{max-width:1040px;padding:6px 36px 0}
-  .layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:22px;align-items:start}
+  .back-m{display:none}
+  .back-d{display:inline-flex}
+  .page-title{font-size:20px;letter-spacing:-.03em}
+  .pop{top:76px;right:34px}
+  .wrap{max-width:860px;padding:6px 36px 0}
+  .card{padding:38px 40px}
+  .actions{position:static;padding:0;margin-top:34px;background:none;border:0;backdrop-filter:none}
+  .actions-in{max-width:none;justify-content:flex-end}
+  .btn{flex:0 0 auto;min-width:220px}
+  .btn.back{min-width:140px}
+  .btn.ico{flex:0 0 auto;min-width:0;padding:0 24px}
+  .btn.ico .dl{display:inline}
+  .sheet-btns .btn,.lv-btns .btn{min-width:0;flex:1}
+  .toast{bottom:36px}
+}
+@media(min-width:1280px){
+  .wrap{max-width:1040px}
+  .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:start}
   .side{position:sticky;top:98px;padding:30px 26px}
   .stepper{display:flex;flex-direction:column;gap:6px;margin-top:28px}
   .st{display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;font-size:14px}
@@ -284,22 +394,8 @@ audio{display:block;width:100%;height:44px;margin-top:14px}
   .st.done .n .num{display:none}
   .st.done .n .ck{display:block}
   .st .d{display:block;margin-top:1px;font-size:12px;font-weight:500;color:rgba(255,255,255,.5)}
-  .card{padding:38px 40px}
-  .cover-drop{max-width:440px}
-  .cover-in .up-ic{width:120px;height:120px;border-radius:36px;margin-bottom:18px}
-  .cover-in .up-ic .i{width:60px;height:60px}
-  .up-t{font-size:22px}
-  .up-s{font-size:14px}
-  .actions{position:static;padding:0;margin-top:34px;background:none;border:0;backdrop-filter:none}
-  .actions-in{max-width:none;justify-content:flex-end}
-  .btn{flex:0 0 auto;min-width:220px}
-  .btn.back{min-width:140px}
-  .btn.ico{flex:0 0 auto;min-width:0;padding:0 24px}
-  .btn.ico .dl{display:inline}
-  .sheet-btns .btn{min-width:0;flex:1}
-  .toast{bottom:36px}
 }
-@media(max-width:380px){.btn{padding:0 16px;font-size:15px;gap:8px}.pv-head img{width:78px;height:78px}.audio-drop{flex-wrap:wrap}}
+@media(max-width:380px){.btn{padding:0 16px;font-size:15px;gap:8px}.pv-head img{width:78px;height:78px}.up-pill{padding:0 12px}.thumb{width:64px;height:64px}}
 @media(prefers-reduced-motion:reduce){*:not(.spin),*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -323,15 +419,96 @@ audio{display:block;width:100%;height:44px;margin-top:14px}
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10.5 9-7.5 9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
 </svg>
 
+<!-- SIDEBAR (desktop) -->
+<aside class="sidebar">
+  <a href="https://app.dynoticcollective.com/dashboard" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
+
+  <a href="https://app.dynoticcollective.com/catalog/releases/create" class="side-create">
+    <svg class="i"><use href="#i-plus"/></svg>Rilis Baru
+  </a>
+
+  <nav class="side-nav" aria-label="Navigasi utama">
+    <a href="https://app.dynoticcollective.com/dashboard"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
+    <a href="https://app.dynoticcollective.com/catalog/releases" class="active"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
+    <a href="https://app.dynoticcollective.com/transactions"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
+    <a href="https://app.dynoticcollective.com/analytics"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
+    <a href="https://app.dynoticcollective.com/account"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
+  </nav>
+
+  <div class="side-foot">
+    <div class="side-help">
+      <strong>Butuh bantuan?</strong>
+      <span>Tim kami siap membantu soal distribusi, rilis, dan katalog.</span>
+      <div class="side-acts">
+        <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" class="wa"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
+        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- TOPBAR -->
 <header class="topbar" id="topbar">
-  <button class="icon-btn" id="backBtn" type="button" aria-label="Kembali"><svg class="i"><use href="#i-back"/></svg></button>
+  <a class="back-m" href="https://app.dynoticcollective.com/catalog/releases" aria-label="Kembali ke Katalog"><svg class="i"><use href="#i-left"/></svg></a>
   <h2 class="page-title">Original Asset</h2>
-  <a href="../dashboard" class="logo"><img src="../assets/dynotic-distribution.png" alt="Dynotic Distribution"></a>
+
+  <div class="top-actions">
+    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi">
+      <svg class="i"><use href="#i-bell"/></svg>
+      <span class="badge" id="notifBadge">0</span>
+    </button>
+    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false">A</button>
+  </div>
 </header>
 
+<!-- PROFILE POPUP -->
+<div class="pop" id="profilePopup" role="menu">
+  <div class="pop-info">
+    <div class="avatar" id="popAvatar">A</div>
+    <div class="nm">
+      <strong id="profileName">Artis</strong>
+      <span id="profileEmail">-</span>
+    </div>
+  </div>
+  <hr>
+  <a href="https://app.dynoticcollective.com/account" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
+  <div class="lbl">Bantuan</div>
+  <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" role="menuitem"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
+  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+  <hr>
+  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
+</div>
+
+<!-- NOTIFICATION DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Notifikasi" aria-hidden="true">
+  <div class="d-head">
+    <h3>Notifikasi</h3>
+    <div class="acts">
+      <button class="d-all" id="markAll" type="button">Tandai semua dibaca</button>
+      <button class="d-x" id="drawerClose" type="button" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+  <div class="d-list" id="drawerList"></div>
+</aside>
+
+
 <main class="wrap">
+<a class="back-d" href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-left"/></svg>Kembali ke Katalog</a>
 <div class="layout">
 
   <aside class="side">
@@ -360,168 +537,88 @@ audio{display:block;width:100%;height:44px;margin-top:14px}
 
       <div class="note"><b>Siapkan dulu:</b> cover art JPG/PNG persegi (1:1) minimal 3000×3000 px, file audio MP3 atau WAV, dan nama penulis lagu. Tanggal rilis minimal 14 hari dari hari ini. Saat ini hanya tipe <b>Single</b> yang didukung.</div>
 
-      <div class="grp" style="border:0;padding-top:0;margin-top:22px">
-        <div class="grp-t">Informasi rilis</div>
-        <div class="row2">
-          <div class="field" data-f="title">
-            <label class="label" for="title">Judul Lagu <span class="req">*</span></label>
-            <input class="input" id="title" placeholder="Judul lagu kamu" autocomplete="off">
-            <div class="err-msg"></div>
-          </div>
-          <div class="field">
-            <label class="label" for="version">Versi <small>Opsional</small></label>
-            <input class="input" id="version" placeholder="mis. Akustik, Remix, Live" autocomplete="off">
-            <div class="hint">Isi hanya jika ini versi lain dari lagu yang sama.</div>
-          </div>
+      <section class="acc open" id="acc1">
+        <button type="button" class="acc-h" aria-expanded="true" aria-controls="acc1b"><span class="acc-ic"><svg class="i"><use href="#i-disc"/></svg></span><span class="acc-t"><b>Informasi Rilisan</b><small>Judul, tanggal rilis, label</small></span><span class="acc-dot">Lengkapi</span><svg class="i acc-chev"><use href="#i-chev-d"/></svg></button>
+        <div class="acc-b" id="acc1b">
+<div class="row2">
+  <div class="field" data-f="title"><label class="label" for="title">Judul Lagu <span class="req">*</span></label><input class="input" id="title" placeholder="Judul lagu kamu" autocomplete="off"><div class="err-msg"></div></div>
+  <div class="field"><label class="label" for="version">Versi <small>Opsional</small></label><input class="input" id="version" placeholder="mis. Akustik, Remix, Live" autocomplete="off"><div class="hint">Isi hanya jika ini versi lain dari lagu yang sama.</div></div>
+</div>
+<div class="row2">
+  <div class="field" data-f="releaseDate"><label class="label" for="releaseDate">Tanggal Rilis <span class="req">*</span></label><input class="input" type="date" id="releaseDate"><div class="err-msg"></div><div class="hint">Minimal 14 hari dari hari ini.</div></div>
+  <div class="field" data-f="labelName"><label class="label" for="labelName">Label <small>Opsional</small></label><input class="input" id="labelName" value="Dynotic Collective" placeholder="Nama label (boleh dikosongkan)" autocomplete="off"><div class="err-msg"></div><div class="hint">Default Dynotic Collective. Boleh diubah atau dikosongkan.</div></div>
+</div>
+<div class="field" data-f="prevRel">
+  <label class="label" id="prevRelLbl">Apakah lagu ini sudah pernah dirilis sebelumnya? <span class="req">*</span></label>
+  <div class="tiles keep" id="prevRelSeg" role="radiogroup" aria-labelledby="prevRelLbl">
+    <input type="hidden" id="prevRel">
+    <button type="button" class="tile" role="radio" aria-checked="false" data-v="no"><span class="dot"><svg class="i"><use href="#i-check"/></svg></span><span><b>Belum</b><small>Rilis perdana</small></span></button>
+    <button type="button" class="tile" role="radio" aria-checked="false" data-v="yes"><span class="dot"><svg class="i"><use href="#i-check"/></svg></span><span><b>Sudah</b><small>Pernah rilis di tempat lain</small></span></button>
+  </div>
+  <div class="err-msg"></div>
+</div>
+<div class="field" data-f="prevDate" id="prevDateWrap" hidden>
+  <label class="label" for="prevDate">Tanggal Rilis Asli <span class="req">*</span></label>
+  <input class="input" type="date" id="prevDate"><div class="err-msg"></div><div class="hint">Tanggal pertama kali lagu ini dirilis ke publik.</div>
+</div>
+<div class="row2" id="prevCodes" hidden>
+  <div class="field" data-f="isrc"><label class="label" for="isrc">Kode ISRC <span class="req">*</span></label><input class="input" id="isrc" placeholder="mis. IDA012600001" autocomplete="off" autocapitalize="characters" maxlength="15"><div class="err-msg"></div><div class="hint">12 karakter, sesuai rilisan sebelumnya.</div></div>
+  <div class="field" data-f="upc"><label class="label" for="upc">Kode UPC <span class="req">*</span></label><input class="input" id="upc" inputmode="numeric" placeholder="mis. 123456789012" autocomplete="off" maxlength="13"><div class="err-msg"></div><div class="hint">12 atau 13 angka, sesuai rilisan sebelumnya.</div></div>
+</div>
         </div>
-        <div class="row2">
-          <div class="field" data-f="artist">
-            <label class="label" id="artistLbl">Nama Artist <span class="req">*</span></label>
-            <div class="combo" id="artistCombo"></div>
-            <div class="err-msg"></div>
-            <div class="rt-warn" id="artistEmpty" hidden>Kamu belum punya artist. <a href="https://app.dynoticcollective.com/catalog/artists/create/">Buat artist dulu</a>, lalu kembali ke sini.</div>
-          </div>
-          <div class="field" data-f="featuring">
-            <label class="label" id="featuringLbl">Featuring <small>Opsional</small></label>
-            <div class="combo" id="featuringCombo"></div>
-            <div class="err-msg"></div>
-          </div>
+      </section>
+      <section class="acc" id="acc2">
+        <button type="button" class="acc-h" aria-expanded="false" aria-controls="acc2b"><span class="acc-ic"><svg class="i"><use href="#i-music"/></svg></span><span class="acc-t"><b>Detail Audio</b><small>Explicit, jenis audio, bahasa, lirik</small></span><span class="acc-dot">Lengkapi</span><svg class="i acc-chev"><use href="#i-chev-d"/></svg></button>
+        <div class="acc-b" id="acc2b" hidden>
+<div class="row2">
+  <div class="field" data-f="explicit"><div class="label" id="explicitLbl">Konten Explicit <span class="req">*</span></div><div class="combo" id="explicitCombo"></div><div class="err-msg"></div><div class="hint">Pilih Explicit jika lirik mengandung kata kasar, seksual, atau kekerasan.</div></div>
+  <div class="field" data-f="vocal"><div class="label" id="vocalLbl">Jenis Audio <span class="req">*</span></div><div class="combo" id="vocalCombo"></div><div class="err-msg"></div><div class="hint">Pilih Instrumen jika lagu tanpa vokal.</div></div>
+</div>
+<div class="row2">
+  <div class="field" data-f="audioLang" id="audioLangField"><label class="label" id="audioLangLbl">Bahasa Audio <span class="req">*</span></label><div class="combo" id="audioLangCombo"></div><div class="err-msg"></div><div class="hint">Bahasa yang dinyanyikan, mis. Indonesian.</div></div>
+  <div class="field" data-f="titleLang"><label class="label" id="titleLangLbl">Bahasa Judul <span class="req">*</span></label><div class="combo" id="titleLangCombo"></div><div class="err-msg"></div><div class="hint">Bahasa pada judul, mis. Indonesian.</div></div>
+</div>
+<div class="field" data-f="tiktokStart">
+  <label class="label" for="tiktokStart">Preview TikTok <small>Opsional</small></label>
+  <input class="input" id="tiktokStart" inputmode="numeric" placeholder="mis. 0030" maxlength="5" autocomplete="off"><div class="err-msg"></div>
+  <div class="hint">Ketik 4 angka menit dan detik bagian lagu yang jadi cuplikan TikTok. Mis. ketik 0030 jadi 00:30, atau 0145 jadi 01:45.</div>
+</div>
+<div class="field">
+  <label class="label" for="lyrics">Lirik <small>Opsional</small></label>
+  <textarea class="input" id="lyrics" placeholder="Tempel lirik lagu kamu di sini, satu baris per kalimat."></textarea>
+  <div class="hint" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">Dipakai untuk fitur lirik di Apple Music dan lainnya. <button type="button" class="btn sm" id="lyricsFileBtn"><svg class="i"><use href="#i-upload"/></svg>Impor file .txt</button></div>
+  <input type="file" id="lyricsFile" class="vh" accept=".txt,text/plain">
+</div>
         </div>
-        <div class="row2">
-          <div class="field" data-f="genre">
-            <label class="label" id="genreLbl">Genre Utama <span class="req">*</span></label>
-            <div class="combo" id="genreCombo"></div>
-            <div class="err-msg"></div>
-          </div>
-          <div class="field" data-f="genre2">
-            <label class="label" id="genre2Lbl">Genre Kedua <small>Opsional</small></label>
-            <div class="combo" id="genre2Combo"></div>
-            <div class="err-msg"></div>
-            <div class="hint">mis. utama Pop, kedua R&amp;B/Soul.</div>
-          </div>
+      </section>
+      <section class="acc" id="acc3">
+        <button type="button" class="acc-h" aria-expanded="false" aria-controls="acc3b"><span class="acc-ic"><svg class="i"><use href="#i-user"/></svg></span><span class="acc-t"><b>Informasi Artis</b><small>Artist, featuring, genre</small></span><span class="acc-dot">Lengkapi</span><svg class="i acc-chev"><use href="#i-chev-d"/></svg></button>
+        <div class="acc-b" id="acc3b" hidden>
+<div class="row2">
+  <div class="field" data-f="artist"><label class="label" id="artistLbl">Nama Artist <span class="req">*</span></label><div class="combo" id="artistCombo"></div><div class="err-msg"></div>
+    <div class="rt-warn" id="artistEmpty" hidden>Kamu belum punya artist. <a href="https://app.dynoticcollective.com/catalog/artists/create/">Buat artist dulu</a>, lalu kembali ke sini.</div></div>
+  <div class="field" data-f="featuring"><label class="label" id="featuringLbl">Featuring <small>Opsional</small></label><div class="combo" id="featuringCombo"></div><div class="err-msg"></div></div>
+</div>
+<div class="row2">
+  <div class="field" data-f="genre"><label class="label" id="genreLbl">Genre Utama <span class="req">*</span></label><div class="combo" id="genreCombo"></div><div class="err-msg"></div></div>
+  <div class="field" data-f="genre2"><label class="label" id="genre2Lbl">Genre Kedua <small>Opsional</small></label><div class="combo" id="genre2Combo"></div><div class="err-msg"></div><div class="hint">mis. utama Pop, kedua R&amp;B/Soul.</div></div>
+</div>
         </div>
-        <div class="row2">
-          <div class="field" data-f="labelName">
-            <label class="label" for="labelName">Label <span class="req">*</span></label>
-            <input class="input" id="labelName" placeholder="Nama label kamu" autocomplete="off">
-            <div class="err-msg"></div>
-            <div class="hint">Nama label atau pemilik rilisan kamu.</div>
-          </div>
-          <div class="field" data-f="releaseDate">
-            <label class="label" for="releaseDate">Tanggal Rilis <span class="req">*</span></label>
-            <input class="input" type="date" id="releaseDate">
-            <div class="err-msg"></div>
-            <div class="hint">Minimal 14 hari dari hari ini.</div>
-          </div>
+      </section>
+      <section class="acc" id="acc4">
+        <button type="button" class="acc-h" aria-expanded="false" aria-controls="acc4b"><span class="acc-ic"><svg class="i"><use href="#i-file"/></svg></span><span class="acc-t"><b>Informasi Tambahan</b><small>Kredit dan hak cipta</small></span><span class="acc-dot">Lengkapi</span><svg class="i acc-chev"><use href="#i-chev-d"/></svg></button>
+        <div class="acc-b" id="acc4b" hidden>
+<div class="row2">
+  <div class="field" data-f="composer"><label class="label" for="composer">Composer <small>Pencipta lagu</small> <span class="req">*</span></label><input class="input" id="composer" placeholder="Nama composer kamu" autocomplete="off"><div class="err-msg"></div><div class="hint">Nama asli sesuai data diri yang sah. Pisahkan beberapa nama dengan koma.</div></div>
+  <div class="field" data-f="lyricist" id="lyricistField"><label class="label" for="lyricist">Lyricist <small>Penulis lirik</small> <span class="req">*</span></label><input class="input" id="lyricist" placeholder="Nama lyricist kamu" autocomplete="off"><div class="err-msg"></div><div class="hint">Pisahkan beberapa nama dengan koma.</div></div>
+</div>
+<div class="field"><label class="label" for="producer">Producer <small>Opsional</small></label><input class="input" id="producer" placeholder="Nama producer kamu" autocomplete="off"></div>
+<div class="row2">
+  <div class="field"><label class="label" for="pOwner">Pemilik Hak Cipta (℗ &amp; ©) <small>Opsional</small></label><input class="input" id="pOwner" placeholder="Dynotic" autocomplete="off"><div class="hint">Nama yang tampil di toko musik. Kosongkan untuk memakai “Dynotic”.</div></div>
+  <div class="field" data-f="pYear"><div class="label" id="pYearLbl">Tahun Hak Cipta</div><div class="combo" id="pYearCombo"></div></div>
+</div>
         </div>
-        <div class="field" data-f="prevRel">
-          <label class="label" id="prevRelLbl">Apakah lagu ini sudah pernah dirilis sebelumnya? <span class="req">*</span></label>
-          <div class="tiles keep" id="prevRelSeg" role="radiogroup" aria-labelledby="prevRelLbl">
-            <input type="hidden" id="prevRel">
-            <button type="button" class="tile" role="radio" aria-checked="false" data-v="no"><span class="dot"><svg class="i"><use href="#i-check"/></svg></span><span><b>Belum</b><small>Rilis perdana</small></span></button>
-            <button type="button" class="tile" role="radio" aria-checked="false" data-v="yes"><span class="dot"><svg class="i"><use href="#i-check"/></svg></span><span><b>Sudah</b><small>Pernah rilis di tempat lain</small></span></button>
-          </div>
-          <div class="err-msg"></div>
-        </div>
-        <div class="field" data-f="prevDate" id="prevDateWrap" hidden>
-          <label class="label" for="prevDate">Tanggal Rilis Asli <span class="req">*</span></label>
-          <input class="input" type="date" id="prevDate">
-          <div class="err-msg"></div>
-          <div class="hint">Tanggal pertama kali lagu ini dirilis ke publik.</div>
-        </div>
-      </div>
-
-      <div class="grp">
-        <div class="grp-t">Detail audio</div>
-        <div class="grp-d">Dipakai toko musik untuk menandai lagu dengan benar.</div>
-        <div class="row2">
-          <div class="field" data-f="explicit">
-            <label class="label" for="explicit">Konten Explicit <span class="req">*</span></label>
-            <div class="select"><select id="explicit"><option value="">Pilih…</option><option value="yes">Explicit</option><option value="no">Tidak</option></select><svg class="i"><use href="#i-chev-d"/></svg></div>
-            <div class="err-msg"></div>
-            <div class="hint">Pilih Explicit jika lirik mengandung kata kasar, seksual, atau kekerasan.</div>
-          </div>
-          <div class="field" data-f="vocal">
-            <label class="label" for="vocal">Jenis Audio <span class="req">*</span></label>
-            <div class="select"><select id="vocal"><option value="">Pilih…</option><option value="vocal">Vocal</option><option value="instrumental">Instrumen</option></select><svg class="i"><use href="#i-chev-d"/></svg></div>
-            <div class="err-msg"></div>
-            <div class="hint">Pilih Instrumen jika lagu tanpa vokal.</div>
-          </div>
-        </div>
-        <div class="row2">
-          <div class="field" data-f="audioLang">
-            <label class="label" id="audioLangLbl">Bahasa Audio <span class="req">*</span></label>
-            <div class="combo" id="audioLangCombo"></div>
-            <div class="err-msg"></div>
-            <div class="hint">Bahasa yang dinyanyikan, mis. Indonesian.</div>
-          </div>
-          <div class="field" data-f="titleLang">
-            <label class="label" id="titleLangLbl">Bahasa Judul <span class="req">*</span></label>
-            <div class="combo" id="titleLangCombo"></div>
-            <div class="err-msg"></div>
-            <div class="hint">Bahasa pada judul, mis. Indonesian.</div>
-          </div>
-        </div>
-        <div class="field" data-f="tiktokStart">
-          <label class="label" for="tiktokStart">Preview TikTok <small>Opsional</small></label>
-          <input class="input" id="tiktokStart" inputmode="numeric" placeholder="mis. 0030" maxlength="5" autocomplete="off">
-          <div class="err-msg"></div>
-          <div class="hint">Ketik 4 angka menit dan detik bagian lagu yang jadi cuplikan TikTok. Mis. ketik 0030 jadi 00:30, atau 0145 jadi 01:45.</div>
-        </div>
-        <div class="field">
-          <label class="label" for="lyrics">Lirik <small>Opsional</small></label>
-          <textarea class="input" id="lyrics" placeholder="Tempel lirik lagu kamu di sini, satu baris per kalimat."></textarea>
-          <div class="hint" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">Dipakai untuk fitur lirik di Apple Music dan lainnya. <button type="button" class="btn sm" id="lyricsFileBtn"><svg class="i"><use href="#i-upload"/></svg>Impor file .txt</button></div>
-          <input type="file" id="lyricsFile" class="vh" accept=".txt,text/plain">
-        </div>
-      </div>
-
-      <div class="grp">
-        <div class="grp-t">Kredit &amp; kode rilisan</div>
-        <div class="row2">
-          <div class="field" data-f="composer">
-            <label class="label" for="composer">Composer <small>Pencipta lagu</small> <span class="req">*</span></label>
-            <input class="input" id="composer" placeholder="Nama composer kamu" autocomplete="off">
-            <div class="err-msg"></div>
-            <div class="hint">Nama asli sesuai data diri yang sah. Pisahkan beberapa nama dengan koma.</div>
-          </div>
-          <div class="field" data-f="lyricist">
-            <label class="label" for="lyricist">Lyricist <small>Penulis lirik</small> <span class="req" id="lyReq">*</span></label>
-            <input class="input" id="lyricist" placeholder="Nama lyricist kamu" autocomplete="off">
-            <div class="err-msg"></div>
-            <div class="hint">Kosongkan jika lagu instrumental.</div>
-          </div>
-        </div>
-        <div class="field">
-          <label class="label" for="producer">Producer <small>Opsional</small></label>
-          <input class="input" id="producer" placeholder="Nama producer kamu" autocomplete="off">
-        </div>
-        <div class="row2">
-          <div class="field" data-f="isrc">
-            <label class="label" for="isrc">Kode ISRC <small>Opsional</small></label>
-            <input class="input" id="isrc" placeholder="mis. IDA012600001" autocomplete="off" autocapitalize="characters" maxlength="15">
-            <div class="err-msg"></div>
-            <div class="hint">Kosongkan jika belum punya, kami buatkan.</div>
-          </div>
-          <div class="field" data-f="upc">
-            <label class="label" for="upc">Kode UPC <small>Opsional</small></label>
-            <input class="input" id="upc" inputmode="numeric" placeholder="mis. 123456789012" autocomplete="off" maxlength="13">
-            <div class="err-msg"></div>
-            <div class="hint">12 atau 13 angka. Kosongkan jika belum punya, kami buatkan.</div>
-          </div>
-        </div>
-        <div class="row2">
-          <div class="field">
-            <label class="label" for="pOwner">Pemilik Hak Cipta (℗ &amp; ©) <small>Opsional</small></label>
-            <input class="input" id="pOwner" placeholder="Dynotic" autocomplete="off">
-            <div class="hint">Nama yang tampil di toko musik. Kosongkan untuk memakai “Dynotic”.</div>
-          </div>
-          <div class="field">
-            <label class="label" for="pYear">Tahun Hak Cipta</label>
-            <div class="select"><select id="pYear"></select><svg class="i"><use href="#i-chev-d"/></svg></div>
-          </div>
-        </div>
-      </div>
+      </section>
 
       <div class="grp">
         <div class="grp-t">Deklarasi hak</div>
@@ -539,38 +636,33 @@ audio{display:block;width:100%;height:44px;margin-top:14px}
     <!-- ============ LANGKAH 2: UPLOAD ============ -->
     <div id="step2" class="section" hidden>
       <div class="sec-title">Upload file</div>
-      <p class="sec-desc">Upload cover art dan audio. Bisa tap atau tarik file ke kotak upload. Untuk mengganti file, hapus dulu file yang lama.</p>
+      <p class="sec-desc">Pilih file cover art dan audio, upload berjalan otomatis. Untuk mengganti file, hapus dulu file yang lama.</p>
       <div class="up-grid">
         <div>
           <div class="label" style="margin-top:20px">Cover Art <span class="req">*</span></div>
-          <label class="drop cover-drop" id="coverDrop">
+          <label class="drop" id="coverDrop">
             <input id="cover" class="vh" type="file" accept="image/jpeg,image/png">
-            <div class="cover-in" id="coverPlaceholder">
-              <span class="up-ic"><svg class="i"><use href="#i-upload"/></svg></span>
-              <div class="up-t">Upload cover art</div>
-              <div class="up-s">JPG atau PNG, persegi 1:1<br>minimal 3000×3000 px</div>
-              <span class="up-pill"><svg class="i"><use href="#i-plus"/></svg>Pilih gambar</span>
-            </div>
-            <img id="coverPreview" alt="" hidden>
-            <div class="cover-change" id="coverChange" hidden><svg class="i"><use href="#i-refresh"/></svg>Ganti cover</div>
-            <div class="cover-shade" id="coverPct">0%</div>
+            <span class="thumb">
+              <span class="up-ic" id="coverPlaceholder"><svg class="i"><use href="#i-upload"/></svg></span>
+              <img id="coverPreview" alt="" hidden>
+              <span class="thumb-busy" id="coverPct">0%</span>
+            </span>
+            <span class="up-info"><span class="up-t" id="coverName">Upload cover art</span><span class="up-s" id="coverSub">JPG atau PNG, persegi 1:1, minimal 3000×3000 px</span></span>
+            <span class="up-pill"><svg class="i"><use href="#i-plus"/></svg>Pilih gambar</span>
             <button type="button" class="rm" id="coverRm" hidden aria-label="Hapus cover"><svg class="i"><use href="#i-trash"/></svg></button>
-            <div class="cover-bar"><i id="coverBar"></i></div>
+            <div class="up-bar"><i id="coverBar"></i></div>
           </label>
           <div class="u-status" id="coverStatus"></div>
         </div>
         <div>
           <div class="label" style="margin-top:20px">File Audio <span class="req">*</span></div>
-          <label class="drop audio-drop" id="audioDrop">
+          <label class="drop" id="audioDrop">
             <input id="audio" class="vh" type="file" accept="audio/mpeg,audio/wav,audio/x-wav">
-            <span class="up-ic"><svg class="i"><use href="#i-music"/></svg></span>
-            <div class="audio-info">
-              <div id="audioName" class="audio-name">Upload file audio</div>
-              <div class="audio-sub" id="audioSub">MP3 atau WAV (disarankan WAV)</div>
-            </div>
+            <span class="thumb sm"><span class="up-ic"><svg class="i"><use href="#i-music"/></svg></span><span class="thumb-busy" id="audioPct">0%</span></span>
+            <span class="up-info"><span class="up-t" id="audioName">Upload file audio</span><span class="up-s" id="audioSub">MP3 atau WAV (disarankan WAV)</span></span>
             <span class="up-pill"><svg class="i"><use href="#i-plus"/></svg><span id="audioPillTx">Pilih file</span></span>
             <button type="button" class="rm" id="audioRm" hidden aria-label="Hapus audio"><svg class="i"><use href="#i-trash"/></svg></button>
-            <div class="audio-bar"><i id="audioWave"></i></div>
+            <div class="up-bar"><i id="audioWave"></i></div>
           </label>
           <div class="u-status" id="audioStatus"></div>
           <audio id="audioPlayer" controls hidden></audio>
@@ -673,7 +765,24 @@ audio{display:block;width:100%;height:44px;margin-top:14px}
   </div>
 </div>
 
-<div class="done" id="done" role="alertdialog" aria-live="assertive" aria-labelledby="doneTitle">
+<div class="modal" id="leaveModal" role="dialog" aria-modal="true" aria-labelledby="lvTitle" aria-hidden="true">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="sheet-ic"><svg class="i"><use href="#i-alert"/></svg></div>
+      <div><h3 id="lvTitle">Perubahan belum disimpan</h3><span>Pilih apa yang ingin kamu lakukan.</span></div>
+    </div>
+    <div class="sheet-body"><p style="margin-top:0">Isian yang belum disimpan akan hilang jika kamu keluar. Simpan sebagai draft agar bisa dilanjutkan nanti.</p></div>
+    <div class="sheet-foot">
+      <div class="lv-btns">
+        <button type="button" class="btn dark" id="lvSave"><span>Simpan Draft &amp; Keluar</span></button>
+        <button type="button" class="btn danger" id="lvOut"><span>Keluar Tanpa Menyimpan</span></button>
+        <button type="button" class="btn" id="lvStay"><span>Lanjut Mengisi</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sent" id="done" role="alertdialog" aria-live="assertive" aria-labelledby="doneTitle">
   <div class="done-card">
     <div class="done-ic"><svg class="i"><use href="#i-check"/></svg></div>
     <h3 id="doneTitle">Rilisan terkirim</h3>
@@ -695,13 +804,25 @@ const db = firebase.database();
 const WORKER_URL = "https://upload-assets.dynotic-bot.workers.dev/";
 const $ = id => document.getElementById(id);
 let uid = null;
+const ROUTES = { catalog:"https://app.dynoticcollective.com/catalog/releases", login:"https://app.dynoticcollective.com/login" };
+let currentUser = null, msgRef = null, dataRef = null, messages = [];
 
 /* kembali dari tombol Back browser: selalu muat ulang agar form bersih */
 window.addEventListener("pageshow", e => { if(e.persisted) location.reload(); });
 
 firebase.auth().onAuthStateChanged(user => {
-  if(!user) location.href = "https://app.dynoticcollective.com/login";
-  else { uid = user.uid; loadArtists(uid); checkDraft(); }
+  detachAll();
+  if(!user){ location.href = ROUTES.login; return; }
+  currentUser = user; uid = user.uid;
+  $("profileEmail").textContent = user.email || "-";
+  loadArtists(uid); checkDraft(); loadMessages(uid);
+  dataRef = db.ref("users/" + uid);
+  dataRef.on("value", snap => {
+    if(!snap.exists()) return;
+    const d = snap.val(), nama = d.nama || "Artis";
+    $("profileName").textContent = nama;
+    setAvatar(nama.trim().charAt(0).toUpperCase() || "A", d.foto);
+  }, err => console.error("Gagal memuat data akun:", err));
 });
 
 /* ===== helpers ===== */
@@ -723,29 +844,191 @@ function setStatus(el, kind, text, extra){
   el.innerHTML = (ic ? icon(ic) : "") + "<span></span>" + (extra || "");
   el.querySelector("span").textContent = text || "";
 }
-$("backBtn").addEventListener("click", () => { history.length > 1 ? history.back() : location.href = "../dashboard"; });
+/* foto profil: <img> object-fit cover, sama seperti halaman Akun */
+function paintAvatar(el, foto, letter){
+  el.textContent = "";
+  const ok = typeof foto === "string" && /^(https?:|data:image\/)/i.test(foto);
+  if(ok){
+    const img = document.createElement("img");
+    img.alt = "";
+    img.referrerPolicy = "no-referrer";
+    img.onerror = () => { el.textContent = letter; };
+    img.src = foto;
+    el.appendChild(img);
+  }else{
+    el.textContent = letter;
+  }
+}
+function setAvatar(letter, foto){
+  [$("profileBtn"), $("popAvatar")].forEach(el => paintAvatar(el, foto, letter));
+}
+
+/* lepas semua listener Firebase (cegah listener dobel & error saat logout) */
+function detachAll(){
+  if(msgRef){ msgRef.off(); msgRef = null; }
+  if(dataRef){ dataRef.off(); dataRef = null; }
+}
+
+/* ================= PROFILE POPUP ================= */
+
+const popup = $("profilePopup");
+const profileBtn = $("profileBtn");
+
+function setProfile(open){
+  popup.classList.toggle("show", open);
+  profileBtn.setAttribute("aria-expanded", String(open));
+}
+
+profileBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  setProfile(!popup.classList.contains("show"));
+});
+
+document.addEventListener("click", e => {
+  if(!popup.contains(e.target) && !profileBtn.contains(e.target)) setProfile(false);
+});
+
+$("logoutBtn").addEventListener("click", () => {
+  const out = () => {
+    leaving = true; detachAll();
+    firebase.auth().signOut().then(() => { location.href = ROUTES.login; })
+      .catch(e => { leaving = false; console.error("Logout gagal:", e); toast("Logout gagal, coba lagi."); });
+  };
+  if(isDirty()){ setProfile(false); askLeave(out); } else out();
+});
+
+/* ================= MESSAGES ================= */
+
+function loadMessages(uid){
+
+  msgRef = db.ref("messages_inbox/" + uid);
+
+  msgRef.on("value", snap => {
+
+    messages = [];
+
+    snap.forEach(i => {
+      const m = i.val();
+      if(m) messages.push({ ...m, key: i.key });
+    });
+
+    // terbaru di atas (key Firebase berurutan waktu), belum dibaca lebih dulu
+    messages.reverse();
+    messages.sort((a, b) => (a.read ? 1 : 0) - (b.read ? 1 : 0));
+
+    renderBadge();
+    renderDrawer();
+
+  }, error => console.error("Gagal memuat notifikasi:", error));
+}
+
+function renderBadge(){
+  const n = messages.filter(m => !m.read).length;
+  const b = $("notifBadge");
+  b.style.display = n > 0 ? "flex" : "none";
+  b.textContent = n > 99 ? "99+" : n;
+  $("markAll").disabled = n === 0;
+}
+
+function renderDrawer(){
+
+  const list = $("drawerList");
+  list.innerHTML = "";
+
+  if(messages.length === 0){
+    list.innerHTML = '<div class="d-empty"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div>Belum ada notifikasi.</div>';
+    return;
+  }
+
+  messages.slice(0, 50).forEach(m => {
+
+    const item = document.createElement("div");
+    item.className = "d-item " + (m.read ? "read" : "unread");
+    item.innerHTML = '<div class="row"><span class="dot"></span><div><strong></strong><p></p></div></div>';
+    item.querySelector("strong").textContent = m.subject || "-";
+    item.querySelector("p").textContent = m.body || "-";
+
+    if(!m.read){
+      const mark = document.createElement("button");
+      mark.type = "button";
+      mark.className = "mark";
+      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Tandai dibaca';
+      mark.addEventListener("click", () => markRead(m.key));
+      item.querySelector(".row > div").appendChild(mark);
+    }
+
+    list.appendChild(item);
+  });
+}
+
+function markRead(key){
+  if(!currentUser) return;
+  db.ref("messages_inbox/" + currentUser.uid + "/" + key + "/read").set(true)
+    .catch(() => toast("Gagal menandai pesan."));
+}
+
+$("markAll").addEventListener("click", () => {
+  if(!currentUser) return;
+  const updates = {};
+  messages.forEach(m => { if(!m.read) updates[m.key + "/read"] = true; });
+  if(Object.keys(updates).length === 0) return;
+
+  db.ref("messages_inbox/" + currentUser.uid).update(updates)
+    .then(() => toast("Semua pesan ditandai dibaca."))
+    .catch(() => toast("Gagal menandai pesan."));
+});
+
+/* ================= DRAWER ================= */
+
+const drawer = $("drawer");
+const overlay = $("overlay");
+
+function openDrawer(){
+  setProfile(false);
+  drawer.classList.add("show");
+  overlay.classList.add("show");
+  drawer.setAttribute("aria-hidden", "false");
+  document.body.classList.add("lock");
+  setTimeout(() => $("drawerClose").focus({ preventScroll:true }), 60);
+}
+
+function closeDrawer(){
+  if(!drawer.classList.contains("show")) return;
+  drawer.classList.remove("show");
+  overlay.classList.remove("show");
+  drawer.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("lock");
+  $("notifBtn").focus({ preventScroll:true });
+}
+
+$("notifBtn").addEventListener("click", openDrawer);
+$("drawerClose").addEventListener("click", closeDrawer);
+overlay.addEventListener("click", closeDrawer);
+
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape"){
+    closeLeave();
+    closeDrawer();
+    setProfile(false);
+  }
+});
+
+
 const topbar = $("topbar");
 window.addEventListener("scroll", () => topbar.classList.toggle("scrolled", scrollY > 6), { passive:true });
 
-/* ===== isi pilihan menit, detik, tahun ===== */
-(function(){
-  let y = "";
-  const yr = new Date().getFullYear();
-  for(let i = yr + 1; i >= 2000; i--) y += '<option value="' + i + '"' + (i === yr ? " selected" : "") + '>' + i + '</option>';
-  $("pYear").innerHTML = y;
-})();
 
 /* ===== combobox ===== */
-function buildCombo(id, ph, foot){
+function buildCombo(id, ph, foot, noSearch){
   $(id + "Combo").innerHTML =
     '<input type="hidden" id="' + id + '"><button type="button" class="combo-btn" id="' + id + 'Btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="' + id + 'Lbl"><span class="cv"></span>' + icon("chev-d", "chev") + '</button>' +
-    '<div class="combo-pop" hidden><div class="combo-search">' + icon("search") + '<input type="text" placeholder="' + ph + '" autocomplete="off" autocapitalize="off" aria-label="' + ph + '"></div><div class="combo-list" role="listbox"></div>' + (foot || "") + '</div>';
+    '<div class="combo-pop" hidden>' + (noSearch ? "" : '<div class="combo-search">' + icon("search") + '<input type="text" placeholder="' + ph + '" autocomplete="off" autocapitalize="off" aria-label="' + ph + '"></div>') + '<div class="combo-list" role="listbox" tabindex="-1"></div>' + (foot || "") + '</div>';
 }
 
 function makeCombo(id, opt){
   const root = $(id + "Combo"), input = $(id), btn = $(id + "Btn");
   const cv = btn.querySelector(".cv"), pop = root.querySelector(".combo-pop");
-  const search = pop.querySelector(".combo-search input"), list = pop.querySelector(".combo-list");
+  const sbox = pop.querySelector(".combo-search"), search = sbox ? sbox.querySelector("input") : null, list = pop.querySelector(".combo-list");
   let items = opt.items || [], shown = [], act = -1, ph = opt.placeholder || "Pilih";
 
   function avatar(it, small){
@@ -778,7 +1061,7 @@ function makeCombo(id, opt){
     });
   }
   function render(){
-    const q = search.value.trim().toLowerCase();
+    const q = search ? search.value.trim().toLowerCase() : "";
     shown = items.filter(i => !q || i.label.toLowerCase().includes(q) || (i.sub || "").toLowerCase().includes(q));
     list.innerHTML = "";
     if(!shown.length){
@@ -808,10 +1091,10 @@ function makeCombo(id, opt){
   }
   function open(){
     if(!pop.hidden) return;
-    search.value = ""; render();
+    if(search) search.value = ""; render();
     pop.hidden = false; root.classList.add("open");
     btn.setAttribute("aria-expanded", "true");
-    setTimeout(() => search.focus({ preventScroll:true }), 30);
+    setTimeout(() => (search || list).focus({ preventScroll:true }), 30);
   }
   function close(focusBtn){
     if(pop.hidden) return;
@@ -826,14 +1109,16 @@ function makeCombo(id, opt){
   }
   btn.addEventListener("click", () => { pop.hidden ? open() : close(true); });
   btn.addEventListener("keydown", e => { if(e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); open(); } });
-  search.addEventListener("input", render);
-  search.addEventListener("keydown", e => {
+  if(search) search.addEventListener("input", render);
+  const onKey = e => {
     if(e.key === "ArrowDown"){ e.preventDefault(); if(shown.length) setActive((act + 1) % shown.length, true); }
     else if(e.key === "ArrowUp"){ e.preventDefault(); if(shown.length) setActive((act - 1 + shown.length) % shown.length, true); }
     else if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); if(shown[act]) choose(shown[act]); }
     else if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); close(true); }
     else if(e.key === "Tab") close(false);
-  });
+  };
+  if(search) search.addEventListener("keydown", onKey);
+  list.addEventListener("keydown", onKey);
   document.addEventListener("click", e => { if(!root.contains(e.target)) close(false); });
   label();
   return {
@@ -892,6 +1177,17 @@ function refreshFeat(){
 const audioLangCombo = makeCombo("audioLang", { placeholder:"Pilih bahasa audio", items: langItems([NOLING]), empty: q => "Bahasa “" + q + "” tidak ditemukan." });
 const titleLangCombo = makeCombo("titleLang", { placeholder:"Pilih bahasa judul", items: langItems(), empty: q => "Bahasa “" + q + "” tidak ditemukan." });
 
+/* dropdown custom tanpa kolom cari: Explicit, Jenis Audio, Tahun */
+["explicit","vocal","pYear"].forEach(id => buildCombo(id, "", "", true));
+const explicitCombo = makeCombo("explicit", { placeholder:"Pilih konten explicit", empty: () => "",
+  items:[{ value:"yes", label:"Explicit", sub:"Mengandung kata kasar, seksual, atau kekerasan" }, { value:"no", label:"Tidak", sub:"Aman untuk semua umur" }] });
+const vocalCombo = makeCombo("vocal", { placeholder:"Pilih jenis audio", empty: () => "", onSelect: () => onVocal(false),
+  items:[{ value:"vocal", label:"Vocal", sub:"Ada vokal atau lirik" }, { value:"instrumental", label:"Instrumen", sub:"Tanpa vokal" }] });
+const yrNow = new Date().getFullYear(), yrItems = [];
+for(let y = yrNow + 1; y >= 2000; y--) yrItems.push({ value:String(y), label:String(y) });
+const pYearCombo = makeCombo("pYear", { placeholder:"Pilih tahun", items:yrItems, empty: () => "" });
+pYearCombo.set(String(yrNow));
+
 /* ===== tile pilihan ===== */
 function makeSeg(id, onChange){
   const root = $(id + "Seg"), input = $(id), btns = Array.from(root.querySelectorAll(".tile"));
@@ -913,18 +1209,21 @@ function makeSeg(id, onChange){
   sync();
   return { sync };
 }
+/* Instrumen: Penulis Lirik & Bahasa Audio disembunyikan */
 function onVocal(fromSync){
-  const v = $("vocal").value;
-  $("lyReq").hidden = v === "instrumental";
-  if(fromSync) return;
-  if(v === "instrumental") audioLangCombo.set(NOLING);
-  else if($("audioLang").value === NOLING) audioLangCombo.set("");
-  clearError("lyricist");
+  const inst = $("vocal").value === "instrumental";
+  $("lyricistField").hidden = inst;
+  $("audioLangField").hidden = inst;
+  if(inst){ $("lyricist").value = ""; audioLangCombo.set(NOLING); }
+  else if(!fromSync && $("audioLang").value === NOLING) audioLangCombo.set("");
+  clearError("lyricist"); clearError("audioLang");
 }
-$("vocal").addEventListener("change", () => onVocal(false));
+/* Sudah pernah rilis: tanggal asli + UPC & ISRC wajib; selain itu semuanya disembunyikan */
 const prevSeg = makeSeg("prevRel", v => {
-  $("prevDateWrap").hidden = v !== "yes";
-  if(v !== "yes") $("prevDate").value = "";
+  const yes = v === "yes";
+  $("prevDateWrap").hidden = !yes;
+  $("prevCodes").hidden = !yes;
+  if(!yes){ ["prevDate","isrc","upc"].forEach(k => { $(k).value = ""; clearError(k); }); }
 });
 
 const artistMap = {};
@@ -993,21 +1292,19 @@ function startUpload(kind, file){
       renderUpload(kind); refreshGate();
     });
 }
+function setCoverInfo(n, s){ $("coverName").textContent = n; $("coverSub").textContent = s; }
 function renderUpload(kind){
   const u = up[kind];
   const retry = '<button type="button" class="btn sm" data-retry="' + kind + '">' + icon("refresh") + 'Coba lagi</button>';
   const status = $(kind + "Status"), drop = $(kind + "Drop");
   $(kind === "audio" ? "audioWave" : "coverBar").style.width = u.pct + "%";
-  if(kind === "cover"){
-    $("coverPct").textContent = u.pct + "%";
-    drop.classList.toggle("busy", u.state === "uploading");
-  }
+  $(kind + "Pct").textContent = u.pct + "%";
+  drop.classList.toggle("busy", u.state === "uploading");
   drop.classList.toggle("done", u.state === "done");
   drop.classList.toggle("fail", u.state === "error");
-  /* setelah ada file: kotak terkunci, ganti file hanya lewat tombol hapus */
-  const locked = u.state !== "idle";
-  drop.classList.toggle("locked", locked);
-  $(kind + "Rm").hidden = !locked;
+  drop.classList.toggle("locked", u.state !== "idle");
+  /* ikon hapus: tidak tampil saat upload berjalan, tampil setelah berhasil atau gagal */
+  $(kind + "Rm").hidden = !(u.state === "done" || u.state === "error");
   const okTxt = kind === "audio" ? "Audio berhasil di-upload." : "Cover berhasil di-upload.";
   if(u.state === "uploading") setStatus(status, "busy", "Mengunggah… " + u.pct + "%");
   else if(u.state === "done") setStatus(status, "ok", okTxt);
@@ -1055,7 +1352,7 @@ function removeUpload(kind){
     $("cover").value = "";
     const p = $("coverPreview");
     p.removeAttribute("src"); p.hidden = true;
-    $("coverChange").hidden = true;
+    setCoverInfo("Upload cover art", "JPG atau PNG, persegi 1:1, minimal 3000×3000 px");
     $("coverPlaceholder").style.display = "";
   }
   forgetInDraft(kind);
@@ -1107,7 +1404,7 @@ function handleCover(file){
     coverObjURL = objURL;
     const p = $("coverPreview");
     p.src = objURL; p.hidden = false;
-    $("coverChange").hidden = false;
+    setCoverInfo(file.name, fmtSize(file.size) + " • " + w + "×" + h + " px");
     $("coverPlaceholder").style.display = "none";
     startUpload("cover", file);
   };
@@ -1121,7 +1418,7 @@ $("cover").addEventListener("change", e => handleCover(e.target.files[0]));
   ["dragleave","drop"].forEach(ev => el.addEventListener(ev, e => { e.preventDefault(); el.classList.remove("over"); }));
   el.addEventListener("drop", e => { const f = e.dataTransfer && e.dataTransfer.files[0]; if(f) fn(f); });
 });
-window.addEventListener("beforeunload", e => { if(isUploading()){ e.preventDefault(); e.returnValue = ""; } });
+window.addEventListener("beforeunload", e => { if(!leaving && (isUploading() || isDirty())){ e.preventDefault(); e.returnValue = ""; } });
 
 /* impor lirik dari .txt */
 $("lyricsFileBtn").addEventListener("click", () => $("lyricsFile").click());
@@ -1137,7 +1434,7 @@ $("lyricsFile").addEventListener("change", e => {
 
 /* ===== validasi ===== */
 const FIELDS = ["title","version","artist","featuring","genre","genre2","labelName","releaseDate","prevRel","prevDate","explicit","vocal","audioLang","titleLang","tiktokStart","lyrics","composer","lyricist","producer","isrc","upc","pOwner","pYear"];
-const VALIDATED = ["title","artist","genre","genre2","labelName","releaseDate","prevRel","prevDate","explicit","vocal","audioLang","titleLang","tiktokStart","composer","lyricist","isrc","upc","rights"];
+const VALIDATED = ["title","artist","genre","genre2","releaseDate","prevRel","prevDate","explicit","vocal","audioLang","titleLang","tiktokStart","composer","lyricist","isrc","upc","rights"];
 const MSG = {
   title:"Judul lagu wajib diisi.", artist:"Pilih artist terlebih dahulu.", genre:"Pilih genre utama.",
   labelName:"Nama label wajib diisi.", prevRel:"Pilih sudah atau belum pernah dirilis.",
@@ -1165,8 +1462,14 @@ function fieldError(f){
     case "tiktokStart": return v && !/^\d{2}:[0-5]\d$/.test(v) ? "Ketik 4 angka, mis. 0030 jadi 00:30 (detik maksimal 59)." : "";
     case "rights": return $("rights").checked ? "" : MSG.rights;
     case "genre2": return v && v === $("genre").value ? "Genre kedua tidak boleh sama dengan genre utama." : "";
-    case "isrc": return v && !ISRC_RE.test(normIsrc(v)) ? "Format ISRC tidak valid. Contoh: IDA012600001 (12 karakter)." : "";
-    case "upc": return v && !/^\d{12,13}$/.test(v) ? "UPC harus 12 atau 13 angka." : "";
+    case "isrc":
+      if($("prevRel").value !== "yes") return "";
+      if(!v) return "ISRC wajib diisi untuk lagu yang sudah pernah dirilis.";
+      return ISRC_RE.test(normIsrc(v)) ? "" : "Format ISRC tidak valid. Contoh: IDA012600001 (12 karakter).";
+    case "upc":
+      if($("prevRel").value !== "yes") return "";
+      if(!v) return "UPC wajib diisi untuk lagu yang sudah pernah dirilis.";
+      return /^\d{12,13}$/.test(v) ? "" : "UPC harus 12 atau 13 angka.";
     case "composer": return parseNames(v).length ? "" : MSG.composer;
     case "lyricist": return $("vocal").value === "instrumental" || parseNames(v).length ? "" : MSG.lyricist;
     case "prevDate":
@@ -1191,8 +1494,10 @@ function markErrors(){
     const wrap = document.querySelector('.field[data-f="' + f + '"]');
     wrap.classList.toggle("err", !!msg);
     wrap.querySelector(".err-msg").textContent = msg;
+    if(msg){ const a = wrap.closest(".acc"); if(a) setAcc(a, true); }
     if(msg && !first) first = wrap;
   });
+  syncAccErr();
   if(first){
     first.scrollIntoView({ behavior:"smooth", block:"center" });
     const el = first.querySelector("input:not([type=hidden]):not([type=checkbox]),select,textarea,button");
@@ -1203,6 +1508,7 @@ function markErrors(){
 function clearError(f){
   const w = document.querySelector('.field[data-f="' + f + '"]');
   if(w) w.classList.remove("err");
+  syncAccErr();
 }
 
 /* ===== langkah + tombol aksi ===== */
@@ -1299,15 +1605,18 @@ function collectDraft(){
   return {
     f, rights:$("rights").checked, at:Date.now(),
     cover: up.cover.state === "done" ? up.cover.url : null,
+    coverInfo: { name:$("coverName").textContent, sub:$("coverSub").textContent },
     audio: up.audio.state === "done" ? { url:up.audio.url, name:$("audioName").textContent, sub:$("audioSub").textContent } : null
   };
 }
 function saveDraft(){
-  if(!uid){ toast("Tunggu sebentar, sedang memuat akun."); return; }
+  if(!uid){ toast("Tunggu sebentar, sedang memuat akun."); return false; }
   try{
     localStorage.setItem(dKey(), JSON.stringify(collectDraft()));
+    baseline = snap();
     toast("Draft disimpan di perangkat ini.");
-  }catch(_){ toast("Draft gagal disimpan."); }
+    return true;
+  }catch(_){ toast("Draft gagal disimpan."); return false; }
 }
 function checkDraft(){
   try{
@@ -1326,14 +1635,14 @@ function applyDraft(){
   if(!d) return;
   FIELDS.forEach(k => { if(d.f[k] != null) $(k).value = d.f[k]; });
   $("rights").checked = !!d.rights;
-  [genreCombo, genre2Combo, artistCombo, featuringCombo, audioLangCombo, titleLangCombo, prevSeg].forEach(x => x.sync());
+  [genreCombo, genre2Combo, artistCombo, featuringCombo, audioLangCombo, titleLangCombo, explicitCombo, vocalCombo, pYearCombo, prevSeg].forEach(x => x.sync());
   refreshFeat();
   onVocal(true);
   if(d.cover){
     Object.assign(up.cover, { url:d.cover, state:"done", pct:100 });
     const p = $("coverPreview");
     p.src = d.cover; p.hidden = false;
-    $("coverChange").hidden = false;
+    setCoverInfo((d.coverInfo && d.coverInfo.name) || "Cover art", (d.coverInfo && d.coverInfo.sub) || "Tersimpan di draft");
     $("coverPlaceholder").style.display = "none";
     renderUpload("cover");
   }
@@ -1348,6 +1657,7 @@ function applyDraft(){
   }
   $("draftBar").hidden = true;
   refreshGate();
+  baseline = snap();
   toast("Draft dimuat.");
 }
 function clearDraft(){ try{ localStorage.removeItem(dKey()); }catch(_){} }
@@ -1369,7 +1679,7 @@ function loadPreview(){
   if(v("version")) r.push(["Versi", v("version")]);
   if(v("featuring")) r.push(["Featuring", v("featuring")]);
   r.push(["Genre", v("genre2") ? v("genre") + ", " + v("genre2") : v("genre")]);
-  r.push(["Label", v("labelName")]);
+  if(v("labelName")) r.push(["Label", v("labelName")]);
   r.push(["Tipe rilis", "Single"]);
   r.push(["Tanggal rilis", fmtDate(v("releaseDate"))]);
   if(v("prevRel") === "yes") r.push(["Rilis asli", fmtDate(v("prevDate"))]);
@@ -1381,8 +1691,8 @@ function loadPreview(){
   r.push(["Composer", parseNames(v("composer")).join(", ")]);
   if(parseNames(v("lyricist")).length) r.push(["Lyricist", parseNames(v("lyricist")).join(", ")]);
   if(v("producer")) r.push(["Producer", v("producer")]);
-  if(v("isrc")) r.push(["ISRC", normIsrc(v("isrc"))]);
-  if(v("upc")) r.push(["UPC", v("upc")]);
+  if(v("prevRel") === "yes" && v("isrc")) r.push(["ISRC", normIsrc(v("isrc"))]);
+  if(v("prevRel") === "yes" && v("upc")) r.push(["UPC", v("upc")]);
   r.push(["Hak cipta", cl.p + "\n" + cl.c]);
   if(v("lyrics")) r.push(["Lirik", "Terlampir (" + v("lyrics").split("\n").length + " baris)"]);
   const src = audioObjURL || up.audio.url;
@@ -1439,7 +1749,7 @@ function submitRelease(){
     title: v("title"),
     artist: v("artist"),
     genre: $("genre").value,
-    label: v("labelName") || "Unknown Label",
+    label: v("labelName"),
     audio: up.audio.url,
     cover: up.cover.url,
     spotifyUrl: art.spotify || "",
@@ -1464,12 +1774,13 @@ function submitRelease(){
   if(v("featuring")) data.featuring = v("featuring");
   if(v("producer")) data.producer = v("producer");
   if(v("lyrics")) data.lyrics = v("lyrics");
-  if(v("isrc")) data.isrc = normIsrc(v("isrc"));
-  if(v("upc")) data.upc = v("upc");
+  if(data.previouslyReleased && v("isrc")) data.isrc = normIsrc(v("isrc"));
+  if(data.previouslyReleased && v("upc")) data.upc = v("upc");
   const tk = tiktok();
   if(tk !== null) data.tiktokPreviewStart = tk;
 
   db.ref("releases/" + user.uid).push(data).then(() => {
+    leaving = true;
     clearDraft();
     $("done").classList.add("show");
     document.body.classList.add("lock");
@@ -1482,8 +1793,56 @@ function submitRelease(){
   });
 }
 
+/* ===== accordion step 1 ===== */
+function setAcc(a, open){
+  a.classList.toggle("open", open);
+  a.querySelector(".acc-h").setAttribute("aria-expanded", String(open));
+  a.querySelector(".acc-b").hidden = !open;
+}
+function syncAccErr(){ document.querySelectorAll(".acc").forEach(a => a.classList.toggle("has-err", !!a.querySelector(".field.err"))); }
+document.querySelectorAll(".acc").forEach(a => a.querySelector(".acc-h").addEventListener("click", () => setAcc(a, !a.classList.contains("open"))));
+
+/* ===== keluar halaman: konfirmasi bila ada isian belum tersimpan (pindah step tidak dihitung) ===== */
+let leaving = false, baseline = "", pendingLeave = null;
+const snap = () => JSON.stringify([
+  FIELDS.map(k => $(k).value), $("rights").checked,
+  up.cover.state === "idle" ? "" : (up.cover.url || up.cover.state),
+  up.audio.state === "idle" ? "" : (up.audio.url || up.audio.state)
+]);
+const isDirty = () => !leaving && !submitting && snap() !== baseline;
+const leaveEl = $("leaveModal");
+function askLeave(go){
+  pendingLeave = go;
+  leaveEl.classList.add("show");
+  leaveEl.setAttribute("aria-hidden", "false");
+  document.body.classList.add("lock");
+}
+function closeLeave(){
+  if(!leaveEl.classList.contains("show")) return;
+  leaveEl.classList.remove("show");
+  leaveEl.setAttribute("aria-hidden", "true");
+  if(!$("drawer").classList.contains("show")) document.body.classList.remove("lock");
+}
+function proceedLeave(){ const go = pendingLeave; pendingLeave = null; leaving = true; closeLeave(); if(go) go(); }
+$("lvStay").addEventListener("click", closeLeave);
+leaveEl.addEventListener("click", e => { if(e.target === leaveEl) closeLeave(); });
+$("lvOut").addEventListener("click", proceedLeave);
+$("lvSave").addEventListener("click", () => {
+  if(isUploading()){ toast("Upload masih berjalan. Tunggu selesai agar file ikut tersimpan."); return; }
+  if(!saveDraft()) return;
+  proceedLeave();
+});
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if(!a || a.target === "_blank" || /^(mailto:|tel:|#|javascript:)/i.test(a.getAttribute("href")) || !isDirty()) return;
+  e.preventDefault();
+  setProfile(false);
+  askLeave(() => { location.href = a.href; });
+});
+
 /* ===== init: form selalu kosong saat dibuka ===== */
 renderActions();
+baseline = snap();
 </script>
 </body>
 </html>
