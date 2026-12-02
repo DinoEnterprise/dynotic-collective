@@ -573,6 +573,22 @@ let msgRef = null;
 let dataRef = null;
 let messages = [];
 
+/* ================= MODE EDIT =================
+   Halaman ini dipakai untuk tambah (/create/) dan edit (/create/?edit=KEY). */
+const editKey = new URLSearchParams(location.search).get("edit");
+const SAVE_LABEL = editKey ? "Simpan Perubahan" : "Simpan Artis";
+let existingPhoto = "";   // URL foto lama (mode edit)
+let initialSnap = "";     // isi form saat pertama dimuat (deteksi perubahan)
+
+if(editKey){
+  document.title = "Edit Artis | Dynotic Collective";
+  document.querySelector(".page-title").textContent = "Edit Artis";
+  document.querySelector(".head h1").textContent = "Edit artis";
+  $("saveLabel").textContent = SAVE_LABEL;
+  $("lvTitle").textContent = "Keluar tanpa menyimpan?";
+  document.querySelector("#leaveModal p").textContent = "Perubahan yang belum disimpan akan hilang.";
+}
+
 /* ================= HELPERS ================= */
 
 function esc(v){
@@ -621,6 +637,8 @@ function detachAll(){
 
 /* ================= AUTH ================= */
 
+let artistLoadedFor = null; // cegah muat ulang data edit saat auth berubah
+
 firebase.auth().onAuthStateChanged(user => {
 
   detachAll();
@@ -635,6 +653,12 @@ firebase.auth().onAuthStateChanged(user => {
   $("profileEmail").textContent = user.email || "-";
 
   loadMessages(user.uid);
+
+  // mode edit: isi form dengan data artis yang ada
+  if(editKey && artistLoadedFor !== user.uid){
+    artistLoadedFor = user.uid;
+    loadArtist(user.uid);
+  }
 
   // data artis realtime (nama & foto)
   dataRef = db.ref("users/" + user.uid);
@@ -706,6 +730,41 @@ function resetPhoto(){
   photoPrev.innerHTML = '<svg class="i"><use href="#i-user"/></svg>';
   $("removePhoto").hidden = true;
   $("pickLabel").textContent = "Tambahkan foto";
+}
+
+/* tampilkan foto lama (mode edit) */
+function showExistingPhoto(){
+  photoPrev.innerHTML = "";
+  const img = document.createElement("img");
+  img.alt = "Foto artis";
+  img.referrerPolicy = "no-referrer";
+  img.onerror = () => { photoPrev.innerHTML = '<svg class="i"><use href="#i-user"/></svg>'; };
+  img.src = existingPhoto;
+  photoPrev.appendChild(img);
+  $("removePhoto").hidden = false;
+  $("pickLabel").textContent = "Ganti foto";
+}
+
+/* muat data artis yang diedit dari Firebase */
+async function loadArtist(uid){
+  try{
+    const snap = await db.ref("artists/" + uid + "/" + editKey).once("value");
+    if(!snap.exists()){
+      leaving = true;
+      toast("Artis tidak ditemukan.");
+      setTimeout(() => { location.href = ROUTES.list; }, 900);
+      return;
+    }
+    const a = snap.val() || {};
+    Object.keys(RULES).forEach(k => { $(k).value = a[k] || ""; });
+    Object.keys(PICKERS).forEach(renderPick);
+    existingPhoto = (typeof a.photo === "string" && /^https?:\/\//i.test(a.photo)) ? a.photo : "";
+    if(existingPhoto) showExistingPhoto();
+    initialSnap = snapshot();
+  }catch(err){
+    console.error("Gagal memuat artis:", err);
+    toast("Gagal memuat data artis.");
+  }
 }
 
 /* ===== crop foto: geser & zoom dulu, baru dipasang ===== */
@@ -848,7 +907,7 @@ function applyPhoto(blob){
 }
 
 $("pickPhoto").addEventListener("click", () => photoInput.click());
-$("removePhoto").addEventListener("click", () => { resetPhoto(); photoError(""); });
+$("removePhoto").addEventListener("click", () => { resetPhoto(); existingPhoto = ""; photoError(""); });
 
 photoInput.addEventListener("change", () => {
   const file = photoInput.files && photoInput.files[0];
@@ -1057,13 +1116,19 @@ function setSaving(on, label){
   saving = on;
   $("saveBtn").disabled = on;
   $("saveIcon").innerHTML = on ? '<span class="spin"></span>' : '<svg class="i"><use href="#i-check"/></svg>';
-  $("saveLabel").textContent = label || "Simpan Artis";
+  $("saveLabel").textContent = label || SAVE_LABEL;
 }
 
 $("artistForm").addEventListener("submit", async e => {
 
   e.preventDefault();
   if(saving || !currentUser) return;
+
+  // mode edit: tunggu data lama selesai dimuat agar tidak menimpa dengan kosong
+  if(editKey && initialSnap === ""){
+    toast("Data artis masih dimuat, coba sebentar lagi.");
+    return;
+  }
 
   const bad = validate();
   if(bad){
@@ -1076,7 +1141,7 @@ $("artistForm").addEventListener("submit", async e => {
   let stage = "upload";
 
   try{
-    let photo = "";
+    let photo = existingPhoto; // mode tambah: "" ; mode edit: foto lama (atau "" jika dihapus)
 
     if(photoBlob){
       setSaving(true, "Mengunggah foto…");
@@ -1088,9 +1153,7 @@ $("artistForm").addEventListener("submit", async e => {
     stage = "save";
     setSaving(true, "Menyimpan…");
 
-    const ref = db.ref("artists/" + currentUser.uid).push();
-
-    await ref.set({
+    const payload = {
       name:     getVal("name"),
       genre:    getVal("genre"),
       subGenre: getVal("subGenre"),
@@ -1100,12 +1163,19 @@ $("artistForm").addEventListener("submit", async e => {
       apple:    getVal("apple"),
       fullName: getVal("fullName"),
       email:    getVal("email"),
-      photo:    photo,
-      time:     firebase.database.ServerValue.TIMESTAMP
-    });
+      photo:    photo
+    };
+
+    if(editKey){
+      // lanjutkan data yang ada: field "time" asli tidak diubah
+      await db.ref("artists/" + currentUser.uid + "/" + editKey).update(payload);
+    }else{
+      await db.ref("artists/" + currentUser.uid).push()
+        .set({ ...payload, time: firebase.database.ServerValue.TIMESTAMP });
+    }
 
     leaving = true;
-    toast("Artis berhasil disimpan.");
+    toast(editKey ? "Perubahan disimpan." : "Artis berhasil disimpan.");
     setTimeout(() => { location.href = ROUTES.list; }, 700);
 
   }catch(err){
@@ -1117,7 +1187,12 @@ $("artistForm").addEventListener("submit", async e => {
 
 /* ================= PERINGATAN KELUAR ================= */
 
+function snapshot(){
+  return JSON.stringify(Object.keys(RULES).map(getVal)) + "|" + existingPhoto;
+}
+
 function isDirty(){
+  if(editKey) return !!photoBlob || (initialSnap !== "" && snapshot() !== initialSnap);
   return !!photoBlob || Object.keys(RULES).some(k => getVal(k) !== "");
 }
 
