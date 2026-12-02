@@ -723,7 +723,9 @@ if(activeTab) activeTab.scrollIntoView({ inline:"center", block:"nearest" });
 const STATUS_MAP = {
   proses:"process", processing:"process", process:"process",
   proposal:"proposal", schedule:"schedule", approved:"approved",
-  live:"live", rejected:"rejected", draft:"draft"
+  live:"live", rejected:"rejected", draft:"draft",
+  request_takedown:"request_takedown", "request takedown":"request_takedown", requesttakedown:"request_takedown", takedown_requested:"request_takedown",
+  takedown:"takedown", taken_down:"takedown"
 };
 
 const STATUS_STYLE = {
@@ -733,10 +735,12 @@ const STATUS_STYLE = {
   schedule:{ label:"TERJADWAL", color:"#8b5cf6" },
   approved:{ label:"DISETUJUI", color:"#10b981" },
   live:    { label:"LIVE",      color:"#22c55e" },
+  request_takedown:{ label:"MINTA DITURUNKAN", color:"#f97316" },
+  takedown:{ label:"DITURUNKAN", color:"#64748b" },
   rejected:{ label:"DITOLAK",   color:"#ef4444" }
 };
 
-const STATUS_ORDER = ["draft","proposal","process","schedule","approved","live","rejected"];
+const STATUS_ORDER = ["draft","proposal","process","schedule","approved","live","request_takedown","takedown","rejected"];
 
 function parseDate(v){
   if(!v) return null;
