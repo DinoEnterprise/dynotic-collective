@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Edit Profil | Dynotic Collective</title>
+<title>Edit Pembayaran | Dynotic Collective</title>
 <meta name="theme-color" content="#f3f3f8">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="https://dynoticcollective.com/assets/favicon.png">
@@ -47,6 +48,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 /* TOPBAR */
 .topbar{position:sticky;top:0;z-index:50;height:68px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;background:rgba(243,243,248,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .2s}
 .topbar.scrolled{border-bottom-color:var(--line)}
+.topbar .logo-m img{height:30px;width:auto;max-width:170px;object-fit:contain;display:block}
 .page-title{min-width:0;font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pt-d{display:none}
 .back-m{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex-shrink:0;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink)}
@@ -59,55 +61,84 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .icon-btn:active{transform:scale(.93)}
 .icon-btn .i{width:19px;height:19px}
 .badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);border:2px solid var(--bg);color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center}
-.avatar-btn{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);overflow:hidden}
-.avatar-btn img,.pop-info .avatar img,.pf-av img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-btn{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line)}
 
+.avatar-btn,.pop-info .avatar{overflow:hidden}
+.avatar-btn img,.pop-info .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 /* LAYOUT */
 .wrap{width:100%;max-width:960px;margin:0 auto;padding:6px 16px 0}
-.crumb{display:inline-flex;align-items:center;gap:6px;margin:10px 2px 6px;font-size:13px;font-weight:600;color:var(--muted);transition:color .2s}
-.crumb:hover{color:var(--ink)}
-.crumb .i{width:16px;height:16px}
 .head{padding:8px 2px 18px}
 .head small{display:block;font-size:13px;color:var(--muted);font-weight:500}
 .head h1{margin-top:2px;font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.04em;line-height:1.1}
 .grid{display:grid;grid-template-columns:1fr;gap:12px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:clamp(16px,2.4vw,24px);animation:up .6s var(--ease) both}
-.grid > .card:nth-child(2){animation-delay:.08s}
+.card + .card{animation-delay:.08s}
 .card h2{font-size:15px;font-weight:700;letter-spacing:-.01em;margin-bottom:14px}
 
-/* PHOTO */
-.photo{display:flex;align-items:center;gap:16px;margin-bottom:6px}
-.pf-av{width:88px;height:88px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line);overflow:hidden;flex-shrink:0}
-.photo-side{min-width:0}
-.photo-btns{display:flex;flex-wrap:wrap;gap:8px}
-.btn-s{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:700;background:var(--ink);color:#fff;transition:transform .2s var(--ease),opacity .2s}
-.btn-s:active{transform:scale(.96)}
-.btn-s.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.btn-s .i{width:15px;height:15px}
-.photo-hint{margin-top:9px;font-size:12px;line-height:1.55;color:var(--muted)}
-.fe-photo{display:none;margin:8px 0 0;font-size:12px;font-weight:500;color:#d13a3a}
-.fe-photo.show{display:block}
-.divider{height:1px;background:var(--line);margin:20px 0}
+/* METHOD */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:12px;border-radius:18px;border:1.5px solid var(--line);background:#fff;text-align:left;transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.opt:hover{border-color:#cfcfdb}
+.opt:active{transform:scale(.98)}
+.opt .ic{width:38px;height:38px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--accent);transition:background .2s,color .2s}
+.opt .ic .i{width:19px;height:19px}
+.opt strong{font-size:14px;font-weight:700;line-height:1.2}
+.opt span{display:block;margin-top:2px;font-size:12px;color:var(--muted);line-height:1.4}
+.opt .tick{position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;color:transparent;transition:all .2s}
+.opt .tick .i{width:12px;height:12px;stroke-width:3}
+.opt[aria-checked="true"]{border-color:var(--ink);background:#fafafd}
+.opt[aria-checked="true"] .ic{background:var(--ink);color:#fff}
+.opt[aria-checked="true"] .tick{background:var(--ink);border-color:var(--ink);color:#fff}
 
 /* FIELDS */
 .field{margin-bottom:16px}
 .field label{display:block;margin-bottom:7px;font-size:13px;font-weight:600;color:#3b3d49}
+.field label em{font-style:normal;font-weight:500;color:#a3a5b0}
 .input{position:relative}
-.input .lead{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#a3a5b0;pointer-events:none;transition:color .2s;z-index:1}
+.input .lead{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#a3a5b0;pointer-events:none;transition:color .2s}
 .input input{width:100%;height:52px;padding:0 16px 0 44px;border-radius:15px;border:1.5px solid var(--line);background:#fafafd;font-size:16px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
 .input input::placeholder{color:#b3b5c0}
 .input input:hover{border-color:#cfcfdb}
 .input input:focus{border-color:var(--ink);background:#fff;box-shadow:0 0 0 4px rgba(119,114,168,.14)}
 .input:focus-within .lead{color:var(--ink)}
-.field.bad .input input{border-color:#e05757}
+.input select{width:100%;height:52px;padding:0 40px 0 44px;border-radius:15px;border:1.5px solid var(--line);background:#fafafd;font-size:16px;color:var(--ink);outline:none;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236f7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;transition:border-color .2s,box-shadow .2s,background-color .2s}
+.input select:hover{border-color:#cfcfdb}
+.input select:focus{border-color:var(--ink);background-color:#fff;box-shadow:0 0 0 4px rgba(119,114,168,.14)}
+.input input[readonly]{background:#f1f1f7;color:var(--muted);cursor:not-allowed}
+.field.bad .input input,.field.bad .input select{border-color:#e05757}
 .fe{display:none;margin-top:7px;font-size:12px;font-weight:500;color:#d13a3a}
 .field.bad .fe{display:block}
 .hint{margin-top:7px;font-size:12px;line-height:1.5;color:var(--muted)}
 .field.bad .hint{display:none}
+
 .note{display:flex;gap:10px;margin-top:9px;padding:11px 13px;border-radius:14px;background:#f0effa;border:1px solid #dedbf2;color:#4c4880;font-size:12px;line-height:1.6;font-weight:500}
 .note .i{width:16px;height:16px;margin-top:1px;color:var(--accent)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 24px;border-radius:999px;font-size:14px;font-weight:700;background:var(--ink);color:#fff;transition:transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(20,20,26,.2)}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.btn .i{width:16px;height:16px}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.line:hover{box-shadow:none;border-color:#cfcfdb}
+.acts .btn.main{flex:1 1 180px}
+.spin{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .7s linear infinite;display:none}
+.btn.loading .spin{display:block}
+.btn.loading .i{display:none}
 
-/* CUSTOM SELECT */
+/* SIDE CARDS */
+.saved{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:var(--bg)}
+.saved .ic{width:44px;height:44px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0}
+.saved .ic .i{width:21px;height:21px}
+.saved strong{display:block;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.saved span{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
+.saved span.warn{color:#b45309;font-weight:600}
+.empty{font-size:13px;line-height:1.7;color:var(--muted);text-align:center;padding:10px 6px}
+.notes{list-style:none;display:grid;gap:12px;margin-top:16px}
+.notes li{display:flex;gap:11px;font-size:13px;line-height:1.65;color:#4a4c58}
+.notes .i{width:17px;height:17px;color:var(--accent);margin-top:2px}
+.sk{background:linear-gradient(90deg,#eeeef4,#f7f7fb,#eeeef4);background-size:200% 100%;animation:sh 1.3s linear infinite;border-radius:12px}
+
 .pick{position:relative;display:flex;align-items:center;width:100%;height:52px;padding:0 44px;border-radius:15px;border:1.5px solid var(--line);background:#fafafd;font-size:16px;text-align:left;color:var(--ink);transition:border-color .2s,box-shadow .2s,background .2s}
 .pick:hover{border-color:#cfcfdb}
 .pick:focus-visible,.pick:active{border-color:var(--ink);background:#fff;box-shadow:0 0 0 4px rgba(119,114,168,.14)}
@@ -138,64 +169,20 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .popt.on .ck{opacity:1}
 .pnone{padding:28px 10px;text-align:center;font-size:13px;color:var(--muted)}
 @media(min-width:701px){.pwrap{align-items:center}.psheet{border-radius:26px;padding-bottom:14px}}
-
-/* CROPPER */
-.cwrap{position:fixed;inset:0;z-index:430;display:flex;align-items:flex-end;justify-content:center;background:rgba(13,13,18,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-.cwrap.show{opacity:1;visibility:visible}
-.csheet{width:100%;max-width:440px;max-height:94dvh;overflow-y:auto;background:var(--paper);border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(28px);transition:transform .35s var(--ease)}
-.cwrap.show .csheet{transform:none}
-.c-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px}
-.c-head h3{font-size:19px;font-weight:800;letter-spacing:-.03em}
-.c-head .r{display:flex;align-items:center;gap:6px}
-.c-reset{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--accent);padding:8px 12px;border-radius:999px;transition:background .2s}
-.c-reset:hover{background:#e9e8f4}
-.c-reset .i{width:14px;height:14px}
-.cstage{position:relative;width:min(100%,340px,50dvh);aspect-ratio:1;margin:0 auto;background:#0d0d12;border-radius:20px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-.cstage.drag{cursor:grabbing}
-.cstage:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.cimg{position:absolute;left:50%;top:50%;max-width:none;transform-origin:center;pointer-events:none;user-select:none;-webkit-user-drag:none}
-.cmask{position:absolute;inset:0;pointer-events:none}
-.cmask::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 999px rgba(13,13,18,.6);border:2px solid rgba(255,255,255,.92)}
-.c-tip{margin:12px 0 0;text-align:center;font-size:12px;line-height:1.55;color:var(--muted)}
-.zoom{display:flex;align-items:center;gap:12px;margin-top:14px}
-.zoom button{width:38px;height:38px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s}
-.zoom button:active{transform:scale(.92)}
-.zoom button .i{width:16px;height:16px}
-.zoom input{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:28px;background:transparent;cursor:pointer;outline:none}
-.zoom input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--line)}
-.zoom input::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 1px var(--line),0 2px 6px rgba(0,0,0,.2)}
-.zoom input::-moz-range-track{height:4px;border-radius:4px;background:var(--line)}
-.zoom input::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 1px var(--line),0 2px 6px rgba(0,0,0,.2)}
-.zoom input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(119,114,168,.3)}
-.c-acts{display:flex;gap:10px;margin-top:18px}
-.c-acts .btn{flex:1;padding:0 10px}
-@media(min-width:701px){.cwrap{align-items:center}.csheet{border-radius:26px}}
-
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 24px;border-radius:999px;font-size:14px;font-weight:700;background:var(--ink);color:#fff;transition:transform .25s var(--ease),box-shadow .25s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(20,20,26,.2)}
-.btn:active{transform:scale(.96)}
-.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
-.btn .i{width:16px;height:16px}
-.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.btn.line:hover{box-shadow:none;border-color:#cfcfdb}
-.acts .btn.main{flex:1 1 180px}
-.spin{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .7s linear infinite;display:none}
-.btn.loading .spin{display:block}
-.btn.loading .i{display:none}
-
-/* SIDE */
-.tips{list-style:none;display:grid;gap:14px}
-.tips li{display:flex;gap:12px;font-size:13px;line-height:1.65;color:#4a4c58}
-.tips .ti{width:30px;height:30px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0}
-.tips .ti .i{width:16px;height:16px}
-.tips b{display:block;color:var(--ink);font-weight:700}
+/* BOTTOM NAV */
+.bottom{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100% - 28px);max-width:540px;height:70px;padding:0 8px;background:rgba(13,13,18,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:26px;box-shadow:0 18px 40px rgba(13,13,18,.3);display:flex;align-items:center;justify-content:space-around;z-index:70}
+.b-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;font-size:10px;font-weight:500;color:rgba(255,255,255,.5);transition:color .2s,transform .15s}
+.b-item .i{width:20px;height:20px}
+.b-item:active{transform:scale(.92)}
+.b-create{flex:1;display:flex;align-items:center;justify-content:center}
+.b-create span{width:54px;height:54px;border-radius:18px;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;margin-top:-30px;border:5px solid var(--bg);box-sizing:content-box;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.b-create .i{width:23px;height:23px}
 
 /* PROFILE POPUP */
 .pop{position:fixed;top:70px;right:14px;width:272px;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px rgba(20,20,40,.16);padding:10px;z-index:200;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:all .22s var(--ease)}
 .pop.show{opacity:1;visibility:visible;transform:none}
 .pop-info{display:flex;align-items:center;gap:12px;padding:10px 10px 14px}
-.pop-info .avatar{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;overflow:hidden}
+.pop-info .avatar{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
 .pop-info .nm{min-width:0}
 .pop-info strong{display:block;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pop-info span{display:block;margin-top:2px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -241,6 +228,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .m-box .ic .i{width:24px;height:24px}
 .m-box h3{font-size:18px;font-weight:800;letter-spacing:-.02em}
 .m-box p{margin-top:6px;font-size:13px;line-height:1.7;color:var(--muted)}
+.m-sum{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--bg);font-size:13px;font-weight:600;text-align:left;overflow-wrap:anywhere}
 .m-acts{display:flex;gap:10px;margin-top:20px}
 .m-acts .btn{flex:1;padding:0 10px}
 
@@ -248,12 +236,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes sh{to{background-position:-200% 0}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 @media(min-width:1000px){
   body{padding-bottom:40px;padding-left:var(--side)}
   .sidebar{display:flex}
+  .bottom{display:none}
   .topbar{height:78px;padding:0 36px}
+  .topbar .logo-m{display:none}
   .page-title{font-size:20px;letter-spacing:-.03em}
   .pt-m{display:none}.pt-d{display:inline}
   .back-m{display:none}
@@ -263,6 +254,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .toast{bottom:30px}
   .grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
 }
+@media(max-width:520px){.opt div span{display:none}.opt{padding:11px}.opt strong{font-size:13px}}
 @media(max-width:700px){
   .wrap{padding:0 14px}
   .card{border-radius:22px}
@@ -270,19 +262,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .drawer.show{transform:none}
   .pop{right:12px;top:66px}
 }
-@media(max-width:420px){
-  .photo{align-items:flex-start}
-  .pf-av{width:76px;height:76px;font-size:28px}
-}
 /* mobile & tablet: tanpa menu bawah, tombol simpan menempel di bawah layar */
 @media(max-width:999px){
-  .crumb{display:none}
   #notifBtn{display:none}
   .head{padding-top:14px}
   body{padding-bottom:24px}
-  #profileActs{position:sticky;bottom:var(--kb,0px);z-index:30;flex-wrap:nowrap;margin:18px calc(-1 * clamp(16px,2.4vw,24px)) calc(-1 * clamp(16px,2.4vw,24px));padding:12px clamp(16px,2.4vw,24px) calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);border-radius:0 0 22px 22px}
-  #profileActs .btn.main{flex:1 1 auto}
-  #profileActs .btn.line{flex:0 0 auto;padding:0 20px}
+  .acts{position:sticky;bottom:var(--kb,0px);z-index:30;flex-wrap:nowrap;margin:18px calc(-1 * clamp(16px,2.4vw,24px)) calc(-1 * clamp(16px,2.4vw,24px));padding:12px clamp(16px,2.4vw,24px) calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);border-radius:0 0 22px 22px}
+  .acts .btn.main{flex:1 1 auto}
+  .acts .btn.line{flex:0 0 auto;padding:0 20px}
   .toast{bottom:96px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -295,7 +282,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10.5 9-7.5 9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
   <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
@@ -306,17 +292,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
-  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
-  <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/></symbol>
-  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
   <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 12V8a2 2 0 0 0-2-2H5a2 2 0 0 1 0-4h12v4"/><path d="M3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/><path d="M21 12h-4a2 2 0 0 0 0 4h4z"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.8 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.6-3-1.6M12 6v2m0 8v2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
 </svg>
 
 <!-- SIDEBAR -->
@@ -345,7 +329,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <!-- TOPBAR -->
 <header class="topbar" id="topbar">
   <a class="back-m" href="https://app.dynoticcollective.com/account/" aria-label="Kembali ke Akun"><svg class="i"><use href="#i-left"/></svg></a>
-  <h2 class="page-title"><span class="pt-m">Edit profil</span><span class="pt-d">Akun</span></h2>
+  <h2 class="page-title"><span class="pt-m">Edit pembayaran</span><span class="pt-d">Akun</span></h2>
   <div class="top-actions">
     <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
     <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false"><span id="avatarLetter">A</span></button>
@@ -383,107 +367,142 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <!-- MAIN -->
 <main class="wrap">
 
-  <a class="crumb" href="https://app.dynoticcollective.com/account/"><svg class="i"><use href="#i-left"/></svg>Kembali ke Akun</a>
-
   <div class="head">
   <a class="back" href="https://app.dynoticcollective.com/account/"><svg class="i"><use href="#i-left"/></svg>Kembali ke Akun</a>
     <small>Pengaturan Akun</small>
-    <h1>Edit profil</h1>
+    <h1>Edit pembayaran</h1>
   </div>
 
   <div class="grid">
 
     <!-- FORM -->
     <section class="card">
-      <h2>Profil</h2>
+      <h2>Metode pembayaran</h2>
 
-      <form id="profileForm" novalidate>
+      <div class="seg" role="radiogroup" aria-label="Metode pembayaran">
+        <button type="button" class="opt" role="radio" aria-checked="true" data-method="usdt">
+          <span class="tick"><svg class="i"><use href="#i-check"/></svg></span>
+          <span class="ic"><svg class="i"><use href="#i-coin"/></svg></span>
+          <div><strong>USDT</strong><span>Kripto stablecoin</span></div>
+        </button>
+        <button type="button" class="opt" role="radio" aria-checked="false" data-method="bank">
+          <span class="tick"><svg class="i"><use href="#i-check"/></svg></span>
+          <span class="ic"><svg class="i"><use href="#i-bank"/></svg></span>
+          <div><strong>Bank</strong><span>Transfer rekening</span></div>
+        </button>
+        <button type="button" class="opt" role="radio" aria-checked="false" data-method="ewallet">
+          <span class="tick"><svg class="i"><use href="#i-check"/></svg></span>
+          <span class="ic"><svg class="i"><use href="#i-wallet"/></svg></span>
+          <div><strong>E-Wallet</strong><span>GoPay, OVO, DANA</span></div>
+        </button>
+      </div>
 
-        <div class="photo" id="photoRow">
-          <div class="pf-av" id="pfAvatar">A</div>
-          <div class="photo-side">
-            <div class="photo-btns">
-              <button type="button" class="btn-s" id="photoPick"><svg class="i"><use href="#i-camera"/></svg><span id="photoPickText">Pilih foto</span></button>
-              <button type="button" class="btn-s line" id="photoAdj" hidden><svg class="i"><use href="#i-crop"/></svg>Atur posisi</button>
-              <button type="button" class="btn-s line" id="photoDel" hidden><svg class="i"><use href="#i-trash"/></svg>Hapus</button>
-            </div>
-            <div class="photo-hint">JPG, PNG, atau WebP, maksimal 5 MB. Atur posisi dan zoom foto sebelum disimpan.</div>
-            <div class="fe-photo" id="photoErr"></div>
+      <form id="form" novalidate>
+
+        <div id="usdtFields">
+          <div class="field" id="f-usdtNet">
+            <label for="usdtNet">Jaringan</label>
+            <div class="input"><svg class="i lead"><use href="#i-hash"/></svg><button type="button" class="pick" id="usdtNetBtn" aria-haspopup="dialog"></button><input type="hidden" id="usdtNet" value="TRC20"></div>
+            <div class="fe"></div>
           </div>
-          <input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp" hidden>
+          <div class="field" id="f-usdtAddr">
+            <label for="usdtAddr">Alamat wallet USDT</label>
+            <div class="input"><svg class="i lead"><use href="#i-coin"/></svg>
+              <input id="usdtAddr" type="text" placeholder="Tempel alamat wallet" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="64"></div>
+            <div class="fe"></div>
+            <div class="hint">Pastikan jaringan dan alamat benar. Salah jaringan bisa membuat dana hilang.</div>
+          </div>
         </div>
 
-        <div class="divider"></div>
-
-        <div class="field" id="f-nama">
-          <label for="nama">Nama</label>
-          <div class="input"><svg class="i lead"><use href="#i-user"/></svg>
-            <input id="nama" type="text" placeholder="Nama kamu" autocomplete="name" maxlength="50"></div>
-          <div class="fe"></div>
-          <div class="note"><svg class="i"><use href="#i-info"/></svg><span>Nama harus sama dengan nama yang terdaftar di detail pembayaran.</span></div>
+        <div id="bankFields" hidden>
+          <div class="field" id="f-bankName">
+            <label for="bankName">Nama bank</label>
+            <div class="input"><svg class="i lead"><use href="#i-bank"/></svg>
+              <button type="button" class="pick" id="bankNameBtn" aria-haspopup="dialog"></button><input type="hidden" id="bankName"></div>
+            <div class="fe"></div>
+          </div>
+          <div class="field" id="f-bankCode">
+            <label for="bankCode">Kode bank</label>
+            <div class="input"><svg class="i lead"><use href="#i-hash"/></svg>
+              <input id="bankCode" type="text" inputmode="numeric" placeholder="Terisi otomatis" autocomplete="off" maxlength="4" readonly></div>
+            <div class="fe"></div>
+            <div class="hint">Terisi otomatis saat bank dipilih.</div>
+          </div>
+          <div class="field" id="f-bankAccount">
+            <label for="bankAccount">Nomor rekening</label>
+            <div class="input"><svg class="i lead"><use href="#i-hash"/></svg>
+              <input id="bankAccount" type="text" placeholder="1234567890" autocomplete="off" inputmode="numeric" maxlength="24"></div>
+            <div class="fe"></div>
+            <div class="hint">Hanya angka, tanpa spasi atau tanda hubung.</div>
+          </div>
+          <div class="field" id="f-bankHolder">
+            <label for="bankHolder">Nama pemilik rekening</label>
+            <div class="input"><svg class="i lead"><use href="#i-user"/></svg>
+              <input id="bankHolder" type="text" placeholder="Sesuai buku tabungan" autocomplete="off" maxlength="60"></div>
+            <div class="fe"></div>
+            <div class="hint">Wajib diisi, harus sesuai nama di buku tabungan.</div>
+            <div class="note"><svg class="i"><use href="#i-info"/></svg><span>Nama pemilik harus sama dengan nama di profil<b class="pf-name"></b>. Kalau berbeda, pencairan bisa ditolak.</span></div>
+          </div>
         </div>
 
-        <div class="field" id="f-negara">
-          <label for="negara">Negara</label>
-          <div class="input"><svg class="i lead"><use href="#i-globe"/></svg>
-            <button type="button" class="pick" id="negaraBtn" aria-haspopup="dialog"></button>
-            <input type="hidden" id="negara"></div>
-          <div class="fe"></div>
+        <div id="ewFields" hidden>
+          <div class="field" id="f-ewProvider">
+            <label for="ewProvider">E-Wallet</label>
+            <div class="input"><svg class="i lead"><use href="#i-wallet"/></svg><button type="button" class="pick" id="ewProviderBtn" aria-haspopup="dialog"></button><input type="hidden" id="ewProvider"></div>
+            <div class="fe"></div>
+          </div>
+          <div class="field" id="f-ewNumber">
+            <label for="ewNumber">Nomor terdaftar</label>
+            <div class="input"><svg class="i lead"><use href="#i-hash"/></svg>
+              <input id="ewNumber" type="text" placeholder="08123456789" autocomplete="off" inputmode="numeric" maxlength="16"></div>
+            <div class="fe"></div>
+            <div class="hint">Nomor HP yang terdaftar di akun e-wallet.</div>
+          </div>
+          <div class="field" id="f-ewHolder">
+            <label for="ewHolder">Nama pemilik akun</label>
+            <div class="input"><svg class="i lead"><use href="#i-user"/></svg>
+              <input id="ewHolder" type="text" placeholder="Sesuai nama di aplikasi" autocomplete="off" maxlength="60"></div>
+            <div class="fe"></div>
+            <div class="hint">Wajib diisi, harus sesuai nama akun e-wallet.</div>
+            <div class="note"><svg class="i"><use href="#i-info"/></svg><span>Nama pemilik harus sama dengan nama di profil<b class="pf-name"></b>. Kalau berbeda, pencairan bisa ditolak.</span></div>
+          </div>
         </div>
 
-        <div class="acts" id="profileActs">
+        <div class="acts">
           <button type="submit" class="btn main" id="saveBtn" disabled><span class="spin"></span><svg class="i"><use href="#i-check"/></svg><span id="saveText">Simpan perubahan</span></button>
           <a class="btn line" href="https://app.dynoticcollective.com/account/">Batal</a>
         </div>
+
       </form>
     </section>
 
     <!-- SIDE -->
-    <section class="card">
-      <h2>Yang perlu diketahui</h2>
-      <ul class="tips">
-        <li><span class="ti"><svg class="i"><use href="#i-crop"/></svg></span><div><b>Atur foto sesuai keinginan</b>Geser foto untuk memilih bagian yang tampil, lalu zoom sampai pas. Bagian di dalam lingkaran yang akan dipakai.</div></li>
-        <li><span class="ti"><svg class="i"><use href="#i-wallet"/></svg></span><div><b>Nama sama dengan pembayaran</b>Pastikan nama di sini sama dengan nama pemilik pada detail pembayaran.</div></li>
-        <li><span class="ti"><svg class="i"><use href="#i-lock"/></svg></span><div><b>Email dan password</b>Diatur di menu Keamanan, bukan di halaman profil.</div></li>
-      </ul>
-    </section>
+    <div>
+      <section class="card">
+        <h2>Tersimpan saat ini</h2>
+        <div id="savedBox"><div class="sk" style="height:72px"></div></div>
+        <ul class="notes">
+          <li><svg class="i"><use href="#i-shield"/></svg><span>Detail ini dipakai untuk pencairan royalti. Pastikan datanya benar sebelum disimpan.</span></li>
+          <li><svg class="i"><use href="#i-clock"/></svg><span>Perubahan berlaku untuk pencairan berikutnya, bukan yang sedang diproses.</span></li>
+          <li><svg class="i"><use href="#i-info"/></svg><span>Butuh bantuan? Hubungi tim lewat WhatsApp CS atau email bantuan.</span></li>
+        </ul>
+      </section>
+    </div>
 
   </div>
 </main>
 
-<!-- CROPPER -->
-<div class="cwrap" id="cropWrap" role="dialog" aria-modal="true" aria-labelledby="cTitle">
-  <div class="csheet">
-    <div class="c-head">
-      <h3 id="cTitle">Atur foto</h3>
-      <div class="r">
-        <button type="button" class="c-reset" id="cReset"><svg class="i"><use href="#i-refresh"/></svg>Atur ulang</button>
-        <button type="button" class="d-x" id="cX" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
-      </div>
+<!-- CONFIRM MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="m-box">
+    <div class="ic"><svg class="i"><use href="#i-shield"/></svg></div>
+    <h3 id="mTitle">Ubah detail pembayaran?</h3>
+    <p>Pastikan data baru sudah benar. Royalti berikutnya akan dikirim ke sini.</p>
+    <div class="m-sum" id="mSum">-</div>
+    <div class="m-acts">
+      <button class="btn line" type="button" id="mCancel">Periksa lagi</button>
+      <button class="btn" type="button" id="mConfirm">Ya, simpan</button>
     </div>
-    <div class="cstage" id="cStage" tabindex="0" aria-label="Area pengaturan foto. Geser untuk memindahkan, gunakan plus dan minus untuk zoom.">
-      <img class="cimg" id="cImg" alt="" draggable="false">
-      <div class="cmask"></div>
-    </div>
-    <div class="zoom">
-      <button type="button" id="cOut" aria-label="Perkecil"><svg class="i"><use href="#i-minus"/></svg></button>
-      <input type="range" id="cZoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom">
-      <button type="button" id="cIn" aria-label="Perbesar"><svg class="i"><use href="#i-plus"/></svg></button>
-    </div>
-    <div class="c-tip">Geser foto untuk mengatur posisi. Cubit atau geser slider untuk zoom.</div>
-    <div class="c-acts">
-      <button type="button" class="btn line" id="cCancel">Batal</button>
-      <button type="button" class="btn" id="cOk"><svg class="i"><use href="#i-check"/></svg>Pakai foto</button>
-    </div>
-  </div>
-</div>
-
-<!-- PICKER NEGARA -->
-<div class="pwrap" id="pk" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
-  <div class="psheet">
-    <div class="ps-head"><h3 id="pkTitle">Pilih negara</h3><button class="d-x" type="button" id="pkX" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button></div>
-    <div class="ps-search"><svg class="i"><use href="#i-search"/></svg><input id="pkSearch" type="search" placeholder="Cari negara..." autocomplete="off"></div>
-    <div class="ps-list" id="pkList"></div>
   </div>
 </div>
 
@@ -492,11 +511,20 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   <div class="m-box">
     <div class="ic"><svg class="i"><use href="#i-info"/></svg></div>
     <h3 id="lvTitle">Keluar tanpa menyimpan?</h3>
-    <p>Perubahan pada profil yang belum disimpan akan hilang.</p>
+    <p>Perubahan pada detail pembayaran yang belum disimpan akan hilang.</p>
     <div class="m-acts">
       <button class="btn line" type="button" id="lvStay">Lanjut mengisi</button>
       <button class="btn" type="button" id="lvLeave">Keluar</button>
     </div>
+  </div>
+</div>
+
+<!-- PICKER -->
+<div class="pwrap" id="pk" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
+  <div class="psheet">
+    <div class="ps-head"><h3 id="pkTitle">Pilih</h3><button class="d-x" type="button" id="pkX" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="ps-search" id="pkSearchWrap" hidden><svg class="i"><use href="#i-search"/></svg><input id="pkSearch" type="search" placeholder="Cari..." autocomplete="off"></div>
+    <div class="ps-list" id="pkList"></div>
   </div>
 </div>
 
@@ -522,16 +550,10 @@ const auth = firebase.auth();
 const db = firebase.database();
 const $ = id => document.getElementById(id);
 
-/* Worker upload-assets yang sama dengan halaman Tambah Artis (FormData field "file") */
-const UPLOAD_URL = "https://upload-assets.dynotic-bot.workers.dev/";
-const MAX_PHOTO_MB = 5;
-const PHOTO_SIZE = 800;   // px, hasil crop persegi
-const MIN_SIDE = 200;     // px, sisi terpendek foto
-
 let currentUser = null, msgRef = null, messages = [];
-let profile = {};                 // data users/{uid} dari database
+let saved = null;          // data payment di database (atau null)
+let method = "usdt";
 let loaded = false, saving = false, leaving = false;
-let photoBlob = null, photoPreview = "", photoRemove = false, uploadedUrl = null, photoSrcFile = null;
 
 /* ================= HELPERS ================= */
 function esc(v){
@@ -545,27 +567,40 @@ function toast(text){
   clearTimeout(toast._t);
   toast._t = setTimeout(() => t.classList.remove("show"), 2400);
 }
-const cleanName = v => String(v || "").trim().replace(/\s+/g, " ");
+const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
-function setBad(id, msg){
-  const f = $("f-" + id);
-  f.classList.add("bad");
-  f.querySelector(".fe").textContent = msg;
+function maskEmail(e){
+  const [u, d] = String(e || "").split("@");
+  if(!d) return e || "-";
+  return u.slice(0, 2) + "•••@" + d;
 }
-function clearErrors(){
-  document.querySelectorAll(".field.bad").forEach(f => f.classList.remove("bad"));
+function maskAddr(a){
+  a = String(a || "");
+  return a.length > 10 ? a.slice(0, 4) + "••••" + a.slice(-4) : a;
 }
-function syncLock(){
-  const open = $("drawer").classList.contains("show") || $("pk").classList.contains("show") || $("cropWrap").classList.contains("show");
-  document.body.classList.toggle("lock", open);
+function maskAcc(a){
+  a = String(a || "");
+  return a.length > 4 ? "•••• " + a.slice(-4) : a;
+}
+function fmtDate(ts){
+  if(!ts) return "";
+  return new Date(Number(ts)).toLocaleDateString("id-ID", { year:"numeric", month:"long", day:"numeric" });
 }
 
-/* ================= AVATAR ================= */
-function currentFoto(){
-  if(photoRemove) return "";
-  if(photoPreview) return photoPreview;
-  return profile.foto || "";
-}
+/* ================= AUTH ================= */
+auth.onAuthStateChanged(user => {
+  if(!user){
+    if(msgRef) msgRef.off();
+    location.href = ROUTES.login;
+    return;
+  }
+  currentUser = user;
+  $("profileEmail").textContent = user.email || "-";
+  loadProfile(user.uid);
+  loadMessages(user.uid);
+  loadPayment(user.uid);
+});
+
 function paintAvatar(el, foto, letter){
   el.textContent = "";
   if(foto){
@@ -579,398 +614,344 @@ function paintAvatar(el, foto, letter){
     el.textContent = letter;
   }
 }
-function letterOf(name){ return (cleanName(name).charAt(0) || "A").toUpperCase(); }
 
-function renderAvatars(){
-  const l = letterOf(profile.nama || "Artis");
-  const savedFoto = profile.foto || "";
-  paintAvatar($("profileBtn"), savedFoto, l);
-  paintAvatar($("popAvatar"), savedFoto, l);
-}
-function renderPhotoBox(){
-  const foto = currentFoto();
-  paintAvatar($("pfAvatar"), foto, letterOf($("nama").value || profile.nama));
-  $("photoDel").hidden = !foto;
-  $("photoAdj").hidden = !(photoSrcFile && photoPreview);
-  $("photoPickText").textContent = foto ? "Ganti foto" : "Pilih foto";
+function loadProfile(uid){
+  db.ref("users/" + uid).once("value").then(snap => {
+    if(!snap.exists()) return;
+    const nama = snap.val().nama || "Artis";
+    const l = nama.trim().charAt(0).toUpperCase() || "A";
+    $("profileName").textContent = nama;
+    if(snap.val().nama) document.querySelectorAll(".pf-name").forEach(el => { el.textContent = " (" + snap.val().nama + ")"; });
+    const foto = snap.val().foto || "";
+    paintAvatar($("profileBtn"), foto, l);
+    paintAvatar($("popAvatar"), foto, l);
+  }).catch(e => console.error("Gagal memuat profil:", e));
 }
 
-/* ================= AUTH ================= */
-auth.onAuthStateChanged(user => {
-  if(!user){
-    if(msgRef) msgRef.off();
-    leaving = true;
-    location.href = ROUTES.login;
-    return;
-  }
-  currentUser = user;
-  $("profileEmail").textContent = user.email || "-";
-  loadProfile(user);
-  loadMessages(user.uid);
-});
+/* ================= DATA ================= */
+const BANKS = [
+  ["BCA","014"],["Mandiri","008"],["BNI","009"],["BRI","002"],["BTN","200"],["BSI (Bank Syariah Indonesia)","451"],
+  ["CIMB Niaga","022"],["Permata","013"],["Danamon","011"],["Panin","019"],["OCBC NISP","028"],["Maybank Indonesia","016"],
+  ["Bank Mega","426"],["BTPN / Jenius","213"],["SeaBank","535"],["Bank Jago","542"],["Bank Neo Commerce","490"],
+  ["Allo Bank","567"],["blu by BCA Digital","501"],["Bank Raya","494"],["Bank Amar","531"],["Bank Aladin Syariah","947"],
+  ["Bank Muamalat","147"],["BTPN Syariah","547"],["KB Bukopin","441"],["Bank Sinarmas","153"],["Bank Mayapada","097"],
+  ["Bank Artha Graha","037"],["Bank Woori Saudara","212"],["Bank Victoria","566"],["Bank QNB Indonesia","167"],
+  ["Bank Shinhan","152"],["Bank Mestika","151"],["Bank Ina Perdana","513"],["Bank Index Selindo","555"],
+  ["UOB Indonesia","023"],["DBS Indonesia","046"],["HSBC Indonesia","087"],["Standard Chartered","050"],
+  ["Citibank","031"],["Bank Commonwealth","950"],["Bank Mizuho Indonesia","048"],["ICBC Indonesia","164"],
+  ["Bank DKI","111"],["BJB (Bank Jabar Banten)","110"],["BPD DIY","112"],["Bank Jateng","113"],["Bank Jatim","114"],
+  ["Bank Jambi","115"],["Bank Aceh Syariah","116"],["Bank Sumut","117"],["Bank Nagari","118"],["Bank Riau Kepri","119"],
+  ["Bank Sumsel Babel","120"],["Bank Lampung","121"],["Bank Kalsel","122"],["Bank Kalbar","123"],["Bank Kaltimtara","124"],
+  ["Bank Sulselbar","126"],["Bank SulutGo","127"],["Bank NTB Syariah","128"],["BPD Bali","129"],["Bank NTT","130"],
+  ["Bank Maluku Malut","131"],["Bank Papua","132"],["Bank Bengkulu","133"],["Bank Sulteng","134"],["Bank Sultra","135"]
+];
+const EWALLETS = ["GoPay","OVO","DANA","ShopeePay","LinkAja","Sakuku","iSaku"];
+const NETS = [["TRC20","TRON (TRC20)"],["BEP20","BNB Smart Chain (BEP20)"],["ERC20","Ethereum (ERC20)"],["POLYGON","Polygon"],["SOLANA","Solana"]];
+const ADDR = {
+  TRC20:/^T[1-9A-HJ-NP-Za-km-z]{33}$/,
+  BEP20:/^0x[0-9a-fA-F]{40}$/, ERC20:/^0x[0-9a-fA-F]{40}$/, POLYGON:/^0x[0-9a-fA-F]{40}$/,
+  SOLANA:/^[1-9A-HJ-NP-Za-km-z]{32,44}$/
+};
+const bankByName = n => BANKS.find(b => b[0].toLowerCase() === String(n || "").trim().toLowerCase());
+const bankCodeOf = n => { const b = bankByName(n); return b ? b[1] : ""; };
+const netLabel = v => { const n = NETS.find(x => x[0] === v); return n ? n[1] : (v || "USDT"); };
 
-function loadProfile(user){
-  db.ref("users/" + user.uid).once("value").then(snap => {
-    profile = snap.exists() ? (snap.val() || {}) : {};
-    loaded = true;
-    $("profileName").textContent = profile.nama || "Artis";
-    $("nama").value = profile.nama || "";
-    $("negara").value = profile.negara || "";
-    renderPick();
-    renderAvatars();
-    renderPhotoBox();
-    updateDirty();
-  }).catch(e => {
-    console.error("Gagal memuat profil:", e);
-    loaded = true;
-    toast("Gagal memuat profil. Muat ulang halaman.");
-  });
-}
-
-/* ================= NEGARA (dropdown kustom) ================= */
-const ISO = ("AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ " +
-  "CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR " +
-  "GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP " +
-  "KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ " +
-  "NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PR PS PT PW PY QA RE RO RS RU RW " +
-  "SA SB SC SD SE SG SH SI SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ " +
-  "UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW").split(" ");
-
-const COUNTRIES = (() => {
-  let dnId = null, dnEn = null;
-  try{
-    dnId = new Intl.DisplayNames(["id"], { type:"region" });
-    dnEn = new Intl.DisplayNames(["en"], { type:"region" });
-  }catch(_){}
-  const out = [];
-  ISO.forEach(code => {
-    let en = "", id = "";
-    try{ en = dnEn ? dnEn.of(code) : ""; id = dnId ? dnId.of(code) : ""; }catch(_){}
-    if(!en || en === code) return;           // kode tidak dikenali browser
-    out.push({ code:code, en:en, id:id && id !== code ? id : en });
-  });
-  out.sort((a, b) => a.id.localeCompare(b.id, "id"));
-  const i = out.findIndex(c => c.code === "ID");
-  if(i > 0) out.unshift(out.splice(i, 1)[0]); // Indonesia paling atas
-  return out;
-})();
-
-const countryByValue = v => COUNTRIES.find(c => c.en.toLowerCase() === String(v || "").trim().toLowerCase());
+/* ===== picker kustom (pengganti dropdown bawaan) ===== */
+const PICKS = {
+  usdtNet:    { title:"Pilih jaringan", ph:"Pilih jaringan", search:false, items:() => NETS.map(n => ({ value:n[0], label:n[1], sub:n[0] })) },
+  bankName:   { title:"Pilih bank", ph:"Pilih bank", search:true, sp:"Cari nama atau kode bank", items:() => BANKS.map(x => ({ value:x[0], label:x[0], sub:"Kode " + x[1] })) },
+  ewProvider: { title:"Pilih e-wallet", ph:"Pilih e-wallet", search:false, items:() => EWALLETS.map(w => ({ value:w, label:w, sub:"E-Wallet" })) }
+};
 const hue = t => { let h = 0; for(const c of String(t)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
-let pkQ = "";
+const initials = t => { const w = String(t).replace(/[()\/]/g, " ").trim().split(/\s+/); return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase(); };
+let pkId = "", pkQ = "";
 
-function renderPick(){
-  const v = $("negara").value, c = countryByValue(v);
-  $("negaraBtn").innerHTML = v
-    ? '<span class="pv">' + esc(c ? c.id : v) + '</span>'
-    : '<span class="pp">Pilih negara</span>';
+function renderPick(id){
+  const c = PICKS[id], v = $(id).value, it = c.items().find(x => x.value === v);
+  $(id + "Btn").innerHTML = v ? '<span class="pv">' + esc(it ? it.label : v) + '</span>' : '<span class="pp">' + esc(c.ph) + '</span>';
 }
 function pkRender(){
-  const v = $("negara").value.toLowerCase(), q = pkQ.toLowerCase();
-  const rows = COUNTRIES.filter(c => !q || c.id.toLowerCase().includes(q) || c.en.toLowerCase().includes(q) || c.code.toLowerCase() === q);
-  $("pkList").innerHTML = rows.length ? rows.map(c =>
-    '<button type="button" class="popt' + (c.en.toLowerCase() === v ? " on" : "") + '" data-v="' + esc(c.en) + '">' +
-    '<span class="pav" style="--h:' + hue(c.en) + '">' + esc(c.code) + '</span>' +
-    '<span class="pt"><b>' + esc(c.id) + '</b><small>' + esc(c.id === c.en ? c.code : c.en) + '</small></span>' +
-    '<svg class="i ck"><use href="#i-check"/></svg></button>').join("")
-    : '<div class="pnone">Negara tidak ditemukan</div>';
+  const c = PICKS[pkId], v = $(pkId).value, q = pkQ.toLowerCase();
+  const rows = c.items().filter(x => !q || x.label.toLowerCase().includes(q) || x.sub.toLowerCase().includes(q));
+  $("pkList").innerHTML = rows.length ? rows.map(x =>
+    '<button type="button" class="popt' + (x.value === v ? " on" : "") + '" data-v="' + esc(x.value) + '"><span class="pav" style="--h:' + hue(x.label) + '">' + esc(initials(x.label)) +
+    '</span><span class="pt"><b>' + esc(x.label) + '</b><small>' + esc(x.sub) + '</small></span><svg class="i ck"><use href="#i-check"/></svg></button>').join("")
+    : '<div class="pnone">Tidak ditemukan</div>';
 }
-function openPicker(){
-  pkQ = "";
-  $("pkSearch").value = "";
+function openPicker(id){
+  pkId = id; pkQ = "";
+  const c = PICKS[id];
+  $("pkTitle").textContent = c.title;
+  $("pkSearchWrap").hidden = !c.search;
+  $("pkSearch").value = ""; $("pkSearch").placeholder = c.sp || "Cari...";
   pkRender();
-  $("pk").classList.add("show"); syncLock();
+  $("pk").classList.add("show"); document.body.classList.add("lock");
   const list = $("pkList"), on = list.querySelector(".on");
   list.scrollTop = on ? Math.max(0, on.offsetTop - list.clientHeight / 2 + on.offsetHeight / 2) : 0;
-  if(window.matchMedia("(min-width:701px)").matches) $("pkSearch").focus();
+  if(c.search && window.matchMedia("(min-width:701px)").matches) $("pkSearch").focus();
 }
 function closePicker(){
-  $("pk").classList.remove("show"); syncLock();
+  $("pk").classList.remove("show");
+  if(!$("drawer").classList.contains("show")) document.body.classList.remove("lock");
 }
-$("negaraBtn").addEventListener("click", openPicker);
+Object.keys(PICKS).forEach(id => { renderPick(id); $(id + "Btn").addEventListener("click", () => openPicker(id)); });
 $("pkList").addEventListener("click", e => {
   const b = e.target.closest(".popt"); if(!b) return;
-  $("negara").value = b.dataset.v; renderPick();
-  $("f-negara").classList.remove("bad");
+  $(pkId).value = b.dataset.v; renderPick(pkId);
+  $(pkId).dispatchEvent(new Event("input", { bubbles:true }));
   closePicker();
-  updateDirty();
 });
 $("pkSearch").addEventListener("input", e => { pkQ = e.target.value.trim(); pkRender(); });
 $("pkX").addEventListener("click", closePicker);
 $("pk").addEventListener("click", e => { if(e.target === $("pk")) closePicker(); });
 
-/* ================= FOTO ================= */
-$("photoPick").addEventListener("click", () => $("photoFile").click());
-$("photoAdj").addEventListener("click", () => { if(photoSrcFile) openCrop(photoSrcFile, true); });
-
-function photoError(msg){
-  const el = $("photoErr");
-  el.textContent = msg || "";
-  el.classList.toggle("show", !!msg);
-}
-
-$("photoFile").addEventListener("change", e => {
-  const file = e.target.files && e.target.files[0];
-  e.target.value = "";
-  if(!file) return;
-  photoError("");
-  if(!/^image\/(jpeg|png|webp)$/.test(file.type)){ photoError("Format harus JPG, PNG, atau WebP."); return; }
-  if(file.size > MAX_PHOTO_MB * 1024 * 1024){ photoError("Ukuran foto maksimal " + MAX_PHOTO_MB + " MB."); return; }
-  openCrop(file, false);
-});
-
-$("photoDel").addEventListener("click", () => {
-  photoError("");
-  if(photoPreview){
-    URL.revokeObjectURL(photoPreview);
-    photoPreview = ""; photoBlob = null; photoSrcFile = null; uploadedUrl = null;
-  }else if(profile.foto){
-    photoRemove = true;
-  }
-  renderPhotoBox();
+/* ================= FORM ================= */
+function setMethod(m){
+  method = m;
+  document.querySelectorAll(".opt[role=radio]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.method === m)));
+  $("usdtFields").hidden = m !== "usdt";
+  $("bankFields").hidden = m !== "bank";
+  $("ewFields").hidden = m !== "ewallet";
+  clearErrors();
   updateDirty();
-});
+}
+document.querySelectorAll(".opt[role=radio]").forEach(b => b.addEventListener("click", () => setMethod(b.dataset.method)));
 
-async function uploadFoto(){
-  const fd = new FormData();
-  fd.append("file", photoBlob, "profile-" + currentUser.uid.slice(0, 8) + ".jpg");
-
-  // jangan set Content-Type manual, browser mengisi boundary FormData sendiri
-  const res = await fetch(UPLOAD_URL, { method: "POST", body: fd });
-
-  let data = {};
-  try{ data = await res.json(); }catch(_){}
-
-  if(!res.ok || !data.success || !data.url) throw new Error("upload");
-  return data.url;
+function setBad(id, msg){
+  const f = $("f-" + id);
+  f.classList.add("bad");
+  f.querySelector(".fe").textContent = msg;
+}
+function clearErrors(){
+  document.querySelectorAll(".field.bad").forEach(f => f.classList.remove("bad"));
 }
 
-/* ================= CROPPER ================= */
-const stage = $("cStage"), cImg = $("cImg"), zoomR = $("cZoom");
-const C = { w:0, h:0, S:0, zoom:1, x:0, y:0, url:"", file:null, img:null };
-
-const cScale = () => (C.S / Math.min(C.w, C.h)) * C.zoom;
-function cClamp(){
-  const s = cScale();
-  const mx = Math.max(0, (C.w * s - C.S) / 2), my = Math.max(0, (C.h * s - C.S) / 2);
-  C.x = Math.min(mx, Math.max(-mx, C.x));
-  C.y = Math.min(my, Math.max(-my, C.y));
+/* kode bank terisi otomatis saat bank dipilih dari daftar */
+function syncCode(){
+  const c = bankCodeOf($("bankName").value);
+  if(c) $("bankCode").value = c;
 }
-function cDraw(){
-  cClamp();
-  cImg.style.transform = "translate(-50%,-50%) translate(" + C.x + "px," + C.y + "px) scale(" + cScale() + ")";
-  zoomR.value = C.zoom;
-}
-function setZoom(z){ C.zoom = Math.min(4, Math.max(1, z)); }
-function cReset(){ C.zoom = 1; C.x = 0; C.y = 0; cDraw(); }
 
-function openCrop(file, keepFile){
-  const url = URL.createObjectURL(file);
-  const im = new Image();
-  im.onload = () => {
-    if(Math.min(im.naturalWidth, im.naturalHeight) < MIN_SIDE){
-      URL.revokeObjectURL(url);
-      photoError("Foto terlalu kecil. Sisi terpendek minimal " + MIN_SIDE + " px.");
-      return;
-    }
-    if(C.url) URL.revokeObjectURL(C.url);
-    C.url = url; C.img = im; C.file = file;
-    C.w = im.naturalWidth; C.h = im.naturalHeight;
-    cImg.style.width = C.w + "px"; cImg.style.height = C.h + "px";
-    cImg.src = url;
-    $("cropWrap").classList.add("show"); syncLock();
-    C.S = stage.clientWidth;
-    cReset();
-    requestAnimationFrame(() => { C.S = stage.clientWidth; cDraw(); });
-    stage.focus({ preventScroll:true });
+function readForm(){
+  if(method === "usdt") return { type:"usdt", network:$("usdtNet").value, address:$("usdtAddr").value.trim() };
+  if(method === "ewallet") return {
+    type:"ewallet", provider:$("ewProvider").value,
+    account:$("ewNumber").value.replace(/\D/g, ""),
+    holder:$("ewHolder").value.trim().replace(/\s+/g, " ")
   };
-  im.onerror = () => { URL.revokeObjectURL(url); photoError("Foto tidak bisa dibaca. Coba file lain."); };
-  im.src = url;
+  const typed = $("bankName").value.trim(), hit = bankByName(typed);
+  const d = {
+    type:"bank", bank:hit ? hit[0] : typed,
+    account:$("bankAccount").value.replace(/\D/g, ""),
+    holder:$("bankHolder").value.trim().replace(/\s+/g, " ")
+  };
+  const code = hit ? hit[1] : $("bankCode").value.replace(/\D/g, "");
+  if(code) d.code = code;
+  return d;
 }
-function closeCrop(){
-  $("cropWrap").classList.remove("show"); syncLock();
-  setTimeout(() => {
-    if(!$("cropWrap").classList.contains("show") && C.url){ URL.revokeObjectURL(C.url); C.url = ""; C.img = null; cImg.removeAttribute("src"); }
-  }, 300);
+
+const KEYS = ["type","bank","code","account","holder","network","address","provider","email"];
+function savedVal(k){
+  if(k === "code" && !saved.code) return bankCodeOf(saved.bank);
+  return saved[k] || "";
 }
-
-/* geser + cubit (pointer events) */
-const ptrs = new Map();
-let pinch0 = 0, zoom0 = 1;
-const pDist = () => { const a = [...ptrs.values()]; return Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); };
-
-stage.addEventListener("pointerdown", e => {
-  stage.setPointerCapture(e.pointerId);
-  ptrs.set(e.pointerId, { x:e.clientX, y:e.clientY });
-  if(ptrs.size === 2){ pinch0 = pDist(); zoom0 = C.zoom; }
-  stage.classList.add("drag");
-});
-stage.addEventListener("pointermove", e => {
-  const p = ptrs.get(e.pointerId);
-  if(!p) return;
-  if(ptrs.size === 1){
-    C.x += e.clientX - p.x; C.y += e.clientY - p.y;
-    p.x = e.clientX; p.y = e.clientY;
-  }else{
-    p.x = e.clientX; p.y = e.clientY;
-    if(ptrs.size === 2 && pinch0) setZoom(zoom0 * pDist() / pinch0);
-  }
-  cDraw();
-});
-function pEnd(e){
-  ptrs.delete(e.pointerId);
-  if(ptrs.size < 2) pinch0 = 0;
-  if(ptrs.size === 0) stage.classList.remove("drag");
+function sameAsSaved(d){
+  if(!saved) return false;
+  return KEYS.every(k => (d[k] || "") === savedVal(k));
 }
-stage.addEventListener("pointerup", pEnd);
-stage.addEventListener("pointercancel", pEnd);
-stage.addEventListener("wheel", e => {
-  e.preventDefault();
-  setZoom(C.zoom * Math.exp(-e.deltaY * 0.0015));
-  cDraw();
-}, { passive:false });
-stage.addEventListener("keydown", e => {
-  const step = 12;
-  if(e.key === "ArrowLeft") C.x += step;
-  else if(e.key === "ArrowRight") C.x -= step;
-  else if(e.key === "ArrowUp") C.y += step;
-  else if(e.key === "ArrowDown") C.y -= step;
-  else if(e.key === "+" || e.key === "=") setZoom(C.zoom + 0.1);
-  else if(e.key === "-") setZoom(C.zoom - 0.1);
-  else return;
-  e.preventDefault(); cDraw();
-});
-
-zoomR.addEventListener("input", () => { setZoom(parseFloat(zoomR.value)); cDraw(); });
-$("cIn").addEventListener("click", () => { setZoom(C.zoom + 0.25); cDraw(); });
-$("cOut").addEventListener("click", () => { setZoom(C.zoom - 0.25); cDraw(); });
-$("cReset").addEventListener("click", cReset);
-$("cX").addEventListener("click", closeCrop);
-$("cCancel").addEventListener("click", closeCrop);
-$("cropWrap").addEventListener("click", e => { if(e.target === $("cropWrap")) closeCrop(); });
-window.addEventListener("resize", () => {
-  if(!$("cropWrap").classList.contains("show")) return;
-  C.S = stage.clientWidth; cDraw();
-});
-
-$("cOk").addEventListener("click", () => {
-  if(!C.img) return;
-  const s = cScale();
-  const side = C.S / s;                                    // sisi area yang terlihat, dalam piksel asli
-  let sx = C.w / 2 + (-C.S / 2 - C.x) / s;
-  let sy = C.h / 2 + (-C.S / 2 - C.y) / s;
-  sx = Math.max(0, Math.min(C.w - side, sx));
-  sy = Math.max(0, Math.min(C.h - side, sy));
-  const out = Math.max(1, Math.min(PHOTO_SIZE, Math.floor(side)));
-
-  const c = document.createElement("canvas");
-  c.width = c.height = out;
-  const ctx = c.getContext("2d");
-  ctx.imageSmoothingQuality = "high";
-  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, out, out);
-  ctx.drawImage(C.img, sx, sy, side, side, 0, 0, out, out);
-
-  c.toBlob(b => {
-    if(!b){ photoError("Foto tidak bisa diproses. Coba lagi."); closeCrop(); return; }
-    if(photoPreview) URL.revokeObjectURL(photoPreview);
-    photoBlob = b;
-    uploadedUrl = null;                 // foto berubah, unggahan sebelumnya tidak dipakai lagi
-    photoSrcFile = C.file;
-    photoPreview = URL.createObjectURL(b);
-    photoRemove = false;
-    photoError("");
-    closeCrop();
-    renderPhotoBox();
-    updateDirty();
-  }, "image/jpeg", 0.88);
-});
-
-/* ================= FORM PROFIL ================= */
-function isDirty(){
-  if(!loaded) return false;
-  return cleanName($("nama").value) !== cleanName(profile.nama) ||
-         ($("negara").value || "") !== (profile.negara || "") ||
-         !!photoBlob || photoRemove;
+function isBlank(d){
+  if(d.type === "usdt") return !d.address;
+  if(d.type === "ewallet") return !d.provider && !d.account && !d.holder;
+  return !d.bank && !d.account && !d.holder;
 }
 function updateDirty(){
-  $("saveBtn").disabled = !loaded || saving || !isDirty();
+  if(!loaded) return;
+  const d = readForm();
+  $("saveBtn").disabled = saving || sameAsSaved(d) || (!saved && isBlank(d));
 }
-$("nama").addEventListener("input", () => {
-  $("f-nama").classList.remove("bad");
-  if(!currentFoto()) renderPhotoBox();
-  updateDirty();
-});
 
-$("profileForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  if(saving || !loaded || !currentUser || !isDirty()) return;
-
-  clearErrors();
-  const nama = cleanName($("nama").value);
-  const negara = $("negara").value;
-  let first = null;
-  const bad = (id, m, focusId) => { setBad(id, m); if(!first) first = focusId || id; };
-
-  if(!nama) bad("nama", "Nama wajib diisi.");
-  else if(nama.length < 2) bad("nama", "Nama terlalu pendek.");
-  if(!negara) bad("negara", "Pilih negara.", "negaraBtn");
-  if(first){ $(first).focus(); return; }
-
-  saving = true;
-  $("saveBtn").classList.add("loading");
-  $("saveText").textContent = photoBlob ? "Mengunggah foto…" : "Menyimpan…";
-  $("saveBtn").disabled = true;
-
-  let stage = "upload";
-  try{
-    const uid = currentUser.uid;
-    const upd = { nama: nama, negara: negara };
-
-    if(photoBlob){
-      // pakai hasil unggahan sebelumnya kalau simpan ke database gagal lalu dicoba lagi
-      if(!uploadedUrl) uploadedUrl = await uploadFoto();
-      upd.foto = uploadedUrl;
-    }else if(photoRemove){
-      upd.foto = null;
-    }
-
-    stage = "save";
-    $("saveText").textContent = "Menyimpan…";
-    await db.ref("users/" + uid).update(upd);
-
-    profile.nama = nama;
-    profile.negara = negara;
-    if("foto" in upd){ if(upd.foto) profile.foto = upd.foto; else delete profile.foto; }
-    if(photoPreview){ URL.revokeObjectURL(photoPreview); }
-    photoBlob = null; photoPreview = ""; photoRemove = false; uploadedUrl = null; photoSrcFile = null;
-
-    $("profileName").textContent = nama;
-    renderAvatars();
-    renderPhotoBox();
-    toast("Profil diperbarui.");
-  }catch(err){
-    console.error("Gagal menyimpan profil:", err);
-    toast(stage === "upload" ? "Gagal mengunggah foto, coba lagi." : "Gagal menyimpan. Coba lagi.");
-  }finally{
-    saving = false;
-    $("saveBtn").classList.remove("loading");
-    $("saveText").textContent = "Simpan perubahan";
+["usdtNet","usdtAddr","bankName","bankCode","bankAccount","bankHolder","ewProvider","ewNumber","ewHolder"].forEach(id => {
+  ["input","change"].forEach(ev => $(id).addEventListener(ev, () => {
+    $("f-" + id).classList.remove("bad");
+    if(id === "bankName") syncCode();
     updateDirty();
+  }));
+});
+["bankAccount","ewNumber","bankCode"].forEach(id => $(id).addEventListener("input", e => {
+  const v = e.target.value.replace(/[^\d]/g, "");
+  if(v !== e.target.value) e.target.value = v;
+}));
+
+function validate(d){
+  clearErrors();
+  let first = null;
+  const bad = (id, m) => { setBad(id, m); if(!first) first = id; };
+
+  if(d.type === "usdt"){
+    if(!d.address) bad("usdtAddr", "Alamat wallet wajib diisi.");
+    else if(!(ADDR[d.network] || /./).test(d.address)) bad("usdtAddr", "Alamat tidak valid untuk jaringan " + netLabel(d.network) + ".");
+  }else if(d.type === "ewallet"){
+    if(!d.provider) bad("ewProvider", "Pilih e-wallet.");
+    if(!d.account) bad("ewNumber", "Nomor e-wallet wajib diisi.");
+    else if(d.account.length < 9 || d.account.length > 15) bad("ewNumber", "Nomor harus 9–15 digit.");
+    if(!d.holder) bad("ewHolder", "Nama pemilik akun wajib diisi.");
+    else if(d.holder.length < 3) bad("ewHolder", "Nama pemilik akun terlalu pendek.");
+  }else{
+    if(!d.bank) bad("bankName", "Pilih bank.");
+    else if(d.bank.length < 2) bad("bankName", "Nama bank terlalu pendek.");
+    if(d.code && !/^\d{3,4}$/.test(d.code)) bad("bankCode", "Kode bank 3–4 digit.");
+    if(!d.account) bad("bankAccount", "Nomor rekening wajib diisi.");
+    else if(d.account.length < 6 || d.account.length > 20) bad("bankAccount", "Nomor rekening harus 6–20 digit.");
+    if(!d.holder) bad("bankHolder", "Nama pemilik rekening wajib diisi.");
+    else if(d.holder.length < 3) bad("bankHolder", "Nama pemilik rekening terlalu pendek.");
+  }
+  if(first){ const f = { bankName:"bankNameBtn", ewProvider:"ewProviderBtn", usdtNet:"usdtNetBtn" }[first]; $(f || first).focus(); return false; }
+  return true;
+}
+
+/* ================= LOAD ================= */
+function summary(d){
+  if(!d) return "";
+  if(d.type === "usdt") return "USDT · " + netLabel(d.network) + " · " + d.address;
+  if(d.type === "ewallet") return d.provider + " · " + d.account + " · " + d.holder;
+  if(d.type === "paypal") return "PayPal · " + d.email;
+  return (d.bank || "Bank") + (d.code ? " (" + d.code + ")" : "") + " · " + d.account + " · " + d.holder;
+}
+
+function renderSaved(){
+  const box = $("savedBox");
+  if(!saved){
+    box.innerHTML = '<div class="empty">Belum ada metode pembayaran tersimpan. Isi form untuk menambahkannya.</div>';
+    return;
+  }
+  let icon = "i-bank", title = "", sub = "", warn = "";
+  if(saved.type === "usdt"){
+    icon = "i-coin"; title = "USDT"; sub = netLabel(saved.network) + " · " + maskAddr(saved.address);
+  }else if(saved.type === "ewallet"){
+    icon = "i-wallet"; title = saved.provider || "E-Wallet"; sub = maskAcc(saved.account) + (saved.holder ? " · " + saved.holder : "");
+  }else if(saved.type === "paypal"){
+    icon = "i-wallet"; title = "PayPal (lama)"; sub = maskEmail(saved.email);
+    warn = "PayPal sudah tidak tersedia. Ganti ke USDT, Bank, atau E-Wallet.";
+  }else{
+    title = (saved.bank || "Transfer Bank") + (saved.code ? " (" + saved.code + ")" : "");
+    sub = maskAcc(saved.account) + (saved.holder ? " · " + saved.holder : "");
+    if(!saved.holder) warn = "Nama pemilik rekening belum diisi. Lengkapi lalu simpan.";
+  }
+  const upd = saved.updatedAt ? "Diperbarui " + fmtDate(saved.updatedAt) : "";
+  box.innerHTML =
+    '<div class="saved"><div class="ic"><svg class="i"><use href="#' + icon + '"/></svg></div>' +
+    '<div style="min-width:0"><strong>' + esc(title) + '</strong><span>' + esc(sub) + '</span>' +
+    (warn ? '<span class="warn">' + esc(warn) + '</span>' : '') +
+    (upd ? '<span>' + esc(upd) + '</span>' : '') + '</div></div>';
+}
+
+function fillForm(d){
+  if(!d) return;
+  if(d.type === "bank"){
+    setMethod("bank");
+    $("bankName").value = d.bank || ""; renderPick("bankName");
+    syncCode();
+    if(!bankCodeOf(d.bank)) $("bankCode").value = d.code || "";
+    $("bankAccount").value = d.account || "";
+    $("bankHolder").value = d.holder || "";
+  }else if(d.type === "ewallet"){
+    setMethod("ewallet");
+    $("ewProvider").value = d.provider || ""; renderPick("ewProvider");
+    $("ewNumber").value = d.account || "";
+    $("ewHolder").value = d.holder || "";
+  }else if(d.type === "usdt"){
+    setMethod("usdt");
+    $("usdtNet").value = d.network || "TRC20"; renderPick("usdtNet");
+    $("usdtAddr").value = d.address || "";
+  }else{
+    setMethod("usdt");     // PayPal lama: arahkan ke USDT, form dikosongkan
+  }
+}
+
+function loadPayment(uid){
+  db.ref("users/" + uid + "/payment").once("value").then(snap => {
+    saved = snap.exists() ? snap.val() : null;
+    loaded = true;
+    fillForm(saved);
+    renderSaved();
+    updateDirty();
+  }).catch(e => {
+    console.error("Gagal memuat payment:", e);
+    loaded = true;
+    $("savedBox").innerHTML = '<div class="empty">Gagal memuat data pembayaran. Muat ulang halaman.</div>';
+    toast("Gagal memuat data pembayaran.");
+  });
+}
+
+/* ================= SAVE ================= */
+let pending = null;
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  if(saving || !loaded) return;
+  const d = readForm();
+  if(!validate(d)) return;
+  if(sameAsSaved(d)) return;
+
+  pending = d;
+  if(saved){               // ada data lama: minta konfirmasi
+    $("mSum").textContent = summary(d);
+    $("modal").classList.add("show");
+  }else{
+    doSave();
   }
 });
+
+$("mCancel").addEventListener("click", () => { $("modal").classList.remove("show"); pending = null; });
+$("modal").addEventListener("click", e => { if(e.target === $("modal")){ $("modal").classList.remove("show"); pending = null; } });
+$("mConfirm").addEventListener("click", () => { $("modal").classList.remove("show"); doSave(); });
+
+function doSave(){
+  if(!currentUser || !pending || saving) return;
+  saving = true;
+  $("saveBtn").disabled = true;
+  $("saveBtn").classList.add("loading");
+  $("saveText").textContent = "Menyimpan…";
+
+  const data = Object.assign({}, pending, { updatedAt: Date.now() });
+
+  db.ref("users/" + currentUser.uid + "/payment").set(data)
+    .then(() => {
+      saved = data;
+      leaving = true;
+      renderSaved();
+      toast("Detail pembayaran diperbarui.");
+      setTimeout(() => { location.href = ROUTES.account; }, 900);
+    })
+    .catch(err => {
+      console.error("Gagal menyimpan payment:", err);
+      toast("Gagal menyimpan. Coba lagi.");
+      saving = false;
+      $("saveBtn").classList.remove("loading");
+      $("saveText").textContent = "Simpan perubahan";
+      updateDirty();
+    });
+}
 
 /* peringatan jika ada perubahan belum disimpan */
 window.addEventListener("beforeunload", e => {
-  if(leaving || saving || !isDirty()) return;
-  e.preventDefault(); e.returnValue = "";
+  if(leaving || !loaded) return;
+  const d = readForm();
+  const dirty = saved ? !sameAsSaved(d) : !isBlank(d);
+  if(dirty){ e.preventDefault(); e.returnValue = ""; }
 });
 
 /* konfirmasi sebelum meninggalkan halaman saat ada perubahan belum disimpan */
+function isDirty(){
+  if(!loaded || leaving || saving) return false;
+  const d = readForm();
+  return saved ? !sameAsSaved(d) : !isBlank(d);
+}
 let leaveUrl = "";
 const closeLeave = () => $("leaveModal").classList.remove("show");
 document.addEventListener("click", e => {
   const a = e.target.closest("a[href]");
-  if(!a || a.target === "_blank" || /^(mailto|tel):/i.test(a.getAttribute("href")) || leaving || saving || !isDirty()) return;
+  if(!a || a.target === "_blank" || /^(mailto|tel):/i.test(a.getAttribute("href")) || !isDirty()) return;
   e.preventDefault(); leaveUrl = a.href; $("leaveModal").classList.add("show");
 });
 $("lvStay").addEventListener("click", closeLeave);
@@ -999,7 +980,7 @@ $("logoutBtn").addEventListener("click", () => {
     .catch(e => { leaving = false; console.error("Gagal keluar:", e); toast("Gagal keluar, coba lagi."); });
 });
 
-/* ================= NOTIFIKASI ================= */
+/* ================= MESSAGES ================= */
 function loadMessages(uid){
   msgRef = db.ref("messages_inbox/" + uid);
   msgRef.on("value", snap => {
@@ -1063,22 +1044,19 @@ function openDrawer(){
   drawer.classList.add("show");
   overlay.classList.add("show");
   drawer.setAttribute("aria-hidden", "false");
-  syncLock();
+  document.body.classList.add("lock");
 }
 function closeDrawer(){
   drawer.classList.remove("show");
   overlay.classList.remove("show");
   drawer.setAttribute("aria-hidden", "true");
-  syncLock();
+  document.body.classList.remove("lock");
 }
 $("notifBtn").addEventListener("click", openDrawer);
 $("drawerClose").addEventListener("click", closeDrawer);
 overlay.addEventListener("click", closeDrawer);
 document.addEventListener("keydown", e => {
-  if(e.key === "Escape"){
-    if($("cropWrap").classList.contains("show")){ closeCrop(); return; }
-    closePicker(); closeDrawer(); setProfile(false); closeLeave();
-  }
+  if(e.key === "Escape"){ closePicker(); closeDrawer(); setProfile(false); $("modal").classList.remove("show"); closeLeave(); }
 });
 
 /* ================= TOPBAR SCROLL ================= */
@@ -1086,8 +1064,6 @@ const topbar = $("topbar");
 function onScroll(){ topbar.classList.toggle("scrolled", window.scrollY > 6); }
 onScroll();
 window.addEventListener("scroll", onScroll, { passive:true });
-
-renderPick();
 </script>
 
 </body>
