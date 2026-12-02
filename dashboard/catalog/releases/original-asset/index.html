@@ -1627,6 +1627,7 @@ function checkDraft(){
     const when = new Date(d.at).toLocaleDateString("id-ID", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
     $("draftTitle").textContent = t + " • disimpan " + when;
     $("draftBar").hidden = false;
+    if(new URLSearchParams(location.search).get("draft")==="1") applyDraft();
   }catch(_){}
 }
 function applyDraft(){
