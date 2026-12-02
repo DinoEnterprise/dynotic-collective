@@ -261,6 +261,48 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .pop{right:12px;top:66px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.h-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.kick-h{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.kick-h .i{width:12px;height:12px}
+.kick-h.cv{color:#fcd9a0;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.3)}
+.btn.locked{opacity:.5;cursor:not-allowed}
+.btn.locked:hover{transform:none;box-shadow:none;background:rgba(255,255,255,.1)}
+.m-box .ic.amber{background:#fff4e0;color:#c97a0a}
+.m-box .ic.slate{background:#eeeef4;color:#6f7280}
+.td-box{max-width:460px;max-height:calc(100dvh - 40px);overflow-y:auto;text-align:left;overscroll-behavior:contain}
+.td-head{display:flex;gap:14px;align-items:flex-start}
+.td-head .ic{margin:0;flex-shrink:0}
+.td-head h3{margin-top:2px}
+.td-head p{margin-top:4px}
+.td-x{margin-left:auto;width:34px;height:34px;flex-shrink:0;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.td-x .i{width:16px;height:16px}
+.td-rel{display:flex;align-items:center;gap:12px;margin-top:16px;padding:10px;border-radius:16px;background:#f6f6fb;border:1px solid var(--line)}
+.td-rel .tc{width:46px;height:46px;border-radius:11px;overflow:hidden;background:#e4e3f1;flex-shrink:0}
+.td-rel .tc img{width:100%;height:100%;object-fit:cover;display:block}
+.td-rel b{display:block;font-size:14px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.td-rel span{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.td-warn{display:flex;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff4e0;border:1px solid #f6dcaa;font-size:12.5px;line-height:1.6;color:#7a4a05}
+.td-warn .i{margin-top:2px;flex-shrink:0;color:#c97a0a}
+.td-lbl{display:block;margin:16px 0 8px;font-size:12px;font-weight:700;letter-spacing:.02em}
+.td-lbl b{color:#d83a3a}
+.td-reasons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rs{position:relative;display:block;cursor:pointer}
+.rs input{position:absolute;opacity:0;pointer-events:none}
+.rs span{display:flex;align-items:center;min-height:46px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:12.5px;font-weight:600;line-height:1.35;transition:border-color .2s,background .2s}
+.rs:hover span{border-color:#cfcfdb}
+.rs input:checked+span{border-color:var(--ink);background:#f3f3f8}
+.rs input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.td-box textarea{width:100%;min-height:96px;resize:vertical;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);font:inherit;font-size:13px;line-height:1.6;color:var(--ink);background:#fff}
+.td-box textarea:focus{outline:none;border-color:var(--ink)}
+.td-count{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.td-count #tdErr{color:#d83a3a}
+.td-ok{display:flex;gap:10px;align-items:flex-start;margin:14px 0 16px;font-size:12.5px;line-height:1.6;color:#3b3d49;cursor:pointer}
+.td-ok input{margin-top:3px;width:16px;height:16px;accent-color:var(--ink);flex-shrink:0}
+.lk-info{margin-top:14px;padding:12px 14px;border-radius:14px;background:#f6f6fb;border:1px solid var(--line);font-size:13px;line-height:1.7;text-align:left}
+.lk-info b{font-weight:700}
+.lk-info:empty{display:none}
+@media(max-width:480px){.td-reasons{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -303,33 +345,33 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
-</svg>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol></svg>
 
 <aside class="sidebar">
-  <a href="https://app.dynoticcollective.com/home/" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Distribution"></a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="side-create"><svg class="i"><use href="#i-plus"/></svg>New Release</a>
-  <nav class="side-nav" aria-label="Main navigation">
-    <a href="https://app.dynoticcollective.com/home/"><svg class="i"><use href="#i-home"/></svg>Home</a>
-    <a href="https://app.dynoticcollective.com/catalog/" class="active"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
-    <a href="https://app.dynoticcollective.com/transactions/"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
-    <a href="https://app.dynoticcollective.com/analytics/"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
-    <a href="https://app.dynoticcollective.com/account/"><svg class="i"><use href="#i-gear"/></svg>Account</a>
+  <a href="https://app.dynoticcollective.com/dashboard" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
+  <a href="https://app.dynoticcollective.com/catalog/releases/create" class="side-create"><svg class="i"><use href="#i-plus"/></svg>Rilis Baru</a>
+  <nav class="side-nav" aria-label="Navigasi utama">
+    <a href="https://app.dynoticcollective.com/dashboard"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
+    <a href="https://app.dynoticcollective.com/catalog/releases" class="active"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
+    <a href="https://app.dynoticcollective.com/transactions"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
+    <a href="https://app.dynoticcollective.com/analytics"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
+    <a href="https://app.dynoticcollective.com/account"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
   </nav>
   <div class="side-foot">
     <div class="side-help">
-      <strong>Need help?</strong>
+      <strong>Butuh bantuan?</strong>
       <span>Tim kami siap membantu soal distribusi, rilis, dan katalog.</span>
       <div class="side-acts">
         <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" class="wa"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
+        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
       </div>
     </div>
   </div>
 </aside>
 
 <header class="topbar" id="topbar">
-  <a href="https://app.dynoticcollective.com/home/" class="logo-m"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Distribution"></a>
-  <h2 class="page-title">Catalog</h2>
+  <a href="https://app.dynoticcollective.com/dashboard" class="logo-m"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
+  <h2 class="page-title">Rilisan</h2>
   <div class="top-actions">
     <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
     <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false">A</button>
@@ -342,12 +384,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     <div class="nm"><strong id="profileName">Artist</strong><span id="profileEmail">-</span></div>
   </div>
   <hr>
-  <a href="https://app.dynoticcollective.com/account/" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Account Settings</a>
-  <div class="lbl">Help</div>
+  <a href="https://app.dynoticcollective.com/account" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
+  <div class="lbl">Bantuan</div>
   <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" role="menuitem"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
+  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
   <hr>
-  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Logout</button>
+  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
 </div>
 
 <div class="overlay" id="overlay"></div>
@@ -363,7 +405,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </aside>
 
 <main class="wrap">
-  <a class="crumb" href="https://app.dynoticcollective.com/catalog/"><svg class="i"><use href="#i-left"/></svg>Kembali ke Catalog</a>
+  <a class="crumb" href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-left"/></svg>Kembali ke Katalog</a>
   <div id="view">
     <div class="hero">
       <div class="hero-grid"></div>
@@ -377,12 +419,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 </main>
 
-<nav class="bottom" aria-label="Main navigation">
-  <a href="https://app.dynoticcollective.com/home/" class="b-item"><svg class="i"><use href="#i-home"/></svg>Home</a>
-  <a href="https://app.dynoticcollective.com/catalog/" class="b-item active"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="b-create" aria-label="Create new release"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
-  <a href="https://app.dynoticcollective.com/transactions/" class="b-item"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
-  <a href="https://app.dynoticcollective.com/analytics/" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
+<nav class="bottom" aria-label="Navigasi utama">
+  <a href="https://app.dynoticcollective.com/dashboard" class="b-item"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases" class="b-item active"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases/create" class="b-create" aria-label="Buat rilis baru"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
+  <a href="https://app.dynoticcollective.com/transactions" class="b-item"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
+  <a href="https://app.dynoticcollective.com/analytics" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
 </nav>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -397,6 +439,39 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 </div>
 
+
+<div class="modal" id="tdModal" role="dialog" aria-modal="true" aria-labelledby="tdTitle">
+  <div class="m-box td-box">
+    <div class="td-head">
+      <div class="ic amber"><svg class="i"><use href="#i-down"/></svg></div>
+      <div><h3 id="tdTitle">Ajukan takedown rilisan</h3><p>Isi alasan pengajuan dengan jelas supaya tim kami bisa memprosesnya lebih cepat.</p></div>
+      <button class="td-x" type="button" id="tdClose" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="td-rel" id="tdRel"></div>
+    <div class="td-warn"><svg class="i"><use href="#i-info"/></svg><span>Setelah disetujui tim, rilisan akan diturunkan dari platform musik. Pastikan alasanmu sudah benar sebelum mengirim.</span></div>
+    <label class="td-lbl">Alasan pengajuan <b>*</b></label>
+    <div class="td-reasons" id="tdReasons"></div>
+    <label class="td-lbl" for="tdNote">Ceritakan alasannya <b>*</b></label>
+    <textarea id="tdNote" maxlength="500" placeholder="Contoh: ada kesalahan penulisan judul pada lagu ini, jadi saya ingin menurunkannya lalu merilis ulang versi yang benar."></textarea>
+    <div class="td-count"><span id="tdErr"></span><span id="tdCnt">0/500</span></div>
+    <label class="td-ok"><input type="checkbox" id="tdAgree"><span>Saya paham rilisan akan diturunkan dari platform setelah pengajuan ini disetujui tim.</span></label>
+    <div class="m-acts">
+      <button class="btn line" type="button" id="tdCancel">Batal</button>
+      <button class="btn red" type="button" id="tdSend" disabled>Kirim pengajuan</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="lockModal" role="dialog" aria-modal="true" aria-labelledby="lkTitle">
+  <div class="m-box">
+    <div class="ic amber"><svg class="i"><use href="#i-info"/></svg></div>
+    <h3 id="lkTitle">Takedown belum tersedia</h3>
+    <p id="lkText"></p>
+    <div class="lk-info" id="lkInfo"></div>
+    <div class="m-acts" style="margin-top:18px"><button class="btn" type="button" id="lkOk" style="background:var(--ink);color:#fff">Mengerti</button></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -407,11 +482,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 /* ================= CONFIG ================= */
 const ASSETS = "https://dynoticcollective.com/assets/";
 const ROUTES = {
-  catalog: "https://app.dynoticcollective.com/catalog/",
-  edit:    "/edit-release",
+  catalog: "https://app.dynoticcollective.com/catalog/releases",
+  original:"https://app.dynoticcollective.com/catalog/releases/original-asset",
+  cover:   "https://app.dynoticcollective.com/catalog/releases/cover-to-master",
   login:   "https://app.dynoticcollective.com/login/"
 };
-const TAKEDOWN_EMAIL = "support@dynoticcollective.com";
+const TD_MONTHS = 3;   // takedown baru bisa diajukan minimal 3 bulan setelah tayang
+const TYPE_INFO = { original:{ label:"Original Asset", icon:"i-music" }, cover:{ label:"Cover to Master", icon:"i-layers" } };
+const PLAT_LABEL = { approved:"DISETUJUI", unavailable:"TIDAK TERSEDIA", process:"PROSES", processing:"PROSES", pending:"MENUNGGU" };
+const TD_REASONS = [
+  ["copyright","Masalah hak cipta atau lisensi"], ["metadata","Ada kesalahan data rilisan"],
+  ["asset","Audio atau cover bermasalah"], ["withdraw","Artis ingin menarik lagu"],
+  ["distributor","Pindah ke distributor lain"], ["other","Alasan lainnya"]
+];
 const DEFAULT_COVER = ASSETS + "cover-default.png";
 
 const PLATFORMS = {
@@ -421,10 +504,10 @@ const PLATFORMS = {
 };
 
 const TABS = [
-  { id:"analytics", label:"Release Analytics", icon:"i-chart", soon:true },
-  { id:"sales",     label:"Sales",             icon:"i-coin",  soon:true },
+  { id:"analytics", label:"Analitik Rilisan", icon:"i-chart", soon:true },
+  { id:"sales",     label:"Penjualan",             icon:"i-coin",  soon:true },
   { id:"smartlink", label:"Smartlink",         icon:"i-link" },
-  { id:"stores",    label:"Store & Service",   icon:"i-store" }
+  { id:"stores",    label:"Toko & Layanan",   icon:"i-store" }
 ];
 
 firebase.initializeApp({
@@ -470,15 +553,46 @@ const toArr = v => Array.isArray(v) ? v.filter(Boolean) : (v && typeof v === "ob
 const yesNo = (v, y, n) => v === true ? y : v === false ? n : "-";
 
 /* ================= STATUS ================= */
-const STATUS_MAP = { proses:"process", processing:"process", process:"process", proposal:"proposal", schedule:"schedule", approved:"approved", live:"live", rejected:"rejected" };
+const STATUS_MAP = { proses:"process", processing:"process", process:"process", proposal:"proposal", schedule:"schedule", approved:"approved", live:"live", rejected:"rejected",
+  request_takedown:"request_takedown", "request takedown":"request_takedown", requesttakedown:"request_takedown", takedown_requested:"request_takedown",
+  takedown:"takedown", taken_down:"takedown" };
 const STATUS_STYLE = {
   proposal:{ label:"Proposal", color:"#f59e0b", note:"Rilisan masih berupa proposal. Kamu masih bisa mengedit atau menghapusnya sebelum diajukan." },
-  process: { label:"Process",  color:"#60a5fa", note:"Rilisan sedang ditinjau tim kami. Selama proses ini, rilisan dikunci dan tidak bisa diedit." },
-  schedule:{ label:"Schedule", color:"#a9a3f2", note:"Rilisan sudah dijadwalkan dan sedang dikirim ke platform. Rilisan dikunci sampai tanggal rilis." },
-  approved:{ label:"Approved", color:"#34d399", note:"Rilisan disetujui dan akan tayang pada tanggal rilis." },
-  live:    { label:"Live",     color:"#4ade80", note:"Rilisan sudah tayang. Untuk menurunkan rilisan, ajukan takedown ke tim kami." },
-  rejected:{ label:"Rejected", color:"#f87171", note:"Rilisan ditolak. Periksa pesan di Notifikasi untuk melihat alasannya." }
+  process: { label:"Diproses", color:"#60a5fa", note:"Rilisan sedang ditinjau tim kami. Selama proses ini, rilisan dikunci dan tidak bisa diedit." },
+  schedule:{ label:"Terjadwal", color:"#a9a3f2", note:"Rilisan sudah dijadwalkan dan sedang dikirim ke platform. Rilisan dikunci sampai tanggal rilis." },
+  approved:{ label:"Disetujui", color:"#34d399", note:"Rilisan disetujui dan akan tayang pada tanggal rilis." },
+  live:    { label:"Live", color:"#4ade80", note:"Rilisan sudah tayang. Takedown baru bisa diajukan minimal 3 bulan setelah tanggal tayang." },
+  request_takedown:{ label:"Minta Diturunkan", color:"#fb923c", note:"Pengajuan takedown sedang ditinjau tim kami. Rilisan masih tayang sampai prosesnya selesai." },
+  takedown:{ label:"Diturunkan", color:"#94a3b8", note:"Rilisan sudah diturunkan dari platform. Hubungi tim kami jika kamu butuh bantuan." },
+  rejected:{ label:"Ditolak", color:"#f87171", note:"Rilisan ditolak. Periksa pesan di Notifikasi untuk melihat alasannya." }
 };
+
+/* jenis rilis: sama seperti halaman Rilisan */
+function typeOf(r){
+  const t = String(r.type || "").toLowerCase();
+  return (t === "cover" || t === "remix" || r.songId) ? "cover" : "original";
+}
+function editHref(d){
+  if(typeOf(d) === "cover"){
+    const q = new URLSearchParams({ edit:"1", rid:rid, songId:d.songId || "", title:d.title || "", type:String(d.type || "").toLowerCase() === "remix" ? "remix" : "cover" });
+    return ROUTES.cover + "?" + q.toString();
+  }
+  return ROUTES.original + "?edit=1&rid=" + encodeURIComponent(rid);
+}
+
+/* takedown: hanya untuk rilisan live, minimal TD_MONTHS bulan sejak tanggal tayang */
+function takedownState(d, status){
+  if(status === "rejected" || status === "takedown") return { show:false };
+  if(status === "request_takedown") return { show:true, requested:true };
+  if(status !== "live") return { show:true, lock:true, notLive:true };
+  const base = parseDate(d.date || d.releaseDate);
+  if(!base) return { show:true, lock:true, noDate:true };
+  const eligible = new Date(base);
+  eligible.setMonth(eligible.getMonth() + TD_MONTHS);
+  if(new Date() >= eligible) return { show:true, open:true };
+  return { show:true, lock:true, eligible, days:Math.ceil((eligible - new Date()) / 86400000) };
+}
+
 
 /* mendukung string tanggal (YYYY-MM-DD) maupun timestamp angka (field "time") */
 function parseDate(v){
@@ -601,11 +715,11 @@ function showError(title, text){
   $("view").innerHTML =
     '<div class="card"><div class="empty"><div class="ic"><svg class="i"><use href="#i-alert"/></svg></div>' +
     '<h3>' + esc(title) + '</h3><p>' + esc(text) + '</p>' +
-    '<a class="crumb" style="margin:12px 0 0" href="' + ROUTES.catalog + '"><svg class="i"><use href="#i-left"/></svg>Kembali ke Catalog</a></div></div>';
+    '<a class="crumb" style="margin:12px 0 0" href="' + ROUTES.catalog + '"><svg class="i"><use href="#i-left"/></svg>Kembali ke Katalog</a></div></div>';
 }
 
 function loadRelease(uid){
-  if(!rid){ showError("Rilisan tidak ditemukan", "Link rilisan tidak lengkap. Buka lagi dari halaman Catalog."); return; }
+  if(!rid){ showError("Rilisan tidak ditemukan", "Link rilisan tidak lengkap. Buka lagi dari halaman Katalog."); return; }
   releaseRef = db.ref("releases/" + uid + "/" + rid);
   releaseRef.on("value", snap => {
     const d = snap.val();
@@ -641,8 +755,8 @@ function tracksHtml(d){
 }
 
 function panelHtml(d, status, smart){
-  if(activeTab === "analytics") return '<section class="card">' + emptyBox("i-chart", "Release Analytics segera hadir", "Statistik streaming dan pendengar untuk rilisan ini akan muncul di sini.") + '</section>';
-  if(activeTab === "sales") return '<section class="card">' + emptyBox("i-coin", "Sales segera hadir", "Rincian pendapatan per rilisan akan muncul di sini.") + '</section>';
+  if(activeTab === "analytics") return '<section class="card">' + emptyBox("i-chart", "Analitik Rilisan segera hadir", "Statistik streaming dan pendengar untuk rilisan ini akan muncul di sini.") + '</section>';
+  if(activeTab === "sales") return '<section class="card">' + emptyBox("i-coin", "Penjualan segera hadir", "Rincian pendapatan per rilisan akan muncul di sini.") + '</section>';
 
   if(activeTab === "smartlink"){
     return '<section class="card"><h2>Smartlink</h2>' + (smart
@@ -652,8 +766,9 @@ function panelHtml(d, status, smart){
   }
 
   /* stores */
+  if(status === "takedown") return '<section class="card"><h2>Toko &amp; Layanan</h2>' + emptyBox("i-store", "Rilisan sudah diturunkan", "Rilisan ini tidak lagi tayang di platform musik.") + '</section>';
   const raw = String(d.status || "").toLowerCase().trim();
-  const showPlat = ["approved","schedule","live"].includes(status) || raw === "approved";
+  const showPlat = ["approved","schedule","live","request_takedown"].includes(status) || raw === "approved";
   let plat = "";
   if(showPlat){
     const data = d.platformStatus || {};
@@ -662,10 +777,10 @@ function panelHtml(d, status, smart){
       if(!s) return;
       const color = s === "approved" ? "#10b981" : s === "unavailable" ? "#ef4444" : "#f59e0b";
       plat += '<div class="plat"><img src="' + ASSETS + PLATFORMS[p] + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
-              '<b>' + esc(p) + '</b><span class="tag" style="--c:' + color + '">' + esc(String(s).toUpperCase()) + '</span></div>';
+              '<b>' + esc(p) + '</b><span class="tag" style="--c:' + color + '">' + esc(PLAT_LABEL[s] || String(s).toUpperCase()) + '</span></div>';
     });
   }
-  return '<section class="card"><h2>Store &amp; Service</h2>' +
+  return '<section class="card"><h2>Toko &amp; Layanan</h2>' +
     (plat || emptyBox("i-store", "Platform belum tersedia", "Status per platform muncul setelah rilisan disetujui.")) + '</section>';
 }
 
@@ -679,14 +794,15 @@ function render(d){
   const smart = safeUrl(d.smartlink || "");
 
   const canEdit = status === "proposal";
-  const canTakedown = status === "live";
+  const td = takedownState(d, status);
 
   let acts = "";
   if(canEdit){
     acts += '<button class="btn" type="button" id="editBtn"><svg class="i"><use href="#i-edit"/></svg>Edit</button>';
     acts += '<button class="btn ghost" type="button" id="deleteBtn"><svg class="i"><use href="#i-trash"/></svg>Hapus</button>';
   }
-  acts += '<button class="btn ghost" type="button" id="takedownBtn"' + (canTakedown ? '' : ' disabled title="Takedown tersedia setelah rilisan tayang"') + '><svg class="i"><use href="#i-down"/></svg>Takedown</button>';
+  if(td.requested) acts += '<button class="btn ghost" type="button" disabled><svg class="i"><use href="#i-down"/></svg>Takedown diajukan</button>';
+  else if(td.show) acts += '<button class="btn ghost' + (td.lock ? ' locked' : '') + '" type="button" id="takedownBtn"' + (td.lock ? ' aria-disabled="true"' : '') + '><svg class="i"><use href="#i-down"/></svg>Takedown</button>';
 
   const tracks = tracksHtml(d);
 
@@ -735,7 +851,7 @@ function render(d){
 
   /* ringkasan utama (empat field teratas) juga hanya tampil jika terisi */
   const topItems = [
-    isBlank(fmtDate(d.date || d.releaseDate)) ? "" : '<div><small>Release date</small><span>' + esc(fmtDate(d.date || d.releaseDate)) + '</span></div>',
+    isBlank(fmtDate(d.date || d.releaseDate)) ? "" : '<div><small>Tanggal rilis</small><span>' + esc(fmtDate(d.date || d.releaseDate)) + '</span></div>',
     isBlank(d.ean) ? "" : '<div><small>UPC</small><button type="button" id="copyUpc">' + esc(d.ean) + '<svg class="i"><use href="#i-copy"/></svg></button></div>',
     isBlank(d.label) ? "" : '<div><small>Label</small><span>' + esc(d.label) + '</span></div>',
     isBlank(genreTxt) ? "" : '<div><small>Genre</small><span>' + esc(genreTxt) + '</span></div>'
@@ -745,7 +861,8 @@ function render(d){
     '<section class="hero"><div class="hero-grid"></div>' +
       '<div class="cover"><img alt="Cover ' + esc(d.title || "") + '" id="coverImg"></div>' +
       '<div class="h-body">' +
-        '<span class="pill ' + (status === "process" ? "process" : "") + '" style="--c:' + st.color + '">' + esc(st.label) + '</span>' +
+        '<div class="h-tags"><span class="kick-h' + (typeOf(d) === "cover" ? ' cv' : '') + '"><svg class="i"><use href="#' + TYPE_INFO[typeOf(d)].icon + '"/></svg>' + esc(TYPE_INFO[typeOf(d)].label) + (String(d.type || "").toLowerCase() === "remix" ? " · Remix" : "") + '</span>' +
+        '<span class="pill ' + (status === "process" ? "process" : "") + '" style="--c:' + st.color + '">' + esc(st.label) + '</span></div>' +
         '<h1 class="h-title">' + esc(d.title || "-") + (d.version ? ' <span style="font-weight:500;opacity:.6;font-size:.5em;letter-spacing:0">(' + esc(d.version) + ')</span>' : '') + '</h1>' +
         '<div class="h-artist"><b>' + esc(d.artist || "-") + '</b>' + feat + '</div>' +
         artistLinksHtml(d) +
@@ -761,7 +878,7 @@ function render(d){
     '<nav class="tabs" role="tablist" aria-label="Menu rilisan">' +
       TABS.map(t =>
         '<button class="tab' + (t.id === activeTab ? ' active' : '') + '" type="button" role="tab" aria-selected="' + (t.id === activeTab) + '" data-tab="' + t.id + '">' +
-        '<svg class="i"><use href="#' + t.icon + '"/></svg>' + esc(t.label) + (t.soon ? '<span class="soon">Soon</span>' : '') + '</button>'
+        '<svg class="i"><use href="#' + t.icon + '"/></svg>' + esc(t.label) + (t.soon ? '<span class="soon">Segera</span>' : '') + '</button>'
       ).join("") +
     '</nav>' +
     '<div class="panel" id="panel">' + panelHtml(d, status, smart) + '</div>';
@@ -777,9 +894,9 @@ function render(d){
   const on = (id, fn) => { const el = $(id); if(el) el.addEventListener("click", fn); };
   on("copyUpc", () => copyText(d.ean, "UPC disalin."));
   on("copySmart", () => copyText(smart, "Smartlink disalin."));
-  on("editBtn", () => { location.href = ROUTES.edit + "?rid=" + encodeURIComponent(rid); });
+  on("editBtn", () => { location.href = editHref(d); });
   on("deleteBtn", () => $("modal").classList.add("show"));
-  on("takedownBtn", () => { if(canTakedown) takedown(d); });
+  on("takedownBtn", () => { if(td.open) openTakedown(d); else if(td.lock) openLock(td); });
   on("moreBtn", () => {
     moreOpen = !moreOpen;
     $("infoMore").classList.toggle("show", moreOpen);
@@ -822,34 +939,76 @@ $("mConfirm").addEventListener("click", () => {
 });
 
 /* ================= TAKEDOWN =================
-   Dikirim ke support@dynoticcollective.com lewat aplikasi email milik pengguna (mailto).
-   Teks sengaja ditulis seperti email biasa dari manusia: subjek jelas dan spesifik,
-   tanpa link, tanpa huruf kapital semua, tanpa tanda seru, dan memuat detail rilisan
-   supaya tidak terbaca sebagai pesan massal oleh filter spam. */
-function takedown(d){
-  const lines = [
-    "Halo tim Dynotic Support,",
-    "",
-    "Saya ingin mengajukan penurunan (takedown) untuk rilisan berikut.",
-    "",
-    "Judul lagu: " + (d.title || "-"),
-    "Nama artis: " + (d.artist || "-"),
-    "UPC: " + (d.ean || "-"),
-    "ID rilisan: " + (rid || "-"),
-    "Email akun: " + ((currentUser && currentUser.email) || "-"),
-    "",
-    "Alasan takedown:",
-    "(mohon tuliskan alasan Anda di sini)",
-    "",
-    "Mohon konfirmasi jika permintaan ini sudah diterima.",
-    "",
-    "Terima kasih."
-  ];
-  const subject = "Permintaan takedown rilisan: " + (d.title || "-") + " - " + (d.artist || "-");
-  location.href = "mailto:" + TAKEDOWN_EMAIL +
-    "?subject=" + encodeURIComponent(subject) +
-    "&body=" + encodeURIComponent(lines.join("\r\n"));
+   Pengajuan disimpan ke releases/{uid}/{rid}: status "request_takedown" + takedownReason,
+   takedownNote, takedownRequestedAt, statusBeforeTakedown. Admin membaca field ini nanti. */
+const tdModal = $("tdModal"), lockModal = $("lockModal");
+let tdReason = "", tdBusy = false;
+function closeTd(){ tdModal.classList.remove("show"); lockModal.classList.remove("show"); }
+
+function openLock(td){
+  let text, info = "";
+  if(td.notLive) text = "Takedown hanya bisa diajukan untuk rilisan yang sudah tayang, dan baru tersedia minimal " + TD_MONTHS + " bulan setelah tanggal tayang.";
+  else if(td.noDate) text = "Tanggal tayang rilisan ini belum tercatat, jadi takedown belum bisa diajukan. Hubungi tim kami lewat WhatsApp CS atau Email Bantuan.";
+  else{
+    text = "Takedown baru bisa diajukan minimal " + TD_MONTHS + " bulan setelah rilisan tayang.";
+    info = '<b>Bisa diajukan mulai:</b> ' + esc(fmtDate(td.eligible.getTime())) + '<br><b>Sisa waktu:</b> ' + td.days + ' hari lagi';
+  }
+  $("lkText").textContent = text;
+  $("lkInfo").innerHTML = info;
+  lockModal.classList.add("show");
 }
+
+function tdValid(){
+  const note = $("tdNote").value.trim();
+  $("tdCnt").textContent = $("tdNote").value.length + "/500";
+  const err = !tdReason ? "Pilih salah satu alasan." : note.length < 15 ? "Ceritakan alasannya minimal 15 karakter." : !$("tdAgree").checked ? "Centang pernyataan di bawah untuk melanjutkan." : "";
+  $("tdErr").textContent = (tdReason || $("tdNote").value || $("tdAgree").checked) ? err : "";
+  $("tdSend").disabled = !!err || tdBusy;
+  return !err;
+}
+
+function openTakedown(d){
+  tdReason = ""; tdBusy = false;
+  $("tdNote").value = ""; $("tdAgree").checked = false;
+  $("tdReasons").innerHTML = TD_REASONS.map(r => '<label class="rs"><input type="radio" name="tdReason" value="' + r[0] + '"><span>' + esc(r[1]) + '</span></label>').join("");
+  $("tdReasons").querySelectorAll("input").forEach(i => i.addEventListener("change", () => { tdReason = i.value; tdValid(); }));
+  const box = $("tdRel");
+  box.innerHTML = '<div class="tc"><img alt=""></div><div><b></b><span></span></div>';
+  box.querySelector("b").textContent = d.title || "-";
+  box.querySelector("span").textContent = (d.artist || "-") + " · " + TYPE_INFO[typeOf(d)].label;
+  box.querySelector("img").src = safeUrl(d.cover || "") || DEFAULT_COVER;
+  tdValid();
+  tdModal.classList.add("show");
+}
+
+$("tdNote").addEventListener("input", tdValid);
+$("tdAgree").addEventListener("change", tdValid);
+$("tdClose").addEventListener("click", closeTd);
+$("tdCancel").addEventListener("click", closeTd);
+$("lkOk").addEventListener("click", closeTd);
+[tdModal, lockModal].forEach(m => m.addEventListener("click", e => { if(e.target === m) closeTd(); }));
+
+$("tdSend").addEventListener("click", () => {
+  if(!currentUser || !rid || !current || !tdValid() || tdBusy) return;
+  const st = takedownState(current, getStatus(current));
+  if(!st.open){ closeTd(); toast("Takedown belum bisa diajukan."); return; }
+  tdBusy = true; $("tdSend").disabled = true; $("tdSend").textContent = "Mengirim…";
+  const label = (TD_REASONS.find(r => r[0] === tdReason) || [])[1] || tdReason;
+  db.ref("releases/" + currentUser.uid + "/" + rid).update({
+    status: "request_takedown",
+    statusBeforeTakedown: current.status || "live",
+    takedownReasonCode: tdReason,
+    takedownReason: label,
+    takedownNote: $("tdNote").value.trim(),
+    takedownRequestedAt: firebase.database.ServerValue.TIMESTAMP
+  }).then(() => {
+    closeTd();
+    toast("Pengajuan takedown terkirim.");
+  }).catch(e => {
+    console.error("Gagal mengajukan takedown:", e);
+    toast("Gagal mengirim pengajuan, coba lagi.");
+  }).finally(() => { tdBusy = false; $("tdSend").textContent = "Kirim pengajuan"; tdValid(); });
+});
 
 /* ================= PROFILE POPUP ================= */
 const popup = $("profilePopup"), profileBtn = $("profileBtn");
@@ -941,7 +1100,7 @@ $("notifBtn").addEventListener("click", openDrawer);
 $("drawerClose").addEventListener("click", closeDrawer);
 overlay.addEventListener("click", closeDrawer);
 document.addEventListener("keydown", e => {
-  if(e.key === "Escape"){ closeDrawer(); setProfile(false); $("modal").classList.remove("show"); }
+  if(e.key === "Escape"){ closeDrawer(); setProfile(false); $("modal").classList.remove("show"); closeTd(); }
 });
 
 /* ================= TOPBAR SCROLL ================= */
