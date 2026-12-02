@@ -72,10 +72,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .icon-btn:active{transform:scale(.93)}
 .icon-btn .i{width:19px;height:19px}
 .badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);border:2px solid var(--bg);color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center}
-.avatar-btn{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);transition:transform .2s var(--ease)}
+.avatar-btn{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);overflow:hidden;transition:transform .2s var(--ease)}
 .avatar-btn:active{transform:scale(.93)}
-.has-img{background-size:cover;background-position:center;background-repeat:no-repeat;color:transparent}
-.has-img .av-letter{visibility:hidden}
+.avatar-btn img,.pop-info .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* ================= LAYOUT ================= */
 .wrap{width:100%;max-width:880px;margin:0 auto;padding:6px 16px 0}
@@ -99,7 +98,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .w-amount{margin-top:14px;display:flex;align-items:baseline;gap:8px;font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap}
 .w-amount .cur{font-size:clamp(16px,2.6vw,22px);font-weight:600;opacity:.6;letter-spacing:0}
 .w-amount .val{font-size:clamp(36px,8vw,58px)}
-.w-note{margin-top:20px;font-size:12px;color:rgba(255,255,255,.5);line-height:1.6}
 
 /* ================= SECTIONS ================= */
 .sec{margin-top:30px}
@@ -158,7 +156,7 @@ a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
 .pop{position:fixed;top:70px;right:14px;width:272px;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px rgba(20,20,40,.16);padding:10px;z-index:200;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:all .22s var(--ease)}
 .pop.show{opacity:1;visibility:visible;transform:none}
 .pop-info{display:flex;align-items:center;gap:12px;padding:10px 10px 14px}
-.pop-info .avatar{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.pop-info .avatar{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;overflow:hidden}
 .pop-info .nm{min-width:0}
 .pop-info strong{display:block;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pop-info span{display:block;margin-top:2px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -258,7 +256,7 @@ a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
   <symbol id="i-userpage" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></symbol>
-  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8.5 9.5c.3 2.4 2.6 4.7 5 5l1.4-1.2-1.8-1-.8.7c-.9-.4-1.6-1.2-2-2l.7-.8-1-1.8z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.4 0 10 8 10 8a17 17 0 0 1-3.2 4.2M6.6 6.6A16.7 16.7 0 0 0 2 12s3.6 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M2 2l20 20"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
@@ -304,16 +302,14 @@ a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
       <svg class="i"><use href="#i-bell"/></svg>
       <span class="badge" id="notifBadge">0</span>
     </button>
-    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false">
-      <span class="av-letter" id="avatarLetter">A</span>
-    </button>
+    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false">A</button>
   </div>
 </header>
 
 <!-- ================= PROFILE POPUP ================= -->
 <div class="pop" id="profilePopup" role="menu">
   <div class="pop-info">
-    <div class="avatar" id="popAvatar"><span class="av-letter" id="popLetter">A</span></div>
+    <div class="avatar" id="popAvatar">A</div>
     <div class="nm">
       <strong id="profileName">Artis</strong>
       <span id="profileEmail">-</span>
@@ -364,7 +360,6 @@ a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
       <span class="cur">Rp</span><span class="val sk" id="saldoValue">00.000</span>
     </div>
 
-    <p class="w-note">Royalti yang sudah diinput dan belum dibayar. Sama dengan Saldo tersedia di Transaksi.</p>
   </section>
 
   <!-- TOOLS -->
@@ -470,14 +465,22 @@ function greeting(){
 
 function fmt(n){ return Number(n || 0).toLocaleString("id-ID"); }
 
-/* foto profil (disimpan dari account.html di users/{uid}/foto) */
+/* foto profil: <img> object-fit cover, sama seperti halaman Akun */
+function paintAvatar(el, foto, letter){
+  el.textContent = "";
+  if(foto){
+    const img = document.createElement("img");
+    img.alt = "";
+    img.referrerPolicy = "no-referrer";
+    img.onerror = () => { el.textContent = letter; };
+    img.src = foto;
+    el.appendChild(img);
+  }else{
+    el.textContent = letter;
+  }
+}
 function setAvatar(letter, foto){
-  $("avatarLetter").textContent = letter;
-  $("popLetter").textContent = letter;
-  [$("profileBtn"), $("popAvatar")].forEach(el => {
-    el.style.backgroundImage = foto ? 'url("' + foto + '")' : "";
-    el.classList.toggle("has-img", !!foto);
-  });
+  [$("profileBtn"), $("popAvatar")].forEach(el => paintAvatar(el, foto, letter));
 }
 
 /* lepas semua listener Firebase (cegah listener dobel & error saat logout) */
