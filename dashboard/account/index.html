@@ -158,6 +158,20 @@ body{padding-bottom:40px;padding-left:var(--side)}
 .pop{right:12px;top:66px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.mdl-ov{position:fixed;inset:0;background:rgba(13,13,18,.55);backdrop-filter:blur(4px);z-index:300;display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility .25s}
+.mdl-ov.show{opacity:1;visibility:visible}
+.mdl{width:100%;max-width:420px;max-height:90dvh;overflow-y:auto;background:var(--paper);border-radius:26px;padding:24px 22px 22px;box-shadow:0 30px 70px rgba(13,13,18,.3);transform:translateY(14px) scale(.97);transition:transform .3s var(--ease)}
+.mdl-ov.show .mdl{transform:none}
+.mdl .m-ic{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#ebeaf6,#dcdaee);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.mdl h3{font-size:18px;font-weight:800;margin-bottom:8px}
+.mdl p{font-size:13px;line-height:1.7;color:var(--muted)}
+.mdl ol{margin:12px 0 4px;padding:14px 16px 14px 34px;background:var(--bg);border-radius:16px;font-size:13px;font-weight:600;line-height:1.9}
+.mdl .m-note{margin-top:12px;font-size:12px}
+.mdl .m-act{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.mdl .m-act .btn{margin-top:0;width:100%}
+.mdl .m-act .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.mdl .m-act .btn.ghost:hover{box-shadow:none;border-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -278,7 +292,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
       <section class="panel">
         <div class="ph"><h3>Keamanan</h3></div>
         <div class="item"><div class="ico"><svg class="i"><use href="#i-mail"/></svg></div><div class="ib"><small>Email</small><span id="email">Memuat…</span></div>
-          <a class="act" href="https://app.dynoticcollective.com/edit-email/" aria-label="Ganti email"><svg class="i"><use href="#i-edit"/></svg></a>
+          <button class="act" id="emailEditBtn" type="button" aria-label="Ganti email"><svg class="i"><use href="#i-edit"/></svg></button>
         </div>
         <div class="item"><div class="ico"><svg class="i"><use href="#i-lock"/></svg></div><div class="ib"><small>Password</small><span>••••••••</span></div>
           <a class="act" href="https://app.dynoticcollective.com/change-password/" aria-label="Ganti password"><svg class="i"><use href="#i-edit"/></svg></a>
@@ -303,6 +317,24 @@ body{padding-bottom:40px;padding-left:var(--side)}
   <a href="https://app.dynoticcollective.com/transactions/" class="b-item"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
   <a href="https://app.dynoticcollective.com/analytics/" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
 </nav>
+
+<div class="mdl-ov" id="emailModal" aria-hidden="true">
+  <div class="mdl" role="dialog" aria-modal="true" aria-labelledby="emailModalTitle">
+    <div class="m-ic"><svg class="i"><use href="#i-mail"/></svg></div>
+    <h3 id="emailModalTitle">Ganti Email</h3>
+    <p>Pergantian email dilakukan melalui admin. Kamu wajib mengonfirmasi ke admin:</p>
+    <ol>
+      <li>Email sebelumnya</li>
+      <li>Email yang baru</li>
+      <li>Alasan pergantian email</li>
+    </ol>
+    <p class="m-note">Tekan tombol di bawah, template otomatis terisi dan terkirim ke email support Dynotic Collective.</p>
+    <div class="m-act">
+      <a class="btn" id="emailSend" href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Kirim lewat Email</a>
+      <button class="btn ghost" id="emailClose" type="button">Batal</button>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -482,6 +514,27 @@ document.addEventListener("keydown", e => { if(e.key === "Escape"){ closeDrawer(
 const topbar = $("topbar");
 const onScroll = () => topbar.classList.toggle("scrolled", scrollY > 6);
 onScroll(); addEventListener("scroll", onScroll, { passive:true });
+
+/* ganti email via admin */
+const emailModal = $("emailModal");
+function buildEmailLink(){
+  const lama = (user && user.email) || "";
+  const nama = $("namaVal").textContent.replace("Memuat…","").trim();
+  const uid = $("uid").textContent.replace("Memuat…","").trim();
+  const body = "Halo Admin Dynotic Collective,\n\nSaya ingin mengajukan pergantian email akun.\n\n" +
+    "Nama: " + nama + "\n" +
+    "ID Akun: " + uid + "\n" +
+    "Email sebelumnya: " + lama + "\n" +
+    "Email yang baru: \n" +
+    "Alasan pergantian email: \n\nTerima kasih.";
+  return "mailto:support@dynoticcollective.com?subject=" + encodeURIComponent("Permintaan Pergantian Email Akun") + "&body=" + encodeURIComponent(body);
+}
+function setEmailModal(o){ emailModal.classList.toggle("show", o); emailModal.setAttribute("aria-hidden", String(!o)); document.body.classList.toggle("lock", o); }
+$("emailEditBtn").addEventListener("click", () => { $("emailSend").href = buildEmailLink(); setEmailModal(true); });
+$("emailClose").addEventListener("click", () => setEmailModal(false));
+$("emailSend").addEventListener("click", () => setTimeout(() => setEmailModal(false), 300));
+emailModal.addEventListener("click", e => { if(e.target === emailModal) setEmailModal(false); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") setEmailModal(false); });
 </script>
 </body>
 </html>
