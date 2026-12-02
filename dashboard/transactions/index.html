@@ -173,57 +173,6 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .lbtn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:600;color:var(--ink);flex-shrink:0;transition:border-color .2s}
 .lbtn:hover{border-color:var(--ink)}
 .lbtn .i{width:14px;height:14px}
-/* ===== Rekap: tampilan agregator ===== */
-.ag{position:relative;overflow:hidden;isolation:isolate;background:var(--dark);color:#fff;border-radius:26px;padding:clamp(18px,3vw,26px);font-variant-numeric:tabular-nums;box-shadow:0 18px 40px -22px rgba(13,13,18,.55)}
-.ag::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-90px;top:-130px;background:radial-gradient(circle,rgba(119,114,168,.55),transparent 70%);z-index:-1}
-.ag-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.ag-top small{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-.ag-chip{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:600;color:rgba(255,255,255,.85);white-space:nowrap}
-.ag-chip .i{width:14px;height:14px}
-.ag .big{display:block;margin-top:14px;font-size:clamp(32px,8vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1;overflow-wrap:anywhere}
-.ag .big .cur{color:rgba(255,255,255,.5)}
-.ag-sub{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:10px;font-size:13px;font-weight:500;color:rgba(255,255,255,.6)}
-.ag .dlt{font-size:13px;font-weight:700}
-.ag .dlt.up{color:#4ade80}.ag .dlt.down{color:#f87171}.ag .dlt.flat{color:rgba(255,255,255,.6)}
-.ag .dvs{font-size:12.5px;color:rgba(255,255,255,.5)}
-.ag-split{display:flex;gap:3px;height:10px;margin-top:20px}
-.ag-split i{display:block;height:100%;border-radius:999px;min-width:6px;transition:width .6s var(--ease)}
-.ag-split .p{background:var(--accent-2)}
-.ag-split .u{background:rgba(255,255,255,.22)}
-.ag-leg{display:flex;justify-content:space-between;gap:14px;margin-top:12px}
-.ag-leg small{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:500;color:rgba(255,255,255,.55)}
-.ag-leg b{display:block;margin-top:3px;font-size:15px;font-weight:700;letter-spacing:-.01em}
-.ag-leg>div:last-child{text-align:right}.ag-leg>div:last-child small{justify-content:flex-end}
-.ag-leg .sw{border-radius:50%}
-.ag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
-.ag-grid>div{min-width:0;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09)}
-.ag-grid small{display:block;font-size:11.5px;font-weight:500;color:rgba(255,255,255,.55)}
-.ag-grid b{display:block;margin-top:5px;font-size:clamp(14px,3.8vw,18px);font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
-.ag-grid .cur{color:rgba(255,255,255,.5)}
-.ct-bar{display:flex;gap:2px;height:12px;margin-bottom:6px;border-radius:999px;overflow:hidden}
-.ct-bar i{display:block;height:100%;min-width:3px}
-.cr{display:grid;grid-template-columns:10px 1fr auto;gap:0 12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.cr:last-of-type{border-bottom:0}
-.cr .sw{width:10px;height:10px;border-radius:50%}
-.cr .cn{min-width:0}
-.cr .cn b{display:block;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cr .cn small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--muted)}
-.cr .am{text-align:right;font-size:14px;font-weight:600;letter-spacing:-.01em}
-.cr .am small{display:block;margin-top:2px;font-size:12px;font-weight:600;color:var(--accent)}
-.ps{display:grid;grid-template-columns:1fr auto 84px;gap:0 14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.ps:last-of-type{border-bottom:0}
-.ps .pn{min-width:0}
-.ps .pn b{display:block;font-size:14px;font-weight:600}
-.ps .pn small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--muted)}
-.ps .pa{text-align:right;font-size:14px;font-weight:600;letter-spacing:-.01em}
-.ps .pill{justify-self:end;height:24px;padding:0 9px;font-size:10px}
-.ps.more{display:none}
-.sec.open .ps.more{display:grid}
-@media(max-width:700px){
-.ag{border-radius:22px}
-.ag-grid{gap:8px}.ag-grid>div{padding:10px 11px}
-.ps{grid-template-columns:1fr auto 74px;gap:0 10px}
-}
 /* artis teratas */
 .tr{display:grid;grid-template-columns:24px 1fr auto;gap:0 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .tr:last-of-type{border-bottom:0}
@@ -1087,69 +1036,17 @@ function yearSummary(entries){
     ks.map(k => '<div class="yr"><span><b>' + k + '</b></span><span>' + mny(y[k].t) + '</span><span>' + mny(y[k].p) + '</span><span class="hm">' + mny(y[k].t - y[k].p) + '</span></div>').join("") + '</div>';
 }
 
-/* ===== rekap tampilan agregator ===== */
-const AGP = ["#1c1a33", "#5b5690", "#7772a8", "#a9a3f2", "#cfcbf2"], AGO = "#e1e0ec";
-
-/* kartu utama: total gabungan semua artis + porsi dibayar */
-function aggHero(d){
-  const m = {};
-  d.entries.forEach(e => { m[e.pk] = (m[e.pk] || 0) + e.amount; });
-  const ks = Object.keys(m).sort(), nP = ks.length, pp = d.total ? Math.round(d.paid / d.total * 100) : 0;
-  let dl = "";
-  if(nP > 1 && m[ks[nP - 2]] > 0){
-    const pc = Math.round((m[ks[nP - 1]] - m[ks[nP - 2]]) / m[ks[nP - 2]] * 100);
-    dl = '<span class="dlt ' + (pc > 0 ? "up" : pc < 0 ? "down" : "flat") + '">' + (pc > 0 ? "+" : pc < 0 ? "\u2212" : "") + Math.abs(pc) + '%</span><span class="dvs">' + esc(shortMonth(ks[nP - 1])) + ' vs ' + esc(shortMonth(ks[nP - 2])) + '</span>';
-  }
-  const avg = d.arts.length ? d.total / d.arts.length : 0;
-  return '<div class="ag"><div class="ag-top"><small>Total pendapatan gabungan</small><span class="ag-chip"><svg class="i"><use href="#i-users"/></svg>' + d.arts.length + ' artis</span></div>' +
-    '<strong class="big">' + mny(d.total) + '</strong>' +
-    '<div class="ag-sub">' + (dl || 'Gabungan semua artis pada periode terpilih') + '</div>' +
-    '<div class="ag-split" role="img" aria-label="' + pp + ' persen sudah dibayarkan"><i class="p" style="width:' + pp + '%"></i><i class="u" style="width:' + (100 - pp) + '%"></i></div>' +
-    '<div class="ag-leg"><div><small>' + sw("#a9a3f2") + 'Sudah dibayarkan \u00b7 ' + pp + '%</small><b>' + mny(d.paid) + '</b></div><div><small>' + sw("rgba(255,255,255,.3)") + 'Belum dibayar</small><b>' + mny(d.unpaid) + '</b></div></div>' +
-    '<div class="ag-grid"><div><small>Artis</small><b>' + d.arts.length + '</b></div><div><small>Periode</small><b>' + nP + '</b></div><div><small>Rata-rata per artis</small><b>' + mny(avg) + '</b></div></div></div>';
-}
-
-/* kontribusi artis: satu bar porsi + peringkat */
-function contribution(arts, total){
-  const s = arts.slice().sort((x, y) => y.total - x.total);
-  if(!s.length) return "";
-  const top = s.slice(0, 5), rest = s.slice(5), rt = rest.reduce((a, x) => a + x.total, 0);
-  const pct = t => { const v = total ? t / total * 100 : 0; return v.toFixed(v >= 10 ? 0 : 1).replace(".", ",") + "%"; };
-  const segs = top.map((x, i) => ({ t:x.total, c:AGP[i] })); if(rest.length) segs.push({ t:rt, c:AGO });
-  const bar = '<div class="ct-bar" role="img" aria-label="Porsi pendapatan per artis">' + segs.map(g => '<i style="width:' + (total ? g.t / total * 100 : 0) + '%;background:' + g.c + '"></i>').join("") + '</div>';
-  const rows = top.map((x, i) =>
-    '<div class="cr"><i class="sw" style="background:' + AGP[i] + '"></i><div class="cn"><b>' + esc(x.name) + '</b><small>' + x.pc + ' periode \u00b7 ' + (x.total ? Math.round(x.paid / x.total * 100) : 0) + '% dibayar</small></div><div class="am">' + mny(x.total) + '<small>' + pct(x.total) + '</small></div></div>').join("") +
-    (rest.length ? '<div class="cr"><i class="sw" style="background:' + AGO + '"></i><div class="cn"><b>Artis lainnya</b><small>' + rest.length + ' artis</small></div><div class="am">' + mny(rt) + '<small>' + pct(rt) + '</small></div></div>' : "");
-  return '<div class="sec"><div class="sec-h"><h4>Kontribusi artis</h4><span class="sm">Porsi dari total gabungan</span></div>' + bar + rows +
-    (arts.length > 5 ? '<button class="lnk-all" type="button" data-go="artists">Lihat semua ' + arts.length + ' artis<svg class="i"><use href="#i-right"/></svg></button>' : "") + '</div>';
-}
-
-/* rekap per periode: satu baris per bulan, gabungan semua artis */
-function periodStatement(entries){
-  const m = {};
-  entries.forEach(e => { const o = m[e.pk] || (m[e.pk] = { t:0, p:0, a:new Set() }); o.t += e.amount; if(e.paid) o.p += e.amount; o.a.add(e.aid); });
-  const ks = Object.keys(m).sort().reverse();
-  if(!ks.length) return "";
-  const rows = ks.map((k, i) => {
-    const o = m[k], st = o.t > 0 && o.p >= o.t ? ["Lunas", "#15803d"] : o.p > 0 ? ["Sebagian", "#b45309"] : ["Belum", "#6f7280"];
-    return '<div class="ps' + (i >= 6 ? " more" : "") + '"><div class="pn"><b>' + esc(plabel(k)) + '</b><small>' + o.a.size + ' artis</small>' + tbar(o.p, o.t) + '</div><div class="pa">' + mny(o.t) + '</div><span class="pill" style="--c:' + st[1] + '">' + st[0] + '</span></div>';
-  }).join("");
-  return '<div class="sec" id="psSec"><div class="sec-h"><h4>Rekap per periode</h4><span class="sm">Gabungan semua artis</span></div>' + rows +
-    (ks.length > 6 ? '<button class="lnk-all" type="button" id="psMore" data-n="' + ks.length + '">Tampilkan semua ' + ks.length + ' periode<svg class="i"><use href="#i-right"/></svg></button>' : "") + '</div>';
-}
-
-/* urutan: periode > total gabungan > tren > kontribusi artis > rekap per periode > dokumen rekap > per tahun */
+/* urutan: periode > ringkasan angka > tren > dokumen rekap > artis teratas > per tahun */
 function viewRevIn(list){
   const d = royaltyData(false, true);
+  const nP = new Set(d.entries.map(e => e.pk)).size, pp = d.total ? Math.round(d.paid / d.total * 100) : 0;
   $("stats").innerHTML =
     '<div class="cap"><span>Periode <b>' + esc(rangeLabel()) + '</b></span>' + (d.latest ? '<span>Data terbaru <b>' + esc(plabel(d.latest)) + '</b></span>' : "") + '</div>' +
-    (d.entries.length ? aggHero(d) : kpiHtml({ l:"Total pendapatan", v:0, sub:"Belum ada pendapatan pada periode ini", l1:"Sudah dibayarkan", v1:0, l2:"Belum dibayar", v2:0, pct:0 })) +
-    trendChart(d.entries) + contribution(d.arts, d.total) + periodStatement(d.entries);
+    kpiHtml({ l:"Total pendapatan", v:d.total, sub:pp + '% sudah dibayarkan · ' + d.arts.length + ' artis · ' + nP + ' periode', l1:"Sudah dibayarkan", v1:d.paid, l2:"Belum dibayar", v2:d.unpaid, pct:pp }) + trendChart(d.entries);
   bindTrend($("stats"));
-  $("stats").querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { setTab(b.dataset.go); document.querySelector(".panel").scrollIntoView({ behavior:"smooth", block:"start" }); }));
-  const pm = $("psMore");
-  if(pm) pm.addEventListener("click", () => { const o = $("psSec").classList.toggle("open"); pm.firstChild.textContent = o ? "Tampilkan lebih sedikit" : "Tampilkan semua " + pm.dataset.n + " periode"; });
-  $("after").innerHTML = yearSummary(d.entries);
+
+  $("after").innerHTML = topArtists(d.arts, d.total) + yearSummary(d.entries);
+  $("after").querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { setTab(b.dataset.go); document.querySelector(".panel").scrollIntoView({ behavior:"smooth", block:"start" }); }));
 
   list.classList.add("ledger");
   const head = '<div class="sec-h"><h4>Dokumen rekap</h4><span class="sm">Dari tim Dynotic</span></div>';
