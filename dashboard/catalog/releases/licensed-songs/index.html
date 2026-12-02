@@ -748,7 +748,9 @@ const BASE = "https://app.dynoticcollective.com/catalog/releases/licensed-songs/
 const DEFAULT_COVER = "https://dynoticcollective.com/assets/cover-default.png";
 const WA_NUMBER = "6283161380687";
 
-/* Menambah katalog baru: cukup tambah satu baris di sini lalu taruh file JSON-nya di folder halaman ini.
+/* Menambah katalog baru: cukup tambah satu baris di sini (taruh di PALING ATAS supaya tampil paling atas)
+   lalu taruh file JSON-nya di folder halaman ini.
+   extra:true = lagu dari file ini tidak bisa diajukan langsung, harus registrasi tambahan lewat WhatsApp CS.
    publisher (opsional) = nama tampilan resmi, sekaligus cadangan kalau baris lagu tidak punya kolom publisher. */
 const SOURCES = [
   { file:"mahar-pustaka.json" },
@@ -762,8 +764,8 @@ const SOURCES = [
   { file:"sora-music.json" },
   { file:"proaktif-digital.json" },
   { file:"sony-music.json" },
-  { file:"istana-publishing.json", publisher:"Istana Publishing" },
-  { file:"pragita-prabawa.json",   publisher:"Pragita Prabawa" }
+  { file:"istana-publishing.json", publisher:"Istana Publishing", extra:true },
+  { file:"pragita-prabawa.json",   publisher:"Pragita Prabawa", extra:true }
 ];
 
 /* Lagu dari publisher ini perlu registrasi tambahan lewat WhatsApp CS sebelum bisa diajukan */
@@ -850,6 +852,16 @@ function bestVariant(v){
   return arr[0];
 }
 
+/* publisher dianggap sama dengan daftar registrasi tambahan walau namanya lebih panjang
+   (mis. "Pragita Prabawa Pustaka" tetap terhitung "Pragita Prabawa") */
+function isExtraPub(key, extraKeys){
+  if(!key) return false;
+  for(const e of extraKeys){
+    if(e && (key === e || key.startsWith(e + " "))) return true;
+  }
+  return false;
+}
+
 /* gabungkan semua baris dari semua sumber, buang duplikat, samakan nama publisher */
 function buildSongs(rows, labels, extraKeys){
   const variants = {}, list = [], seen = new Set();
@@ -878,6 +890,7 @@ function buildSongs(rows, labels, extraKeys){
       composer:  safeText(pick(k, FIELDS.composer)),
       performer: safeText(pick(k, FIELDS.performer)),
       pubKey: key,
+      srcExtra: !!r.extra,
       youtube: yt,
       ytId: youtubeId(yt)
     });
@@ -885,7 +898,7 @@ function buildSongs(rows, labels, extraKeys){
 
   list.forEach(s => {
     s.publisher = s.pubKey ? (labels[s.pubKey] || bestVariant(variants[s.pubKey])) : "-";
-    s.extra = !!s.pubKey && extraKeys.has(s.pubKey);
+    s.extra = s.srcExtra || isExtraPub(s.pubKey, extraKeys);
     s._s = [s.songId, s.title, s.composer, s.publisher, s.performer].join(" ").toLowerCase();
   });
   return list;
@@ -1131,7 +1144,7 @@ async function loadSource(src){
   if(!res.ok) throw new Error("Gagal memuat " + url + " (" + res.status + ")");
   const data = await res.json();
   if(!Array.isArray(data)) throw new Error("Format " + src.file + " harus berupa array");
-  return data.map(item => ({ item, publisher: src.publisher || "" }));
+  return data.map(item => ({ item, publisher: src.publisher || "", extra: !!src.extra }));
 }
 
 /* katalog tambahan dari database (diisi admin); gagal baca = diabaikan */
@@ -1172,7 +1185,9 @@ async function loadData(){
     if(r.status === "fulfilled") r.value.forEach(x => rows.push(x));
     else { failed++; console.error("Gagal memuat JSON:", SOURCES[i].file, r.reason); }
   });
-  dbRows.forEach(x => rows.push(x));
+  /* katalog dari admin: paling atas, yang terbaru dulu */
+  const ts = x => Number(x && x.item && x.item.createdAt) || 0;
+  rows.unshift(...dbRows.slice().sort((a, b) => ts(b) - ts(a)));
 
   const val = $("totalVal");
 
@@ -1485,7 +1500,7 @@ function closeDetail(){
 }
 
 function openRegistration(song){
-  $("rText").innerHTML = "Untuk merilis lagu dari katalog <b></b>, kamu perlu melakukan registrasi tambahan terlebih dahulu. Silakan hubungi WhatsApp CS kami.";
+  $("rText").innerHTML = "Untuk merilis lagu dari katalog <b></b>, kamu perlu melakukan registrasi tambahan terlebih dahulu. Silakan hubungi admin lewat WhatsApp CS kami.";
   $("rText").querySelector("b").textContent = song.publisher;
 
   const msg = 'Halo CS Dynotic, saya ingin mengajukan cover lagu "' + song.title + '" (Song ID: ' + song.songId +
