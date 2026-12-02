@@ -142,7 +142,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .btn .i{width:15px;height:15px}
 .btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .btn.line:hover{box-shadow:none;border-color:#cfcfdb}
-.back{display:inline-flex;align-items:center;gap:8px;margin-top:18px;height:44px;padding:0 18px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:13px;font-weight:700;transition:border-color .2s}
+.back{display:inline-flex;align-items:center;gap:7px;margin:6px 0 4px;height:38px;padding:0 16px 0 12px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:13px;font-weight:700;transition:border-color .2s}
 .back:hover{border-color:#cfcfdb}
 .back .i{width:15px;height:15px}
 
@@ -246,8 +246,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   .tips{margin-top:12px}
   .step span:last-child{display:none}
   .step.on span:last-child{display:inline}
-  .tip{flex-wrap:wrap}
-  .tip .btn{width:100%;margin:0}
+  .back{height:34px;margin:2px 0 0;font-size:12.5px}
+  .tips{gap:8px}
+  .tip{gap:10px;padding:9px 10px 9px 12px;background:transparent;border:1px dashed #d6d6e2;border-radius:16px}
+  .tip .ic{display:none}
+  .tip b{font-size:12.5px}
+  .tip small{display:none}
+  .tip .btn{height:32px;padding:0 13px;font-size:11.5px}
   .drawer{top:auto;width:100%;height:84dvh;border-radius:26px 26px 0 0;transform:translateY(102%);box-shadow:0 -20px 60px rgba(0,0,0,.2)}
   .drawer.show{transform:none}
   .pop{right:12px;top:66px}
@@ -364,6 +369,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <!-- MAIN -->
 <main class="wrap">
 
+  <a class="back" href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-left"/></svg>Kembali ke Katalog</a>
+
   <div class="head">
     <small>Buat rilis baru</small>
     <h1>Pilih tipe rilisan</h1>
@@ -427,8 +434,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       <a class="btn line" href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer">Tanya tim</a>
     </div>
   </div>
-
-  <a class="back" href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-left"/></svg>Kembali ke Katalog</a>
 
 </main>
 
