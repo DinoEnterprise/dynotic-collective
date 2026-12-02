@@ -51,6 +51,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .pt-d{display:none}
 .back-m{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex-shrink:0;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink)}
 .back-m .i{width:18px;height:18px}
+.back{display:none;align-items:center;gap:7px;height:38px;padding:0 16px 0 12px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:13px;font-weight:700;color:var(--ink);transition:border-color .2s;margin:0 0 12px}
+.back:hover{border-color:#cfcfdb}
+.back .i{width:15px;height:15px}
 .top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
 .icon-btn{position:relative;width:42px;height:42px;border-radius:14px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .2s var(--ease)}
 .icon-btn:active{transform:scale(.93)}
@@ -254,6 +257,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .page-title{font-size:20px;letter-spacing:-.03em}
   .pt-m{display:none}.pt-d{display:inline}
   .back-m{display:none}
+  .back{display:inline-flex}
   .wrap{padding:6px 36px 0}
   .pop{top:76px;right:34px}
   .toast{bottom:30px}
@@ -382,6 +386,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   <a class="crumb" href="https://app.dynoticcollective.com/account/"><svg class="i"><use href="#i-left"/></svg>Kembali ke Akun</a>
 
   <div class="head">
+  <a class="back" href="https://app.dynoticcollective.com/account/"><svg class="i"><use href="#i-left"/></svg>Kembali ke Akun</a>
     <small>Pengaturan Akun</small>
     <h1>Edit profil</h1>
   </div>
