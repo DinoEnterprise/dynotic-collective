@@ -1094,6 +1094,7 @@ function makeCombo(id, opt){
   document.addEventListener("click", e => { if(!root.contains(e.target)) close(false); });
   label();
   return {
+    sync: label,
     setPlaceholder(t){ ph = t; label(); },
     setItems(a){
       items = a;
@@ -1554,6 +1555,7 @@ function collectDraft(){
   FIELDS.forEach(k => { f[k] = $(k).value; });
   return {
     f, at:Date.now(),
+    title:$("title").value, type:$("type").value, composer:$("composer").value,
     cover: up.cover.state === "done" ? up.cover.url : null,
     coverInfo: { name:$("coverName").textContent, sub:$("coverSub").textContent },
     audio: up.audio.state === "done" ? { url:up.audio.url, name:$("audioName").textContent, sub:$("audioSub").textContent } : null
@@ -1577,6 +1579,7 @@ function checkDraft(){
     const when = new Date(d.at).toLocaleDateString("id-ID", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
     $("draftTitle").textContent = "Disimpan " + when;
     $("draftBar").hidden = false;
+    if(new URLSearchParams(location.search).get("draft")==="1") applyDraft();
   }catch(_){}
 }
 function applyDraft(){
