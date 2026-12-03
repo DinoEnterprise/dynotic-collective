@@ -91,6 +91,21 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--ink)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .cb{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
 .cb input{margin-top:3px;flex-shrink:0}
+/* tujuan pembayaran + pilih entri */
+.dest{margin:14px 0 6px;padding:12px 16px;border-radius:18px;background:#fafafd;border:1px solid var(--line)}
+.dest .dt{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.drow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.drow:last-of-type{border-bottom:0}
+.drow>span{flex:0 0 108px;color:var(--muted);font-size:12px}
+.drow>b{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.dest .h.warn{color:#b45309;font-size:12.5px;line-height:1.6;padding:6px 0}
+.dest.cmp{margin:10px 0 0;padding:8px 14px}
+.selbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0 2px;padding:10px 14px;border-radius:14px;background:#eeedf7;font-size:13px;font-weight:600}
+.selbar .cb{align-items:center;gap:10px}
+.eln{display:flex;align-items:center;gap:10px;margin:8px 0 0 26px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:12.5px;cursor:pointer}
+.eln.on{border-color:var(--accent);background:#f6f5fb}
+.eln span{flex:1;min-width:0;color:var(--muted);line-height:1.5}
+.eln b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .ent{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fafafd}
 .eh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700}
 .tot{font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap}
@@ -405,6 +420,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
     <div class="card">
       <h2>Buat pembayaran</h2>
       <p class="sub" id="payHint">Pilih member di atas.</p>
+      <div id="payDest"></div>
       <div id="payList"></div>
       <button class="btn" id="mkPay" type="button" disabled>Buat pembayaran</button>
     </div>
@@ -483,6 +499,8 @@ const cardState = (paid, total) => total > 0 && paid >= total ? "paid" : paid ==
 
 let me = null, members = [], cur = null, artists = [], relArtists = [], custArtists = [], earn = {}, recaps = [], payRows = [], minPay = 100000;
 let earnRef = null, recapRef = null, payRef = null, artRef = null, firstEarn = true;
+let payInfoRef = null, payInfo = null, payLoaded = false;
+const paySel = new Set();
 
 /* ---------- dialog ---------- */
 let dlgCancel = null;
@@ -585,7 +603,8 @@ document.addEventListener("click", e => {
 
 async function setMember(m){
   cur = m;
-  if(earnRef) earnRef.off(); if(recapRef) recapRef.off(); if(payRef) payRef.off(); if(artRef) artRef.off();
+  if(earnRef) earnRef.off(); if(recapRef) recapRef.off(); if(payRef) payRef.off(); if(artRef) artRef.off(); if(payInfoRef) payInfoRef.off();
+  payInfo = null; payLoaded = false; paySel.clear();
   earn = {}; artists = []; relArtists = []; custArtists = []; recaps = []; payRows = []; firstEarn = true;
   selA = ""; showDone = false; draft = {}; page = 0; aq = ""; $("aSearch").value = "";
   fLimit = 20; fq = ""; fFromP = ""; fToP = ""; fS = ""; $("fQ").value = ""; setChip("");
@@ -625,6 +644,11 @@ async function setMember(m){
     recaps = []; s.forEach(c => { const r = c.val(); if(r) recaps.push({ ...r, k:c.key }); });
     recaps.sort((a, b) => (b.uploadedAt || 0) - (a.uploadedAt || 0)); renderRecaps();
   }, () => toast("Data laporan gagal dimuat."));
+
+  /* rekening / tujuan pembayaran milik member (diisi member di menu Akun) */
+  payInfoRef = db.ref("users/" + m.uid + "/payment");
+  payInfoRef.on("value", s => { payInfo = s.val() || null; payLoaded = true; renderPay(); renderPayHist(); },
+    () => { payLoaded = true; renderPay(); toast("Data rekening member gagal dimuat."); });
 
   payRef = db.ref("royalty_payments").orderByChild("uid").equalTo(m.uid);
   payRef.on("value", s => {
@@ -1266,33 +1290,102 @@ $("saveMin").addEventListener("click", async () => {
 function unpaid(){
   const out = [];
   Object.keys(earn || {}).forEach(aid => {
-    let name = "", t = 0; const per = {}, notes = {};
+    let name = ""; const ents = [];
     Object.keys(earn[aid] || {}).forEach(k => {
       const e = earn[aid][k]; if(!isEntry(k, e)) return;
       name = e.artistName;
-      if(!e.paymentId && !e.lock){ per[k] = Number(e.amount || 0); t += per[k]; if(e.note) notes[k] = e.note; }
+      const v = Number(e.amount || 0);
+      if(!e.paymentId && !e.lock && v > 0) ents.push({ k, amount:v, note:e.note || "" });
     });
-    if(t > 0) out.push({ aid, name, per, notes, total:t });
+    ents.sort((x, y) => x.k.localeCompare(y.k));
+    const total = ents.reduce((t, e) => t + e.amount, 0);
+    if(total > 0) out.push({ aid, name, ents, total });
   });
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/* ---- tujuan pembayaran (rekening member) ---- */
+function payoutItems(){
+  const p = payInfo, nm = (cur && cur.nama) || ""; if(!p) return null;
+  if(p.type === "bank") return [["Metode","Transfer bank"],["Bank",p.bank || "-"],["No. rekening",p.account || "-",1],["Atas nama",p.holder || nm,1]];
+  if(p.type === "ewallet") return [["Metode","E-wallet"],["Provider",p.provider || "-"],["No. e-wallet",p.account || "-",1],["Atas nama",p.holder || nm,1]];
+  if(p.type === "usdt") return [["Metode","USDT"],["Jaringan",p.network || "-"],["Alamat wallet",p.address || "-",1]];
+  return [["Metode","PayPal"],["Email PayPal",p.email || "-",1]];
+}
+function drows(rows){
+  return rows.map(r => '<div class="drow"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b>' +
+    (r[2] && r[1] !== "-" ? '<button class="btn sm line" type="button" data-copy="' + esc(r[1]) + '" data-lbl="' + esc(r[0]) + '">Salin</button>' : '') + '</div>').join("");
+}
+function destHtml(withMember, cmp){
+  if(!cur) return "";
+  const items = payoutItems();
+  let h = '<div class="dest' + (cmp ? ' cmp' : '') + '"><div class="dt">Tujuan pembayaran</div>';
+  if(withMember) h += drows([["Email member", cur.email || "-", 1], ["Nama member", cur.nama || "-", 1]]);
+  if(!payLoaded) h += '<div class="h">Memuat rekening...</div>';
+  else if(!items) h += '<div class="h warn">Member ini belum mengatur rekening di menu Akun. Minta member mengisinya dulu sebelum pembayaran diproses.</div>';
+  else h += drows(items);
+  return h + '</div>';
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy]"); if(!b) return;
+  const v = b.dataset.copy;
+  try { await navigator.clipboard.writeText(v); }
+  catch(_){ const t = document.createElement("textarea"); t.value = v; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch(__){} t.remove(); }
+  toast((b.dataset.lbl || "Teks") + " tersalin.");
+});
+
+const selKey = (aid, k) => aid + "|" + k;
 function renderPay(){
-  if(!cur){ $("payList").innerHTML = ""; $("mkPay").disabled = true; return; }
+  if(!cur){ $("payDest").innerHTML = ""; $("payList").innerHTML = ""; $("mkPay").disabled = true; $("mkPay").textContent = "Buat pembayaran"; return; }
   const rows = unpaid(), sum = rows.reduce((s, r) => s + r.total, 0);
-  const keep = new Set([...document.querySelectorAll("#payList .pk:checked")].map(x => x.dataset.aid));
-  $("payHint").textContent = rows.length ? "Belum dibayar: " + rp(sum) + ". Minimum payout " + rp(minPay) + "." : "Tidak ada royalti yang belum dibayar.";
-  $("payList").innerHTML = rows.map(r =>
-    '<label class="arow cb"><input type="checkbox" class="pk" data-aid="' + esc(r.aid) + '"' + (keep.has(r.aid) ? " checked" : "") + '><div><div class="n">' + esc(r.name) + ' \u2022 ' + rp(r.total) + '</div><div class="h">' +
-    Object.keys(r.per).sort().map(k => esc(entLabel(k, r.notes[k])) + " " + rp(r.per[k])).join("<br>") + (r.total < minPay ? " (di bawah minimum)" : "") + '</div></div></label>').join("");
-  $("mkPay").disabled = !rows.length;
+  const valid = new Set(); rows.forEach(r => r.ents.forEach(e => valid.add(selKey(r.aid, e.k))));
+  [...paySel].forEach(x => { if(!valid.has(x)) paySel.delete(x); });
+  let selN = 0, selSum = 0, allN = valid.size;
+  rows.forEach(r => r.ents.forEach(e => { if(paySel.has(selKey(r.aid, e.k))){ selN++; selSum += e.amount; } }));
+  $("payHint").textContent = rows.length ? "Belum dibayar: " + rp(sum) + ". Minimum payout " + rp(minPay) + ". Centang entri yang mau dibayar sekarang, sisanya tetap belum dibayar." : "Tidak ada royalti yang belum dibayar.";
+  $("payDest").innerHTML = destHtml(true, false);
+  let html = "";
+  if(rows.length){
+    html += '<div class="selbar"><label class="cb"><input type="checkbox" id="paySelAll"' + (selN && selN === allN ? " checked" : "") + '><span>Pilih semua (' + allN + ' entri)</span></label>' +
+      '<span>Dipilih: ' + selN + ' entri \u2022 ' + rp(selSum) + '</span></div>';
+  }
+  html += rows.map(r => {
+    const n = r.ents.filter(e => paySel.has(selKey(r.aid, e.k))).length;
+    return '<div class="arow"><label class="cb"><input type="checkbox" class="ckA" data-aid="' + esc(r.aid) + '" data-n="' + n + '" data-all="' + r.ents.length + '"' + (n === r.ents.length ? " checked" : "") + '>' +
+      '<div><div class="n">' + esc(r.name) + ' \u2022 ' + rp(r.total) + '</div><div class="h">' + r.ents.length + ' entri belum dibayar' + (r.total < minPay ? " (di bawah minimum)" : "") + '</div></div></label>' +
+      r.ents.map(e => { const on = paySel.has(selKey(r.aid, e.k));
+        return '<label class="eln' + (on ? " on" : "") + '"><input type="checkbox" class="ck" data-aid="' + esc(r.aid) + '" data-k="' + esc(e.k) + '"' + (on ? " checked" : "") + '><span>' + esc(entLabel(e.k, e.note)) + '</span><b>' + rp(e.amount) + '</b></label>'; }).join("") + '</div>';
+  }).join("");
+  $("payList").innerHTML = html;
+  document.querySelectorAll("#payList .ckA").forEach(c => { const n = +c.dataset.n, t = +c.dataset.all; c.indeterminate = n > 0 && n < t; });
+  const sa = $("paySelAll"); if(sa) sa.indeterminate = selN > 0 && selN < allN;
+  $("mkPay").disabled = !selN;
+  $("mkPay").textContent = selN ? "Buat pembayaran (" + selN + " entri \u2022 " + rp(selSum) + ")" : "Buat pembayaran";
 }
 
+$("payList").addEventListener("change", e => {
+  const t = e.target, rows = unpaid();
+  if(t.id === "paySelAll"){
+    rows.forEach(r => r.ents.forEach(x => t.checked ? paySel.add(selKey(r.aid, x.k)) : paySel.delete(selKey(r.aid, x.k))));
+  } else if(t.classList.contains("ckA")){
+    const r = rows.find(x => x.aid === t.dataset.aid); if(!r) return;
+    r.ents.forEach(x => t.checked ? paySel.add(selKey(r.aid, x.k)) : paySel.delete(selKey(r.aid, x.k)));
+  } else if(t.classList.contains("ck")){
+    const k = selKey(t.dataset.aid, t.dataset.k);
+    t.checked ? paySel.add(k) : paySel.delete(k);
+  } else return;
+  renderPay();
+});
+
 $("mkPay").addEventListener("click", async () => {
-  const chosen = [...document.querySelectorAll("#payList .pk:checked")].map(x => x.dataset.aid);
-  if(!chosen.length) return toast("Pilih minimal satu artis.");
-  const src = unpaid().filter(r => chosen.includes(r.aid));
-  if(src.some(r => r.total < minPay) && !await ask("Di bawah minimum payout", "Ada artis dengan total di bawah " + rp(minPay) + ". Tetap buat pembayaran?", "Tetap buat")) return;
+  const src = unpaid().map(r => {
+    const ents = r.ents.filter(e => paySel.has(selKey(r.aid, e.k)));
+    const per = {}, notes = {}; let total = 0;
+    ents.forEach(e => { per[e.k] = e.amount; total += e.amount; if(e.note) notes[e.k] = e.note; });
+    return { aid:r.aid, name:r.name, per, notes, total };
+  }).filter(r => r.total > 0);
+  if(!src.length) return toast("Pilih minimal satu entri.");
+  if(src.some(r => r.total < minPay) && !await ask("Di bawah minimum payout", "Ada artis dengan total terpilih di bawah " + rp(minPay) + ". Tetap buat pembayaran?", "Tetap buat")) return;
   const pid = db.ref("royalty_payments").push().key, upd = {}, items = {}; let total = 0, pks = [];
   src.forEach(r => {
     items[r.aid] = { artistName:r.name, total:r.total, periods:r.per }; if(Object.keys(r.notes).length) items[r.aid].notes = r.notes; total += r.total;
@@ -1305,7 +1398,7 @@ $("mkPay").addEventListener("click", async () => {
     txNo:"RP-" + ymd + "-" + pid.slice(-5).toUpperCase(), createdAt:TS, createdBy:who(), updatedAt:TS,
     total, periodFrom:pks[0], periodTo:pks[pks.length - 1], items
   };
-  try { await db.ref().update(upd); toast("Pembayaran dibuat (Menunggu)."); renderForm(); }
+  try { await db.ref().update(upd); paySel.clear(); toast("Pembayaran dibuat (Menunggu)."); renderForm(); }
   catch(e){ console.error(e); toast("Gagal. Mungkin ada royalti yang sudah masuk pembayaran lain."); }
 });
 
@@ -1328,6 +1421,7 @@ function renderPayHist(){
     html += '<div class="tli" style="--c:' + col + '"><div class="tl-rail"><i></i></div><div class="tcard">' +
       '<div class="tc-top"><div><div class="lt">' + esc(p.txNo) + '</div><div class="ls">' + esc('Dibuat ' + dayLabel(p.createdAt || p.paidAt) + (p.paidAt ? ' \u2022 Dibayar ' + dayLabel(p.paidAt) : '')) + '</div></div>' + pill(lb.toUpperCase(), col) + '</div>' +
       '<div class="tc-amt">' + mny(p.total) + '</div>' +
+      ((p.status === "PENDING" || p.status === "PROCESSING") ? destHtml(false, true) : '') +
       '<div class="tc-foot"><div class="stack">' + stack + '</div><span>' + names.length + ' artis</span><div class="acts"><button class="btn sm soft" type="button" data-pmail="' + esc(p.k) + '">' + ic("mail") + 'Kirim email</button>' + acts + '</div></div></div></div>';
   });
   $("payHist").innerHTML = html;
