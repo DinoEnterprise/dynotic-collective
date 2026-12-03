@@ -233,6 +233,11 @@ body{padding-bottom:40px;padding-left:var(--side)}
 .rel-chip .u-ava{display:flex}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.st-req{background:#ffedd5;color:#c2410c}
+.st-down{background:#e5e7eb;color:#475569}
+.typ{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#efedfb;color:#5b55a0}
+.typ.cv{background:#fff1dc;color:#a8631a}
+.u-reason{margin-top:7px;padding:7px 10px;border-radius:10px;background:#fff4e8;color:#9a4a0c;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -686,6 +691,8 @@ function loadReleases(){
 function statusBadge(s){
   if(s==="approved")return'<span class="status st-active">Approved</span>';
   if(s==="schedule")return'<span class="status st-sch">Schedule</span>';
+  if(s==="request_takedown")return'<span class="status st-req">Pengajuan Takedown</span>';
+  if(s==="takedown")return'<span class="status st-down">Takedown</span>';
   if(s==="rejected")return'<span class="status st-off">Rejected</span>';
   if(s==="proses"||s==="process")return'<span class="status st-proc">Process</span>';
   return'<span class="status st-pending">'+esc((s||"pending").charAt(0).toUpperCase()+(s||"pending").slice(1))+'</span>';
@@ -693,6 +700,8 @@ function statusBadge(s){
 function closeMenus(){document.querySelectorAll(".menu-dropdown.show").forEach(m=>m.classList.remove("show"))}
 document.addEventListener("click",closeMenus);
 
+function relType(d){const t=String(d.type||"").toLowerCase();return(t==="cover"||t==="remix"||d.songId)?"cover":"original"}
+function typeTag(d){const c=relType(d)==="cover";return'<span class="typ'+(c?' cv':'')+'">'+(c?"Cover to Master":"Original Asset")+(String(d.type||"").toLowerCase()==="remix"?" · Remix":"")+'</span>'}
 function releaseRow(d){
   const el=document.createElement("div");el.className="user";
   const ava=d.cover?'<img src="'+esc(d.cover)+'" alt="" loading="lazy">':esc((d.title||"-").charAt(0).toUpperCase());
@@ -700,7 +709,8 @@ function releaseRow(d){
     '<div class="u-ava">'+ava+'</div>'+
     '<div class="u-info"><div class="u-name">'+esc(d.title||"-")+'</div>'+
       '<div class="u-email">'+esc(d.artist||"-")+' · '+esc(d.email||"-")+'</div>'+
-      '<div class="u-meta">'+statusBadge(d.status)+'</div></div>'+
+      '<div class="u-meta">'+statusBadge(d.status)+typeTag(d)+'</div>'+
+      (d.status==="request_takedown"&&d.takedownReason?'<div class="u-reason"><b>Alasan takedown:</b> '+esc(d.takedownReason)+'</div>':'')+'</div>'+
     '<div class="u-actions"><button class="detail-btn" type="button" data-a="detail">Detail</button>'+
       '<div class="menu-wrap"><button class="menu-btn" type="button" aria-label="Menu aksi"><svg class="i"><use href="#i-dots"/></svg></button>'+
       '<div class="menu-dropdown">'+
@@ -708,6 +718,9 @@ function releaseRow(d){
         '<button type="button" data-a="approve"><i class="mi tone-success"><svg class="i"><use href="#i-check"/></svg></i><span><b>Approve</b><small>Pilih template dan kirim email</small></span></button>'+
         '<button type="button" data-a="schedule"><i class="mi tone-info"><svg class="i"><use href="#i-cal"/></svg></i><span><b>Schedule</b><small>Tunggu jadwal rilis</small></span></button>'+
         '<button type="button" data-a="reject"><i class="mi tone-danger"><svg class="i"><use href="#i-xc"/></svg></i><span><b>Reject</b><small>Pilih alasan dan kirim email</small></span></button>'+
+        (d.status==="request_takedown"?
+          '<button type="button" data-a="td_ok"><i class="mi tone-success"><svg class="i"><use href="#i-check"/></svg></i><span><b>Setujui Takedown</b><small>Tandai rilisan takedown</small></span></button>'+
+          '<button type="button" data-a="td_no"><i class="mi tone-danger"><svg class="i"><use href="#i-xc"/></svg></i><span><b>Tolak Takedown</b><small>Kembalikan ke status sebelumnya</small></span></button>':'')+
         '<hr>'+
         '<button type="button" data-a="account"><i class="mi tone-warn"><svg class="i"><use href="#i-swap"/></svg></i><span><b>Ganti Akun Artist</b><small>Pindahkan ke akun lain</small></span></button>'+
         '<button type="button" data-a="delete" class="danger"><i class="mi tone-danger"><svg class="i"><use href="#i-trash"/></svg></i><span><b>Delete</b><small>Hapus permanen</small></span></button>'+
@@ -726,6 +739,8 @@ function releaseRow(d){
     if(a==="reject")openComposer("reject",d.uid,d.rid);
     if(a==="account")openAccountPicker(d.uid,d.rid);
     if(a==="delete")deleteRelease(d.uid,d.rid);
+    if(a==="td_ok")approveTakedown(d.uid,d.rid);
+    if(a==="td_no")rejectTakedown(d.uid,d.rid);
   }));
   return el;
 }
@@ -768,6 +783,25 @@ async function processRelease(uid,rid){
 async function scheduleRelease(uid,rid){
   if(await showConfirm("Rilisan sudah disetujui, tetapi masih menunggu jadwal rilis.","Tetapkan ke Schedule?",{tone:"info",icon:"cal",ok:"Schedule"}))
     applyStatus(uid,rid,"schedule").catch(statusError);
+}
+
+/* ---------- TAKEDOWN ---------- */
+function applyTakedown(uid,rid,status,extra){
+  const upd=Object.assign({status},extra);
+  return db.ref(`releases/${uid}/${rid}`).update(upd).then(()=>{
+    [releasesData,filteredData].forEach(arr=>{const it=arr.find(r=>r.uid===uid&&r.rid===rid);if(it)it.status=status});
+    renderPage(currentPage);
+  });
+}
+async function approveTakedown(uid,rid){
+  if(await showConfirm("Rilisan akan ditandai Takedown dan artis melihat statusnya di halaman rilisan. Pastikan rilisan sudah di-takedown dari semua platform.","Setujui Takedown?",{tone:"warn",icon:"alert",ok:"Setujui Takedown"}))
+    applyTakedown(uid,rid,"takedown",{takedownDecision:"approved",takedownApprovedAt:firebase.database.ServerValue.TIMESTAMP}).catch(statusError);
+}
+async function rejectTakedown(uid,rid){
+  const it=releasesData.find(r=>r.uid===uid&&r.rid===rid)||{};
+  let prev=it.statusBeforeTakedown||"approved";if(prev==="live"||prev==="request_takedown"||prev==="takedown")prev="approved";
+  if(await showConfirm("Pengajuan takedown ditolak. Rilisan kembali ke status sebelumnya dan tetap tayang.","Tolak Takedown?",{tone:"danger",icon:"alert",ok:"Tolak Takedown",danger:true}))
+    applyTakedown(uid,rid,prev,{takedownDecision:"rejected",takedownRejectedAt:firebase.database.ServerValue.TIMESTAMP}).catch(statusError);
 }
 
 /* ---------- TEMPLATE EMAIL ---------- */
