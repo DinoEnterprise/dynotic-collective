@@ -342,6 +342,64 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .modal.show .nbox{transform:none}
   .okbox,.lkbox{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
 }
+
+/* ===== TAKEDOWN v2 (pop-up ala Dynotic) ===== */
+:root{--danger:#e5252f;--danger-d:#c4141f;--danger-soft:#fdeceb}
+.btn.red,.m-acts .btn.red{color:#fff;background:linear-gradient(180deg,#f2414b 0%,var(--danger) 55%,var(--danger-d) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 22px rgba(229,37,47,.32)}
+.btn.red:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 28px rgba(229,37,47,.42)}
+.btn.red:disabled{opacity:.42;box-shadow:none;transform:none}
+.m-box .ic{background:var(--danger-soft);color:var(--danger)}
+
+.nh.danger{background:radial-gradient(120% 170% at 100% -35%,rgba(255,72,82,.55),transparent 55%),radial-gradient(90% 120% at 0% 130%,rgba(119,114,168,.35),transparent 60%),linear-gradient(160deg,#2b2b36,#0d0d12)}
+.nh.danger .nic{background:rgba(255,72,82,.16);border-color:rgba(255,100,108,.42);color:#ff9097}
+.tdv2 .nb{padding:18px 22px 22px}
+.tdv2 .td-rel{display:flex;align-items:center;gap:13px;margin:0;padding:11px;border-radius:18px;background:linear-gradient(135deg,#f7f6fc,#f1f0f9);border:1px solid #e4e2f1}
+.tdv2 .td-rel .tc{width:52px;height:52px;border-radius:13px;box-shadow:0 6px 14px rgba(20,20,40,.14)}
+.tdv2 .td-rel .rt{min-width:0;flex:1}
+.tdv2 .td-rel .rt b{font-size:14.5px}
+.tdv2 .td-rel .rt span{font-size:12px;color:var(--muted);margin-top:2px}
+.td-live{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#e5f8ee;color:#157347;font-size:11px;font-weight:700}
+.td-live::before{content:"";width:6px;height:6px;border-radius:50%;background:#22c55e}
+
+.tdv2 .td-lbl{display:flex;align-items:baseline;gap:6px;margin:20px 0 9px;font-size:12.5px;font-weight:700;letter-spacing:0}
+.tdv2 .td-lbl i{font-style:normal;font-weight:500;color:var(--muted);font-size:11.5px}
+.tdv2 .td-lbl b{color:var(--danger)}
+.td-cats{display:flex;flex-wrap:wrap;gap:8px}
+.td-cat{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:12.5px;font-weight:600;color:#4a4c58;transition:border-color .2s,background .2s,color .2s,transform .2s var(--ease)}
+.td-cat:hover{border-color:#cfcfdb}
+.td-cat:active{transform:scale(.96)}
+.td-cat .i{width:14px;height:14px;opacity:.7}
+.td-cat.sel{border-color:var(--ink);background:var(--ink);color:#fff}
+.td-cat.sel .i{opacity:1}
+
+.td-field{position:relative;border-radius:18px;border:1.5px solid var(--line);background:#fafafd;overflow:hidden;transition:border-color .2s,box-shadow .2s,background .2s}
+.td-field:focus-within{border-color:var(--ink);background:#fff;box-shadow:0 0 0 4px rgba(119,114,168,.16)}
+.td-field.bad{border-color:#f0a5a9;box-shadow:0 0 0 4px rgba(229,37,47,.08)}
+.tdv2 .td-field textarea{display:block;width:100%;min-height:118px;max-height:240px;resize:none;border:0;outline:0;background:transparent;padding:14px 16px 6px;font:inherit;font-size:14px;line-height:1.65;color:var(--ink)}
+.tdv2 .td-field textarea::placeholder{color:#b3b5c0}
+.td-foot{display:flex;justify-content:space-between;gap:10px;padding:2px 16px 11px;font-size:11.5px;color:var(--muted)}
+.td-foot #tdErr{color:var(--danger);font-weight:600}
+.td-foot #tdCnt{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.tdv2 .td-prog{position:absolute;left:0;right:0;bottom:0;margin:0;height:3px;border-radius:0;background:#eceaf5}
+.tdv2 .td-prog i{background:var(--danger)}
+.tdv2 .td-prog.ok i{background:#10b981}
+
+.tdv2 .td-warn{align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:16px;background:#fff6e8;border:1px solid #f6e0b5;color:#7a4a05}
+.tdv2 .td-ok{position:relative;display:flex;gap:12px;align-items:flex-start;margin:12px 0 18px;padding:13px 14px;border-radius:16px;border:1.5px solid var(--line);background:#fff;cursor:pointer;transition:border-color .2s,background .2s}
+.tdv2 .td-ok:hover{border-color:#cfcfdb}
+.tdv2 .td-ok input{position:absolute;opacity:0;pointer-events:none}
+.tdv2 .td-ok .bx{width:22px;height:22px;border-radius:8px;border:1.8px solid #c4c3d6;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:background .2s,border-color .2s}
+.tdv2 .td-ok .bx .i{width:13px;height:13px;stroke-width:3.2;color:#fff;opacity:0;transform:scale(.6);transition:opacity .15s,transform .25s var(--ease)}
+.tdv2 .td-ok .tx{font-size:12.5px;line-height:1.6;color:#3b3d49}
+.tdv2 .td-ok:has(input:checked){border-color:var(--ink);background:#faf9ff}
+.tdv2 .td-ok input:checked+.bx{background:var(--ink);border-color:var(--ink)}
+.tdv2 .td-ok input:checked+.bx .i{opacity:1;transform:none}
+.tdv2 .td-ok input:focus-visible+.bx{outline:2px solid var(--accent);outline-offset:2px}
+.tdv2 .m-acts{margin-top:0}
+.tdv2 .m-acts .btn{height:48px}
+.tdv2 .m-acts .btn.line{flex:0 0 auto;padding:0 22px}
+.tdv2 .m-acts .btn.red{flex:1}
+@media(max-width:560px){.tdv2 .nb{padding:16px 18px 20px}.tdv2 .td-rel .td-live{display:none}}
 </style>
 </head>
 
@@ -473,23 +531,31 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
 
 <div class="modal nm" id="tdModal" role="dialog" aria-modal="true" aria-labelledby="tdTitle">
-  <div class="nbox">
-    <div class="nh">
+  <div class="nbox tdv2">
+    <div class="nh danger">
       <div class="nic"><svg class="i"><use href="#i-down"/></svg></div>
-      <div><h3 id="tdTitle">Ajukan Takedown</h3><p>Tulis alasanmu dengan jelas. Tim kami akan meninjau pengajuan ini.</p></div>
+      <div><h3 id="tdTitle">Ajukan takedown</h3><p>Rilisan akan ditarik dari platform musik setelah pengajuan ini disetujui tim.</p></div>
       <button class="nx" type="button" id="tdClose" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
     <div class="nb">
       <div class="td-rel" id="tdRel"></div>
-      <label class="td-lbl" for="tdNote">Alasan pengajuan takedown <b>*</b></label>
-      <textarea id="tdNote" maxlength="500" placeholder="Contoh: ada kesalahan penulisan judul pada lagu ini, jadi saya ingin takedown lalu merilis ulang versi yang benar."></textarea>
-      <div class="td-prog" id="tdProg"><i id="tdBar"></i></div>
-      <div class="td-count"><span id="tdErr"></span><span id="tdCnt">0 / min. 20 karakter</span></div>
-      <div class="td-warn"><svg class="i"><use href="#i-info"/></svg><span>Setelah disetujui tim, rilisan akan di-takedown dari platform musik. Pastikan alasanmu sudah benar sebelum mengirim.</span></div>
-      <label class="td-ok"><input type="checkbox" id="tdAgree"><span>Saya paham rilisan akan di-takedown dari platform setelah pengajuan ini disetujui tim.</span></label>
+
+      <span class="td-lbl">Alasan utama <i>(opsional)</i></span>
+      <div class="td-cats" id="tdCats" role="radiogroup" aria-label="Alasan utama"><button type="button" class="td-cat" data-c="meta" role="radio" aria-checked="false"><svg class="i"><use href="#i-edit"/></svg>Salah judul / metadata</button><button type="button" class="td-cat" data-c="art" role="radio" aria-checked="false"><svg class="i"><use href="#i-layers"/></svg>Salah cover / artwork</button><button type="button" class="td-cat" data-c="redo" role="radio" aria-checked="false"><svg class="i"><use href="#i-disc"/></svg>Mau rilis ulang versi baru</button><button type="button" class="td-cat" data-c="copy" role="radio" aria-checked="false"><svg class="i"><use href="#i-shield"/></svg>Masalah hak cipta</button><button type="button" class="td-cat" data-c="label" role="radio" aria-checked="false"><svg class="i"><use href="#i-users"/></svg>Permintaan label</button><button type="button" class="td-cat" data-c="other" role="radio" aria-checked="false"><svg class="i"><use href="#i-chat"/></svg>Alasan lain</button></div>
+
+      <label class="td-lbl" for="tdNote">Jelaskan alasanmu <b>*</b></label>
+      <div class="td-field" id="tdField">
+        <textarea id="tdNote" maxlength="500" placeholder="Contoh: judul lagu salah ketik, jadi saya ingin takedown lalu rilis ulang versi yang benar."></textarea>
+        <div class="td-foot"><span id="tdErr"></span><span id="tdCnt">0 / min. 20 karakter</span></div>
+        <div class="td-prog" id="tdProg"><i id="tdBar"></i></div>
+      </div>
+
+      <div class="td-warn"><svg class="i"><use href="#i-info"/></svg><span>Setelah disetujui, rilisan hilang dari semua platform dan tidak bisa dikembalikan lewat halaman ini. Pastikan alasanmu sudah benar.</span></div>
+      <label class="td-ok"><input type="checkbox" id="tdAgree"><span class="bx"><svg class="i"><use href="#i-check"/></svg></span><span class="tx">Saya paham rilisan akan di-takedown dari platform setelah pengajuan ini disetujui tim.</span></label>
+
       <div class="m-acts">
         <button class="btn line" type="button" id="tdCancel">Batal</button>
-        <button class="btn red" type="button" id="tdSend" disabled>Kirim Pengajuan</button>
+        <button class="btn red" type="button" id="tdSend" disabled><svg class="i"><use href="#i-down"/></svg>Kirim pengajuan</button>
       </div>
     </div>
   </div>
@@ -981,7 +1047,8 @@ $("mConfirm").addEventListener("click", () => {
    takedownRequestedAt, statusBeforeTakedown. Admin membaca field ini. */
 const tdModal = $("tdModal"), lockModal = $("lockModal"), okModal = $("okModal");
 const TD_MIN = 20;
-let tdBusy = false;
+let tdBusy = false, tdCat = "";
+const TD_CAT_LABEL = { meta:"Salah judul / metadata", art:"Salah cover / artwork", redo:"Mau rilis ulang versi baru", copy:"Masalah hak cipta", label:"Permintaan label", other:"Alasan lain" };
 function closeTd(){ tdModal.classList.remove("show"); lockModal.classList.remove("show"); }
 function closeOk(){ okModal.classList.remove("show"); }
 
@@ -1005,6 +1072,7 @@ function tdValid(){
   $("tdCnt").textContent = len >= TD_MIN ? raw.length + " / 500" : len + " / min. " + TD_MIN + " karakter";
   const err = len < TD_MIN ? "Tulis alasanmu minimal " + TD_MIN + " karakter." : !$("tdAgree").checked ? "Centang pernyataan di bawah untuk melanjutkan." : "";
   if(!$("tdErr").dataset.fail) $("tdErr").textContent = (raw || $("tdAgree").checked) ? err : "";
+  $("tdField").classList.toggle("bad", !!$("tdErr").dataset.fail);
   $("tdSend").disabled = !!err || tdBusy;
   return !err;
 }
@@ -1014,15 +1082,21 @@ function openTakedown(d){
   $("tdNote").value = ""; $("tdAgree").checked = false;
   delete $("tdErr").dataset.fail; $("tdErr").textContent = "";
   const box = $("tdRel");
-  box.innerHTML = '<div class="tc"><img alt=""></div><div><b></b><span></span></div>';
+  box.innerHTML = '<div class="tc"><img alt=""></div><div class="rt"><b></b><span></span></div><span class="td-live">Live</span>';
   box.querySelector("b").textContent = d.title || "-";
   box.querySelector("span").textContent = (d.artist || "-") + " · " + TYPE_INFO[typeOf(d)].label;
   box.querySelector("img").src = safeUrl(d.cover || "") || DEFAULT_COVER;
+  tdCat = "";
+  document.querySelectorAll(".td-cat").forEach(b => { b.classList.remove("sel"); b.setAttribute("aria-checked","false"); });
   tdValid();
   tdModal.classList.add("show");
   setTimeout(() => $("tdNote").focus({ preventScroll:true }), 350);
 }
 
+document.querySelectorAll(".td-cat").forEach(b => b.addEventListener("click", () => {
+  tdCat = tdCat === b.dataset.c ? "" : b.dataset.c;
+  document.querySelectorAll(".td-cat").forEach(x => { const on = x.dataset.c === tdCat; x.classList.toggle("sel", on); x.setAttribute("aria-checked", String(on)); });
+}));
 $("tdNote").addEventListener("input", () => { delete $("tdErr").dataset.fail; tdValid(); });
 $("tdAgree").addEventListener("change", tdValid);
 $("tdClose").addEventListener("click", closeTd);
@@ -1035,12 +1109,13 @@ $("tdSend").addEventListener("click", () => {
   if(!currentUser || !rid || !current || !tdValid() || tdBusy) return;
   const st = takedownState(current, getStatus(current));
   if(!st.open){ closeTd(); return; }
-  tdBusy = true; $("tdSend").disabled = true; $("tdSend").textContent = "Mengirim…";
+  tdBusy = true; $("tdSend").disabled = true; $("tdSend").innerHTML = "Mengirim…";
   const title = current.title || "rilisan ini";
   db.ref("releases/" + currentUser.uid + "/" + rid).update({
     status: "request_takedown",
     statusBeforeTakedown: current.status || "approved",
     takedownReason: $("tdNote").value.trim(),
+    takedownCategory: tdCat ? (TD_CAT_LABEL[tdCat] || tdCat) : null,
     takedownRequestedAt: firebase.database.ServerValue.TIMESTAMP
   }).then(() => {
     closeTd();
@@ -1050,7 +1125,7 @@ $("tdSend").addEventListener("click", () => {
     console.error("Gagal mengajukan takedown:", e);
     $("tdErr").dataset.fail = "1";
     $("tdErr").textContent = "Gagal mengirim pengajuan. Periksa koneksi lalu coba lagi.";
-  }).finally(() => { tdBusy = false; $("tdSend").textContent = "Kirim Pengajuan"; tdValid(); });
+  }).finally(() => { tdBusy = false; $("tdSend").innerHTML = '<svg class="i"><use href="#i-down"/></svg>Kirim pengajuan'; tdValid(); });
 });
 
 /* ================= PROFILE POPUP ================= */
