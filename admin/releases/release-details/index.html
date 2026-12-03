@@ -961,8 +961,8 @@ function renderTd(d){
   $("tdSub").textContent = st === "request_takedown" ? "Menunggu keputusan admin" : st === "takedown" ? "Disetujui, rilisan sudah di-takedown" : d.takedownDecision === "rejected" ? "Pengajuan terakhir ditolak" : "Riwayat pengajuan";
   const dec = d.takedownDecision === "approved" ? "Disetujui " + fTime(d.takedownApprovedAt) : d.takedownDecision === "rejected" ? "Ditolak " + fTime(d.takedownRejectedAt) : "";
   fill("gTd", [
-    ["Alasan", d.takedownReason], ["Diajukan", fTime(d.takedownRequestedAt)],
-    ["Penjelasan artis", d.takedownNote, { full:true }],
+    ["Alasan takedown (ditulis artis)", [d.takedownReason, d.takedownNote].filter(Boolean).join(" — "), { full:true }],
+    ["Diajukan", fTime(d.takedownRequestedAt)],
     ["Tanggal tayang", fDate(d.date || d.releaseDate)], ["Status sebelum diajukan", d.statusBeforeTakedown],
     ["Keputusan", dec]
   ]);
