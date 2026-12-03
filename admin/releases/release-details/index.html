@@ -219,6 +219,20 @@ body{padding-left:var(--side)}
 }
 @media(max-width:700px){.pop{right:12px;top:66px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.td-card{margin-top:14px;padding:18px;border-radius:24px;background:#fff;border:1px solid #f1d6b8}
+.td-card .th{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.td-card .th .ic{width:40px;height:40px;border-radius:14px;background:#fff1dc;color:#b45f06;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.td-card .th .t{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.td-card .th .s{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.td-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.td-acts .btn{height:46px;font-size:13px}
+.tdm{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(13,13,18,.45);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.tdm.show{opacity:1;visibility:visible}
+.tdm .bx{width:100%;max-width:380px;padding:24px;border-radius:24px;background:#fff;text-align:center}
+.tdm h3{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.tdm p{margin-top:8px;font-size:13px;line-height:1.7;color:var(--muted)}
+.tdm .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.tdm .btn{height:46px;font-size:13px}
 </style>
 </head>
 <body>
@@ -283,6 +297,16 @@ body{padding-left:var(--side)}
       <div class="ar" id="artist"></div>
       <div class="chips" id="chips"></div>
       <div class="h-links" id="artistLinks"></div>
+    </div>
+  </section>
+
+  <!-- PENGAJUAN TAKEDOWN -->
+  <section class="td-card" id="secTd" hidden>
+    <div class="th"><div class="ic"><svg class="i"><use href="#i-info"/></svg></div><div><div class="t">Pengajuan Takedown</div><span class="s" id="tdSub"></span></div></div>
+    <div class="g" id="gTd"></div>
+    <div class="td-acts" id="tdActs" hidden>
+      <button class="btn del" type="button" id="tdNo">Tolak</button>
+      <button class="btn" type="button" id="tdOk">Setujui</button>
     </div>
   </section>
 
@@ -373,6 +397,12 @@ body{padding-left:var(--side)}
     <button class="btn" id="saveButton" type="button">SIMPAN PERUBAHAN</button>
   </div>
 </div>
+<div class="tdm" id="tdm" role="dialog" aria-modal="true" aria-labelledby="tdmTitle">
+  <div class="bx">
+    <h3 id="tdmTitle"></h3><p id="tdmText"></p>
+    <div class="row"><button class="btn light" type="button" id="tdmCancel">Batal</button><button class="btn" type="button" id="tdmGo"></button></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -415,6 +445,11 @@ let lyricsText = "";
 let currentRelease = null;
 let artistsList = [];
 let ready = false;
+
+/* jenis rilis & status takedown (sama seperti halaman user) */
+function typeOf(r){ const t = String(r.type || "").toLowerCase(); return (t === "cover" || t === "remix" || r.songId) ? "cover" : "original"; }
+const ST_LABEL = { request_takedown:"Pengajuan Takedown", takedown:"Takedown" };
+function normSt(s){ s = String(s || "").toLowerCase().trim(); return ({ "request takedown":"request_takedown", requesttakedown:"request_takedown", takedown_requested:"request_takedown", taken_down:"takedown" })[s] || s; }
 
 function toast(t){
   const el = $("toast");
@@ -507,7 +542,7 @@ function fill(id, rows){
 }
 
 /* isrc & upc sengaja tetap ada di sini supaya tidak muncul di "Data lainnya" (sudah tidak dipakai) */
-const KNOWN = ["title","version","artist","artistId","artistKey","featuring","label","genre","genre2","type","releaseType","releaseDate","date","previouslyReleased","originalReleaseDate","explicit","instrumental","audioLanguage","titleLanguage","tiktokPreviewStart","composer","lyricist","fullname","producer","publisher","isrc","upc","pLine","cLine","spotifyUrl","appleUrl","appleId","status","time","termsAccepted","termsAcceptedAt","rightsConfirmed","lyrics","audio","cover","platformStatus","smartlink","ean"];
+const KNOWN = ["title","version","artist","artistId","artistKey","featuring","label","genre","genre2","type","releaseType","releaseDate","date","previouslyReleased","originalReleaseDate","explicit","instrumental","audioLanguage","titleLanguage","tiktokPreviewStart","composer","lyricist","fullname","producer","publisher","isrc","upc","pLine","cLine","spotifyUrl","appleUrl","appleId","status","time","termsAccepted","termsAcceptedAt","rightsConfirmed","lyrics","audio","cover","platformStatus","smartlink","ean","statusBeforeTakedown","takedownReasonCode","takedownReason","takedownNote","takedownRequestedAt","takedownDecision","takedownApprovedAt","takedownRejectedAt"];
 
 /* ===== cocokkan artis ===== */
 function findArtist(d){
@@ -543,7 +578,7 @@ function render(d){
   /* hero */
   $("title").textContent = d.title || "-";
   $("artist").textContent = (d.artist || "-") + (d.featuring ? " feat. " + d.featuring : "") + (d.version ? " • " + d.version : "");
-  $("heroType").textContent = d.type === "cover" ? "Cover to Master" : "Original Asset";
+  $("heroType").textContent = (typeOf(d) === "cover" ? "Cover to Master" : "Original Asset") + (String(d.type || "").toLowerCase() === "remix" ? " · Remix" : "");
   const coverUrl = safeUrl(d.cover);
   const driveId = extractDriveId(coverUrl);
   const img = $("heroCover");
@@ -555,12 +590,15 @@ function render(d){
   const chip = (t, c) => { const s = document.createElement("span"); s.className = "chip " + (c || ""); s.textContent = t; chips.appendChild(s); };
   if(d.status){
     const st = String(d.status).toLowerCase();
-    chip("Status: " + d.status, st === "rejected" ? "bad" : st === "proposal" ? "warn" : "ok");
+    const ns = normSt(st);
+    chip("Status: " + (ST_LABEL[ns] || d.status), (ns === "rejected" || ns === "takedown") ? "bad" : (ns === "proposal" || ns === "request_takedown") ? "warn" : "ok");
   }
   if(d.releaseType) chip(d.releaseType);
   if(d.explicit === true) chip("Explicit", "warn");
   if(d.instrumental === true) chip("Instrumental");
   if(d.releaseDate || d.date) chip("Rilis " + fDate(d.date || d.releaseDate));
+
+  renderTd(d);
 
   /* link artis (Spotify / Apple Music) */
   const L = artistLinks(d);
@@ -607,7 +645,7 @@ function render(d){
     ["Apple Music ID", d.appleId]
   ]);
   fill("gSubmit", [
-    ["Status", d.status], ["Diajukan", fTime(d.time)],
+    ["Status", ST_LABEL[normSt(d.status)] || d.status], ["Diajukan", fTime(d.time)],
     ["Ketentuan disetujui", d.termsAccepted === true ? "Ya, " + fTime(d.termsAcceptedAt) : yn(d.termsAccepted)],
     ["Deklarasi hak", d.rightsConfirmed === true ? "Dikonfirmasi: karya original" : yn(d.rightsConfirmed)],
     ["ID rilisan", rid, { full:true }]
@@ -914,6 +952,55 @@ function renderFiles(d){
   }
   wrap.appendChild(c);
 }
+
+/* ===== takedown ===== */
+function renderTd(d){
+  const st = normSt(d.status), sec = $("secTd");
+  if(!(st === "request_takedown" || st === "takedown" || d.takedownReason || d.takedownNote)){ sec.hidden = true; return; }
+  sec.hidden = false;
+  $("tdSub").textContent = st === "request_takedown" ? "Menunggu keputusan admin" : st === "takedown" ? "Disetujui, rilisan sudah di-takedown" : d.takedownDecision === "rejected" ? "Pengajuan terakhir ditolak" : "Riwayat pengajuan";
+  const dec = d.takedownDecision === "approved" ? "Disetujui " + fTime(d.takedownApprovedAt) : d.takedownDecision === "rejected" ? "Ditolak " + fTime(d.takedownRejectedAt) : "";
+  fill("gTd", [
+    ["Alasan", d.takedownReason], ["Diajukan", fTime(d.takedownRequestedAt)],
+    ["Penjelasan artis", d.takedownNote, { full:true }],
+    ["Tanggal tayang", fDate(d.date || d.releaseDate)], ["Status sebelum diajukan", d.statusBeforeTakedown],
+    ["Keputusan", dec]
+  ]);
+  $("tdActs").hidden = st !== "request_takedown";
+}
+let tdAct = null;
+function openTdm(kind){
+  if(saved !== snapshot()){ toast("Simpan perubahan dulu sebelum memproses takedown."); return; }
+  tdAct = kind;
+  const ok = kind === "approve";
+  $("tdmTitle").textContent = ok ? "Setujui takedown?" : "Tolak takedown?";
+  $("tdmText").textContent = ok
+    ? "Status rilisan menjadi Takedown dan artis melihatnya di halaman rilisan. Pastikan rilisan sudah di-takedown dari semua platform."
+    : "Rilisan kembali ke status sebelumnya dan tetap tayang. Pengajuan artis dianggap ditolak.";
+  $("tdmGo").textContent = ok ? "Setujui Takedown" : "Tolak Takedown";
+  $("tdmGo").className = "btn" + (ok ? "" : " del");
+  $("tdm").classList.add("show");
+}
+function closeTdm(){ $("tdm").classList.remove("show"); }
+$("tdOk").addEventListener("click", () => openTdm("approve"));
+$("tdNo").addEventListener("click", () => openTdm("reject"));
+$("tdmCancel").addEventListener("click", closeTdm);
+$("tdm").addEventListener("click", e => { if(e.target === $("tdm")) closeTdm(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeTdm(); });
+$("tdmGo").addEventListener("click", () => {
+  if(!tdAct) return;
+  const TS = firebase.database.ServerValue.TIMESTAMP;
+  let prev = (currentRelease && currentRelease.statusBeforeTakedown) || "approved";
+  if(["live","request_takedown","takedown"].includes(prev)) prev = "approved";
+  const upd = tdAct === "approve"
+    ? { status:"takedown", takedownDecision:"approved", takedownApprovedAt:TS }
+    : { status:prev, takedownDecision:"rejected", takedownRejectedAt:TS };
+  $("tdmGo").disabled = true;
+  db.ref("releases/" + uid + "/" + rid).update(upd)
+    .then(() => { closeTdm(); toast(tdAct === "approve" ? "✔ Takedown disetujui" : "✔ Takedown ditolak"); setTimeout(() => location.reload(), 700); })
+    .catch(e => { console.error(e); toast("Gagal memproses: " + e.message); })
+    .finally(() => { $("tdmGo").disabled = false; });
+});
 
 /* ===== simpan ===== */
 function fail(inputId, msgId, text){
