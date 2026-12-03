@@ -533,6 +533,11 @@ $("loginForm").addEventListener("submit", e => {
   login();
 });
 
+// ---------- PESAN SETELAH DIKELUARKAN ADMIN ----------
+if(new URLSearchParams(location.search).get("reason") === "disabled"){
+  showNotification("danger","Sesi berakhir","Akun kamu dinonaktifkan atau aksesnya dicabut oleh admin. Hubungi support jika butuh bantuan.");
+}
+
 // ---------- AUTO REDIRECT (VALIDATE EXISTING SESSION) ----------
 
 auth.onAuthStateChanged(async user => {
