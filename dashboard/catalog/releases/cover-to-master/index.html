@@ -749,6 +749,11 @@ const WORKER_URL = "https://upload-assets.dynotic-bot.workers.dev/";
 const SONG_CATALOG = "https://app.dynoticcollective.com/catalog/releases/licensed-songs/";
 const $ = id => document.getElementById(id);
 let uid = null;
+/* ===== mode edit: ?edit=1&rid=... (hanya rilisan berstatus proposal) ===== */
+const EDIT_RID = (new URLSearchParams(location.search).get("edit") === "1" && new URLSearchParams(location.search).get("rid")) || "";
+const DETAIL_URL = "https://app.dynoticcollective.com/catalog/releases/release-details" + (EDIT_RID ? "?rid=" + encodeURIComponent(EDIT_RID) : "");
+let editing = false;
+if(EDIT_RID) document.querySelectorAll(".back-m, .back-d").forEach(a => { a.href = DETAIL_URL; });
 const ROUTES = { login:"https://app.dynoticcollective.com/login" };
 let currentUser = null, msgRef = null, dataRef = null, messages = [];
 
@@ -770,7 +775,7 @@ firebase.auth().onAuthStateChanged(user => {
   if(!user){ location.href = ROUTES.login; return; }
   currentUser = user; uid = user.uid;
   $("profileEmail").textContent = user.email || "-";
-  loadArtists(uid); checkDraft(); loadMessages(uid);
+  const artP = loadArtists(uid); if(EDIT_RID) artP.then(() => startEdit(uid)); else checkDraft(); loadMessages(uid);
   dataRef = db.ref("users/" + uid);
   dataRef.on("value", snap => {
     if(!snap.exists()) return;
@@ -1136,7 +1141,7 @@ function refreshFeat(){
 
 const artistMap = {};
 function loadArtists(u){
-  db.ref("artists/" + u).once("value").then(snap => {
+  return db.ref("artists/" + u).once("value").then(snap => {
     const list = [];
     snap.forEach(i => { const a = i.val(); if(a && a.name) list.push(a); });
     list.sort((a, b) => a.name.localeCompare(b.name));
@@ -1380,7 +1385,7 @@ let current = 1;
 function renderActions(){
   const a = ACT[current];
   $("backA").hidden = !a.back;
-  $("draftBtn").hidden = current === 3;
+  $("draftBtn").hidden = current === 3 || !!EDIT_RID;
   if(a.back){
     $("backLabel").textContent = a.back;
     $("backA").querySelector(".i").setAttribute("class", "i " + (current === 3 ? "" : "bk"));
@@ -1533,12 +1538,23 @@ function submitRelease(){
   const tk = tiktok();
   if(tk !== null) data.tiktokPreviewStart = tk;
 
-  db.ref("releases/" + user.uid).push(data).then(() => {
+  let op;
+  if(editing){
+    ["featuring","tiktokPreviewStart"].forEach(k => { if(!(k in data)) data[k] = null; });
+    delete data.time; delete data.status;
+    data.updatedAt = Date.now();
+    op = db.ref("releases/" + user.uid + "/" + EDIT_RID).update(data);
+  }else op = db.ref("releases/" + user.uid).push(data);
+  op.then(() => {
     leaving = true;
-    clearDraft();
+    if(!editing) clearDraft();
+    else{
+      $("doneTitle").textContent = "Perubahan disimpan";
+      $("done").querySelector("p").textContent = "Rilisan kamu sudah diperbarui. Mengalihkan ke detail rilisan…";
+    }
     $("done").classList.add("show");
     document.body.classList.add("lock");
-    setTimeout(() => { location.href = "https://app.dynoticcollective.com/catalog/"; }, 1400);
+    setTimeout(() => { location.href = editing ? DETAIL_URL : "https://app.dynoticcollective.com/catalog/"; }, 1400);
   }).catch(err => {
     console.error("Submit release error:", err);
     setSubmitting(false);
@@ -1562,6 +1578,7 @@ function collectDraft(){
   };
 }
 function saveDraft(){
+  if(EDIT_RID){ toast("Mode edit tidak menyimpan draft."); return false; }
   if(!uid){ toast("Tunggu sebentar, sedang memuat akun."); return false; }
   try{
     localStorage.setItem(dKey(), JSON.stringify(collectDraft()));
@@ -1582,9 +1599,9 @@ function checkDraft(){
     if(new URLSearchParams(location.search).get("draft")==="1") applyDraft();
   }catch(_){}
 }
-function applyDraft(){
-  let d;
-  try{ d = JSON.parse(localStorage.getItem(dKey()) || "null"); }catch(_){ d = null; }
+function applyDraft(dd){
+  let d = dd;
+  if(!d){ try{ d = JSON.parse(localStorage.getItem(dKey()) || "null"); }catch(_){ d = null; } }
   if(!d) return;
   FIELDS.forEach(k => { if(d.f[k] != null && !(k === "composer" && $("composer").readOnly)) $(k).value = d.f[k]; });
   [genreCombo, artistCombo, featuringCombo].forEach(x => x.sync());
@@ -1609,9 +1626,27 @@ function applyDraft(){
   $("draftBar").hidden = true;
   refreshGate();
   baseline = snap();
-  toast("Draft dimuat.");
+  if(!dd) toast("Draft dimuat.");
 }
 function clearDraft(){ try{ localStorage.removeItem(dKey()); }catch(_){} }
+
+const mmss = n => typeof n === "number" ? String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0") : "";
+const namesOf = v => Array.isArray(v) ? v.filter(Boolean).join(", ") : (v && typeof v === "object" ? Object.values(v).filter(Boolean).join(", ") : (v || ""));
+function startEdit(u){
+  db.ref("releases/" + u + "/" + EDIT_RID).once("value").then(snap => {
+    const r = snap.val();
+    if(!r){ toast("Rilisan tidak ditemukan."); setTimeout(() => { location.href = "https://app.dynoticcollective.com/catalog/releases"; }, 1300); return; }
+    if(String(r.status || "").toLowerCase() !== "proposal"){ toast("Rilisan ini sudah dikunci dan tidak bisa diedit."); setTimeout(() => { location.href = DETAIL_URL; }, 1300); return; }
+    editing = true;
+    const f = { artist:r.artist || "", featuring:r.featuring || "", genre:r.genre || "", labelName:r.label || "",
+      tiktokStart:mmss(r.tiktokPreviewStart), composer:namesOf(r.composer) };
+    applyDraft({ f, rights:true,
+      cover: r.cover || null, coverInfo:{ name:"Cover art", sub:"Dari rilisan kamu" },
+      audio: r.audio ? { url:r.audio, name:"Audio rilisan", sub:"Dari rilisan kamu" } : null });
+    ACT[3].label = "Simpan Perubahan"; renderActions();
+    toast("Mengedit: " + (r.title || "rilisan"));
+  }).catch(e => { console.error("Gagal memuat rilisan:", e); toast("Gagal memuat rilisan untuk diedit."); });
+}
 function forgetInDraft(kind){
   try{
     const r = localStorage.getItem(dKey());
