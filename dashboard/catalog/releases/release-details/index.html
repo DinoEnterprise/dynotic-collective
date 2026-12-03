@@ -17,7 +17,7 @@
 :root{--bg:#f3f3f8;--paper:#fff;--ink:#14141a;--muted:#6f7280;--line:#e6e6ee;--dark:#0d0d12;--accent:#7772a8;--accent-2:#a9a3f2;--red:#ef4444;--side:260px;--ease:cubic-bezier(.16,1,.3,1)}
 *{margin:0;padding:0;box-sizing:border-box;font-family:"Outfit",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);min-height:100dvh;-webkit-font-smoothing:antialiased;padding-bottom:110px}
+body{background:var(--bg);color:var(--ink);min-height:100dvh;-webkit-font-smoothing:antialiased;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 body.lock{overflow:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
@@ -303,6 +303,45 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .lk-info b{font-weight:700}
 .lk-info:empty{display:none}
 @media(max-width:480px){.td-reasons{grid-template-columns:1fr}}
+
+.modal.nm{align-items:center}
+.nbox{width:100%;max-width:480px;max-height:calc(100dvh - 40px);display:flex;flex-direction:column;background:var(--paper);border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(13,13,18,.35);transform:translateY(18px) scale(.97);opacity:0;transition:transform .4s var(--ease),opacity .25s}
+.modal.show .nbox{transform:none;opacity:1}
+.nh{position:relative;display:flex;gap:14px;align-items:center;padding:22px 22px 20px;color:#fff;background:radial-gradient(120% 160% at 100% -30%,rgba(169,163,242,.55),transparent 55%),linear-gradient(160deg,#2b2b36,#0d0d12)}
+.nh .nic{width:46px;height:46px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nh .nic .i{width:22px;height:22px}
+.nh h3{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.nh p{margin-top:3px;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.66)}
+.nh .nx{margin-left:auto;align-self:flex-start;width:34px;height:34px;flex-shrink:0;border-radius:12px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center}
+.nh .nx .i{width:16px;height:16px}
+.nb{padding:18px 22px 22px;overflow-y:auto;overscroll-behavior:contain}
+.nb .td-rel{margin-top:0}
+.nb .td-lbl{margin-top:18px}
+.nb .m-acts{margin-top:4px;display:flex;gap:10px}
+.nb textarea{min-height:130px}
+.td-prog{height:4px;border-radius:99px;background:#eceaf5;overflow:hidden;margin-top:8px}
+.td-prog i{display:block;height:100%;width:0;border-radius:99px;background:#d83a3a;transition:width .25s,background .25s}
+.td-prog.ok i{background:#10b981}
+.okbox{max-width:380px;padding:34px 26px 26px;text-align:center}
+.ok-ring{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:linear-gradient(135deg,#e2f8ec,#c4efd6);color:#15803d;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(16,185,129,.1);animation:okpop .6s var(--ease) both}
+.ok-ring .i{width:38px;height:38px;stroke-width:2.6}
+@keyframes okpop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.okbox h3{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.okbox p{margin-top:8px;font-size:13px;line-height:1.7;color:var(--muted)}
+.ok-st{display:inline-flex;align-items:center;gap:8px;margin-top:16px;height:32px;padding:0 14px;border-radius:999px;background:#fff4e0;border:1px solid #f6dcaa;color:#9a5a08;font-size:11.5px;font-weight:700;letter-spacing:.03em}
+.ok-st::before{content:"";width:7px;height:7px;border-radius:50%;background:#f59e0b}
+.okbox .btn,.lkbox .btn{width:100%;margin-top:22px;background:var(--ink);color:#fff}
+.lkbox{max-width:380px;padding:30px 26px 26px;text-align:center}
+.lkbox .lk-ic{width:60px;height:60px;margin:0 auto 16px;border-radius:20px;background:linear-gradient(135deg,#fff4dc,#fde5b3);color:#b7791f;display:flex;align-items:center;justify-content:center}
+.lkbox .lk-ic .i{width:28px;height:28px}
+.lkbox h3{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.lkbox p{margin-top:8px;font-size:13px;line-height:1.7;color:var(--muted)}
+@media(max-width:560px){
+  .modal.nm{align-items:flex-end;padding:0}
+  .nbox{max-width:none;max-height:92dvh;border-radius:28px 28px 0 0;transform:translateY(100%);opacity:1;padding-bottom:env(safe-area-inset-bottom)}
+  .modal.show .nbox{transform:none}
+  .okbox,.lkbox{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 
@@ -419,13 +458,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 </main>
 
-<nav class="bottom" aria-label="Navigasi utama">
-  <a href="https://app.dynoticcollective.com/dashboard" class="b-item"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-  <a href="https://app.dynoticcollective.com/catalog/releases" class="b-item active"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create" class="b-create" aria-label="Buat rilis baru"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
-  <a href="https://app.dynoticcollective.com/transactions" class="b-item"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-  <a href="https://app.dynoticcollective.com/analytics" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
-</nav>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="m-box">
@@ -440,35 +472,46 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </div>
 
 
-<div class="modal" id="tdModal" role="dialog" aria-modal="true" aria-labelledby="tdTitle">
-  <div class="m-box td-box">
-    <div class="td-head">
-      <div class="ic amber"><svg class="i"><use href="#i-down"/></svg></div>
-      <div><h3 id="tdTitle">Ajukan takedown rilisan</h3><p>Isi alasan pengajuan dengan jelas supaya tim kami bisa memprosesnya lebih cepat.</p></div>
-      <button class="td-x" type="button" id="tdClose" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+<div class="modal nm" id="tdModal" role="dialog" aria-modal="true" aria-labelledby="tdTitle">
+  <div class="nbox">
+    <div class="nh">
+      <div class="nic"><svg class="i"><use href="#i-down"/></svg></div>
+      <div><h3 id="tdTitle">Ajukan Takedown</h3><p>Tulis alasanmu dengan jelas. Tim kami akan meninjau pengajuan ini.</p></div>
+      <button class="nx" type="button" id="tdClose" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
-    <div class="td-rel" id="tdRel"></div>
-    <div class="td-warn"><svg class="i"><use href="#i-info"/></svg><span>Setelah disetujui tim, rilisan akan diturunkan dari platform musik. Pastikan alasanmu sudah benar sebelum mengirim.</span></div>
-    <label class="td-lbl">Alasan pengajuan <b>*</b></label>
-    <div class="td-reasons" id="tdReasons"></div>
-    <label class="td-lbl" for="tdNote">Ceritakan alasannya <b>*</b></label>
-    <textarea id="tdNote" maxlength="500" placeholder="Contoh: ada kesalahan penulisan judul pada lagu ini, jadi saya ingin menurunkannya lalu merilis ulang versi yang benar."></textarea>
-    <div class="td-count"><span id="tdErr"></span><span id="tdCnt">0/500</span></div>
-    <label class="td-ok"><input type="checkbox" id="tdAgree"><span>Saya paham rilisan akan diturunkan dari platform setelah pengajuan ini disetujui tim.</span></label>
-    <div class="m-acts">
-      <button class="btn line" type="button" id="tdCancel">Batal</button>
-      <button class="btn red" type="button" id="tdSend" disabled>Kirim pengajuan</button>
+    <div class="nb">
+      <div class="td-rel" id="tdRel"></div>
+      <label class="td-lbl" for="tdNote">Alasan pengajuan takedown <b>*</b></label>
+      <textarea id="tdNote" maxlength="500" placeholder="Contoh: ada kesalahan penulisan judul pada lagu ini, jadi saya ingin takedown lalu merilis ulang versi yang benar."></textarea>
+      <div class="td-prog" id="tdProg"><i id="tdBar"></i></div>
+      <div class="td-count"><span id="tdErr"></span><span id="tdCnt">0 / min. 20 karakter</span></div>
+      <div class="td-warn"><svg class="i"><use href="#i-info"/></svg><span>Setelah disetujui tim, rilisan akan di-takedown dari platform musik. Pastikan alasanmu sudah benar sebelum mengirim.</span></div>
+      <label class="td-ok"><input type="checkbox" id="tdAgree"><span>Saya paham rilisan akan di-takedown dari platform setelah pengajuan ini disetujui tim.</span></label>
+      <div class="m-acts">
+        <button class="btn line" type="button" id="tdCancel">Batal</button>
+        <button class="btn red" type="button" id="tdSend" disabled>Kirim Pengajuan</button>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="modal" id="lockModal" role="dialog" aria-modal="true" aria-labelledby="lkTitle">
-  <div class="m-box">
-    <div class="ic amber"><svg class="i"><use href="#i-info"/></svg></div>
+<div class="modal nm" id="lockModal" role="dialog" aria-modal="true" aria-labelledby="lkTitle">
+  <div class="nbox lkbox">
+    <div class="lk-ic"><svg class="i"><use href="#i-info"/></svg></div>
     <h3 id="lkTitle">Takedown belum tersedia</h3>
     <p id="lkText"></p>
     <div class="lk-info" id="lkInfo"></div>
-    <div class="m-acts" style="margin-top:18px"><button class="btn" type="button" id="lkOk" style="background:var(--ink);color:#fff">Mengerti</button></div>
+    <button class="btn" type="button" id="lkOk">Mengerti</button>
+  </div>
+</div>
+
+<div class="modal nm" id="okModal" role="alertdialog" aria-modal="true" aria-labelledby="okTitle">
+  <div class="nbox okbox">
+    <div class="ok-ring"><svg class="i"><use href="#i-check"/></svg></div>
+    <h3 id="okTitle">Pengajuan Terkirim</h3>
+    <p id="okText"></p>
+    <span class="ok-st">Pengajuan Takedown · menunggu peninjauan</span>
+    <button class="btn" type="button" id="okBtn">Mengerti</button>
   </div>
 </div>
 
@@ -490,11 +533,6 @@ const ROUTES = {
 const TD_MONTHS = 3;   // takedown baru bisa diajukan minimal 3 bulan setelah tayang
 const TYPE_INFO = { original:{ label:"Original Asset", icon:"i-music" }, cover:{ label:"Cover to Master", icon:"i-layers" } };
 const PLAT_LABEL = { approved:"DISETUJUI", unavailable:"TIDAK TERSEDIA", process:"PROSES", processing:"PROSES", pending:"MENUNGGU" };
-const TD_REASONS = [
-  ["copyright","Masalah hak cipta atau lisensi"], ["metadata","Ada kesalahan data rilisan"],
-  ["asset","Audio atau cover bermasalah"], ["withdraw","Artis ingin menarik lagu"],
-  ["distributor","Pindah ke distributor lain"], ["other","Alasan lainnya"]
-];
 const DEFAULT_COVER = ASSETS + "cover-default.png";
 
 const PLATFORMS = {
@@ -562,8 +600,8 @@ const STATUS_STYLE = {
   schedule:{ label:"Terjadwal", color:"#a9a3f2", note:"Rilisan sudah dijadwalkan dan sedang dikirim ke platform. Rilisan dikunci sampai tanggal rilis." },
   approved:{ label:"Disetujui", color:"#34d399", note:"Rilisan disetujui dan akan tayang pada tanggal rilis." },
   live:    { label:"Live", color:"#4ade80", note:"Rilisan sudah tayang. Takedown baru bisa diajukan minimal 3 bulan setelah tanggal tayang." },
-  request_takedown:{ label:"Minta Diturunkan", color:"#fb923c", note:"Pengajuan takedown sedang ditinjau tim kami. Rilisan masih tayang sampai prosesnya selesai." },
-  takedown:{ label:"Diturunkan", color:"#94a3b8", note:"Rilisan sudah diturunkan dari platform. Hubungi tim kami jika kamu butuh bantuan." },
+  request_takedown:{ label:"Pengajuan Takedown", color:"#fb923c", note:"Pengajuan takedown sedang ditinjau tim kami. Rilisan masih tayang sampai prosesnya selesai." },
+  takedown:{ label:"Takedown", color:"#94a3b8", note:"Rilisan sudah di-takedown dari platform. Hubungi tim kami jika kamu butuh bantuan." },
   rejected:{ label:"Ditolak", color:"#f87171", note:"Rilisan ditolak. Periksa pesan di Notifikasi untuk melihat alasannya." }
 };
 
@@ -766,7 +804,7 @@ function panelHtml(d, status, smart){
   }
 
   /* stores */
-  if(status === "takedown") return '<section class="card"><h2>Toko &amp; Layanan</h2>' + emptyBox("i-store", "Rilisan sudah diturunkan", "Rilisan ini tidak lagi tayang di platform musik.") + '</section>';
+  if(status === "takedown") return '<section class="card"><h2>Toko &amp; Layanan</h2>' + emptyBox("i-store", "Rilisan sudah di-takedown", "Rilisan ini tidak lagi tayang di platform musik.") + '</section>';
   const raw = String(d.status || "").toLowerCase().trim();
   const showPlat = ["approved","schedule","live","request_takedown"].includes(status) || raw === "approved";
   let plat = "";
@@ -939,11 +977,13 @@ $("mConfirm").addEventListener("click", () => {
 });
 
 /* ================= TAKEDOWN =================
-   Pengajuan disimpan ke releases/{uid}/{rid}: status "request_takedown" + takedownReason,
-   takedownNote, takedownRequestedAt, statusBeforeTakedown. Admin membaca field ini nanti. */
-const tdModal = $("tdModal"), lockModal = $("lockModal");
-let tdReason = "", tdBusy = false;
+   Pengajuan disimpan ke releases/{uid}/{rid}: status "request_takedown" + takedownReason (alasan diketik artis),
+   takedownRequestedAt, statusBeforeTakedown. Admin membaca field ini. */
+const tdModal = $("tdModal"), lockModal = $("lockModal"), okModal = $("okModal");
+const TD_MIN = 20;
+let tdBusy = false;
 function closeTd(){ tdModal.classList.remove("show"); lockModal.classList.remove("show"); }
+function closeOk(){ okModal.classList.remove("show"); }
 
 function openLock(td){
   let text, info = "";
@@ -959,19 +999,20 @@ function openLock(td){
 }
 
 function tdValid(){
-  const note = $("tdNote").value.trim();
-  $("tdCnt").textContent = $("tdNote").value.length + "/500";
-  const err = !tdReason ? "Pilih salah satu alasan." : note.length < 15 ? "Ceritakan alasannya minimal 15 karakter." : !$("tdAgree").checked ? "Centang pernyataan di bawah untuk melanjutkan." : "";
-  $("tdErr").textContent = (tdReason || $("tdNote").value || $("tdAgree").checked) ? err : "";
+  const raw = $("tdNote").value, len = raw.trim().length;
+  $("tdBar").style.width = Math.min(100, len / TD_MIN * 100) + "%";
+  $("tdProg").classList.toggle("ok", len >= TD_MIN);
+  $("tdCnt").textContent = len >= TD_MIN ? raw.length + " / 500" : len + " / min. " + TD_MIN + " karakter";
+  const err = len < TD_MIN ? "Tulis alasanmu minimal " + TD_MIN + " karakter." : !$("tdAgree").checked ? "Centang pernyataan di bawah untuk melanjutkan." : "";
+  if(!$("tdErr").dataset.fail) $("tdErr").textContent = (raw || $("tdAgree").checked) ? err : "";
   $("tdSend").disabled = !!err || tdBusy;
   return !err;
 }
 
 function openTakedown(d){
-  tdReason = ""; tdBusy = false;
+  tdBusy = false;
   $("tdNote").value = ""; $("tdAgree").checked = false;
-  $("tdReasons").innerHTML = TD_REASONS.map(r => '<label class="rs"><input type="radio" name="tdReason" value="' + r[0] + '"><span>' + esc(r[1]) + '</span></label>').join("");
-  $("tdReasons").querySelectorAll("input").forEach(i => i.addEventListener("change", () => { tdReason = i.value; tdValid(); }));
+  delete $("tdErr").dataset.fail; $("tdErr").textContent = "";
   const box = $("tdRel");
   box.innerHTML = '<div class="tc"><img alt=""></div><div><b></b><span></span></div>';
   box.querySelector("b").textContent = d.title || "-";
@@ -979,35 +1020,37 @@ function openTakedown(d){
   box.querySelector("img").src = safeUrl(d.cover || "") || DEFAULT_COVER;
   tdValid();
   tdModal.classList.add("show");
+  setTimeout(() => $("tdNote").focus({ preventScroll:true }), 350);
 }
 
-$("tdNote").addEventListener("input", tdValid);
+$("tdNote").addEventListener("input", () => { delete $("tdErr").dataset.fail; tdValid(); });
 $("tdAgree").addEventListener("change", tdValid);
 $("tdClose").addEventListener("click", closeTd);
 $("tdCancel").addEventListener("click", closeTd);
 $("lkOk").addEventListener("click", closeTd);
-[tdModal, lockModal].forEach(m => m.addEventListener("click", e => { if(e.target === m) closeTd(); }));
+$("okBtn").addEventListener("click", closeOk);
+[tdModal, lockModal, okModal].forEach(m => m.addEventListener("click", e => { if(e.target === m){ closeTd(); closeOk(); } }));
 
 $("tdSend").addEventListener("click", () => {
   if(!currentUser || !rid || !current || !tdValid() || tdBusy) return;
   const st = takedownState(current, getStatus(current));
-  if(!st.open){ closeTd(); toast("Takedown belum bisa diajukan."); return; }
+  if(!st.open){ closeTd(); return; }
   tdBusy = true; $("tdSend").disabled = true; $("tdSend").textContent = "Mengirim…";
-  const label = (TD_REASONS.find(r => r[0] === tdReason) || [])[1] || tdReason;
+  const title = current.title || "rilisan ini";
   db.ref("releases/" + currentUser.uid + "/" + rid).update({
     status: "request_takedown",
-    statusBeforeTakedown: current.status || "live",
-    takedownReasonCode: tdReason,
-    takedownReason: label,
-    takedownNote: $("tdNote").value.trim(),
+    statusBeforeTakedown: current.status || "approved",
+    takedownReason: $("tdNote").value.trim(),
     takedownRequestedAt: firebase.database.ServerValue.TIMESTAMP
   }).then(() => {
     closeTd();
-    toast("Pengajuan takedown terkirim.");
+    $("okText").textContent = "Pengajuan takedown untuk “" + title + "” sudah masuk. Tim kami akan meninjaunya, dan kamu bisa melihat statusnya di halaman ini.";
+    okModal.classList.add("show");
   }).catch(e => {
     console.error("Gagal mengajukan takedown:", e);
-    toast("Gagal mengirim pengajuan, coba lagi.");
-  }).finally(() => { tdBusy = false; $("tdSend").textContent = "Kirim pengajuan"; tdValid(); });
+    $("tdErr").dataset.fail = "1";
+    $("tdErr").textContent = "Gagal mengirim pengajuan. Periksa koneksi lalu coba lagi.";
+  }).finally(() => { tdBusy = false; $("tdSend").textContent = "Kirim Pengajuan"; tdValid(); });
 });
 
 /* ================= PROFILE POPUP ================= */
@@ -1100,7 +1143,7 @@ $("notifBtn").addEventListener("click", openDrawer);
 $("drawerClose").addEventListener("click", closeDrawer);
 overlay.addEventListener("click", closeDrawer);
 document.addEventListener("keydown", e => {
-  if(e.key === "Escape"){ closeDrawer(); setProfile(false); $("modal").classList.remove("show"); closeTd(); }
+  if(e.key === "Escape"){ closeDrawer(); setProfile(false); $("modal").classList.remove("show"); closeTd(); closeOk(); }
 });
 
 /* ================= TOPBAR SCROLL ================= */
