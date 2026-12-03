@@ -629,11 +629,16 @@ body.lock{overflow:hidden}
 <div class="loading" id="customLoading"><div class="loader-box">Memproses...</div></div>
 
 <script>
+window.addEventListener("error",function(e){
+  var l=document.getElementById("releaseList");
+  if(l&&/Memuat/.test(l.textContent))l.innerHTML='<div class="empty" style="color:#d13a3a;grid-column:1/-1">Terjadi error script: '+String(e.message||"").replace(/[<>&]/g,"")+'<br><small>Kirim pesan ini ke developer.</small></div>';
+});
 firebase.initializeApp({
   apiKey:"AIzaSyBRSkmZXbTPNupefSmjXvlKLDNsaeQ2zag",
   authDomain:"dynopay-2513c.firebaseapp.com",
   databaseURL:"https://dynopay-2513c-default-rtdb.asia-southeast1.firebasedatabase.app"
 });
+if(typeof firebase==="undefined"){document.getElementById("releaseList").innerHTML='<div class="empty" style="color:#d13a3a;grid-column:1/-1">Firebase gagal dimuat. Periksa koneksi internet lalu muat ulang.</div>';throw new Error("Firebase tidak termuat")}
 const auth=firebase.auth(), db=firebase.database();
 const $=id=>document.getElementById(id);
 const LOGIN_URL="../login";
@@ -859,7 +864,7 @@ const STATUS_ORDER=["request_takedown","process","pending","schedule","approved"
 const statusKey=d=>{const s=String(d.status||"pending").toLowerCase().trim();return STATUS_MAP[s]||s};
 const statusInfo=s=>STATUS_INFO[s]||{label:s.charAt(0).toUpperCase()+s.slice(1),color:"#858891"};
 const artistOf=d=>String(d.artist||"").trim();
-const labelOf=d=>String(d.label||"").trim()||"Dynotic";
+const labelOf=d=>(typeof d.label==="string"?d.label.trim():"")||"Dynotic";
 const emailOf=d=>{const e=String(d.email||"").trim();return e==="-"?"":e};
 const ic=n=>'<svg class="i"><use href="#i-'+n+'"/></svg>';
 let activeStatus="all",sortMode="new",fType="all",fArtists=new Set(),fLabels=new Set(),fEmails=new Set();
@@ -1470,8 +1475,4 @@ function mailHtml(subject, body){
     : '<span style="color:#5b5499;font-weight:bold">' + esc(l) + '</span>').join("<br>");
   const logo = '<img src="' + MAIL_LOGO + '" alt="' + MAIL_BRAND + '" height="30" style="display:block;border:0;height:30px;width:auto;max-width:200px;font-size:15px;font-weight:bold;color:#ffffff;' + MAIL_F + '">';
   return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eceaf5" style="background:#eceaf5"><tr><td align="center" style="padding:28px 12px">' +
-    '<table role="presentation" width="580" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:580px;max-width:100%;background:#ffffff;border:1px solid #dcd9ee">' +
-    '<tr><td bgcolor="#5b5499" style="background:#5b5499;background-image:radial-gradient(circle at 92% -10%,rgba(169,163,242,.55) 0%,rgba(169,163,242,0) 55%),linear-gradient(135deg,#7772a8 0%,#4a4388 100%);padding:0">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
-    '<tr><td style="padding:30px 34px 22px">' + logo + '</td></tr>' +
-    '<tr><td style="padding:0 34px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" bgcolor="#8d88bd" style="height:1px;line-height:1px;font-siz
+    '<table role="presentation" width="580" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:580px;max-width:100%;background:#ffffff;border
