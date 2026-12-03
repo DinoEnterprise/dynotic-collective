@@ -710,7 +710,7 @@ function releaseRow(d){
     '<div class="u-info"><div class="u-name">'+esc(d.title||"-")+'</div>'+
       '<div class="u-email">'+esc(d.artist||"-")+' · '+esc(d.email||"-")+'</div>'+
       '<div class="u-meta">'+statusBadge(d.status)+typeTag(d)+'</div>'+
-      (d.status==="request_takedown"&&d.takedownReason?'<div class="u-reason"><b>Alasan takedown:</b> '+esc(d.takedownReason)+'</div>':'')+'</div>'+
+      (d.status==="request_takedown"&&d.takedownReason?'<div class="u-reason"><b>Alasan takedown:</b> '+esc(String(d.takedownReason).length>140?String(d.takedownReason).slice(0,140)+'…':d.takedownReason)+'</div>':'')+'</div>'+
     '<div class="u-actions"><button class="detail-btn" type="button" data-a="detail">Detail</button>'+
       '<div class="menu-wrap"><button class="menu-btn" type="button" aria-label="Menu aksi"><svg class="i"><use href="#i-dots"/></svg></button>'+
       '<div class="menu-dropdown">'+
