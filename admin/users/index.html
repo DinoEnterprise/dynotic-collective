@@ -154,6 +154,29 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .loading.show{display:flex}
 .loader-box{background:#fff;border:1px solid var(--line);padding:16px 22px;border-radius:16px;font-size:14px;font-weight:600}
 @keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+/* detail popup */
+.dbox{max-width:440px;padding:0}
+.d-top{display:flex;align-items:center;gap:14px;padding:22px 22px 16px}
+.d-ava{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#ebeaf6,#dcdaee);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;flex-shrink:0}
+.d-name{font-size:18px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.d-mail{margin-top:2px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.d-top .status{display:inline-block;margin-top:6px}
+.d-body{padding:0 22px 4px}
+.d-sec{margin-top:14px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.d-list{margin-top:8px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.d-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 14px;font-size:13px}
+.d-row+.d-row{border-top:1px solid var(--line)}
+.d-row span{color:var(--muted);flex-shrink:0}
+.d-row b{font-weight:600;text-align:right;overflow-wrap:anywhere;min-width:0}
+.d-row .none{color:#a3a5b0;font-weight:500}
+.d-link{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.d-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.d-stat{padding:14px;border-radius:16px;background:var(--bg)}
+.d-stat small{display:block;font-size:12px;color:var(--muted)}
+.d-stat strong{display:block;margin-top:4px;font-size:26px;font-weight:800;letter-spacing:-.03em}
+.d-foot{display:flex;gap:8px;padding:18px 22px 22px}
+.d-foot .btn{flex:1;height:48px}
+.pend-actions{display:flex;gap:8px;flex-shrink:0}
 @media(min-width:700px){.form{grid-template-columns:1fr 1fr}.form .full{grid-column:1/-1}}
 @media(min-width:1000px){
 body{padding-bottom:40px;padding-left:var(--side)}
@@ -323,6 +346,11 @@ body{padding-bottom:40px;padding-left:var(--side)}
   </div>
 </div>
 
+<!-- DETAIL USER -->
+<div id="detailModal" class="modal">
+  <div class="box dbox" id="detailBox"></div>
+</div>
+
 <div class="loading" id="customLoading"><div class="loader-box">Memproses...</div></div>
 
 <script>
@@ -337,7 +365,9 @@ const secondaryAuth = secondaryApp.auth();
 const $ = id => document.getElementById(id);
 
 const LOGIN_URL = "../login";
-const DETAIL_URL = "/user-details";
+/* Lokasi data untuk hitungan di popup Detail. Sesuaikan jika path di Firebase berbeda. */
+const PATHS = { releases:"releases", artists:"artists" };
+const isPending = s => s === "unverified" || s === "pending";
 
 let isRegistering = false;
 
@@ -384,6 +414,7 @@ document.addEventListener("click", e => {
   if(e.target.id === "customConfirm") closeCustomConfirm(false);
   if(e.target.id === "emailModal") closeEmailModal();
   if(e.target.id === "saldoModal") closeSaldoModal();
+  if(e.target.id === "detailModal") closeDetail();
 });
 
 /* ---------- PROFIL & LOGOUT ---------- */
@@ -435,7 +466,7 @@ function listenPendingUsers(){
     const list = [];
     snapshot.forEach(s => {
       const d = s.val();
-      if(d && d.status === "unverified") list.push({ uid:s.key, nama:d.nama || "Unknown User", email:d.email || "-" });
+      if(d && isPending(d.status)) list.push({ uid:s.key, nama:d.nama || "Unknown User", email:d.email || "-" });
     });
     renderPendingUsers(list);
   }, err => console.error("Pending users listener:", err));
@@ -454,12 +485,21 @@ function renderPendingUsers(users){
     const item = document.createElement("div");
     item.className = "pending-item";
     item.innerHTML = '<div class="u-info"><div class="u-name">' + esc(u.nama) + '</div><div class="u-email">' + esc(u.email) + '</div></div>';
+    const acts = document.createElement("div");
+    acts.className = "pend-actions";
+    const det = document.createElement("button");
+    det.type = "button";
+    det.className = "btn btn-light btn-sm";
+    det.textContent = "Detail";
+    det.addEventListener("click", () => openDetail(u.uid));
     const b = document.createElement("button");
     b.type = "button";
     b.className = "btn btn-dark btn-sm";
     b.textContent = "Activate";
     b.addEventListener("click", () => toggleStatus(u.uid, "unverified"));
-    item.appendChild(b);
+    acts.appendChild(det);
+    acts.appendChild(b);
+    item.appendChild(acts);
     list.appendChild(item);
   });
 }
@@ -486,13 +526,11 @@ function addUser(){
   secondaryAuth.createUserWithEmailAndPassword(email, password)
     .then(res => {
       const uid = res.user.uid;
-      return res.user.sendEmailVerification()
-        .catch(err => console.error("Verification email error:", err))
-        .then(() => db.ref("users/" + uid).set({ email, nama:name, saldo:balance, status, access:{ dynotic:true, sixthgrade:false }, createdAt:Date.now() }));
+      return db.ref("users/" + uid).set({ email, nama:name, saldo:balance, status, access:{ dynotic:true, sixthgrade:false }, createdAt:Date.now() });
     })
     .then(() => {
       msg.style.color = "#15803d";
-      msg.textContent = "✔ User berhasil dibuat dan email verifikasi terkirim!";
+      msg.textContent = "✔ User berhasil dibuat.";
       ["newEmail","newName","newPassword","newBalance"].forEach(id => $(id).value = "");
       $("newStatus").value = "active";
       secondaryAuth.signOut();
@@ -522,7 +560,7 @@ $("searchInput").addEventListener("input", e => {
 
 function statusBadge(s){
   if(s === "active") return '<span class="status st-active">Active</span>';
-  if(s === "unverified") return '<span class="status st-pending">Pending</span>';
+  if(isPending(s)) return '<span class="status st-pending">Pending</span>';
   return '<span class="status st-off">Non-Active</span>';
 }
 
@@ -578,7 +616,7 @@ function userRow(key, d){
       '<div class="u-meta"><span class="u-bal" title="Royalti belum dibayar (otomatis dari Royalty Management)">Rp …</span>' + statusBadge(d.status) + (d.labelId ? '<span class="lbl">' + esc(d.labelName || d.labelId) + '</span>' : '') + accessChips(d) + '</div>' +
     '</div>' +
     '<div class="u-actions">' +
-      '<a class="detail-btn" href="' + DETAIL_URL + '?uid=' + encodeURIComponent(key) + '">Detail</a>' +
+      '<button class="detail-btn" type="button">Detail</button>' +
       '<div class="menu-wrap">' +
         '<button class="menu-btn" type="button" aria-label="Menu aksi"><svg class="i"><use href="#i-dots"/></svg></button>' +
         '<div class="menu-dropdown">' +
@@ -600,6 +638,7 @@ function userRow(key, d){
   loadSaldo(key).then(v => { el.querySelector(".u-bal").textContent = rupiah(v); })
     .catch(() => { el.querySelector(".u-bal").textContent = "-"; });
 
+  el.querySelector(".detail-btn").addEventListener("click", e => { e.stopPropagation(); openDetail(key); });
   const dd = el.querySelector(".menu-dropdown");
   el.querySelector(".menu-btn").addEventListener("click", e => {
     e.stopPropagation();
@@ -824,7 +863,7 @@ async function resendActivation(uid, nama){
 
 /* ---------- TOGGLE STATUS + EMAIL AKTIVASI ---------- */
 async function toggleStatus(uid, currentStatus){
-  const isActivation = currentStatus === "unverified";
+  const isActivation = isPending(currentStatus);
   const newStatus = currentStatus === "active" ? "non-active" : "active";
   const text = newStatus === "active" ? "mengaktifkan" : "menonaktifkan";
 
@@ -890,6 +929,113 @@ async function toggleStatus(uid, currentStatus){
     showAlert("Gagal mengubah status user.\n\n" + err.message, "Gagal Mengubah Status", "!");
   }
 }
+
+/* ---------- DETAIL POPUP ---------- */
+const pick = (srcs, keys) => {
+  for(const o of srcs){
+    if(!o || typeof o !== "object") continue;
+    for(const k of keys){
+      const v = o[k];
+      if(v !== undefined && v !== null && String(v).trim() !== "") return String(v).trim();
+    }
+  }
+  return "";
+};
+function fmtDate(v){
+  if(!v) return "";
+  const dt = new Date(v);
+  return isNaN(dt) ? "" : dt.toLocaleString("id-ID", { dateStyle:"medium", timeStyle:"short" });
+}
+function socialLink(url){
+  url = String(url || "").trim();
+  if(!/^https?:\/\//i.test(url)) return '<b class="none">Belum diisi</b>';
+  const label = url.replace(/^https?:\/\/(www\.|m\.)?/i, "").replace(/\/$/, "");
+  return '<b><a class="d-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a></b>';
+}
+const val = v => v ? '<b>' + esc(v) + '</b>' : '<b class="none">Belum diisi</b>';
+const row = (label, html) => '<div class="d-row"><span>' + label + '</span>' + html + '</div>';
+
+async function countOwned(path, uid){
+  let failed = false;
+  try{
+    const direct = await db.ref(path + "/" + uid).once("value");
+    if(direct.exists() && direct.hasChildren()) return direct.numChildren();
+  }catch(e){ failed = true; }
+  for(const field of ["uid", "userId"]){
+    try{
+      const s = await db.ref(path).orderByChild(field).equalTo(uid).once("value");
+      if(s.exists()) return s.numChildren();
+    }catch(e){ failed = true; }
+  }
+  return failed ? null : 0;
+}
+
+let detailToken = 0;
+async function openDetail(uid){
+  const token = ++detailToken;
+  showLoading("Memuat detail...");
+  let d;
+  try{
+    const snap = await db.ref("users/" + uid).once("value");
+    if(!snap.exists()) throw new Error("Data user tidak ditemukan.");
+    d = snap.val() || {};
+  }catch(err){
+    hideLoading();
+    showAlert("Gagal memuat detail user.\n\n" + err.message, "Gagal", "!");
+    return;
+  }
+  hideLoading();
+
+  const pending = isPending(d.status);
+  const nama = d.nama || "-";
+  const payObj = [d.payment, d.pembayaran, d.paymentInfo, d.paymentMethod].find(x => x && typeof x === "object");
+  const srcs = [payObj, d];
+  const method = pick(srcs, ["method","metode","metodePembayaran","paymentMethod","jenis","type"]);
+  const bank = pick(srcs, ["bank","bankName","namaBank","provider","ewallet"]);
+  const number = pick(srcs, ["accountNumber","noRekening","nomorRekening","rekening","noAkun","number"]);
+  const holder = pick(srcs, ["accountName","atasNama","namaRekening","accountHolder","holder"]);
+  const joined = fmtDate(d.timestamp || d.createdAt);
+
+  let body = '<div class="d-sec">' + (pending ? "Data pendaftar" : "Informasi pribadi") + '</div><div class="d-list">' +
+    row("Nama", val(d.nama)) +
+    row("Email", val(d.email)) +
+    row("YouTube", socialLink(d.youtube)) +
+    row("Instagram", socialLink(d.instagram)) +
+    (joined ? row("Mendaftar", '<b>' + esc(joined) + '</b>') : '') +
+    '</div>';
+
+  if(!pending){
+    body += '<div class="d-sec">Pembayaran</div><div class="d-list">' +
+      row("Metode", val(method)) +
+      row("Bank", val(bank)) +
+      row("No. rekening / akun", val(number)) +
+      row("Atas nama", val(holder)) +
+      '</div>' +
+      '<div class="d-sec">Aktivitas</div><div class="d-stats">' +
+      '<div class="d-stat"><small>Rilisan</small><strong id="dRel">…</strong></div>' +
+      '<div class="d-stat"><small>Artis terdaftar</small><strong id="dArt">…</strong></div>' +
+      '</div>';
+  }
+
+  $("detailBox").innerHTML =
+    '<div class="d-top"><div class="d-ava">' + esc(nama.charAt(0).toUpperCase()) + '</div>' +
+    '<div style="min-width:0"><div class="d-name">' + esc(nama) + '</div><div class="d-mail">' + esc(d.email || "-") + '</div>' + statusBadge(d.status) + '</div></div>' +
+    '<div class="d-body">' + body + '</div>' +
+    '<div class="d-foot"><button class="btn btn-light" type="button" id="dClose">Tutup</button>' +
+    (pending ? '<button class="btn btn-dark" type="button" id="dActivate">Activate</button>' : '') + '</div>';
+
+  $("dClose").addEventListener("click", closeDetail);
+  if(pending) $("dActivate").addEventListener("click", () => { closeDetail(); toggleStatus(uid, d.status); });
+  $("detailModal").classList.add("show");
+
+  if(!pending){
+    const fill = (id, n) => { if(token === detailToken && $(id)) $(id).textContent = n === null ? "-" : n; };
+    countOwned(PATHS.releases, uid).then(n => fill("dRel", n));
+    countOwned(PATHS.artists, uid).then(n => fill("dArt", n));
+  }
+}
+function closeDetail(){ detailToken++; $("detailModal").classList.remove("show"); }
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeDetail(); });
 
 /* ---------- DELETE ---------- */
 async function deleteMember(uid){
