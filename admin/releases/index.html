@@ -565,10 +565,11 @@ body.lock{overflow:hidden}
   </div>
   <span class="lbl sec">Pilih template email</span>
   <div class="tpls" id="cmpTpls"></div>
-  <div class="cmp-fields">
-    <div class="field" id="cmpPubWrap" hidden>
-      <label for="cmpPublisher">Publisher</label>
-      <select class="select" id="cmpPublisher"></select>
+  <div class="send-row" id="cmpGrpWrap" hidden>
+    <span class="lbl">Jenis rilisan</span>
+    <div class="seg" id="cmpGrp" role="group" aria-label="Jenis rilisan">
+      <button type="button" data-g="original">Original Asset</button>
+      <button type="button" data-g="cover">Cover to Master</button>
     </div>
   </div>
   <div class="mail">
@@ -650,7 +651,6 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const SONG_LICENSE_URL="https://app.dynoticcollective.com/catalog/releases/licensed-songs/";
 const SIGN_DEFAULT="Nazwa Patricia";
 const SIGN_C2M="Risna Wati\nCover to Master Team";
-const PUBLISHERS=["MAHAR PUSTAKA NUSANTARA","Pragita Prabawa Pustaka","Nadaku Musik","Royal Publikasi Indo","Alfa Pustaka Nada","Pustaka Jeka","Pustaka Cipta Kreasi","Star Cipta Musikindo","Sora Music Publisher","Proaktif Digital Kreasi","18 Musik","Sony Music Publishing Indonesia","NAGASWARA"];
 
 /* ---------- SISTEM MODAL ---------- */
 const TONES={info:"info",success:"check",warn:"alert",danger:"alert"};
@@ -1232,28 +1232,33 @@ function getTemplates(kind,c){
     {id:"rescheduled",ic:"cal",name:"Dijadwalkan Ulang",desc:"Approve dengan tanggal rilis yang disesuaikan.",
      subject:`Pembaruan Jadwal Rilis - ${c.title}`,
      body:`Halo,\n\nRilisan Anda telah disetujui, dengan penyesuaian jadwal rilis.\n\n${d}\n\nTanggal rilis di atas mengikuti jadwal terbaru yang tercatat di sistem kami.\n\nKami mohon maaf atas ketidaknyamanan ini dan terima kasih atas pengertian Anda.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nHormat kami,\n${SIGN_DEFAULT}`},
-    {id:"publisher",ic:"info",name:"Publisher (Cover to Master)",desc:"Pengajuan lagu disetujui oleh publisher yang dipilih.",pub:true,
-     subject:`Cover to Master Approval – ${c.title}`,
-     body:`Salam Dynotic Collective,\n\nKami informasikan bahwa pengajuan penggunaan lagu dengan judul "${c.title}" telah disetujui oleh publisher ${c.publisher}.\n\nUntuk informasi mengenai jadwal rilis, akan kami informasikan melalui email setelah proses penjadwalan selesai dilakukan.\n\nJika ada pertanyaan, silakan hubungi kami melalui email:\nadmin@dynotic.web.id\n\nHormat kami,\n${SIGN_C2M}`}
+    {id:"publisher",ic:"info",name:"Cover to Master (disetujui publisher)",desc:"Pengajuan lagu disetujui oleh publisher. Rilisan tinggal menunggu tayang.",
+     subject:`Cover to Master Disetujui - ${c.title}`,
+     body:`Halo,\n\nKabar baik! Pengajuan Cover to Master Anda telah disetujui oleh publisher.\n\n${d}\n\nRilisan Anda kini tinggal menunggu tayang. Kami akan menginformasikan kembali melalui email apabila ada pembaruan.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nHormat kami,\n${SIGN_C2M}`}
   ];
+  const tail="Jika ada pertanyaan, silakan hubungi tim support kami.";
   return[
-    {id:"license",ic:"disc",name:"Lagu tidak ada di daftar Songs Licensed",desc:"Lagu belum terdaftar di daftar Songs Licensed kami (Cover to Master).",
-     subject:`Rilisan Ditolak - Lagu Tidak Tersedia di Daftar Songs Licensed - ${c.title}`,
-     body:`Halo,\n\nMohon maaf, pengajuan rilisan Anda belum dapat kami setujui karena lagu yang diajukan tidak tersedia di daftar Songs Licensed kami.\n\n${d}\n\nHarap mengecek daftar Songs Licensed melalui link di bawah ini:\n${SONG_LICENSE_URL}\n\nAnda dapat mengajukan kembali setelah memastikan lagu tersebut tersedia di daftar tersebut.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nHormat kami,\n${SIGN_C2M}`},
-    {id:"samename",ic:"info",name:"Judul sama, lagu berbeda",desc:"Judul ada di daftar Songs Licensed, tetapi itu lagu yang berbeda (Cover to Master).",
-     subject:`Rilisan Ditolak - Judul Sama, Lagu Berbeda - ${c.title}`,
-     body:`Halo,\n\nMohon maaf, pengajuan rilisan Anda belum dapat kami setujui. Judul lagu yang diajukan memang ada di daftar Songs Licensed kami, tetapi lagu tersebut berbeda dengan lagu yang Anda ajukan (komposer dan versinya tidak sama). Dengan begitu, lagu yang Anda ajukan belum terdaftar di daftar Songs Licensed kami.\n\n${detailsBlock(c)}\n\nMohon periksa kembali daftar Songs Licensed melalui link di bawah ini, dan pastikan judul serta komposer lagunya sesuai dengan lagu yang Anda maksud:\n${SONG_LICENSE_URL}\n\nAnda dapat mengajukan kembali setelah memastikan lagu yang dimaksud tersedia di daftar tersebut.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nHormat kami,\n${SIGN_C2M}`},
-    {id:"composer",ic:"users",name:"Komposer tidak tersedia",desc:"Komposer tidak tersedia atau sudah tidak bekerja sama lagi (Cover to Master).",
-     subject:`Rilisan Ditolak - Komposer Tidak Tersedia - ${c.title}`,
-     body:`Halo,\n\nMohon maaf, pengajuan rilisan Anda belum dapat kami setujui karena komposer dari lagu yang diajukan tidak tersedia, atau sudah tidak bekerja sama lagi dengan kami.\n\n${d}\n\nSilakan memilih lagu lain dari komposer yang masih bekerja sama dengan kami, lalu ajukan kembali.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nHormat kami,\n${SIGN_C2M}`},
-    {id:"copyright",ic:"alert",name:"Hak cipta / lisensi",desc:"Reject umum karena potensi pelanggaran hak cipta atau masalah lisensi.",
+    {grp:"cover",id:"license",ic:"disc",name:"Lagu tidak ada di daftar Songs Licensed",desc:"Lagu belum terdaftar di daftar Songs Licensed kami.",
+     subject:`Cover to Master Ditolak - Lagu Tidak Tersedia di Daftar Songs Licensed - ${c.title}`,
+     body:`Halo,\n\nMohon maaf, pengajuan Cover to Master Anda belum dapat kami setujui karena lagu yang diajukan tidak tersedia di daftar Songs Licensed kami.\n\n${d}\n\nHarap mengecek daftar Songs Licensed melalui link di bawah ini:\n${SONG_LICENSE_URL}\n\nAnda dapat mengajukan kembali setelah memastikan lagu tersebut tersedia di daftar tersebut.\n\n${tail}\n\nHormat kami,\n${SIGN_C2M}`},
+    {grp:"cover",id:"samename",ic:"info",name:"Judul sama, lagu berbeda",desc:"Judul ada di daftar Songs Licensed, tetapi itu lagu yang berbeda.",
+     subject:`Cover to Master Ditolak - Judul Sama, Lagu Berbeda - ${c.title}`,
+     body:`Halo,\n\nMohon maaf, pengajuan Cover to Master Anda belum dapat kami setujui. Judul lagu yang diajukan memang ada di daftar Songs Licensed kami, tetapi lagu tersebut berbeda dengan lagu yang Anda ajukan (komposer dan versinya tidak sama). Dengan begitu, lagu yang Anda ajukan belum terdaftar di daftar Songs Licensed kami.\n\n${d}\n\nMohon periksa kembali daftar Songs Licensed melalui link di bawah ini, dan pastikan judul serta komposer lagunya sesuai dengan lagu yang Anda maksud:\n${SONG_LICENSE_URL}\n\nAnda dapat mengajukan kembali setelah memastikan lagu yang dimaksud tersedia di daftar tersebut.\n\n${tail}\n\nHormat kami,\n${SIGN_C2M}`},
+    {grp:"cover",id:"composer",ic:"users",name:"Komposer tidak tersedia / tidak dikelola lagi",desc:"Komposer tidak tersedia atau sudah tidak dikelola.",
+     subject:`Cover to Master Ditolak - Komposer Tidak Tersedia - ${c.title}`,
+     body:`Halo,\n\nMohon maaf, pengajuan Cover to Master Anda belum dapat kami setujui karena komposer dari lagu yang diajukan tidak tersedia, atau sudah tidak dikelola dan tidak bekerja sama lagi dengan kami.\n\n${d}\n\nSilakan memilih lagu lain dari komposer yang masih bekerja sama dengan kami, lalu ajukan kembali.\n\n${tail}\n\nHormat kami,\n${SIGN_C2M}`},
+    {grp:"cover",id:"other_c2m",ic:"chat",name:"Alasan lain (tulis sendiri)",desc:"Template kosong, isi alasan penolakan secara manual.",
+     subject:`Cover to Master Ditolak - ${c.title}`,
+     body:`Halo,\n\nMohon maaf, pengajuan Cover to Master Anda belum dapat kami setujui dengan alasan berikut:\n\n[Tulis alasan penolakan di sini]\n\n${d}\n\n${tail}\n\nHormat kami,\n${SIGN_C2M}`},
+    {grp:"original",id:"copyright",ic:"alert",name:"Hak cipta / lisensi",desc:"Reject karena potensi pelanggaran hak cipta atau masalah lisensi.",
      subject:`Rilisan Ditolak - ${c.title}`,
      body:`Halo,\n\nMohon maaf, rilisan Anda tidak dapat kami setujui karena berpotensi melanggar hak cipta atau terdapat masalah lisensi.\n\n${d}\n\nSilakan tinjau kembali rilisan Anda dan hubungi tim support kami jika membutuhkan penjelasan lebih lanjut.\n\nHormat kami,\n${SIGN_DEFAULT}`},
-    {id:"other",ic:"chat",name:"Alasan lain (tulis sendiri)",desc:"Template kosong, isi alasan penolakan secara manual.",
+    {grp:"original",id:"other",ic:"chat",name:"Alasan lain (tulis sendiri)",desc:"Template kosong, isi alasan penolakan secara manual.",
      subject:`Rilisan Ditolak - ${c.title}`,
-     body:`Halo,\n\nMohon maaf, rilisan Anda belum dapat kami setujui dengan alasan berikut:\n\n[Tulis alasan penolakan di sini]\n\n${d}\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nHormat kami,\n${SIGN_DEFAULT}`}
+     body:`Halo,\n\nMohon maaf, rilisan Anda belum dapat kami setujui dengan alasan berikut:\n\n[Tulis alasan penolakan di sini]\n\n${d}\n\n${tail}\n\nHormat kami,\n${SIGN_DEFAULT}`}
   ];
 }
+const tplsFor=()=>getTemplates(C.kind,C.ctx).filter(t=>!t.grp||t.grp===C.grp);
 
 /* ---------- COMPOSER (APPROVE / REJECT) ---------- */
 let C=null;
@@ -1265,8 +1270,8 @@ async function openComposer(kind,uid,rid){
   try{rel=(await db.ref(`releases/${uid}/${rid}`).once("value")).val()||item}
   catch(err){console.error(err);hideLoading();return showAlert("Tanggal rilis dan UPC tidak bisa diambil. Periksa koneksi lalu coba lagi.","Gagal Membuka Template","danger")}
   hideLoading();
-  const ctx={title:rel.title||"-",artist:rel.artist||"-",date:fmtDate(rel.date),upc:String(rel.ean||rel.upc||"").trim()||"-",publisher:PUBLISHERS[0]};
-  C={kind,uid,rid,ctx,email:item.email||"",idx:0,tpls:[]};
+  const ctx={title:rel.title||"-",artist:rel.artist||"-",date:fmtDate(rel.date),upc:String(rel.ean||rel.upc||"").trim()||"-"};
+  C={kind,uid,rid,ctx,email:item.email||"",idx:0,tpls:[],grp:relType(rel)==="cover"?"cover":"original"};
   const ok=kind==="approve";
   setIcon($("cmpIcon"),ok?"success":"danger",ok?"check":"xc");
   $("cmpTitle").textContent=ok?"Approve Rilisan":"Reject Rilisan";
@@ -1276,14 +1281,12 @@ async function openComposer(kind,uid,rid){
   const send=$("cmpSend");
   send.textContent=ok?"Approve & Kirim Email":"Reject & Kirim Email";
   send.className="btn btn-main "+(ok?"btn-success":"btn-danger");
-  const sel=$("cmpPublisher");
-  sel.innerHTML=PUBLISHERS.map(p=>'<option value="'+esc(p)+'">'+esc(p)+'</option>').join("");
-  C.tpls=getTemplates(kind,ctx);
+  $("cmpGrpWrap").hidden=ok;paintGrp();
   selectTemplate(0);
   $("composerModal").classList.add("show");
 }
 function selectTemplate(i){
-  C.idx=i;C.tpls=getTemplates(C.kind,C.ctx);
+  C.idx=i;C.tpls=tplsFor();
   const t=C.tpls[i];
   $("cmpTpls").innerHTML="";
   C.tpls.forEach((x,n)=>{
@@ -1293,13 +1296,13 @@ function selectTemplate(i){
     b.addEventListener("click",()=>selectTemplate(n));
     $("cmpTpls").appendChild(b);
   });
-  $("cmpPubWrap").hidden=!t.pub;
   $("cmpSubject").value=t.subject;$("cmpBody").value=t.body;
   updateNote();
 }
-$("cmpPublisher").addEventListener("change",()=>{
-  if(!C)return;C.ctx.publisher=$("cmpPublisher").value;selectTemplate(C.idx);
-});
+function paintGrp(){document.querySelectorAll("#cmpGrp button").forEach(b=>b.classList.toggle("on",!!C&&b.dataset.g===C.grp))}
+document.querySelectorAll("#cmpGrp button").forEach(b=>b.addEventListener("click",()=>{
+  if(!C||C.kind==="approve")return;C.grp=b.dataset.g;paintGrp();selectTemplate(0);
+}));
 function emailOk(){return /^\S+@\S+\.\S+$/.test(C.email||"")}
 function pendingPlaceholder(){
   const b=$("cmpBody").value;
@@ -1475,7 +1478,7 @@ function mailHtml(subject, body){
     : '<span style="color:#5b5499;font-weight:bold">' + esc(l) + '</span>').join("<br>");
   const logo = '<img src="' + MAIL_LOGO + '" alt="' + MAIL_BRAND + '" height="30" style="display:block;border:0;height:30px;width:auto;max-width:200px;font-size:15px;font-weight:bold;color:#ffffff;' + MAIL_F + '">';
   return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eceaf5" style="background:#eceaf5"><tr><td align="center" style="padding:28px 12px">' +
-    '<table role="presentation" width="580" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:580px;max-width:100%;background:#ffffff;border:1px solid #dcd9ee">' +
+    '<table role="presentation" width="580" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:580px;min-width:580px;background:#ffffff;border:1px solid #dcd9ee">' +
     '<tr><td bgcolor="#5b5499" style="background:#5b5499;background-image:radial-gradient(circle at 92% -10%,rgba(169,163,242,.55) 0%,rgba(169,163,242,0) 55%),linear-gradient(135deg,#7772a8 0%,#4a4388 100%);padding:0">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
     '<tr><td style="padding:30px 34px 22px">' + logo + '</td></tr>' +
