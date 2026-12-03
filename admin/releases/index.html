@@ -237,12 +237,148 @@ body{padding-bottom:40px;padding-left:var(--side)}
 .st-down{background:#e5e7eb;color:#475569}
 .typ{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#efedfb;color:#5b55a0}
 .typ.cv{background:#fff1dc;color:#a8631a}
+
+/* ---------- TOOLBAR & FILTER (sama seperti halaman rilis user) ---------- */
+body.lock{overflow:hidden}
+.toolbar{display:flex;gap:10px;margin:14px 0 12px}
+.toolbar .search{position:relative;flex:1;min-width:0;margin:0}
+.toolbar .search>.i{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#a3a5b0;pointer-events:none}
+.toolbar .search input{width:100%;height:48px;padding:0 44px;border-radius:15px;border:1.5px solid var(--line);background:#fafafd;font-size:16px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.toolbar .search input::-webkit-search-cancel-button{display:none}
+.toolbar .search input::placeholder{color:#b3b5c0}
+.toolbar .search input:focus{border-color:var(--ink);background:#fff;box-shadow:0 0 0 4px rgba(119,114,168,.14)}
+.search .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:10px;display:none;align-items:center;justify-content:center;color:#8a8d9a}
+.search .clear:hover{background:var(--bg)}
+.search .clear.show{display:flex}
+.search .clear .i{position:static;transform:none;width:15px;height:15px;color:inherit}
+.fbtn{position:relative;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 18px;border-radius:15px;border:1.5px solid var(--line);background:#fafafd;font-size:13px;font-weight:700;color:var(--ink);transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.fbtn:hover{border-color:#cfcfdb;background:#fff}
+.fbtn:active{transform:scale(.97)}
+.fbtn .i{width:16px;height:16px}
+.fbtn .fc{display:none;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--ink);color:#fff;font-size:10px;font-weight:700;align-items:center;justify-content:center}
+.fbtn.on{border-color:var(--ink);background:#fff}
+.fbtn.on .fc{display:inline-flex}
+.sort{position:relative;flex-shrink:0}
+.sort select{appearance:none;-webkit-appearance:none;height:48px;padding:0 38px 0 16px;border-radius:15px;border:1.5px solid var(--line);background:#fafafd;font-size:13px;font-weight:600;color:var(--ink);outline:none;cursor:pointer}
+.sort select:focus{border-color:var(--ink)}
+.sort::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:2px solid #8a8d9a;border-bottom:2px solid #8a8d9a;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.active-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}
+.af{display:inline-flex;align-items:center;gap:6px;max-width:100%;height:30px;padding:0 5px 0 11px;border-radius:999px;background:#eeedf7;color:#4b4880;font-size:12px;font-weight:600}
+.af span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
+.af button{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(75,72,128,.12)}
+.af button:hover{background:rgba(75,72,128,.22)}
+.af button .i{width:11px;height:11px;stroke-width:2.6}
+.af-reset{height:30px;padding:0 8px;font-size:12px;font-weight:700;color:var(--accent)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:12px;font-weight:600;color:#575a67;white-space:nowrap;transition:all .2s}
+.chip:hover{border-color:#cfcfdb}
+.chip .c{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--bg);font-size:10px;font-weight:700;color:var(--muted)}
+.chip .d{width:7px;height:7px;border-radius:50%;background:var(--dot,#858891)}
+.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.active .c{background:rgba(255,255,255,.18);color:#fff}
+.chip.alert:not(.active){border-color:#fdba74;background:#fff7ed;color:#c2410c}
+.chip.alert:not(.active) .c{background:#f97316;color:#fff}
+.result-note{font-size:12px;color:var(--muted);margin:0 2px 12px}
+.fmodal{position:fixed;inset:0;z-index:450;display:flex;align-items:flex-end;justify-content:center;background:rgba(13,13,18,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.fmodal.show{opacity:1;visibility:visible}
+.fsheet{width:100%;max-width:520px;max-height:86dvh;background:var(--paper);border-radius:24px 24px 0 0;display:flex;flex-direction:column;transform:translateY(28px);transition:transform .45s var(--ease)}
+.fmodal.show .fsheet{transform:none}
+.fhead{display:flex;align-items:center;gap:10px;padding:16px 16px 10px 18px}
+.fhead .tt{flex:1;min-width:0}
+.fhead h3{font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.fhead small{display:block;margin-top:1px;font-size:12px;color:var(--muted)}
+.fx{width:36px;height:36px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fx .i{width:16px;height:16px}
+.fbody{overflow-y:auto;padding:4px 18px 14px;overscroll-behavior:contain}
+.fsec{padding-top:14px}
+.fsec+.fsec{margin-top:14px;border-top:1px solid var(--line)}
+.fsec-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.fsec-h b{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8d9a}
+.fsec-h em{font-style:normal;font-size:11px;font-weight:700;color:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;padding:10px 11px;border-radius:14px;border:1.5px solid var(--line);background:#fafafd;text-align:left;transition:border-color .2s,background .2s,box-shadow .2s,transform .2s var(--ease)}
+.tile:active{transform:scale(.97)}
+.tile .ti{width:28px;height:28px;border-radius:9px;background:#eeedf7;color:var(--accent);display:flex;align-items:center;justify-content:center}
+.tile .ti .i{width:15px;height:15px}
+.tile b{font-size:12px;font-weight:700;line-height:1.25}
+.tile small{font-size:11px;color:var(--muted);font-weight:500}
+.tile.on{border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px rgba(119,114,168,.14)}
+.tile.on .ti{background:var(--ink);color:#fff}
+.ms-search{position:relative;margin-bottom:6px}
+.ms-search .i{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:#a3a5b0;pointer-events:none}
+.ms-search input{width:100%;height:40px;padding:0 12px 0 34px;border-radius:12px;border:1.5px solid var(--line);background:#fafafd;font-size:16px;outline:none;color:var(--ink)}
+.ms-search input:focus{border-color:var(--ink);background:#fff}
+.ms-list{max-height:172px;overflow-y:auto;overscroll-behavior:contain;margin:0 -4px;padding:0 4px}
+.ms-row{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:6px 8px;border-radius:12px;text-align:left;transition:background .15s}
+.ms-row:hover{background:#f6f5fb}
+.ms-box{width:20px;height:20px;border-radius:7px;border:1.5px solid #c4c3d6;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s,border-color .2s}
+.ms-box .i{width:12px;height:12px;stroke-width:3.2;color:#fff;opacity:0}
+.ms-row.on .ms-box{background:var(--ink);border-color:var(--ink)}
+.ms-row.on .ms-box .i{opacity:1}
+.ms-av{width:26px;height:26px;border-radius:50%;background:#eeedf7;color:var(--accent);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ms-av .i{width:13px;height:13px}
+.ms-nm{flex:1;min-width:0;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ms-c{font-size:11px;font-weight:700;color:var(--muted);background:var(--bg);min-width:22px;height:20px;padding:0 6px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.ms-empty{padding:14px 8px;font-size:12px;color:var(--muted);text-align:center}
+.ffoot{display:flex;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.ffoot .btn{height:48px;border-radius:15px}
+.ffoot .btn-light{flex:0 0 auto;padding:0 18px}
+.ffoot .go{flex:1}
+/* ---------- KOLOM PENGAJUAN TAKEDOWN ---------- */
+.td-card{border-color:#fdba74;background:linear-gradient(180deg,#fff7ed 0,#fff 120px)}
+.td-head{display:flex;align-items:center;gap:12px}
+.td-head .m-icon{width:44px;height:44px;border-radius:14px;margin:0;background:linear-gradient(135deg,#ffedd5,#fed7aa);color:#c2410c}
+.td-head .m-icon .i{width:21px;height:21px}
+.td-head .tt{flex:1;min-width:0}
+.td-head h3{font-size:16px;font-weight:800;letter-spacing:-.02em;color:#9a3412}
+.td-head p{margin-top:2px;font-size:12px;color:#b45309;line-height:1.5}
+.td-all{height:34px;padding:0 14px;border-radius:999px;background:#f97316;color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.td-all:hover{background:#ea580c}
+.td-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.td-item{display:flex;gap:12px;align-items:center;padding:12px;background:#fff;border:1px solid #fed7aa;border-radius:16px;min-width:0}
+.td-item .u-ava{width:42px;height:42px;border-radius:12px}
+.td-info{flex:1;min-width:0}
+.td-info b{display:block;font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.td-info span{display:block;margin-top:1px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.td-info em{display:block;margin-top:5px;font-style:normal;font-size:12px;line-height:1.5;color:#9a4a0c;overflow-wrap:anywhere}
+.td-acts{display:flex;gap:6px;flex-shrink:0}
+.td-acts button{height:34px;padding:0 12px;border-radius:11px;font-size:12px;font-weight:700;border:1.5px solid var(--line);background:#fff;white-space:nowrap}
+.td-acts .ok{background:var(--ink);border-color:var(--ink);color:#fff}
+.td-acts .no{color:#d83a3a}
+.td-acts .no:hover{background:#fff1f1;border-color:#f3c5c5}
+.td-more{margin-top:10px;font-size:12px;font-weight:600;color:#b45309;text-align:center}
+.nbadge{display:none;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#f97316;color:#fff;font-size:10px;font-weight:800;align-items:center;justify-content:center;margin-left:auto}
+.nbadge.show{display:inline-flex}
+.b-item{position:relative}
+.b-item .nbadge{position:absolute;top:8px;left:calc(50% + 6px);margin:0}
+@media(max-width:700px){
+.toolbar{flex-wrap:wrap;gap:8px}
+.toolbar .search{flex:1 1 100%}
+.toolbar .search input{height:44px}
+.fbtn{flex:1;height:44px;padding:0 12px}
+.sort{flex:1}
+.sort select{width:100%;height:44px}
+.fhead h3{font-size:17px}
+.tile{padding:9px}
+.td-item{flex-wrap:wrap}
+.td-acts{width:100%}
+.td-acts button{flex:1}
+.td-head{flex-wrap:wrap}
+.td-all{width:100%}
+}
 .u-reason{margin-top:7px;padding:7px 10px;border-radius:10px;background:#fff4e8;color:#9a4a0c;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="17" cy="18" r="2.5"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-mail2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10.5 9-7.5 9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
 <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></symbol>
@@ -270,7 +406,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
   <nav class="side-nav" aria-label="Main navigation">
     <a href="../home"><svg class="i"><use href="#i-home"/></svg>Home</a>
     <a href="../users"><svg class="i"><use href="#i-users"/></svg>Artists &amp; Accounts</a>
-    <a href="../releases" class="active"><svg class="i"><use href="#i-disc"/></svg>Release Submissions</a>
+    <a href="../releases" class="active"><svg class="i"><use href="#i-disc"/></svg>Release Submissions<span class="nbadge" data-tdbadge></span></a>
     <a href="../message"><svg class="i"><use href="#i-chat"/></svg>Support Inbox</a>
     <a href="../income"><svg class="i"><use href="#i-chart"/></svg>Royalty Management</a>
   </nav>
@@ -292,6 +428,17 @@ body{padding-bottom:40px;padding-left:var(--side)}
 
 <main class="wrap">
   <div class="head"><small>Dynotic Admin Panel</small><h1>Release Submissions</h1></div>
+
+  <!-- PENGAJUAN TAKEDOWN -->
+  <section class="card td-card" id="tdCard" hidden>
+    <div class="td-head">
+      <div class="m-icon"><svg class="i"><use href="#i-alert"/></svg></div>
+      <div class="tt"><h3 id="tdTitle">Pengajuan Takedown</h3><p>Artis meminta rilisannya diturunkan. Setujui atau tolak langsung dari sini.</p></div>
+      <button class="td-all" id="tdAll" type="button">Lihat di daftar</button>
+    </div>
+    <div class="td-list" id="tdList"></div>
+    <div class="td-more" id="tdMore" hidden></div>
+  </section>
 
   <!-- ADD RELEASE -->
   <section class="card">
@@ -355,10 +502,24 @@ body{padding-bottom:40px;padding-left:var(--side)}
   <!-- RELEASES -->
   <section class="card">
     <h3>Semua Rilisan</h3>
-    <div class="search">
-      <svg class="i"><use href="#i-search"/></svg>
-      <input class="input" id="searchInput" placeholder="Cari judul, artis, atau email...">
+    <div class="toolbar">
+      <div class="search">
+        <svg class="i"><use href="#i-search"/></svg>
+        <input type="search" id="searchInput" placeholder="Cari judul, artis, label, email…" autocomplete="off" enterkeyhint="search">
+        <button class="clear" id="clearSearch" type="button" aria-label="Hapus pencarian"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+      <button class="fbtn" id="filterBtn" type="button" aria-haspopup="dialog"><svg class="i"><use href="#i-sliders"/></svg>Filter<span class="fc" id="fCount">0</span></button>
+      <div class="sort">
+        <select id="sortSelect" aria-label="Urutkan">
+          <option value="new">Terbaru</option>
+          <option value="old">Terlama</option>
+          <option value="title">Judul A–Z</option>
+        </select>
+      </div>
     </div>
+    <div class="active-f" id="activeF" hidden></div>
+    <div class="chips" id="chips" role="tablist" aria-label="Filter status"></div>
+    <div class="result-note" id="resultNote" hidden></div>
     <div class="users" id="releaseList"><div class="empty" style="grid-column:1/-1">Memuat rilisan...</div></div>
     <div class="pager" id="pager">
       <button class="btn btn-light" id="prevPage" type="button">Prev</button>
@@ -371,7 +532,7 @@ body{padding-bottom:40px;padding-left:var(--side)}
 <nav class="bottom" aria-label="Main navigation">
   <a href="../home" class="b-item"><svg class="i"><use href="#i-home"/></svg>Home</a>
   <a href="../users" class="b-item"><svg class="i"><use href="#i-users"/></svg>Artists</a>
-  <a href="../releases" class="b-item active"><svg class="i"><use href="#i-disc"/></svg>Releases</a>
+  <a href="../releases" class="b-item active"><svg class="i"><use href="#i-disc"/></svg>Releases<span class="nbadge" data-tdbadge></span></a>
   <a href="../message" class="b-item"><svg class="i"><use href="#i-chat"/></svg>Inbox</a>
   <a href="../income" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Royalty</a>
 </nav>
@@ -450,6 +611,20 @@ body{padding-bottom:40px;padding-left:var(--side)}
     <button class="btn btn-dark" type="button" id="accNext" disabled>Lanjutkan</button>
   </div>
 </div></div>
+
+<div class="fmodal" id="fModal" role="dialog" aria-modal="true" aria-labelledby="fTitle" aria-hidden="true">
+  <div class="fsheet">
+    <div class="fhead">
+      <div class="tt"><h3 id="fTitle">Filter rilisan</h3><small>Pilih satu atau lebih kriteria</small></div>
+      <button type="button" class="fx" id="fClose" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="fbody" id="fBody"></div>
+    <div class="ffoot">
+      <button type="button" class="btn btn-light" id="fReset">Reset</button>
+      <button type="button" class="btn btn-dark go" id="fApply">Tampilkan rilisan</button>
+    </div>
+  </div>
+</div>
 
 <div class="loading" id="customLoading"><div class="loader-box">Memproses...</div></div>
 
@@ -669,10 +844,239 @@ $("saveBtn").addEventListener("click",async()=>{
 });
 
 /* ---------- LOAD & RENDER ---------- */
-function applyFilter(){
-  const q=$("searchInput").value.toLowerCase().trim();
-  filteredData=releasesData.filter(d=>(d.email||"").toLowerCase().includes(q)||(d.artist||"").toLowerCase().includes(q)||(d.title||"").toLowerCase().includes(q));
+/* ---------- FILTER: status, jenis, artis, label, akun ---------- */
+const STATUS_MAP={proses:"process",processing:"process",process:"process","request takedown":"request_takedown",requesttakedown:"request_takedown",takedown_requested:"request_takedown",taken_down:"takedown"};
+const STATUS_INFO={
+  request_takedown:{label:"Pengajuan Takedown",color:"#f97316"},
+  process:{label:"Process",color:"#3b82f6"},
+  pending:{label:"Pending",color:"#f59e0b"},
+  schedule:{label:"Schedule",color:"#8b5cf6"},
+  approved:{label:"Approved",color:"#10b981"},
+  takedown:{label:"Takedown",color:"#64748b"},
+  rejected:{label:"Rejected",color:"#ef4444"}
+};
+const STATUS_ORDER=["request_takedown","process","pending","schedule","approved","takedown","rejected"];
+const statusKey=d=>{const s=String(d.status||"pending").toLowerCase().trim();return STATUS_MAP[s]||s};
+const statusInfo=s=>STATUS_INFO[s]||{label:s.charAt(0).toUpperCase()+s.slice(1),color:"#858891"};
+const artistOf=d=>String(d.artist||"").trim();
+const labelOf=d=>String(d.label||"").trim()||"Dynotic";
+const emailOf=d=>{const e=String(d.email||"").trim();return e==="-"?"":e};
+const ic=n=>'<svg class="i"><use href="#i-'+n+'"/></svg>';
+let activeStatus="all",sortMode="new",fType="all",fArtists=new Set(),fLabels=new Set(),fEmails=new Set();
+let pType="all",pArtists=new Set(),pLabels=new Set(),pEmails=new Set();
+
+function curF(){return{status:activeStatus,type:fType,artists:fArtists,labels:fLabels,emails:fEmails,q:$("searchInput").value.toLowerCase().trim()}}
+function matchRel(d,f){
+  if(f.status!=="all"&&statusKey(d)!==f.status)return false;
+  if(f.type!=="all"&&relType(d)!==f.type)return false;
+  if(f.artists.size&&!f.artists.has(artistOf(d)))return false;
+  if(f.labels.size&&!f.labels.has(labelOf(d)))return false;
+  if(f.emails.size&&!f.emails.has(emailOf(d)))return false;
+  if(!f.q)return true;
+  return[d.title,d.artist,d.label,d.email,d.upc,d.ean,d.genre,d.featuring].some(v=>String(v||"").toLowerCase().includes(f.q));
 }
+function applyFilter(){
+  const f=curF();
+  filteredData=releasesData.filter(d=>matchRel(d,f));
+  filteredData.sort((a,b)=>{
+    if(sortMode==="title")return String(a.title||"").localeCompare(String(b.title||""),"id");
+    const diff=(b.time||0)-(a.time||0);
+    return sortMode==="old"?-diff:diff;
+  });
+  renderChips();renderActive();renderNote();renderTakedown();
+}
+function renderNote(){
+  const n=$("resultNote");
+  const has=curF().q||activeStatus!=="all"||fType!=="all"||fArtists.size||fLabels.size||fEmails.size;
+  n.hidden=!has;if(has)n.textContent=filteredData.length+" rilisan ditemukan";
+}
+function renderChips(){
+  const box=$("chips");box.innerHTML="";
+  const make=(key,label,count,color,alert)=>{
+    const b=document.createElement("button");b.type="button";
+    b.className="chip"+(activeStatus===key?" active":"")+(alert?" alert":"");
+    b.setAttribute("role","tab");b.setAttribute("aria-selected",String(activeStatus===key));
+    if(color)b.style.setProperty("--dot",color);
+    b.innerHTML=(color?'<span class="d"></span>':"")+esc(label)+'<span class="c">'+count+"</span>";
+    b.addEventListener("click",()=>{activeStatus=key;applyFilter();renderPage(1)});
+    box.appendChild(b);
+  };
+  make("all","Semua",releasesData.length);
+  const present=[...new Set(releasesData.map(statusKey))];
+  const list=STATUS_ORDER.concat(present.filter(s=>!STATUS_ORDER.includes(s)));
+  if(activeStatus!=="all"&&!list.includes(activeStatus))list.push(activeStatus);
+  list.forEach(s=>{
+    const n=releasesData.filter(d=>statusKey(d)===s).length;
+    if(n>0||activeStatus===s)make(s,statusInfo(s).label,n,statusInfo(s).color,s==="request_takedown"&&n>0);
+  });
+}
+function renderActive(){
+  const n=(fType!=="all"?1:0)+fArtists.size+fLabels.size+fEmails.size;
+  $("fCount").textContent=n;$("filterBtn").classList.toggle("on",n>0);
+  const box=$("activeF");box.innerHTML="";box.hidden=n===0;
+  if(!n)return;
+  const add=(text,fn)=>{
+    const el=document.createElement("span");el.className="af";
+    el.innerHTML='<span></span><button type="button" aria-label="Hapus filter">'+ic("x")+'</button>';
+    el.querySelector("span").textContent=text;
+    el.querySelector("button").addEventListener("click",()=>{fn();applyFilter();renderPage(1)});
+    box.appendChild(el);
+  };
+  if(fType!=="all")add(fType==="cover"?"Cover to Master":"Original Asset",()=>{fType="all"});
+  fArtists.forEach(a=>add("Artis: "+a,()=>fArtists.delete(a)));
+  fLabels.forEach(l=>add("Label: "+l,()=>fLabels.delete(l)));
+  fEmails.forEach(m=>add("Akun: "+m,()=>fEmails.delete(m)));
+  const rs=document.createElement("button");rs.type="button";rs.className="af-reset";rs.textContent="Reset";
+  rs.addEventListener("click",()=>{fType="all";fArtists.clear();fLabels.clear();fEmails.clear();applyFilter();renderPage(1)});
+  box.appendChild(rs);
+}
+
+/* ---------- KOLOM PENGAJUAN TAKEDOWN ---------- */
+const TD_SHOW=3;
+function renderTakedown(){
+  const reqs=releasesData.filter(d=>statusKey(d)==="request_takedown")
+    .sort((a,b)=>(b.takedownRequestedAt||b.time||0)-(a.takedownRequestedAt||a.time||0));
+  const n=reqs.length;
+  document.querySelectorAll("[data-tdbadge]").forEach(b=>{b.textContent=n>99?"99+":n;b.classList.toggle("show",n>0)});
+  const card=$("tdCard");card.hidden=n===0;
+  if(!n)return;
+  $("tdTitle").textContent=n+" Pengajuan Takedown";
+  const list=$("tdList");list.innerHTML="";
+  reqs.slice(0,TD_SHOW).forEach(d=>{
+    const el=document.createElement("div");el.className="td-item";
+    const ava=d.cover?'<img src="'+esc(d.cover)+'" alt="" loading="lazy">':esc((d.title||"-").charAt(0).toUpperCase());
+    const reason=d.takedownReason?String(d.takedownReason):"";
+    el.innerHTML='<div class="u-ava">'+ava+'</div><div class="td-info"><b>'+esc(d.title||"-")+'</b><span>'+esc(d.artist||"-")+' · '+esc(d.email||"-")+'</span>'+
+      (reason?'<em><b style="display:inline">Alasan:</b> '+esc(reason.length>140?reason.slice(0,140)+"…":reason)+'</em>':"")+'</div>'+
+      '<div class="td-acts"><button type="button" class="no" data-a="no">Tolak</button><button type="button" class="ok" data-a="ok">Setujui</button></div>';
+    el.querySelector('[data-a="ok"]').addEventListener("click",()=>approveTakedown(d.uid,d.rid));
+    el.querySelector('[data-a="no"]').addEventListener("click",()=>rejectTakedown(d.uid,d.rid));
+    list.appendChild(el);
+  });
+  const more=$("tdMore");more.hidden=n<=TD_SHOW;
+  if(n>TD_SHOW)more.textContent="+"+(n-TD_SHOW)+" pengajuan lainnya. Tekan “Lihat di daftar” untuk melihat semua.";
+}
+$("tdAll").addEventListener("click",()=>{
+  activeStatus="request_takedown";fType="all";fArtists.clear();fLabels.clear();fEmails.clear();
+  $("searchInput").value="";$("clearSearch").classList.remove("show");
+  applyFilter();renderPage(1);
+  $("chips").scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+/* ---------- FILTER SHEET ---------- */
+const fModal=$("fModal");
+const KIND={artist:{get:artistOf,ph:"Cari artis…",none:"Belum ada artis di rilisan."},label:{get:labelOf,ph:"Cari label…",none:"Belum ada label."},email:{get:emailOf,ph:"Cari email akun…",none:"Belum ada akun."}};
+function optionsFor(kind){
+  const m=new Map();
+  releasesData.forEach(d=>{const k=KIND[kind].get(d);if(k)m.set(k,(m.get(k)||0)+1)});
+  return[...m].map(([name,count])=>({name,count})).sort((a,b)=>a.name.localeCompare(b.name,"id"));
+}
+function pendingCount(){
+  const f=Object.assign(curF(),{type:pType,artists:pArtists,labels:pLabels,emails:pEmails});
+  return releasesData.filter(d=>matchRel(d,f)).length;
+}
+function updateApply(){
+  const n=pendingCount(),b=$("fApply");
+  b.textContent=n===0?"Tidak ada rilisan":"Tampilkan "+n+" rilisan";
+  b.disabled=n===0;
+}
+function buildMs(box,kind,set){
+  const opts=optionsFor(kind),wrap=document.createElement("div");
+  let search=null;
+  if(opts.length>5){
+    const s=document.createElement("div");s.className="ms-search";
+    s.innerHTML=ic("search")+'<input type="text" autocomplete="off" autocapitalize="off" placeholder="'+KIND[kind].ph+'" aria-label="Cari">';
+    wrap.appendChild(s);search=s.querySelector("input");
+  }
+  const list=document.createElement("div");list.className="ms-list";
+  wrap.appendChild(list);box.appendChild(wrap);
+  const count=box.parentElement.querySelector(".fsec-h em");
+  const paint=()=>{count.textContent=set.size?set.size+" dipilih":""};
+  function render(){
+    const q=search?search.value.trim().toLowerCase():"";
+    list.innerHTML="";
+    const shown=opts.filter(o=>!q||o.name.toLowerCase().includes(q));
+    if(!shown.length){list.innerHTML='<div class="ms-empty">'+(opts.length?"Tidak ditemukan.":KIND[kind].none)+"</div>";return}
+    shown.forEach(o=>{
+      const row=document.createElement("button");row.type="button";
+      row.className="ms-row"+(set.has(o.name)?" on":"");
+      row.setAttribute("role","checkbox");row.setAttribute("aria-checked",String(set.has(o.name)));
+      row.innerHTML='<span class="ms-box">'+ic("check")+'</span><span class="ms-av"></span><span class="ms-nm"></span><span class="ms-c"></span>';
+      const av=row.querySelector(".ms-av");
+      if(kind==="artist")av.textContent=o.name.charAt(0).toUpperCase();
+      else av.innerHTML=ic(kind==="label"?"tag":"mail2");
+      row.querySelector(".ms-nm").textContent=o.name;
+      row.querySelector(".ms-c").textContent=o.count;
+      row.addEventListener("click",()=>{
+        if(set.has(o.name))set.delete(o.name);else set.add(o.name);
+        const on=set.has(o.name);
+        row.classList.toggle("on",on);row.setAttribute("aria-checked",String(on));
+        paint();updateApply();
+      });
+      list.appendChild(row);
+    });
+  }
+  if(search)search.addEventListener("input",render);
+  render();paint();
+}
+function buildTiles(box){
+  const cnt={all:releasesData.length,original:0,cover:0};
+  releasesData.forEach(d=>cnt[relType(d)]++);
+  const defs=[{v:"all",label:"Semua",icon:"grid"},{v:"original",label:"Original Asset",icon:"music"},{v:"cover",label:"Cover to Master",icon:"layers"}];
+  const g=document.createElement("div");g.className="tiles";g.setAttribute("role","radiogroup");
+  defs.forEach(x=>{
+    const b=document.createElement("button");b.type="button";
+    b.className="tile"+(pType===x.v?" on":"");b.setAttribute("role","radio");b.setAttribute("aria-checked",String(pType===x.v));b.dataset.v=x.v;
+    b.innerHTML='<span class="ti">'+ic(x.icon)+'</span><b>'+esc(x.label)+'</b><small>'+cnt[x.v]+' rilisan</small>';
+    b.addEventListener("click",()=>{
+      pType=x.v;
+      g.querySelectorAll(".tile").forEach(t=>{const on=t.dataset.v===pType;t.classList.toggle("on",on);t.setAttribute("aria-checked",String(on))});
+      updateApply();
+    });
+    g.appendChild(b);
+  });
+  box.appendChild(g);
+}
+function renderSheet(){
+  const body=$("fBody");
+  body.innerHTML=
+    '<div class="fsec"><div class="fsec-h"><b>Jenis rilis</b><em></em></div><div data-s="type"></div></div>'+
+    '<div class="fsec"><div class="fsec-h"><b>Nama artis</b><em></em></div><div data-s="artist"></div></div>'+
+    '<div class="fsec"><div class="fsec-h"><b>Nama label</b><em></em></div><div data-s="label"></div></div>'+
+    '<div class="fsec"><div class="fsec-h"><b>Akun (email)</b><em></em></div><div data-s="email"></div></div>';
+  buildTiles(body.querySelector('[data-s="type"]'));
+  buildMs(body.querySelector('[data-s="artist"]'),"artist",pArtists);
+  buildMs(body.querySelector('[data-s="label"]'),"label",pLabels);
+  buildMs(body.querySelector('[data-s="email"]'),"email",pEmails);
+  updateApply();
+}
+function openFilter(){
+  setMenu(false);
+  pType=fType;pArtists=new Set(fArtists);pLabels=new Set(fLabels);pEmails=new Set(fEmails);
+  renderSheet();
+  fModal.classList.add("show");fModal.setAttribute("aria-hidden","false");
+  document.body.classList.add("lock");$("fBody").scrollTop=0;
+}
+function closeFilter(){
+  if(!fModal.classList.contains("show"))return;
+  fModal.classList.remove("show");fModal.setAttribute("aria-hidden","true");
+  document.body.classList.remove("lock");
+}
+$("filterBtn").addEventListener("click",openFilter);
+$("fClose").addEventListener("click",closeFilter);
+fModal.addEventListener("click",e=>{if(e.target===fModal)closeFilter()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeFilter()});
+$("fReset").addEventListener("click",()=>{pType="all";pArtists=new Set();pLabels=new Set();pEmails=new Set();renderSheet()});
+$("fApply").addEventListener("click",()=>{
+  if(pendingCount()===0)return;
+  fType=pType;fArtists=new Set(pArtists);fLabels=new Set(pLabels);fEmails=new Set(pEmails);
+  closeFilter();applyFilter();renderPage(1);
+});
+$("sortSelect").addEventListener("change",e=>{sortMode=e.target.value;applyFilter();renderPage(1)});
+$("clearSearch").addEventListener("click",()=>{
+  $("searchInput").value="";$("clearSearch").classList.remove("show");
+  applyFilter();renderPage(1);$("searchInput").focus();
+});
 function loadReleases(){
   return Promise.all([db.ref("users").once("value"),db.ref("releases").once("value")]).then(([us,rs])=>{
     const emails={};
@@ -709,7 +1113,7 @@ function releaseRow(d){
     '<div class="u-ava">'+ava+'</div>'+
     '<div class="u-info"><div class="u-name">'+esc(d.title||"-")+'</div>'+
       '<div class="u-email">'+esc(d.artist||"-")+' · '+esc(d.email||"-")+'</div>'+
-      '<div class="u-meta">'+statusBadge(d.status)+typeTag(d)+'</div>'+
+      '<div class="u-meta">'+statusBadge(statusKey(d))+typeTag(d)+'<span class="help">'+esc(labelOf(d))+'</span></div>'+
       (d.status==="request_takedown"&&d.takedownReason?'<div class="u-reason"><b>Alasan takedown:</b> '+esc(String(d.takedownReason).length>140?String(d.takedownReason).slice(0,140)+'…':d.takedownReason)+'</div>':'')+'</div>'+
     '<div class="u-actions"><button class="detail-btn" type="button" data-a="detail">Detail</button>'+
       '<div class="menu-wrap"><button class="menu-btn" type="button" aria-label="Menu aksi"><svg class="i"><use href="#i-dots"/></svg></button>'+
@@ -759,6 +1163,7 @@ $("nextPage").addEventListener("click",()=>renderPage(currentPage+1));
 let searchTimer;
 $("searchInput").addEventListener("input",()=>{
   clearTimeout(searchTimer);
+  $("clearSearch").classList.toggle("show",$("searchInput").value.length>0);
   searchTimer=setTimeout(()=>{applyFilter();renderPage(1)},250);
 });
 function openPlatform(uid,rid){
@@ -772,7 +1177,7 @@ function applyStatus(uid,rid,status){
   return db.ref(`releases/${uid}/${rid}/status`).set(status).then(()=>{
     const item=releasesData.find(r=>r.uid===uid&&r.rid===rid);if(item)item.status=status;
     const f=filteredData.find(r=>r.uid===uid&&r.rid===rid);if(f)f.status=status;
-    renderPage(currentPage);
+    applyFilter();renderPage(currentPage);
   });
 }
 function statusError(e){return showAlert("Status rilisan tidak bisa diperbarui.\n\n"+e.message,"Gagal Memperbarui Status","danger")}
@@ -790,7 +1195,7 @@ function applyTakedown(uid,rid,status,extra){
   const upd=Object.assign({status},extra);
   return db.ref(`releases/${uid}/${rid}`).update(upd).then(()=>{
     [releasesData,filteredData].forEach(arr=>{const it=arr.find(r=>r.uid===uid&&r.rid===rid);if(it)it.status=status});
-    renderPage(currentPage);
+    applyFilter();renderPage(currentPage);
   });
 }
 async function approveTakedown(uid,rid){
@@ -1069,67 +1474,4 @@ function mailHtml(subject, body){
     '<tr><td bgcolor="#5b5499" style="background:#5b5499;background-image:radial-gradient(circle at 92% -10%,rgba(169,163,242,.55) 0%,rgba(169,163,242,0) 55%),linear-gradient(135deg,#7772a8 0%,#4a4388 100%);padding:0">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
     '<tr><td style="padding:30px 34px 22px">' + logo + '</td></tr>' +
-    '<tr><td style="padding:0 34px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" bgcolor="#8d88bd" style="height:1px;line-height:1px;font-size:1px;background:#8d88bd">&nbsp;</td></tr></table></td></tr>' +
-    '<tr><td style="padding:28px 34px 34px">' +
-      '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px"><tr><td bgcolor="' + pill[1] + '" style="background:' + pill[1] + ';border-radius:20px;padding:6px 13px;font-size:11px;line-height:14px;font-weight:bold;letter-spacing:1.2px;color:' + pill[2] + ';' + MAIL_F + '">' + pill[0] + '</td></tr></table>' +
-      '<p style="margin:0;font-size:26px;line-height:33px;font-weight:bold;letter-spacing:-.5px;color:#ffffff;' + MAIL_F + '">' + esc(subject) + '</p></td></tr></table></td></tr>' +
-    '<tr><td style="padding:34px;' + MAIL_F + 'color:#14141a">' + html +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 0;border-top:1px solid #ececf3"><tr><td style="padding:22px 0 0;font-size:14px;line-height:22px;color:#14141a;' + MAIL_F + '">Hormat kami,<br>' + sigHtml + '</td></tr></table></td></tr>' +
-    '<tr><td bgcolor="#14141a" style="background:#14141a;padding:24px 34px;' + MAIL_F + '">' +
-    '<p style="margin:0 0 6px;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#ffffff;' + MAIL_F + '">' + MAIL_BRAND + '</p>' +
-    '<p style="margin:0 0 10px;font-size:11px;line-height:17px;color:#9a9db0;' + MAIL_F + '">Email ini dikirim dari ' + MAIL_BRAND + '. Apabila ada pertanyaan, cukup balas email ini.</p>' +
-    '<p style="margin:0;font-size:11px;line-height:16px;color:#6f7280;' + MAIL_F + '">&copy; ' + new Date().getFullYear() + ' ' + MAIL_BRAND + '</p></td></tr>' +
-    '</table></td></tr></table>';
-}
-
-/* kirim lewat Cloudflare Worker (Zoho), butuh login admin Firebase */
-async function sendViaWorker(to, subject, html){
-  if(!to) throw new Error("Email artis kosong");
-  const t = await auth.currentUser.getIdToken();
-  const r = await fetch(MAIL_API, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: "Bearer " + t },
-    body: JSON.stringify({ to, subject, html })
-  });
-  const j = await r.json().catch(() => ({}));
-  if(!r.ok) throw new Error(j.error || ("HTTP " + r.status));
-}
-
-/* menggantikan openMail lama: kirim email berdesain lewat Worker, cadangan: buka aplikasi email */
-async function openMail(email, subject, body){
-  showLoading("Mengirim email...");
-  try{
-    await sendViaWorker(email, subject, mailHtml(subject, body));
-    hideLoading();
-    showAlert("Email berdesain terkirim ke " + email + ".", "Email Terkirim", "success");
-  }catch(e){
-    console.error(e); hideLoading();
-    await showAlert("Email tidak bisa dikirim lewat Worker (" + (e.message || "gagal") + "). Aplikasi email akan dibuka sebagai cadangan.", "Pengiriman Gagal", "warn");
-    location.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body.replace(/\r?\n/g, "\r\n"));
-  }
-}
-
-/* tombol Salin email: salin versi berdesain (untuk ditempel manual bila perlu) */
-(function(){
-  const copy = $("cmpCopy"), copyNew = copy.cloneNode(true);
-  copy.replaceWith(copyNew);
-  copyNew.addEventListener("click", async () => {
-    let ok = false;
-    try{
-      const subject = $("cmpSubject").value.trim(), body = $("cmpBody").value;
-      await navigator.clipboard.write([new ClipboardItem({
-        "text/html": new Blob([mailHtml(subject, body)], { type:"text/html" }),
-        "text/plain": new Blob([body], { type:"text/plain" })
-      })]);
-      ok = true;
-    }catch(e){ console.error(e); }
-    copyNew.textContent = ok ? "Tersalin \u2713" : "Gagal menyalin";
-    setTimeout(() => { copyNew.textContent = "Salin email"; }, 1800);
-  });
-  const hint = document.querySelector(".mail-hint");
-  if(hint) hint.textContent = "Isi email bisa diedit. Email dikirim berdesain lewat Worker; jika gagal, aplikasi email dibuka.";
-})();
-
-</script>
-</body>
-</html>
+    '<tr><td style="padding:0 34px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" bgcolor="#8d88bd" style="height:1px;line-height:1px;font-siz
