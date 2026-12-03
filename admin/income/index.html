@@ -1862,15 +1862,17 @@ function payMail(p){
 function tplRecap(r, m){
   m = m || cur;
   const P = "margin:0 0 24px;font-size:14px;line-height:24px;color:#3b3d49;" + MF;
-  const title = "Royalti Bulan Ini Sudah Tersedia";
+  const per = r.periodLabel || (r.periodKey ? plabel(r.periodKey) : "");
+  const what = per ? "Royalti periode " + per : "Royalti bulan ini";
+  const title = what + " Sudah Tersedia";
   const html = mailFrame(
     '<p style="margin:0 0 14px;font-size:15px;line-height:22px;font-weight:bold;color:#14141a;' + MF + '">Halo ' + esc(m.nama || "Bapak/Ibu") + ',</p>' +
-    '<p style="' + P + '">Kabar baik! Royalti bulan ini sudah tersedia. Terima kasih sudah berkarya dan mempercayakan distribusi musikmu kepada kami. Laporan rincian pendapatanmu bisa diunduh lewat tombol di bawah ini.</p>' +
+    '<p style="' + P + '">Kabar baik! ' + esc(what) + ' sudah tersedia. Terima kasih sudah berkarya dan mempercayakan distribusi musikmu kepada kami. Laporan rincian pendapatanmu bisa diunduh lewat tombol di bawah ini.</p>' +
     '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 0"><tr><td align="center" bgcolor="#5b5499" style="background:#5b5499;background-image:linear-gradient(135deg,#7772a8 0%,#4a4388 100%);border-radius:30px;padding:15px 36px">' +
       '<a href="' + esc(r.url) + '" target="_blank" style="display:block;font-size:15px;line-height:20px;font-weight:bold;color:#ffffff;text-decoration:none;' + MF + '">Unduh Laporan</a></td></tr></table>' +
     '<p style="margin:26px 0 0;font-size:13px;line-height:21px;color:#6f7280;' + MF + '">Laporan juga tersedia di dashboard ' + esc(PRODUCT) + ' pada menu <b>Transaction</b>. Kalau tombol belum bisa dibuka, coba lagi beberapa menit kemudian.</p>',
     { title: title, fixed: true, pill: ["\u2022 LAPORAN TERSEDIA", "#ebeaf6", "#5b5499"] });
-  const text = "Halo " + (m.nama || "Bapak/Ibu") + ",\n\nKabar baik! Royalti bulan ini sudah tersedia. Terima kasih sudah berkarya dan mempercayakan distribusi musikmu kepada kami.\n\nLaporan rincian pendapatanmu bisa diunduh di tautan berikut:\n" + r.url + "\n\nLaporan juga tersedia di dashboard " + PRODUCT + " pada menu Transaction. Kalau tautan belum bisa dibuka, coba lagi beberapa menit kemudian." + SIGN;
+  const text = "Halo " + (m.nama || "Bapak/Ibu") + ",\n\nKabar baik! " + what + " sudah tersedia. Terima kasih sudah berkarya dan mempercayakan distribusi musikmu kepada kami.\n\nLaporan rincian pendapatanmu bisa diunduh di tautan berikut:\n" + r.url + "\n\nLaporan juga tersedia di dashboard " + PRODUCT + " pada menu Transaction. Kalau tautan belum bisa dibuka, coba lagi beberapa menit kemudian." + SIGN;
   return { subject: title + " - " + BRAND, html, text };
 }
 function recapMail(r){ doSend(tplRecap(r, cur), "Laporan royalti - " + (r.periodLabel || plabel(r.periodKey))); }
