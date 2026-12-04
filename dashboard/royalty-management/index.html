@@ -885,8 +885,8 @@ const fl=c=>({type:"pattern",pattern:"solid",fgColor:{argb:c}});
 const thin={style:"thin",color:{argb:LINE}},box={top:thin,bottom:thin,left:thin,right:thin};
 const pc2=p=>+(p*100).toFixed(2);
 const ind=c=>c.al==="left"?1:0;
-function table(wb,name,cols,rows,mf){
-  const ws=wb.addWorksheet(name,{views:[{state:"frozen",ySplit:1,showGridLines:true}],properties:{tabColor:{argb:INK}}});
+function table(wb,name,cols,rows,mf,filter){
+  const ws=wb.addWorksheet(name,{views:[{state:"frozen",ySplit:1,showGridLines:false}],properties:{tabColor:{argb:INK}}});
   const n=cols.length,last=rows.length+1,wd=cols.map(c=>c.w),h=ws.getRow(1);h.height=24;
   cols.forEach((c,i)=>{const x=h.getCell(i+1);x.value=c.l;x.font={name:FN,bold:true,size:10,color:{argb:"FFFFFFFF"}};x.fill=fl(INK);x.border=box;
     x.alignment={vertical:"middle",horizontal:c.al,wrapText:true,indent:ind(c)}});
@@ -904,7 +904,7 @@ function table(wb,name,cols,rows,mf){
     cols.forEach((c,i)=>{const x=t.getCell(i+1);x.fill=fl(SOFT);x.font={name:FN,bold:true,size:10};x.border={top:{style:"medium",color:{argb:INK}},bottom:thin,left:thin,right:thin};x.alignment={vertical:"middle",horizontal:c.al,indent:ind(c)};
       if(i===li)x.value="TOTAL";
       if(c.tot){const L=colL(i+1),sum=rows.reduce((a,v)=>{const q=v[i];return a+(q&&typeof q==="object"?q.res:+q||0)},0);x.value={formula:`SUBTOTAL(109,${L}2:${L}${last})`,result:sum};x.numFmt=c.num?mf:"#,##0"}});
-    ws.autoFilter={from:{row:1,column:1},to:{row:last,column:n}};
+    if(filter)ws.autoFilter={from:{row:1,column:1},to:{row:last,column:n}};
   }
   ws.pageSetup={orientation:"landscape",paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:"1:1"};
   return ws;
@@ -912,7 +912,7 @@ function table(wb,name,cols,rows,mf){
 function summary(wb,s,p,g,cols,mf){
   const pp=pc2(p),D={periode:{l:"Periode",w:22,al:"center"},no:{l:"No",w:6,al:"center",int:1},artis:{l:"Artis",w:34,al:"left",auto:1},baris:{l:"Jumlah baris",w:14,al:"center",int:1,tot:1},total:{l:"Total masuk",w:20,al:"right",num:1,tot:1},potongan:{l:"Potongan "+pp+"%",w:20,al:"right",num:1,tot:1},diterima:{l:"Diterima artis",w:20,al:"right",num:1,tot:1}};
   const rows=g.map((a,r)=>cols.map(([k])=>({periode:perOf(s,a),no:r+1,artis:a.name,baris:a.n,total:a.total,potongan:a.total*p,diterima:a.total*(1-p)})[k]));
-  return table(wb,"Ringkasan",cols.map(([k])=>D[k]),rows,mf);
+  return table(wb,"Ringkasan",cols.map(([k])=>D[k]),rows,mf,false);
 }
 function xv(h,v){if(v===undefined||v===null||v==="")return "";return typeof v==="number"&&/upc|ean|isrc|barcode|kode|code|\bid\b/i.test(h)?String(v):v}
 function detail(wb,name,arr,s,p,mf){
@@ -942,7 +942,7 @@ function detail(wb,name,arr,s,p,mf){
       return set.length<2?(set.length?set[0]:""):set.slice(0,6).join(", ")+(set.length>6?" …":"");
     })));
   });
-  return table(wb,name,cols,rows,mf);
+  return table(wb,name,cols,rows,mf,true);
 }
 $("dl").onclick=async()=>{
   const s=srcs[cur],p=pct(),g=sel(),b=$("dl"),msg=t=>$("msg").textContent=t;
