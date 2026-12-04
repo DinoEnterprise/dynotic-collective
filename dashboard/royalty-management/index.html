@@ -603,7 +603,7 @@ input::placeholder{color:#b3b5c0}
 <label class="sw"><span class="swt"><b>Satu lembar per artis</b><small>Tiap artis punya sheet sendiri</small></span><input type="checkbox" id="exp"></label>
 </div>
 <div class="xcw" id="xcw"><div class="xch"><div><b>Kolom yang ditampilkan</b><small id="xcCount"></small></div><div class="lk"><button type="button" id="xAll">Semua</button><button type="button" id="xNone">Kosongkan</button></div></div><div class="ocs" id="exx"></div><p class="hint">Tiap file bisa beda kolom (misalnya UPC ada di satu file, tidak ada di file lain). Pilihan ini berlaku untuk file yang sedang aktif.</p></div>
-<div class="expc"><div class="expi"><small>Siap diekspor</small><b><span id="selN"></span> artis</b><em id="expP"></em></div>
+<div class="expc"><div class="expi"><small>Siap diekspor</small><b><span id="selN"></span> artis</b><em id="expP"></em><em id="expS"></em></div>
 <div class="acts"><button class="btn" id="dl" type="button"><svg class="i"><use href="#i-download"/></svg>Unduh Excel (.xlsx)</button><button class="btn line" id="cp" type="button">Salin tabel</button></div>
 <p class="hint" id="msg"></p></div></div></details>
     </div>
@@ -764,7 +764,7 @@ function visible(){
 }
 function counts(){
   const s=srcs[cur],p=pct(),ch=sel(),n=groups.length,tot=ch.reduce((a,g)=>a+g.total,0);
-  $("selN").textContent=ch.length+" dari "+n;$("expP").textContent=perAll(s)?"Periode "+perAll(s):"";
+  $("selN").textContent=ch.length+" dari "+n;$("expP").textContent=perAll(s)?"Periode "+perAll(s):"";updSheets();
   $("a4s").textContent=ch.length+" dari "+n+" artis dipilih";$("st4").textContent=ch.length+"/"+n;
   $("bbInfo").textContent=ch.length+" artis · "+fmt(tot*(1-p));
   const c={all:groups.filter(nameOk).length,sel:groups.filter(g=>nameOk(g)&&!s.off.has(g.key)).length};c.unsel=c.all-c.sel;
@@ -866,6 +866,8 @@ $("none").onclick=()=>{visible().forEach(g=>srcs[cur].off.add(g.key));render(fal
 $("inv").onclick=()=>{const o=srcs[cur].off;visible().forEach(g=>o.has(g.key)?o.delete(g.key):o.add(g.key));render(false)};
 $("sortS").onchange=()=>{page=1;render(false)};
 $("bbBtn").onclick=()=>$("dl").click();
+function updSheets(){const s=srcs[cur];if(!s)return;const n=[];if(colsOf().length)n.push("Ringkasan");if($("exd").checked)n.push("Rekap");if($("exp").checked)n.push(sel().length+" lembar artis");$("expS").textContent=n.length?"Isi file: "+n.join(" · ")+". Pindah lembar lewat nama sheet di bagian bawah Excel.":""}
+document.addEventListener("change",updSheets);
 function syncOpt(){$("exdOpt").classList.toggle("off",!$("exd").checked);$("xcw").classList.toggle("off",!$("exd").checked&&!$("exp").checked)}
 $("exd").onchange=$("exp").onchange=syncOpt;syncOpt();
 $("xAll").onclick=()=>{const s=srcs[cur];xHdr(s).forEach(h=>s.xc.add(h));drawXC()};
@@ -886,7 +888,7 @@ const thin={style:"thin",color:{argb:LINE}},box={top:thin,bottom:thin,left:thin,
 const pc2=p=>+(p*100).toFixed(2);
 const ind=c=>c.al==="left"?1:0;
 function table(wb,name,cols,rows,mf,filter){
-  const ws=wb.addWorksheet(name,{views:[{state:"frozen",ySplit:1,showGridLines:false}],properties:{tabColor:{argb:INK}}});
+  const ws=wb.addWorksheet(name,{views:[{showGridLines:false}]});
   const n=cols.length,last=rows.length+1,wd=cols.map(c=>c.w),h=ws.getRow(1);h.height=24;
   cols.forEach((c,i)=>{const x=h.getCell(i+1);x.value=c.l;x.font={name:FN,bold:true,size:10,color:{argb:"FFFFFFFF"}};x.fill=fl(INK);x.border=box;
     x.alignment={vertical:"middle",horizontal:c.al,wrapText:true,indent:ind(c)}});
@@ -967,7 +969,7 @@ $("dl").onclick=async()=>{
     const name="Rekap-"+s.name.replace(/\.[^.]+$/,"").replace(/[^\w\-]+/g,"-").slice(0,40)+".xlsx";
     const blob=new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
     if(dl){const r=await dl.save({filename:name,data:blob});msg(r&&r.status==="saved"?"Excel berhasil diunduh.":"Selesai.")}
-    else{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg("Unduhan dimulai. Cek folder Download atau Files di HP.")}
+    else{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg("Unduhan dimulai. Cek folder Download atau Files di HP. Di Excel, ketuk nama sheet di bagian bawah untuk pindah lembar.")}
   }catch(err){
     msg(err&&err.code==="declined"?"Unduhan dibatalkan.":err&&err.code==="host_unavailable"?"Aplikasi ini belum bisa menyimpan file. Buka di browser atau komputer.":"Gagal membuat Excel: "+((err&&err.message)||"coba lagi"));
   }
