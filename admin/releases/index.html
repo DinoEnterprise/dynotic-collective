@@ -1459,13 +1459,13 @@ function mailHtml(subject, body){
   const parts = String(body).split(/\n*Hormat kami,\n/);
   const main = parts[0], sig = (parts[1] || "").split("\n").filter(Boolean);
   const link = t => esc(t).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" style="color:#5b5499;font-weight:bold">$1</a>');
-  const P = "margin:0 0 18px;font-size:14px;line-height:24px;color:#3b3d49;" + MAIL_F;
+  const P = "margin:0 0 18px;font-size:16px;line-height:26px;color:#3b3d49;" + MAIL_F;
   const html = main.split(/\n{2,}/).map(par => {
     if(/^Detail Rilisan\n/.test(par)){
       const rows = par.split("\n").slice(1).map(l => {
         const i = l.indexOf(":"); if(i < 0) return "";
-        return '<tr><td width="110" valign="top" style="padding:6px 0;font-size:13px;line-height:20px;color:#6f7280;' + MAIL_F + '">' + esc(l.slice(0, i).trim()) + '</td>' +
-          '<td valign="top" style="padding:6px 0;font-size:13px;line-height:20px;font-weight:bold;color:#14141a;' + MAIL_F + '">' + esc(l.slice(i + 1).trim()) + '</td></tr>';
+        return '<tr><td width="100" valign="top" style="padding:6px 0;font-size:14px;line-height:21px;color:#6f7280;' + MAIL_F + '">' + esc(l.slice(0, i).trim()) + '</td>' +
+          '<td valign="top" style="padding:6px 0;font-size:14px;line-height:21px;font-weight:bold;color:#14141a;' + MAIL_F + '">' + esc(l.slice(i + 1).trim()) + '</td></tr>';
       }).join("");
       return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f6f5fc" style="margin:0 0 20px;background:#f6f5fc;border:1px solid #ececf3;border-radius:12px"><tr><td style="padding:12px 18px">' +
         '<p style="margin:0 0 4px;font-size:11px;line-height:14px;font-weight:bold;letter-spacing:1.6px;color:#8a8d9b;' + MAIL_F + '">DETAIL RILISAN</p>' +
@@ -1477,20 +1477,21 @@ function mailHtml(subject, body){
     ? '<b style="font-size:15px">' + esc(l) + '</b>'
     : '<span style="color:#5b5499;font-weight:bold">' + esc(l) + '</span>').join("<br>");
   const logo = '<img src="' + MAIL_LOGO + '" alt="' + MAIL_BRAND + '" height="30" style="display:block;border:0;height:30px;width:auto;max-width:200px;font-size:15px;font-weight:bold;color:#ffffff;' + MAIL_F + '">';
-  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eceaf5" style="background:#eceaf5"><tr><td align="center" style="padding:28px 12px">' +
-    '<table role="presentation" width="580" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:580px;min-width:580px;background:#ffffff;border:1px solid #dcd9ee">' +
-    '<tr><td bgcolor="#5b5499" style="background:#5b5499;background-image:radial-gradient(circle at 92% -10%,rgba(169,163,242,.55) 0%,rgba(169,163,242,0) 55%),linear-gradient(135deg,#7772a8 0%,#4a4388 100%);padding:0">' +
+  const css = '<style>@media only screen and (max-width:480px){.mo{padding:0!important}.mp{padding-left:20px!important;padding-right:20px!important}}</style>';
+  return css + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eceaf5" style="background:#eceaf5"><tr><td align="center" class="mo" style="padding:24px 10px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #dcd9ee">' +
+    '<tr><td bgcolor="#9c89f8" style="background:#9c89f8;background-image:radial-gradient(circle at 100% 0,rgba(255,255,255,.45) 0,rgba(255,255,255,0) 46%),radial-gradient(circle at 0 100%,rgba(255,255,255,.32) 0,rgba(255,255,255,0) 42%),radial-gradient(circle at 88% 62%,rgba(255,255,255,.20) 0,rgba(255,255,255,.20) 34px,rgba(255,255,255,0) 35px),radial-gradient(circle at 8% 22%,rgba(255,255,255,0) 0,rgba(255,255,255,0) 52px,rgba(255,255,255,.38) 53px,rgba(255,255,255,.38) 54px,rgba(255,255,255,0) 55px),radial-gradient(circle at 62% 105%,rgba(255,255,255,0) 0,rgba(255,255,255,0) 70px,rgba(255,255,255,.30) 71px,rgba(255,255,255,.30) 72px,rgba(255,255,255,0) 73px),repeating-linear-gradient(118deg,rgba(255,255,255,.09) 0,rgba(255,255,255,.09) 1px,rgba(255,255,255,0) 1px,rgba(255,255,255,0) 26px),repeating-radial-gradient(circle at 100% 0,rgba(255,255,255,.18) 0,rgba(255,255,255,.18) 1px,rgba(255,255,255,0) 1px,rgba(255,255,255,0) 30px),repeating-radial-gradient(circle at 0 100%,rgba(255,255,255,.15) 0,rgba(255,255,255,.15) 1px,rgba(255,255,255,0) 1px,rgba(255,255,255,0) 34px);padding:0">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
-    '<tr><td style="padding:30px 34px 22px">' + logo + '</td></tr>' +
-    '<tr><td style="padding:0 34px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" bgcolor="#8d88bd" style="height:1px;line-height:1px;font-size:1px;background:#8d88bd">&nbsp;</td></tr></table></td></tr>' +
-    '<tr><td style="padding:28px 34px 34px">' +
+    '<tr><td style="padding:28px 28px 20px">' + logo + '</td></tr>' +
+    '<tr><td class="mp" style="padding:0 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" bgcolor="#c4b9fb" style="height:1px;line-height:1px;font-size:1px;background:#c4b9fb">&nbsp;</td></tr></table></td></tr>' +
+    '<tr><td class="mp" style="padding:26px 28px 32px">' +
       '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px"><tr><td bgcolor="' + pill[1] + '" style="background:' + pill[1] + ';border-radius:20px;padding:6px 13px;font-size:11px;line-height:14px;font-weight:bold;letter-spacing:1.2px;color:' + pill[2] + ';' + MAIL_F + '">' + pill[0] + '</td></tr></table>' +
-      '<p style="margin:0;font-size:26px;line-height:33px;font-weight:bold;letter-spacing:-.5px;color:#ffffff;' + MAIL_F + '">' + esc(subject) + '</p></td></tr></table></td></tr>' +
-    '<tr><td style="padding:34px;' + MAIL_F + 'color:#14141a">' + html +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 0;border-top:1px solid #ececf3"><tr><td style="padding:22px 0 0;font-size:14px;line-height:22px;color:#14141a;' + MAIL_F + '">Hormat kami,<br>' + sigHtml + '</td></tr></table></td></tr>' +
-    '<tr><td bgcolor="#14141a" style="background:#14141a;padding:24px 34px;' + MAIL_F + '">' +
+      '<p style="margin:0;font-size:28px;line-height:35px;font-weight:bold;letter-spacing:-.5px;color:#ffffff;' + MAIL_F + '">' + esc(subject) + '</p></td></tr></table></td></tr>' +
+    '<tr><td class="mp" style="padding:30px 28px;' + MAIL_F + 'color:#14141a">' + html +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 0;border-top:1px solid #ececf3"><tr><td style="padding:22px 0 0;font-size:15px;line-height:23px;color:#14141a;' + MAIL_F + '">Hormat kami,<br>' + sigHtml + '</td></tr></table></td></tr>' +
+    '<tr><td bgcolor="#14141a" style="background:#14141a;padding:24px 28px;' + MAIL_F + '">' +
     '<p style="margin:0 0 6px;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#ffffff;' + MAIL_F + '">' + MAIL_BRAND + '</p>' +
-    '<p style="margin:0 0 10px;font-size:11px;line-height:17px;color:#9a9db0;' + MAIL_F + '">Email ini dikirim dari ' + MAIL_BRAND + '. Apabila ada pertanyaan, cukup balas email ini.</p>' +
+    '<p style="margin:0 0 10px;font-size:12px;line-height:18px;color:#9a9db0;' + MAIL_F + '">Email ini dikirim dari ' + MAIL_BRAND + '. Apabila ada pertanyaan, cukup balas email ini.</p>' +
     '<p style="margin:0;font-size:11px;line-height:16px;color:#6f7280;' + MAIL_F + '">&copy; ' + new Date().getFullYear() + ' ' + MAIL_BRAND + '</p></td></tr>' +
     '</table></td></tr></table>';
 }
