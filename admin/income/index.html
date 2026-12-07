@@ -275,6 +275,33 @@ body{padding-bottom:40px;padding-left:var(--side)}
 .lrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 6px}
 .lrow label.lb{margin:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== ringkasan & riwayat global (tampil sebelum pilih member) ===== */
+.ov-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;margin-top:14px;background:#e9e9f1;border-radius:18px;scrollbar-width:none}
+.ov-tabs::-webkit-scrollbar{display:none}
+.otab{flex:1 0 auto;height:40px;padding:0 16px;border-radius:14px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;transition:background .2s,color .2s}
+.otab:hover{color:var(--ink)}
+.otab.on{background:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(20,20,26,.2)}
+.opane{display:none}.opane.on{display:block}
+.ov-sec{margin:20px 0 4px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ov-hl{margin-top:12px;padding:10px 14px;border-radius:14px;background:#f6f5fc;border:1px dashed #d9d6f0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.ov-hl b{color:var(--ink)}
+.orow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:18px;margin-top:8px;background:#fff;text-align:left;cursor:pointer;transition:border-color .2s,transform .2s;font-variant-numeric:tabular-nums}
+.orow:hover{border-color:#cfcfdb}
+.orow:active{transform:scale(.995)}
+.orow .rk{flex:0 0 30px;height:30px;border-radius:10px;background:#ebeaf6;color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.orow .rk.g1{background:#1c1a33;color:#fff}
+.orow .ob{flex:1;min-width:0}
+.orow .ob b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.orow .ob small{display:block;margin-top:2px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.orow .oa{flex-shrink:0;font-size:15px;font-weight:800;letter-spacing:-.02em;text-align:right}
+.orow .oa small{display:block;margin-top:4px;font-size:11px;font-weight:600;letter-spacing:0}
+.obar{display:block;height:4px;border-radius:2px;background:var(--unp);margin-top:7px;overflow:hidden}
+.obar u{display:block;height:100%;background:var(--paid);border-radius:2px}
+.ov-more{display:flex;justify-content:center;margin-top:12px}
+.ov-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ov-top select{width:auto;min-width:150px;height:42px;font-size:14px}
+.ov-top .btn{margin-top:0}
 </style>
 </head>
 <body>
@@ -327,6 +354,21 @@ body{padding-bottom:40px;padding-left:var(--side)}
 
 <main class="wrap">
   <div class="head"><small>Dynotic Admin</small><h1>Royalty Management</h1></div>
+
+  <div class="card" id="ov">
+    <div class="ov-top">
+      <div><h2>Ringkasan &amp; riwayat</h2><p class="sub">Semua member sekaligus. Tidak perlu pilih akun dulu. Klik baris untuk langsung membuka member-nya.</p></div>
+      <button class="btn sm soft" id="ovRefresh" type="button">Muat ulang</button>
+    </div>
+    <div class="ov-tabs" role="tablist" aria-label="Ringkasan">
+      <button class="otab on" role="tab" data-o="earn" type="button">Artist Earnings</button>
+      <button class="otab" role="tab" data-o="recap" type="button">Transaction</button>
+      <button class="otab" role="tab" data-o="pay" type="button">Payment</button>
+    </div>
+    <div class="opane on" id="o-earn"></div>
+    <div class="opane" id="o-recap"></div>
+    <div class="opane" id="o-pay"></div>
+  </div>
 
   <div class="card">
     <h2>Akun member</h2>
@@ -536,7 +578,7 @@ firebase.auth().onAuthStateChanged(async u => {
     document.body.innerHTML = '<p style="padding:100px 20px;text-align:center;font-family:Outfit,sans-serif">Halaman ini khusus admin.</p>';
     return;
   }
-  loadMembers();
+  loadMembers(); loadGlobal();
   db.ref("royalty_settings/minPayout").on("value", s => {
     if(s.val() != null) minPay = Number(s.val());
     $("minPay").value = minPay; renderPay();
@@ -636,6 +678,7 @@ async function setMember(m){
   earnRef.on("value", s => {
     earn = s.val() || {};
     renderHist(); renderPay(); renderFilter();
+    if(Object.keys(earn).length) gEarn[m.uid] = earn; else delete gEarn[m.uid]; renderOv();
     if(firstEarn){ firstEarn = false; renderForm(); }
   }, () => toast("Data royalty gagal dimuat."));
 
@@ -643,6 +686,8 @@ async function setMember(m){
   recapRef.on("value", s => {
     recaps = []; s.forEach(c => { const r = c.val(); if(r) recaps.push({ ...r, k:c.key }); });
     recaps.sort((a, b) => (b.uploadedAt || 0) - (a.uploadedAt || 0)); renderRecaps();
+    const go = {}; recaps.forEach(r => { const { k, ...rest } = r; go[k] = rest; });
+    if(recaps.length) gRecap[m.uid] = go; else delete gRecap[m.uid]; renderOv();
   }, () => toast("Data laporan gagal dimuat."));
 
   /* rekening / tujuan pembayaran milik member (diisi member di menu Akun) */
@@ -1886,6 +1931,183 @@ $("recapList").addEventListener("click", e => {
   const b = e.target.closest("[data-rcmail]"); if(!b || !cur) return;
   const r = recaps.find(x => x.k === b.dataset.rcmail); if(r) recapMail(r);
 });
+
+/* =====================================================
+   RINGKASAN & RIWAYAT GLOBAL (semua member, sebelum pilih akun)
+   Sumber data sama dengan tab di bawah: royalty_earnings, royalty_recaps, royalty_payments.
+   "Terkirim" = pembayaran berstatus Berhasil (SUCCESS).
+   ===================================================== */
+let gEarn = {}, gRecap = {}, gPay = [], gReady = { earn:false, recap:false, pay:false }, gErr = { pay:false };
+let ovTab = "earn", ovPer = "", ovPayF = "";
+const ovLim = { earn:5, recap:5, pay:5, rcv:3 };
+const memName = uid => { const m = members.find(x => x.uid === uid); return m ? m.nama : ""; };
+
+/* baca satu pohon; kalau aturan Firebase tidak mengizinkan baca induk, baca per member */
+function gLoadTree(path, apply){
+  return db.ref(path).once("value").then(s => apply(s.val() || {})).catch(async () => {
+    let n = 0; while(!members.length && n++ < 30) await new Promise(r => setTimeout(r, 300));
+    const out = {};
+    await Promise.all(members.map(m => db.ref(path + "/" + m.uid).once("value").then(s => { if(s.exists()) out[m.uid] = s.val(); }).catch(() => {})));
+    apply(out);
+  });
+}
+function loadGlobal(){
+  gLoadTree("royalty_earnings", v => { gEarn = v; gReady.earn = true; renderOv(); });
+  gLoadTree("royalty_recaps", v => { gRecap = v; gReady.recap = true; renderOv(); });
+  db.ref("royalty_payments").on("value", s => {
+    gPay = []; s.forEach(c => { const p = c.val(); if(p) gPay.push({ ...p, k:c.key }); });
+    gPay.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    gReady.pay = true; gErr.pay = false; renderOv();
+  }, () => { gReady.pay = true; gErr.pay = true; renderOv(); });
+}
+$("ovRefresh").addEventListener("click", () => {
+  gReady.earn = gReady.recap = false; renderOv();
+  gLoadTree("royalty_earnings", v => { gEarn = v; gReady.earn = true; renderOv(); });
+  gLoadTree("royalty_recaps", v => { gRecap = v; gReady.recap = true; renderOv(); });
+  toast("Ringkasan dimuat ulang.");
+});
+
+function ovEntries(){
+  const out = [];
+  Object.keys(gEarn).forEach(uid => {
+    const arts = gEarn[uid] || {};
+    Object.keys(arts).forEach(aid => {
+      const m = arts[aid] || {};
+      Object.keys(m).forEach(k => {
+        const e = m[k]; if(!isEntry(k, e)) return;
+        out.push({ uid, aid, per:periodOf(k), amt:Number(e.amount || 0), name:String(e.artistName || aid), paid:!!e.paymentId });
+      });
+    });
+  });
+  return out;
+}
+const ovMore = (key, shown, total) => total > shown
+  ? '<div class="ov-more"><button class="btn sm line" type="button" data-more="' + key + '">Lihat lebih banyak (' + (total - shown) + ')</button></div>' : "";
+const ovKpi = (label, main, a, b) => '<div class="kpi"><div class="kpi-main"><small>' + esc(label) + '</small><strong>' + main + '</strong></div>' + a + b + '</div>';
+const ovCell = (cls, label, val, sub) => '<div class="' + cls + '"><small>' + esc(label) + '</small><strong>' + val + '</strong>' + (sub ? '<div class="kpi-sub">' + esc(sub) + '</div>' : '') + '</div>';
+
+function renderOvEarn(){
+  const box = $("o-earn");
+  if(!gReady.earn){ box.innerHTML = '<div class="empty">Memuat data royalti...</div>'; return; }
+  const all = ovEntries();
+  if(!all.length){ box.innerHTML = '<div class="empty">Belum ada royalti yang diinput.</div>'; return; }
+  const pers = Array.from(new Set(all.map(e => e.per))).sort().reverse();
+  if(ovPer !== "all" && !pers.includes(ovPer)) ovPer = pers[0];
+  const list = ovPer === "all" ? all : all.filter(e => e.per === ovPer);
+  let total = 0, paid = 0; const g = {};
+  list.forEach(e => {
+    total += e.amt; if(e.paid) paid += e.amt;
+    const id = e.uid + "|" + e.aid; const x = g[id] = g[id] || { uid:e.uid, name:e.name, sum:0, n:0 };
+    x.sum += e.amt; x.n++;
+  });
+  const rows = Object.values(g).sort((a, b) => b.sum - a.sum);
+  const unp = total - paid, pct = total ? Math.round(paid / total * 100) : 0, max = rows.length ? rows[0].sum : 1;
+  let hl = "";
+  if(ovPer === "all"){
+    const pt = {}; all.forEach(e => pt[e.per] = (pt[e.per] || 0) + e.amt);
+    const best = Object.keys(pt).sort((a, b) => pt[b] - pt[a])[0];
+    hl = '<div class="ov-hl">Periode tertinggi: <b>' + esc(plabel(best)) + '</b> \u2022 <b>' + rp(pt[best]) + '</b></div>';
+  } else {
+    const prev = pers[pers.indexOf(ovPer) + 1];
+    if(prev){
+      const pv = all.filter(e => e.per === prev).reduce((s, e) => s + e.amt, 0), d = total - pv;
+      hl = '<div class="ov-hl">Dibanding ' + esc(plabel(prev)) + ' (' + rp(pv) + '): <b>' + (d >= 0 ? "naik " : "turun ") + rp(Math.abs(d)) + '</b></div>';
+    }
+  }
+  const lim = ovLim.earn, shown = rows.slice(0, lim);
+  box.innerHTML =
+    '<div class="ov-top" style="margin-top:14px"><label class="lb" for="ovPer" style="margin:0">Periode</label><select id="ovPer" aria-label="Periode ringkasan"><option value="all"' + (ovPer === "all" ? " selected" : "") + '>Semua periode</option>' +
+      pers.map(p => '<option value="' + esc(p) + '"' + (p === ovPer ? " selected" : "") + '>' + esc(plabel(p)) + '</option>').join("") + '</select></div>' +
+    '<div class="kpi"><div class="kpi-main"><small>Total royalti ' + (ovPer === "all" ? "semua periode" : esc(plabel(ovPer))) + '</small><strong>' + mny(total) + '</strong><div class="kpi-sub">' + rows.length + ' artis \u2022 ' + list.length + ' entri \u2022 rata-rata ' + rp(rows.length ? Math.round(total / rows.length) : 0) + ' per artis</div></div>' +
+      ovCell("kpi-paid", "Sudah dibayar", mny(paid)) + ovCell("kpi-unp", "Belum dibayar", mny(unp)) +
+      '<div class="kpi-bar"><i style="width:' + pct + '%"></i></div></div>' + hl +
+    '<div class="ov-sec">Artis tertinggi</div>' +
+    shown.map((r, i) => '<div class="orow" role="button" tabindex="0" data-uid="' + esc(r.uid) + '" data-go="earn"><span class="rk' + (i === 0 ? " g1" : "") + '">' + (i + 1) + '</span><span class="ob"><b>' + esc(r.name) + '</b><small>' + esc(memName(r.uid) || "Member") + ' \u2022 ' + r.n + ' entri</small><i class="obar"><u style="width:' + Math.max(3, Math.round(r.sum / max * 100)) + '%"></u></i></span><span class="oa">' + rp(r.sum) + '</span></div>').join("") +
+    ovMore("earn", shown.length, rows.length);
+}
+
+function renderOvRecap(){
+  const box = $("o-recap");
+  if(!gReady.recap){ box.innerHTML = '<div class="empty">Memuat laporan...</div>'; return; }
+  const all = [];
+  Object.keys(gRecap).forEach(uid => Object.keys(gRecap[uid] || {}).forEach(k => { const r = gRecap[uid][k]; if(r && typeof r === "object") all.push({ ...r, uid, k }); }));
+  if(!all.length){ box.innerHTML = '<div class="empty">Belum ada laporan yang diunggah.</div>'; return; }
+  all.sort((a, b) => (b.uploadedAt || 0) - (a.uploadedAt || 0));
+  const mk = monthKey(Date.now()), thisM = all.filter(r => monthKey(r.uploadedAt) === mk).length;
+  const nm = new Set(all.map(r => r.uid)).size, shown = all.slice(0, ovLim.recap);
+  box.innerHTML =
+    '<div class="kpi"><div class="kpi-main"><small>Total laporan</small><strong>' + all.length + '</strong><div class="kpi-sub">dari ' + nm + ' member</div></div>' +
+      ovCell("kpi-paid", "Diunggah bulan ini", String(thisM)) + ovCell("kpi-unp", "Terakhir diunggah", esc(dayLabel(all[0].uploadedAt)).replace(/ \d{4}$/, "")) + '</div>' +
+    '<div class="ov-sec">Laporan terbaru</div>' +
+    shown.map(r => '<div class="orow" role="button" tabindex="0" data-uid="' + esc(r.uid) + '" data-go="recap"><span class="ob"><b>' + esc(r.title || r.fileName || "Laporan") + '</b><small>' + esc(memName(r.uid) || "Member") + ' \u2022 ' + esc(r.periodLabel || plabel(r.periodKey)) + ' \u2022 ' + esc(fdate(r.uploadedAt)) + '</small></span>' +
+      (r.url ? '<a class="btn sm line" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + ic("down") + 'Unduh</a>' : '') + '</div>').join("") +
+    ovMore("recap", shown.length, all.length);
+}
+
+function renderOvPay(){
+  const box = $("o-pay");
+  if(!gReady.pay){ box.innerHTML = '<div class="empty">Memuat pembayaran...</div>'; return; }
+  if(gErr.pay){ box.innerHTML = '<div class="empty">Riwayat pembayaran gagal dimuat. Periksa Security Rules.</div>'; return; }
+  if(!gPay.length){ box.innerHTML = '<div class="empty">Belum ada pembayaran.</div>'; return; }
+  const sum = (f) => gPay.filter(f).reduce((s, p) => s + Number(p.total || 0), 0);
+  const ok = p => p.status === "SUCCESS", run = p => p.status === "PENDING" || p.status === "PROCESSING";
+  const mk = monthKey(Date.now()), okM = p => ok(p) && monthKey(p.paidAt || p.createdAt) === mk;
+  const cnt = f => gPay.filter(f).length;
+  const chips = [["", "Semua", () => true], ["SUCCESS", "Terkirim", p => p.status === "SUCCESS"], ["PENDING", "Menunggu", p => p.status === "PENDING"], ["PROCESSING", "Diproses", p => p.status === "PROCESSING"], ["FAILED", "Gagal", p => p.status === "FAILED"]];
+  const cur2 = chips.find(c => c[0] === ovPayF) || chips[0];
+  const list = gPay.filter(cur2[2]), shown = list.slice(0, ovLim.pay);
+
+  /* penerima terbesar (total pembayaran Berhasil per member) */
+  const rc = {}; gPay.filter(ok).forEach(p => { const x = rc[p.uid] = rc[p.uid] || { uid:p.uid, name:p.memberName || memName(p.uid) || "Member", sum:0, n:0 }; x.sum += Number(p.total || 0); x.n++; });
+  const rcv = Object.values(rc).sort((a, b) => b.sum - a.sum), rmax = rcv.length ? rcv[0].sum : 1;
+
+  box.innerHTML =
+    '<div class="kpi"><div class="kpi-main"><small>Total terkirim (Berhasil)</small><strong>' + mny(sum(ok)) + '</strong><div class="kpi-sub">' + cnt(ok) + ' pembayaran \u2022 ' + rcv.length + ' member</div></div>' +
+      ovCell("kpi-paid", "Terkirim bulan ini", mny(sum(okM)), cnt(okM) + " pembayaran") + ovCell("kpi-unp", "Sedang berjalan", mny(sum(run)), cnt(run) + " menunggu / diproses") + '</div>' +
+    (rcv.length ? '<div class="ov-sec">Penerima terbesar</div>' + rcv.slice(0, ovLim.rcv).map((r, i) =>
+      '<div class="orow" role="button" tabindex="0" data-uid="' + esc(r.uid) + '" data-go="pay"><span class="rk' + (i === 0 ? " g1" : "") + '">' + (i + 1) + '</span><span class="ob"><b>' + esc(r.name) + '</b><small>' + r.n + ' pembayaran berhasil</small><i class="obar"><u style="width:' + Math.max(3, Math.round(r.sum / rmax * 100)) + '%"></u></i></span><span class="oa">' + rp(r.sum) + '</span></div>').join("") +
+      ovMore("rcv", Math.min(ovLim.rcv, rcv.length), rcv.length) : '') +
+    '<div class="ov-sec">Riwayat pembayaran</div>' +
+    '<div class="achips" style="margin-top:8px">' + chips.map(c => '<button type="button" class="achip' + (c[0] === ovPayF ? " active" : "") + '" data-pf="' + c[0] + '">' + c[1] + ' (' + cnt(c[2]) + ')</button>').join("") + '</div>' +
+    (shown.length ? shown.map(p => {
+      const [lb, col] = PST[p.status] || [String(p.status || "-"), "#858891"], na = Object.keys(p.items || {}).length;
+      const dt = p.status === "SUCCESS" && p.paidAt ? "Dibayar " + fdate(p.paidAt) : "Dibuat " + fdate(p.createdAt);
+      return '<div class="orow" role="button" tabindex="0" data-uid="' + esc(p.uid) + '" data-go="pay"><span class="ob"><b>' + esc(p.txNo || p.k) + '</b><small>' + esc(p.memberName || memName(p.uid) || "Member") + ' \u2022 ' + na + ' artis \u2022 ' + esc(dt) + '</small></span><span class="oa">' + rp(p.total) + '<small>' + pill(lb.toUpperCase(), col) + '</small></span></div>';
+    }).join("") : '<div class="empty">Tidak ada pembayaran dengan status ini.</div>') +
+    ovMore("pay", shown.length, list.length);
+}
+
+function renderOv(){
+  document.querySelectorAll(".otab").forEach(t => { const on = t.dataset.o === ovTab; t.classList.toggle("on", on); t.setAttribute("aria-selected", String(on)); });
+  document.querySelectorAll(".opane").forEach(p => p.classList.toggle("on", p.id === "o-" + ovTab));
+  if(ovTab === "earn") renderOvEarn(); else if(ovTab === "recap") renderOvRecap(); else renderOvPay();
+}
+function ovPick(uid, tab){
+  const m = members.find(x => x.uid === uid);
+  if(!m) return toast("Member belum termuat, coba lagi sebentar.");
+  setMember(m);
+  const t = document.querySelector('.tab[data-t="' + tab + '"]'); if(t) t.click();
+  const tb = document.querySelector(".tabs"); if(tb) tb.scrollIntoView({ behavior:"smooth", block:"start" });
+  toast("Membuka " + m.nama);
+}
+$("ov").addEventListener("click", e => {
+  const ot = e.target.closest(".otab");
+  if(ot){ ovTab = ot.dataset.o; renderOv(); return; }
+  const mo = e.target.closest("[data-more]");
+  if(mo){ ovLim[mo.dataset.more] += 10; renderOv(); return; }
+  const pf = e.target.closest("[data-pf]");
+  if(pf){ ovPayF = pf.dataset.pf; ovLim.pay = 5; renderOv(); return; }
+  if(e.target.closest("a")) return;
+  const row = e.target.closest(".orow[data-uid]");
+  if(row) ovPick(row.dataset.uid, row.dataset.go);
+});
+$("ov").addEventListener("change", e => { if(e.target.id === "ovPer"){ ovPer = e.target.value; ovLim.earn = 5; renderOv(); } });
+$("ov").addEventListener("keydown", e => {
+  if(e.key !== "Enter" && e.key !== " ") return;
+  const row = e.target.closest(".orow[data-uid]"); if(!row || e.target !== row) return;
+  e.preventDefault(); ovPick(row.dataset.uid, row.dataset.go);
+});
+renderOv();
 
 /* ---------- tabs ---------- */
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
