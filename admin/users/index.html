@@ -774,39 +774,31 @@ async function saveSaldo(){
   });
 }
 
-/* ===== EMAIL BERDESAIN UNGU (sama seperti halaman Releases) ===== */
+/* ===== EMAIL BERDESAIN UNGU (sama seperti halaman Releases & Royalty) ===== */
 const MAIL_BRAND = "Dynotic Collective";
 const MAIL_LOGO = "https://dynoticcollective.com/assets/logo/logo2.png";
 const MAIL_F = "font-family:Arial,Helvetica,sans-serif;";
+const MAIL_SIGN = "Darryl Joshua";
 /* URL Cloudflare Worker pengirim email Zoho (sama seperti halaman Releases) */
 const MAIL_API = "https://dynotic-mail.dynotic-bot.workers.dev";
 /* ganti kalau link login artis berbeda */
 const MAIL_LOGIN_URL = "https://app.dynoticcollective.com/login";
 
-function activationMailHtml(nama){
-  const P = "margin:0 0 18px;font-size:14px;line-height:24px;color:#3b3d49;" + MAIL_F;
-  const pill = ["\u2713 AKUN AKTIF", "#dcfce7", "#166534"];
-  const subject = "Akun Dynotic Anda Telah Diaktifkan";
-  const body =
-    '<p style="' + P + '">Halo <b>' + esc(nama || "Artis") + '</b>,</p>' +
-    '<p style="' + P + '">Kabar baik! Akun Anda di ' + MAIL_BRAND + ' sudah disetujui dan diaktifkan. Sekarang Anda bisa login dan mulai mengelola rilisan serta royalti Anda.</p>' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 22px"><tr><td bgcolor="#14141a" style="background:#14141a;border-radius:12px">' +
-    '<a href="' + MAIL_LOGIN_URL + '" target="_blank" style="display:inline-block;padding:14px 26px;font-size:14px;font-weight:bold;color:#ffffff;text-decoration:none;' + MAIL_F + '">Masuk ke Akun</a>' +
-    '</td></tr></table>' +
-    '<p style="' + P + '">Jika ada pertanyaan, cukup balas email ini.</p>';
-  const sigHtml = '<b style="font-size:15px">Darryl Joshua</b>';
-  const logo = '<img src="' + MAIL_LOGO + '" alt="' + MAIL_BRAND + '" height="30" style="display:block;border:0;height:30px;width:auto;max-width:200px;font-size:15px;font-weight:bold;color:#ffffff;' + MAIL_F + '">';
+const MAIL_P = "margin:0 0 18px;font-size:14px;line-height:24px;color:#3b3d49;" + MAIL_F;
 
-  const html =
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eceaf5" style="background:#eceaf5"><tr><td align="center" style="padding:28px 12px">' +
-    '<table role="presentation" width="580" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:580px;max-width:100%;background:#ffffff;border:1px solid #dcd9ee">' +
+/* kerangka email: lebar tetap 580px supaya Gmail otomatis menyesuaikan ke layar HP */
+function mailFrame(pill, title, body){
+  const sigHtml = '<b style="font-size:15px">' + esc(MAIL_SIGN) + '</b>';
+  const logo = '<img src="' + MAIL_LOGO + '" alt="' + MAIL_BRAND + '" height="30" style="display:block;border:0;height:30px;width:auto;max-width:200px;font-size:15px;font-weight:bold;color:#ffffff;' + MAIL_F + '">';
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eceaf5" style="background:#eceaf5"><tr><td align="center" style="padding:28px 12px">' +
+    '<table role="presentation" width="580" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:580px;min-width:580px;background:#ffffff;border:1px solid #dcd9ee">' +
     '<tr><td bgcolor="#5b5499" style="background:#5b5499;background-image:radial-gradient(circle at 92% -10%,rgba(169,163,242,.55) 0%,rgba(169,163,242,0) 55%),linear-gradient(135deg,#7772a8 0%,#4a4388 100%);padding:0">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
     '<tr><td style="padding:30px 34px 22px">' + logo + '</td></tr>' +
     '<tr><td style="padding:0 34px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" bgcolor="#8d88bd" style="height:1px;line-height:1px;font-size:1px;background:#8d88bd">&nbsp;</td></tr></table></td></tr>' +
     '<tr><td style="padding:28px 34px 34px">' +
       '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px"><tr><td bgcolor="' + pill[1] + '" style="background:' + pill[1] + ';border-radius:20px;padding:6px 13px;font-size:11px;line-height:14px;font-weight:bold;letter-spacing:1.2px;color:' + pill[2] + ';' + MAIL_F + '">' + pill[0] + '</td></tr></table>' +
-      '<p style="margin:0;font-size:26px;line-height:33px;font-weight:bold;letter-spacing:-.5px;color:#ffffff;' + MAIL_F + '">' + esc(subject) + '</p></td></tr></table></td></tr>' +
+      '<p style="margin:0;font-size:26px;line-height:33px;font-weight:bold;letter-spacing:-.5px;color:#ffffff;' + MAIL_F + '">' + esc(title) + '</p></td></tr></table></td></tr>' +
     '<tr><td style="padding:34px;' + MAIL_F + 'color:#14141a">' + body +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 0;border-top:1px solid #ececf3"><tr><td style="padding:22px 0 0;font-size:14px;line-height:22px;color:#14141a;' + MAIL_F + '">Hormat kami,<br>' + sigHtml + '</td></tr></table></td></tr>' +
     '<tr><td bgcolor="#14141a" style="background:#14141a;padding:24px 34px;' + MAIL_F + '">' +
@@ -814,24 +806,70 @@ function activationMailHtml(nama){
     '<p style="margin:0 0 10px;font-size:11px;line-height:17px;color:#9a9db0;' + MAIL_F + '">Email ini dikirim dari ' + MAIL_BRAND + '. Apabila ada pertanyaan, cukup balas email ini.</p>' +
     '<p style="margin:0;font-size:11px;line-height:16px;color:#6f7280;' + MAIL_F + '">&copy; ' + new Date().getFullYear() + ' ' + MAIL_BRAND + '</p></td></tr>' +
     '</table></td></tr></table>';
-
-  return { subject, html };
 }
 
-/* ---------- EMAIL AKTIVASI (via Worker dynotic-mail, sama seperti Releases) ---------- */
-async function sendActivationEmail(uid){
+/* tombol pil berpusat (sama seperti "Unduh Laporan" di email royalti) */
+function mailPill(label, url){
+  return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 24px"><tr><td align="center" bgcolor="#5b5499" style="background:#5b5499;background-image:linear-gradient(135deg,#7772a8 0%,#4a4388 100%);border-radius:30px;padding:15px 36px">' +
+    '<a href="' + esc(url) + '" target="_blank" style="display:block;font-size:15px;line-height:20px;font-weight:bold;color:#ffffff;text-decoration:none;' + MAIL_F + '">' + esc(label) + '</a></td></tr></table>';
+}
+
+/* kotak info berisi baris label : nilai */
+function mailInfo(title, rows){
+  const trs = rows.map(r =>
+    '<tr><td width="110" valign="top" style="padding:6px 0;font-size:13px;line-height:20px;color:#6f7280;' + MAIL_F + '">' + esc(r[0]) + '</td>' +
+    '<td valign="top" style="padding:6px 0;font-size:13px;line-height:20px;font-weight:bold;color:#14141a;word-break:break-all;' + MAIL_F + '">' + esc(r[1]) + '</td></tr>').join("");
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f6f5fc" style="margin:0 0 22px;background:#f6f5fc;border:1px solid #ececf3;border-radius:12px"><tr><td style="padding:12px 18px">' +
+    '<p style="margin:0 0 4px;font-size:11px;line-height:14px;font-weight:bold;letter-spacing:1.6px;color:#8a8d9b;' + MAIL_F + '">' + esc(title) + '</p>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + trs + '</table></td></tr></table>';
+}
+
+/* 1. akun diaktifkan */
+function activationMail(nama){
+  const title = "Akun Dynotic Anda Telah Diaktifkan";
+  const body =
+    '<p style="' + MAIL_P + '">Halo <b>' + esc(nama || "Artis") + '</b>,</p>' +
+    '<p style="' + MAIL_P + '">Kabar baik! Akun Anda di ' + MAIL_BRAND + ' sudah disetujui dan diaktifkan. Sekarang Anda bisa login dan mulai mengelola rilisan serta royalti Anda.</p>' +
+    mailPill("Masuk ke Akun", MAIL_LOGIN_URL) +
+    '<p style="' + MAIL_P + '">Jika ada pertanyaan, cukup balas email ini.</p>';
+  return { subject:title, html:mailFrame(["\u2713 AKUN AKTIF", "#dcfce7", "#166534"], title, body) };
+}
+
+/* 2. akun dinonaktifkan */
+function deactivationMail(nama){
+  const title = "Akun Dynotic Anda Dinonaktifkan";
+  const body =
+    '<p style="' + MAIL_P + '">Halo <b>' + esc(nama || "Artis") + '</b>,</p>' +
+    '<p style="' + MAIL_P + '">Kami informasikan bahwa akun Anda di ' + MAIL_BRAND + ' telah dinonaktifkan. Selama akun nonaktif, Anda tidak dapat masuk ke dashboard.</p>' +
+    '<p style="' + MAIL_P + '">Jika menurut Anda ini keliru, atau Anda ingin akun diaktifkan kembali, silakan balas email ini dan tim kami akan membantu.</p>';
+  return { subject:title, html:mailFrame(["\u2022 AKUN NONAKTIF", "#fee2e2", "#b91c1c"], title, body) };
+}
+
+/* 3. email login diganti (forNew = dikirim ke email baru, selain itu ke email lama) */
+function emailChangeMail(nama, oldE, newE, forNew){
+  const title = "Email Akun Dynotic Anda Telah Diganti";
+  const sapa = '<p style="' + MAIL_P + '">Halo <b>' + esc(nama || "Artis") + '</b>,</p>';
+  const info = mailInfo("PERUBAHAN EMAIL", [["Email lama", oldE || "-"], ["Email baru", newE || "-"]]);
+  const body = forNew
+    ? sapa +
+      '<p style="' + MAIL_P + '">Email login akun Anda di ' + MAIL_BRAND + ' telah diganti. Mulai sekarang, gunakan email baru ini untuk masuk ke dashboard.</p>' +
+      info +
+      '<p style="' + MAIL_P + '">Password Anda tidak berubah. Jika lupa password, gunakan menu Lupa Password di halaman login dengan email baru ini.</p>' +
+      mailPill("Masuk ke Akun", MAIL_LOGIN_URL)
+    : sapa +
+      '<p style="' + MAIL_P + '">Email login akun Anda di ' + MAIL_BRAND + ' telah diganti. Email ini tidak bisa lagi dipakai untuk masuk ke dashboard.</p>' +
+      info +
+      '<p style="' + MAIL_P + '">Jika Anda tidak merasa meminta perubahan ini, segera balas email ini agar tim kami dapat memeriksanya.</p>';
+  return { subject:title, html:mailFrame(["\u2713 EMAIL DIPERBARUI", "#ebeaf6", "#5b5499"], title, body) };
+}
+
+/* ---------- KIRIM EMAIL (via Worker dynotic-mail, sama seperti Releases) ---------- */
+async function sendMailTo(to, subject, html){
   const u = auth.currentUser;
   if(!u) throw new Error("Sesi admin tidak ditemukan. Silakan login kembali.");
-
-  const snap = await db.ref("users/" + uid).once("value");
-  if(!snap.exists()) throw new Error("Data user tidak ditemukan.");
-  const d = snap.val() || {};
-  const to = String(d.email || "").trim();
+  to = String(to || "").trim();
   if(!to || to === "-") throw new Error("Email user kosong.");
-
-  const { subject, html } = activationMailHtml(d.nama);
   const token = await u.getIdToken();
-
   const r = await fetch(MAIL_API, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
@@ -840,6 +878,39 @@ async function sendActivationEmail(uid){
   const j = await r.json().catch(() => ({}));
   if(!r.ok) throw new Error(j.error || ("HTTP " + r.status));
   return { email: to };
+}
+async function sendStatusEmail(uid, build){
+  const snap = await db.ref("users/" + uid).once("value");
+  if(!snap.exists()) throw new Error("Data user tidak ditemukan.");
+  const d = snap.val() || {};
+  const m = build(d.nama);
+  return sendMailTo(d.email, m.subject, m.html);
+}
+const sendActivationEmail = uid => sendStatusEmail(uid, activationMail);
+const sendDeactivationEmail = uid => sendStatusEmail(uid, deactivationMail);
+
+/* pemberitahuan ganti email: ke email baru dan ke email lama */
+async function sendEmailChangeNotices(uid, oldE, newE){
+  let nama = "";
+  try{ nama = (await db.ref("users/" + uid + "/nama").once("value")).val() || ""; }catch(e){}
+  const jobs = [];
+  if(newE) jobs.push([newE, true]);
+  if(oldE && oldE !== "-" && oldE.toLowerCase() !== String(newE).toLowerCase()) jobs.push([oldE, false]);
+  const ok = [], bad = [];
+  for(const [to, forNew] of jobs){
+    try{
+      const m = emailChangeMail(nama, oldE, newE, forNew);
+      await sendMailTo(to, m.subject, m.html);
+      ok.push(to);
+    }catch(e){ console.error("Email change notice:", e); bad.push(to + " (" + (e.message || "gagal") + ")"); }
+  }
+  return { ok, bad };
+}
+function noticeText(res){
+  let t = "";
+  if(res.ok.length) t += "\n\nEmail pemberitahuan terkirim ke:\n" + res.ok.join("\n");
+  if(res.bad.length) t += "\n\nEmail pemberitahuan gagal terkirim ke:\n" + res.bad.join("\n");
+  return t;
 }
 
 async function resendActivation(uid, nama){
@@ -861,7 +932,7 @@ async function resendActivation(uid, nama){
   }
 }
 
-/* ---------- TOGGLE STATUS + EMAIL AKTIVASI ---------- */
+/* ---------- TOGGLE STATUS + EMAIL AKTIVASI / NONAKTIF ---------- */
 async function toggleStatus(uid, currentStatus){
   const isActivation = isPending(currentStatus);
   const newStatus = currentStatus === "active" ? "non-active" : "active";
@@ -870,7 +941,9 @@ async function toggleStatus(uid, currentStatus){
   const ok = await showConfirm(
     isActivation
       ? "Akun ini akan diaktifkan dan email pemberitahuan akan dikirim otomatis ke user."
-      : "Yakin ingin " + text + " user ini?",
+      : newStatus === "non-active"
+        ? "Akun ini akan dinonaktifkan dan email pemberitahuan akan dikirim otomatis ke user."
+        : "Yakin ingin " + text + " user ini?",
     newStatus === "active" ? "Aktifkan User" : "Nonaktifkan User",
     newStatus === "active" ? "✓" : "!",
     newStatus === "active" ? "Aktifkan" : "Disable",
@@ -917,12 +990,28 @@ async function toggleStatus(uid, currentStatus){
       return;
     }
 
+    if(newStatus === "non-active"){
+      showLoading("Mengirim email pemberitahuan...");
+      try{
+        const r = await sendDeactivationEmail(uid);
+        hideLoading();
+        showAlert(
+          "User berhasil dinonaktifkan dan email pemberitahuan terkirim ke:\n" + r.email,
+          "User Dinonaktifkan", "!"
+        );
+      }catch(err){
+        hideLoading();
+        console.error("Deactivation email error:", err);
+        showAlert(
+          "User berhasil dinonaktifkan, tetapi email pemberitahuan gagal terkirim.\n\n" + err.message,
+          "Dinonaktifkan, Email Gagal", "!"
+        );
+      }
+      return;
+    }
+
     hideLoading();
-    showAlert(
-      newStatus === "active" ? "User berhasil diaktifkan." : "User berhasil dinonaktifkan.",
-      newStatus === "active" ? "User Diaktifkan" : "User Dinonaktifkan",
-      newStatus === "active" ? "✓" : "!"
-    );
+    showAlert("User berhasil diaktifkan.", "User Diaktifkan", "✓");
   }catch(err){
     hideLoading();
     console.error("Toggle status error:", err);
@@ -1087,7 +1176,7 @@ async function submitEmailChange(){
   if(newEmail === currentEmail.toLowerCase()){ showAlert("Email baru sama dengan email yang sekarang.", "Email Tidak Berubah", "!"); return; }
 
   const ok = await showConfirm(
-    "Dari:\n" + (currentEmail || "-") + "\n\nMenjadi:\n" + newEmail + "\n\nPassword user tidak akan berubah.",
+    "Dari:\n" + (currentEmail || "-") + "\n\nMenjadi:\n" + newEmail + "\n\nPassword user tidak akan berubah. Email pemberitahuan akan dikirim ke email baru dan email lama.",
     "Konfirmasi Ganti Email", "@", "Ganti Email"
   );
   if(!ok) return;
@@ -1116,9 +1205,8 @@ async function submitEmailChange(){
       data = { success:false, error:"Worker mengirim response yang bukan JSON.", detail:responseText };
     }
 
-    hideLoading();
-
     if(!response.ok || !data.success){
+      hideLoading();
       let errorMessage = (data.error || "Unknown error") + "\n\nHTTP Status: " + response.status;
       if(data.status) errorMessage += "\nWorker Status: " + data.status;
       if(data.detail){
@@ -1133,14 +1221,20 @@ async function submitEmailChange(){
 
     closeEmailModal();
 
+    /* email pemberitahuan ke email baru dan email lama */
+    showLoading("Mengirim email pemberitahuan...");
+    const finalEmail = data.email || newEmail;
+    const notice = await sendEmailChangeNotices(uid, currentEmail, finalEmail);
+    hideLoading();
+
     if(data.warning){
       showAlert(
-        "Email Firebase Auth berhasil diubah.\n\nEmail baru:\n" + (data.email || newEmail) + "\n\nPeringatan:\n" + data.warning,
+        "Email Firebase Auth berhasil diubah.\n\nEmail baru:\n" + finalEmail + "\n\nPeringatan:\n" + data.warning + noticeText(notice),
         "Email Auth Berhasil", "!"
       );
     } else {
       showAlert(
-        "Email baru:\n" + (data.email || newEmail) + "\n\nPassword user tidak berubah. User dapat menggunakan Forgot Password pada email baru untuk membuat password baru.",
+        "Email baru:\n" + finalEmail + "\n\nPassword user tidak berubah. User dapat menggunakan Forgot Password pada email baru untuk membuat password baru." + noticeText(notice),
         "Email Berhasil Diubah", "✓"
       );
     }
