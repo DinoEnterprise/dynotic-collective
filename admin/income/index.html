@@ -276,32 +276,92 @@ body{padding-bottom:40px;padding-left:var(--side)}
 .lrow label.lb{margin:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* ===== ringkasan & riwayat global (tampil sebelum pilih member) ===== */
-.ov-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;margin-top:14px;background:#e9e9f1;border-radius:18px;scrollbar-width:none}
-.ov-tabs::-webkit-scrollbar{display:none}
-.otab{flex:1 0 auto;height:40px;padding:0 16px;border-radius:14px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;transition:background .2s,color .2s}
-.otab:hover{color:var(--ink)}
-.otab.on{background:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(20,20,26,.2)}
+/* ===== ringkasan & riwayat global: kartu gelap, gaya sendiri ===== */
+.ov{position:relative;border:0;color:#fff;background:linear-gradient(155deg,#26234a 0%,#15132b 55%,#0d0d12 100%);box-shadow:0 26px 50px -30px rgba(28,26,51,.8)}
+.ov-glow{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.ov-glow::before{content:"";position:absolute;width:330px;height:330px;right:-120px;top:-150px;border-radius:50%;background:radial-gradient(circle,rgba(169,163,242,.4),transparent 68%)}
+.ov-glow::after{content:"";position:absolute;width:260px;height:260px;left:-120px;bottom:-140px;border-radius:50%;background:radial-gradient(circle,rgba(142,240,180,.14),transparent 70%)}
+.ov>*:not(.ov-glow){position:relative}
+.ov h2{color:#fff;font-size:20px;margin-top:8px;letter-spacing:-.03em}
+.ov .sub{color:rgba(255,255,255,.58)}
+.ov .cur{color:rgba(255,255,255,.5)}
+.ov .empty{color:rgba(255,255,255,.55)}
+.ov-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ov-k{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#cfcbf2}
+.ov-k i{width:7px;height:7px;border-radius:50%;background:#8ef0b4;box-shadow:0 0 0 4px rgba(142,240,180,.18)}
+.ov-rf{flex-shrink:0;width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;transition:background .2s}
+.ov-rf:hover{background:rgba(255,255,255,.16)}
+.ov-rf svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ovt{display:flex;gap:4px;margin-top:16px;padding:4px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+.ovt button{flex:1;min-width:0;height:38px;padding:0 8px;border-radius:12px;font-size:13px;font-weight:600;color:rgba(255,255,255,.62);white-space:nowrap;transition:background .2s,color .2s}
+.ovt button:hover{color:#fff}
+.ovt button.on{background:#fff;color:var(--ink)}
 .opane{display:none}.opane.on{display:block}
-.ov-sec{margin:20px 0 4px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.ov-hl{margin-top:12px;padding:10px 14px;border-radius:14px;background:#f6f5fc;border:1px dashed #d9d6f0;font-size:12.5px;line-height:1.6;color:var(--muted)}
-.ov-hl b{color:var(--ink)}
-.orow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:18px;margin-top:8px;background:#fff;text-align:left;cursor:pointer;transition:border-color .2s,transform .2s;font-variant-numeric:tabular-nums}
-.orow:hover{border-color:#cfcfdb}
-.orow:active{transform:scale(.995)}
-.orow .rk{flex:0 0 30px;height:30px;border-radius:10px;background:#ebeaf6;color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
-.orow .rk.g1{background:#1c1a33;color:#fff}
-.orow .ob{flex:1;min-width:0}
-.orow .ob b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.orow .ob small{display:block;margin-top:2px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.orow .oa{flex-shrink:0;font-size:15px;font-weight:800;letter-spacing:-.02em;text-align:right}
-.orow .oa small{display:block;margin-top:4px;font-size:11px;font-weight:600;letter-spacing:0}
-.obar{display:block;height:4px;border-radius:2px;background:var(--unp);margin-top:7px;overflow:hidden}
-.obar u{display:block;height:100%;background:var(--paid);border-radius:2px}
-.ov-more{display:flex;justify-content:center;margin-top:12px}
-.ov-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.ov-top select{width:auto;min-width:150px;height:42px;font-size:14px}
-.ov-top .btn{margin-top:0}
+/* dropdown custom */
+.cdd{position:relative;margin-top:16px}
+.cdd-b{width:100%;height:50px;padding:0 14px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;gap:10px;color:#fff;font-size:14px;font-weight:600;text-align:left;transition:background .2s,border-color .2s}
+.cdd-b:hover,.cdd.open .cdd-b{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.3)}
+.cdd-b .i{width:17px;height:17px;color:#cfcbf2;flex-shrink:0}
+.cdd-b span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cdd-b .ch{transition:transform .25s var(--ease)}
+.cdd.open .ch{transform:rotate(180deg)}
+.cdd-m{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 8px);max-height:272px;overflow-y:auto;padding:6px;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 22px 50px -12px rgba(0,0,0,.5);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top;pointer-events:none;visibility:hidden;transition:opacity .18s,transform .22s var(--ease),visibility .18s}
+.cdd.open .cdd-m{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.cdd-o{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:12px;text-align:left;font-size:14px;font-weight:600;transition:background .15s}
+.cdd-o:hover{background:#f3f3f8}
+.cdd-o span{flex:1;min-width:0}
+.cdd-o em{font-style:normal;font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.cdd-o svg{width:16px;height:16px;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.cdd-o.on{background:#eeedf7}
+.cdd-o.on svg{opacity:1}
+/* hero + stat */
+.ov-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px}
+.ov-hm{min-width:0}
+.ov-hm small{font-size:12px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.6)}
+.ov-hm strong{display:block;margin-top:6px;font-size:clamp(30px,8vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.02;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ov-hm span{display:block;margin-top:8px;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.58)}
+.ov-ring{flex-shrink:0;width:86px;height:86px;border-radius:50%;padding:7px;background:conic-gradient(#8ef0b4 calc(var(--p)*1%),rgba(255,255,255,.14) 0)}
+.ov-ring span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:#1a1833}
+.ov-ring b{font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.ov-ring em{margin-top:3px;font-style:normal;font-size:10px;font-weight:600;color:rgba(255,255,255,.55)}
+.ov-st{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ov-s{display:flex;gap:10px;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);min-width:0}
+.ov-s>i{flex:0 0 4px;border-radius:2px;background:var(--cc)}
+.ov-s.g{--cc:#8ef0b4}.ov-s.a{--cc:#fbbf24}.ov-s.v{--cc:#a9a3f2}
+.ov-s small{display:block;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.6)}
+.ov-s b{display:block;margin-top:5px;font-size:clamp(15px,4.2vw,19px);font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ov-s em{display:block;margin-top:3px;font-style:normal;font-size:11.5px;color:rgba(255,255,255,.5)}
+.ov-hl{margin-top:12px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.2);font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.62)}
+.ov-hl b{color:#fff}
+.ovc{display:flex;gap:8px;overflow-x:auto;margin-top:16px;scrollbar-width:none}
+.ovc::-webkit-scrollbar{display:none}
+.ovc button{flex-shrink:0;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-size:12.5px;font-weight:600;color:rgba(255,255,255,.72);white-space:nowrap;transition:all .2s}
+.ovc button:hover{border-color:rgba(255,255,255,.4)}
+.ovc button.on{background:#cfcbf2;border-color:#cfcbf2;color:#1c1a33}
+.ovs{margin:22px 0 2px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+/* baris */
+.ovr{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border-radius:18px;margin-top:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);cursor:pointer;text-align:left;transition:background .2s,border-color .2s;font-variant-numeric:tabular-nums}
+.ovr:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.18)}
+.ovr:focus-visible{outline:2px solid #cfcbf2}
+.ovr .rk{flex:0 0 26px;font-size:21px;font-weight:800;letter-spacing:-.05em;color:rgba(255,255,255,.26);text-align:center}
+.ovr .rk.t{color:#cfcbf2}
+.ovr .ob{flex:1;min-width:0}
+.ovr .ob b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.01em;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ovr .ob small{display:block;margin-top:2px;font-size:12px;color:rgba(255,255,255,.55);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ovr .oa{flex-shrink:0;font-size:15px;font-weight:800;letter-spacing:-.02em;text-align:right}
+.ovr .oa .pill{margin-top:5px}
+.sbar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:9px;overflow:hidden}
+.sbar i{display:flex;height:100%;border-radius:3px;overflow:hidden}
+.sbar u{display:block;height:100%}
+.sbar .g,.lg .g{background:#8ef0b4}.sbar .a,.lg .a{background:#fbbf24}
+.lg{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:6px;font-size:11.5px;color:rgba(255,255,255,.55)}
+.lg span{display:inline-flex;align-items:center;gap:5px}
+.lg s{width:7px;height:7px;border-radius:50%}
+.ov .pill{color:color-mix(in srgb,var(--c) 70%,#fff);background:color-mix(in srgb,var(--c) 20%,transparent);border-color:color-mix(in srgb,var(--c) 38%,transparent)}
+.ovb{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:12.5px;font-weight:600;color:#fff;transition:background .2s}
+.ovb:hover{background:rgba(255,255,255,.2)}
+.ovb .i{width:15px;height:15px}
+.ovm{display:flex;justify-content:center;margin-top:12px}
 </style>
 </head>
 <body>
@@ -355,15 +415,16 @@ body{padding-bottom:40px;padding-left:var(--side)}
 <main class="wrap">
   <div class="head"><small>Dynotic Admin</small><h1>Royalty Management</h1></div>
 
-  <div class="card" id="ov">
-    <div class="ov-top">
-      <div><h2>Ringkasan &amp; riwayat</h2><p class="sub">Semua member sekaligus. Tidak perlu pilih akun dulu. Klik baris untuk langsung membuka member-nya.</p></div>
-      <button class="btn sm soft" id="ovRefresh" type="button">Muat ulang</button>
+  <div class="card ov" id="ov">
+    <div class="ov-glow"></div>
+    <div class="ov-h">
+      <div><span class="ov-k"><i></i>Ringkasan semua member</span><h2>Riwayat royalti</h2><p class="sub">Tanpa perlu pilih akun dulu. Klik baris untuk membuka member-nya.</p></div>
+      <button class="ov-rf" id="ovRefresh" type="button" aria-label="Muat ulang ringkasan"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg></button>
     </div>
-    <div class="ov-tabs" role="tablist" aria-label="Ringkasan">
-      <button class="otab on" role="tab" data-o="earn" type="button">Artist Earnings</button>
-      <button class="otab" role="tab" data-o="recap" type="button">Transaction</button>
-      <button class="otab" role="tab" data-o="pay" type="button">Payment</button>
+    <div class="ovt" role="tablist" aria-label="Ringkasan">
+      <button class="on" role="tab" data-o="earn" type="button">Artist Earnings</button>
+      <button role="tab" data-o="recap" type="button">Transaction</button>
+      <button role="tab" data-o="pay" type="button">Payment</button>
     </div>
     <div class="opane on" id="o-earn"></div>
     <div class="opane" id="o-recap"></div>
@@ -1934,12 +1995,12 @@ $("recapList").addEventListener("click", e => {
 
 /* =====================================================
    RINGKASAN & RIWAYAT GLOBAL (semua member, sebelum pilih akun)
-   Sumber data sama dengan tab di bawah: royalty_earnings, royalty_recaps, royalty_payments.
-   "Terkirim" = pembayaran berstatus Berhasil (SUCCESS).
+   Sumber: royalty_earnings, royalty_recaps, royalty_payments.
+   "Sudah dibayar" = entri dengan paymentId; "Terkirim" = pembayaran Berhasil.
    ===================================================== */
 let gEarn = {}, gRecap = {}, gPay = [], gReady = { earn:false, recap:false, pay:false }, gErr = { pay:false };
-let ovTab = "earn", ovPer = "", ovPayF = "";
-const ovLim = { earn:5, recap:5, pay:5, rcv:3 };
+let ovTab = "earn", ovPer = "", ovSt = "", ovPayF = "";
+const ovLim = { earn:5, ent:5, recap:5, pay:5, rcv:3 };
 const memName = uid => { const m = members.find(x => x.uid === uid); return m ? m.nama : ""; };
 
 /* baca satu pohon; kalau aturan Firebase tidak mengizinkan baca induk, baca per member */
@@ -1975,16 +2036,20 @@ function ovEntries(){
       const m = arts[aid] || {};
       Object.keys(m).forEach(k => {
         const e = m[k]; if(!isEntry(k, e)) return;
-        out.push({ uid, aid, per:periodOf(k), amt:Number(e.amount || 0), name:String(e.artistName || aid), paid:!!e.paymentId });
+        out.push({ uid, aid, per:periodOf(k), amt:Number(e.amount || 0), name:String(e.artistName || aid), note:e.note || "",
+          paid:!!e.paymentId, st:e.paymentId ? "paid" : e.lock ? "lock" : "open", t:Number(e.updatedAt || e.createdAt || 0) });
       });
     });
   });
   return out;
 }
-const ovMore = (key, shown, total) => total > shown
-  ? '<div class="ov-more"><button class="btn sm line" type="button" data-more="' + key + '">Lihat lebih banyak (' + (total - shown) + ')</button></div>' : "";
-const ovKpi = (label, main, a, b) => '<div class="kpi"><div class="kpi-main"><small>' + esc(label) + '</small><strong>' + main + '</strong></div>' + a + b + '</div>';
-const ovCell = (cls, label, val, sub) => '<div class="' + cls + '"><small>' + esc(label) + '</small><strong>' + val + '</strong>' + (sub ? '<div class="kpi-sub">' + esc(sub) + '</div>' : '') + '</div>';
+const ovMore = (key, shown, total) => total > shown ? '<div class="ovm"><button class="ovb" type="button" data-more="' + key + '">Lihat lebih banyak (' + (total - shown) + ')</button></div>' : "";
+const ovStat = (cls, label, val, sub) => '<div class="ov-s ' + cls + '"><i></i><div><small>' + esc(label) + '</small><b>' + val + '</b>' + (sub ? '<em>' + esc(sub) + '</em>' : '') + '</div></div>';
+const ovHero = (label, main, sub, ring) => '<div class="ov-hero"><div class="ov-hm"><small>' + label + '</small><strong>' + main + '</strong><span>' + esc(sub) + '</span></div>' + (ring || "") + '</div>';
+const ovChips = (arr, cur, attr) => '<div class="ovc">' + arr.map(c => '<button type="button" class="' + (c[0] === cur ? "on" : "") + '" ' + attr + '="' + c[0] + '">' + esc(c[1]) + '</button>').join("") + '</div>';
+const ovRow = (o) => '<div class="ovr" role="button" tabindex="0" data-uid="' + esc(o.uid) + '" data-go="' + o.go + '">' + (o.rank ? '<span class="rk' + (o.rank === 1 ? " t" : "") + '">' + o.rank + '</span>' : '') +
+  '<span class="ob"><b>' + esc(o.title) + '</b><small>' + esc(o.sub) + '</small>' + (o.bar || "") + '</span>' + (o.right || "") + '</div>';
+const CHECK = '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
 
 function renderOvEarn(){
   const box = $("o-earn");
@@ -1993,37 +2058,50 @@ function renderOvEarn(){
   if(!all.length){ box.innerHTML = '<div class="empty">Belum ada royalti yang diinput.</div>'; return; }
   const pers = Array.from(new Set(all.map(e => e.per))).sort().reverse();
   if(ovPer !== "all" && !pers.includes(ovPer)) ovPer = pers[0];
+  const pt = {}; all.forEach(e => pt[e.per] = (pt[e.per] || 0) + e.amt);
   const list = ovPer === "all" ? all : all.filter(e => e.per === ovPer);
   let total = 0, paid = 0; const g = {};
   list.forEach(e => {
     total += e.amt; if(e.paid) paid += e.amt;
-    const id = e.uid + "|" + e.aid; const x = g[id] = g[id] || { uid:e.uid, name:e.name, sum:0, n:0 };
-    x.sum += e.amt; x.n++;
+    const x = g[e.uid + "|" + e.aid] = g[e.uid + "|" + e.aid] || { uid:e.uid, name:e.name, sum:0, paid:0, unp:0, n:0 };
+    x.sum += e.amt; x.n++; if(e.paid) x.paid += e.amt; else x.unp += e.amt;
   });
-  const rows = Object.values(g).sort((a, b) => b.sum - a.sum);
-  const unp = total - paid, pct = total ? Math.round(paid / total * 100) : 0, max = rows.length ? rows[0].sum : 1;
+  const unp = total - paid, pct = total ? Math.round(paid / total * 100) : 0;
+  const val = r => ovSt === "open" ? r.unp : ovSt === "paid" ? r.paid : r.sum;
+  const rows = Object.values(g).filter(r => val(r) > 0).sort((a, b) => val(b) - val(a));
+  const max = Math.max(1, ...Object.values(g).map(r => r.sum));
   let hl = "";
   if(ovPer === "all"){
-    const pt = {}; all.forEach(e => pt[e.per] = (pt[e.per] || 0) + e.amt);
     const best = Object.keys(pt).sort((a, b) => pt[b] - pt[a])[0];
     hl = '<div class="ov-hl">Periode tertinggi: <b>' + esc(plabel(best)) + '</b> \u2022 <b>' + rp(pt[best]) + '</b></div>';
   } else {
     const prev = pers[pers.indexOf(ovPer) + 1];
-    if(prev){
-      const pv = all.filter(e => e.per === prev).reduce((s, e) => s + e.amt, 0), d = total - pv;
-      hl = '<div class="ov-hl">Dibanding ' + esc(plabel(prev)) + ' (' + rp(pv) + '): <b>' + (d >= 0 ? "naik " : "turun ") + rp(Math.abs(d)) + '</b></div>';
-    }
+    if(prev){ const d = total - pt[prev];
+      hl = '<div class="ov-hl">Dibanding ' + esc(plabel(prev)) + ' (' + rp(pt[prev]) + '): <b>' + (d >= 0 ? "naik " : "turun ") + rp(Math.abs(d)) + '</b></div>'; }
   }
-  const lim = ovLim.earn, shown = rows.slice(0, lim);
-  box.innerHTML =
-    '<div class="ov-top" style="margin-top:14px"><label class="lb" for="ovPer" style="margin:0">Periode</label><select id="ovPer" aria-label="Periode ringkasan"><option value="all"' + (ovPer === "all" ? " selected" : "") + '>Semua periode</option>' +
-      pers.map(p => '<option value="' + esc(p) + '"' + (p === ovPer ? " selected" : "") + '>' + esc(plabel(p)) + '</option>').join("") + '</select></div>' +
-    '<div class="kpi"><div class="kpi-main"><small>Total royalti ' + (ovPer === "all" ? "semua periode" : esc(plabel(ovPer))) + '</small><strong>' + mny(total) + '</strong><div class="kpi-sub">' + rows.length + ' artis \u2022 ' + list.length + ' entri \u2022 rata-rata ' + rp(rows.length ? Math.round(total / rows.length) : 0) + ' per artis</div></div>' +
-      ovCell("kpi-paid", "Sudah dibayar", mny(paid)) + ovCell("kpi-unp", "Belum dibayar", mny(unp)) +
-      '<div class="kpi-bar"><i style="width:' + pct + '%"></i></div></div>' + hl +
-    '<div class="ov-sec">Artis tertinggi</div>' +
-    shown.map((r, i) => '<div class="orow" role="button" tabindex="0" data-uid="' + esc(r.uid) + '" data-go="earn"><span class="rk' + (i === 0 ? " g1" : "") + '">' + (i + 1) + '</span><span class="ob"><b>' + esc(r.name) + '</b><small>' + esc(memName(r.uid) || "Member") + ' \u2022 ' + r.n + ' entri</small><i class="obar"><u style="width:' + Math.max(3, Math.round(r.sum / max * 100)) + '%"></u></i></span><span class="oa">' + rp(r.sum) + '</span></div>').join("") +
-    ovMore("earn", shown.length, rows.length);
+  const opts = [["all", "Semua periode", total && ovPer === "all" ? total : all.reduce((s, e) => s + e.amt, 0)]].concat(pers.map(x => [x, plabel(x), pt[x]]));
+  const curLb = ovPer === "all" ? "Semua periode" : plabel(ovPer);
+  const dd = '<div class="cdd" id="ovCdd"><button type="button" class="cdd-b" id="ovCddB" aria-haspopup="listbox" aria-expanded="false">' + ic("cal") + '<span>' + esc(curLb) + '</span><svg class="i ch"><use href="#i-chev"/></svg></button>' +
+    '<div class="cdd-m" role="listbox" aria-label="Pilih periode">' + opts.map(o => '<button type="button" role="option" class="cdd-o' + (o[0] === ovPer ? " on" : "") + '" data-p="' + esc(o[0]) + '" aria-selected="' + (o[0] === ovPer) + '"><span>' + esc(o[1]) + '</span><em>' + rp(o[2]) + '</em>' + CHECK + '</button>').join("") + '</div></div>';
+  const ring = '<div class="ov-ring" style="--p:' + pct + '"><span><b>' + pct + '%</b><em>dibayar</em></span></div>';
+  const title = ovSt === "open" ? "Belum dibayar terbesar" : ovSt === "paid" ? "Sudah dibayar terbesar" : "Artis tertinggi";
+  const shown = rows.slice(0, ovLim.earn);
+  const arow = (r, i) => {
+    const w = Math.max(4, Math.round(r.sum / max * 100));
+    const bar = '<i class="sbar"><i style="width:' + w + '%"><u class="g" style="flex:' + r.paid + ' 1 0"></u><u class="a" style="flex:' + r.unp + ' 1 0"></u></i></i>' +
+      '<span class="lg"><span><s class="g"></s>Dibayar ' + rp(r.paid) + '</span><span><s class="a"></s>Belum ' + rp(r.unp) + '</span></span>';
+    return ovRow({ uid:r.uid, go:"earn", rank:i + 1, title:r.name, sub:(memName(r.uid) || "Member") + " \u2022 " + r.n + " entri", bar, right:'<span class="oa">' + rp(val(r)) + '</span>' });
+  };
+  const ents = list.filter(e => !ovSt || (ovSt === "paid" ? e.paid : !e.paid)).sort((a, b) => b.t - a.t), es = ents.slice(0, ovLim.ent);
+  box.innerHTML = dd +
+    ovHero("Total royalti " + (ovPer === "all" ? "semua periode" : esc(plabel(ovPer))), mny(total), rows.length + " artis \u2022 " + list.length + " entri", ring) +
+    '<div class="ov-st">' + ovStat("g", "Sudah dibayar", mny(paid), list.filter(e => e.paid).length + " entri") + ovStat("a", "Belum dibayar", mny(unp), list.filter(e => !e.paid).length + " entri") + '</div>' + hl +
+    ovChips([["", "Semua"], ["open", "Belum dibayar"], ["paid", "Sudah dibayar"]], ovSt, "data-ovs") +
+    '<div class="ovs">' + title + '</div>' +
+    (shown.length ? shown.map(arow).join("") : '<div class="empty">Tidak ada artis dengan status ini.</div>') + ovMore("earn", shown.length, rows.length) +
+    '<div class="ovs">Input terbaru</div>' +
+    (es.length ? es.map(e => ovRow({ uid:e.uid, go:"earn", title:e.name, sub:plabel(e.per) + " \u2022 " + (memName(e.uid) || "Member") + (e.t ? " \u2022 " + fdate(e.t) : ""),
+      right:'<span class="oa">' + rp(e.amt) + '<br>' + sPill(e.st) + '</span>' })).join("") : '<div class="empty">Tidak ada entri dengan status ini.</div>') + ovMore("ent", es.length, ents.length);
 }
 
 function renderOvRecap(){
@@ -2036,11 +2114,11 @@ function renderOvRecap(){
   const mk = monthKey(Date.now()), thisM = all.filter(r => monthKey(r.uploadedAt) === mk).length;
   const nm = new Set(all.map(r => r.uid)).size, shown = all.slice(0, ovLim.recap);
   box.innerHTML =
-    '<div class="kpi"><div class="kpi-main"><small>Total laporan</small><strong>' + all.length + '</strong><div class="kpi-sub">dari ' + nm + ' member</div></div>' +
-      ovCell("kpi-paid", "Diunggah bulan ini", String(thisM)) + ovCell("kpi-unp", "Terakhir diunggah", esc(dayLabel(all[0].uploadedAt)).replace(/ \d{4}$/, "")) + '</div>' +
-    '<div class="ov-sec">Laporan terbaru</div>' +
-    shown.map(r => '<div class="orow" role="button" tabindex="0" data-uid="' + esc(r.uid) + '" data-go="recap"><span class="ob"><b>' + esc(r.title || r.fileName || "Laporan") + '</b><small>' + esc(memName(r.uid) || "Member") + ' \u2022 ' + esc(r.periodLabel || plabel(r.periodKey)) + ' \u2022 ' + esc(fdate(r.uploadedAt)) + '</small></span>' +
-      (r.url ? '<a class="btn sm line" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + ic("down") + 'Unduh</a>' : '') + '</div>').join("") +
+    ovHero("Total laporan", String(all.length), "dari " + nm + " member") +
+    '<div class="ov-st">' + ovStat("v", "Diunggah bulan ini", String(thisM)) + ovStat("g", "Terakhir diunggah", esc(dayLabel(all[0].uploadedAt)).replace(/ \d{4}$/, "")) + '</div>' +
+    '<div class="ovs">Laporan terbaru</div>' +
+    shown.map(r => ovRow({ uid:r.uid, go:"recap", title:r.title || r.fileName || "Laporan", sub:(memName(r.uid) || "Member") + " \u2022 " + (r.periodLabel || plabel(r.periodKey)) + " \u2022 " + fdate(r.uploadedAt),
+      right:r.url ? '<a class="ovb" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + ic("down") + 'Unduh</a>' : "" })).join("") +
     ovMore("recap", shown.length, all.length);
 }
 
@@ -2049,36 +2127,31 @@ function renderOvPay(){
   if(!gReady.pay){ box.innerHTML = '<div class="empty">Memuat pembayaran...</div>'; return; }
   if(gErr.pay){ box.innerHTML = '<div class="empty">Riwayat pembayaran gagal dimuat. Periksa Security Rules.</div>'; return; }
   if(!gPay.length){ box.innerHTML = '<div class="empty">Belum ada pembayaran.</div>'; return; }
-  const sum = (f) => gPay.filter(f).reduce((s, p) => s + Number(p.total || 0), 0);
+  const sum = f => gPay.filter(f).reduce((s, p) => s + Number(p.total || 0), 0), cnt = f => gPay.filter(f).length;
   const ok = p => p.status === "SUCCESS", run = p => p.status === "PENDING" || p.status === "PROCESSING";
   const mk = monthKey(Date.now()), okM = p => ok(p) && monthKey(p.paidAt || p.createdAt) === mk;
-  const cnt = f => gPay.filter(f).length;
   const chips = [["", "Semua", () => true], ["SUCCESS", "Terkirim", p => p.status === "SUCCESS"], ["PENDING", "Menunggu", p => p.status === "PENDING"], ["PROCESSING", "Diproses", p => p.status === "PROCESSING"], ["FAILED", "Gagal", p => p.status === "FAILED"]];
-  const cur2 = chips.find(c => c[0] === ovPayF) || chips[0];
-  const list = gPay.filter(cur2[2]), shown = list.slice(0, ovLim.pay);
-
-  /* penerima terbesar (total pembayaran Berhasil per member) */
+  const cf = chips.find(c => c[0] === ovPayF) || chips[0];
+  const list = gPay.filter(cf[2]), shown = list.slice(0, ovLim.pay);
   const rc = {}; gPay.filter(ok).forEach(p => { const x = rc[p.uid] = rc[p.uid] || { uid:p.uid, name:p.memberName || memName(p.uid) || "Member", sum:0, n:0 }; x.sum += Number(p.total || 0); x.n++; });
   const rcv = Object.values(rc).sort((a, b) => b.sum - a.sum), rmax = rcv.length ? rcv[0].sum : 1;
-
   box.innerHTML =
-    '<div class="kpi"><div class="kpi-main"><small>Total terkirim (Berhasil)</small><strong>' + mny(sum(ok)) + '</strong><div class="kpi-sub">' + cnt(ok) + ' pembayaran \u2022 ' + rcv.length + ' member</div></div>' +
-      ovCell("kpi-paid", "Terkirim bulan ini", mny(sum(okM)), cnt(okM) + " pembayaran") + ovCell("kpi-unp", "Sedang berjalan", mny(sum(run)), cnt(run) + " menunggu / diproses") + '</div>' +
-    (rcv.length ? '<div class="ov-sec">Penerima terbesar</div>' + rcv.slice(0, ovLim.rcv).map((r, i) =>
-      '<div class="orow" role="button" tabindex="0" data-uid="' + esc(r.uid) + '" data-go="pay"><span class="rk' + (i === 0 ? " g1" : "") + '">' + (i + 1) + '</span><span class="ob"><b>' + esc(r.name) + '</b><small>' + r.n + ' pembayaran berhasil</small><i class="obar"><u style="width:' + Math.max(3, Math.round(r.sum / rmax * 100)) + '%"></u></i></span><span class="oa">' + rp(r.sum) + '</span></div>').join("") +
+    ovHero("Total terkirim (Berhasil)", mny(sum(ok)), cnt(ok) + " pembayaran \u2022 " + rcv.length + " member") +
+    '<div class="ov-st">' + ovStat("g", "Terkirim bulan ini", mny(sum(okM)), cnt(okM) + " pembayaran") + ovStat("a", "Sedang berjalan", mny(sum(run)), cnt(run) + " menunggu / diproses") + '</div>' +
+    (rcv.length ? '<div class="ovs">Penerima terbesar</div>' + rcv.slice(0, ovLim.rcv).map((r, i) => ovRow({ uid:r.uid, go:"pay", rank:i + 1, title:r.name, sub:r.n + " pembayaran berhasil",
+      bar:'<i class="sbar"><i style="width:' + Math.max(4, Math.round(r.sum / rmax * 100)) + '%"><u class="g" style="flex:1"></u></i></i>', right:'<span class="oa">' + rp(r.sum) + '</span>' })).join("") +
       ovMore("rcv", Math.min(ovLim.rcv, rcv.length), rcv.length) : '') +
-    '<div class="ov-sec">Riwayat pembayaran</div>' +
-    '<div class="achips" style="margin-top:8px">' + chips.map(c => '<button type="button" class="achip' + (c[0] === ovPayF ? " active" : "") + '" data-pf="' + c[0] + '">' + c[1] + ' (' + cnt(c[2]) + ')</button>').join("") + '</div>' +
+    '<div class="ovs">Riwayat pembayaran</div>' +
+    ovChips(chips.map(c => [c[0], c[1] + " (" + cnt(c[2]) + ")"]), ovPayF, "data-pf") +
     (shown.length ? shown.map(p => {
       const [lb, col] = PST[p.status] || [String(p.status || "-"), "#858891"], na = Object.keys(p.items || {}).length;
       const dt = p.status === "SUCCESS" && p.paidAt ? "Dibayar " + fdate(p.paidAt) : "Dibuat " + fdate(p.createdAt);
-      return '<div class="orow" role="button" tabindex="0" data-uid="' + esc(p.uid) + '" data-go="pay"><span class="ob"><b>' + esc(p.txNo || p.k) + '</b><small>' + esc(p.memberName || memName(p.uid) || "Member") + ' \u2022 ' + na + ' artis \u2022 ' + esc(dt) + '</small></span><span class="oa">' + rp(p.total) + '<small>' + pill(lb.toUpperCase(), col) + '</small></span></div>';
-    }).join("") : '<div class="empty">Tidak ada pembayaran dengan status ini.</div>') +
-    ovMore("pay", shown.length, list.length);
+      return ovRow({ uid:p.uid, go:"pay", title:p.txNo || p.k, sub:(p.memberName || memName(p.uid) || "Member") + " \u2022 " + na + " artis \u2022 " + dt, right:'<span class="oa">' + rp(p.total) + '<br>' + pill(lb.toUpperCase(), col) + '</span>' });
+    }).join("") : '<div class="empty">Tidak ada pembayaran dengan status ini.</div>') + ovMore("pay", shown.length, list.length);
 }
 
 function renderOv(){
-  document.querySelectorAll(".otab").forEach(t => { const on = t.dataset.o === ovTab; t.classList.toggle("on", on); t.setAttribute("aria-selected", String(on)); });
+  document.querySelectorAll(".ovt [data-o]").forEach(t => { const on = t.dataset.o === ovTab; t.classList.toggle("on", on); t.setAttribute("aria-selected", String(on)); });
   document.querySelectorAll(".opane").forEach(p => p.classList.toggle("on", p.id === "o-" + ovTab));
   if(ovTab === "earn") renderOvEarn(); else if(ovTab === "recap") renderOvRecap(); else renderOvPay();
 }
@@ -2090,21 +2163,28 @@ function ovPick(uid, tab){
   const tb = document.querySelector(".tabs"); if(tb) tb.scrollIntoView({ behavior:"smooth", block:"start" });
   toast("Membuka " + m.nama);
 }
+const ovCloseDd = () => { const d = $("ovCdd"); if(d){ d.classList.remove("open"); $("ovCddB").setAttribute("aria-expanded", "false"); } };
 $("ov").addEventListener("click", e => {
-  const ot = e.target.closest(".otab");
+  const ot = e.target.closest(".ovt [data-o]");
   if(ot){ ovTab = ot.dataset.o; renderOv(); return; }
+  if(e.target.closest("#ovCddB")){ const d = $("ovCdd"), o = !d.classList.contains("open"); d.classList.toggle("open", o); $("ovCddB").setAttribute("aria-expanded", String(o)); return; }
+  const po = e.target.closest("[data-p]");
+  if(po){ ovPer = po.dataset.p; ovLim.earn = ovLim.ent = 5; renderOv(); return; }
+  const sf = e.target.closest("[data-ovs]");
+  if(sf){ ovSt = sf.dataset.ovs; ovLim.earn = ovLim.ent = 5; renderOv(); return; }
   const mo = e.target.closest("[data-more]");
   if(mo){ ovLim[mo.dataset.more] += 10; renderOv(); return; }
   const pf = e.target.closest("[data-pf]");
   if(pf){ ovPayF = pf.dataset.pf; ovLim.pay = 5; renderOv(); return; }
   if(e.target.closest("a")) return;
-  const row = e.target.closest(".orow[data-uid]");
+  const row = e.target.closest(".ovr[data-uid]");
   if(row) ovPick(row.dataset.uid, row.dataset.go);
 });
-$("ov").addEventListener("change", e => { if(e.target.id === "ovPer"){ ovPer = e.target.value; ovLim.earn = 5; renderOv(); } });
+document.addEventListener("click", e => { if(!e.target.closest("#ovCdd")) ovCloseDd(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") ovCloseDd(); });
 $("ov").addEventListener("keydown", e => {
   if(e.key !== "Enter" && e.key !== " ") return;
-  const row = e.target.closest(".orow[data-uid]"); if(!row || e.target !== row) return;
+  const row = e.target.closest(".ovr[data-uid]"); if(!row || e.target !== row) return;
   e.preventDefault(); ovPick(row.dataset.uid, row.dataset.go);
 });
 renderOv();
