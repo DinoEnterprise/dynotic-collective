@@ -1819,9 +1819,9 @@ function mailFrame(inner, o){
   } else {
     head = pill + '<p style="margin:0;font-size:28px;line-height:35px;font-weight:bold;letter-spacing:-.5px;color:#ffffff;' + MF + '">' + esc(o.title || "") + '</p>';
   }
-  const css = '<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"><style>:root{color-scheme:light only;supported-color-schemes:light}@media only screen and (max-width:480px){.mo{padding:0!important}.mp{padding-left:20px!important;padding-right:20px!important}}</style>';
-  return css + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background:#ffffff;background-image:linear-gradient(#ffffff,#ffffff)"><tr><td align="center" class="mo" style="padding:24px 10px">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:600px;background:#ffffff;background-image:linear-gradient(#ffffff,#ffffff);border:1px solid #dcd9ee">' +
+  const css = '<meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><style>:root{color-scheme:light dark;supported-color-schemes:light dark}@media (prefers-color-scheme:dark){[bgcolor="#ffffff"],[style*="background:#ffffff"]{background-color:#121118!important}[style*="max-width:600px"]{background-color:#1d1c27!important}[style*="border:1px solid #e1def2"]{background-color:#292836!important;border-color:#3d3b52!important}[style*="#ececf3"]{border-color:#34324a!important}[style*="background:#ececf3"]{background-color:#34324a!important}[style*="background:#ebeaf6"]{background-color:#2c2a40!important}[bgcolor="#1c1a33"]{background-color:#2a2750!important}[style*="color:#14141a"]{color:#f4f3fa!important}[style*="color:#3b3d49"]{color:#dedcec!important}[style*="color:#6f7280"],[style*="color:#8a8d9b"]{color:#b3b1c4!important}[style*="color:#5b5499"]{color:#c9c1ff!important}[bgcolor="#9c89f8"]{background-color:#5f50c9!important}[bgcolor="#14141a"]{background-color:#ffffff!important}[bgcolor="#14141a"] p{color:#4a4d5e!important}[bgcolor="#14141a"] p[style*="letter-spacing:2px"]{color:#14141a!important}}@media only screen and (max-width:480px){.mo{padding:0!important}.mp{padding-left:20px!important;padding-right:20px!important}}</style>';
+  return css + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background:#ffffff"><tr><td align="center" class="mo" style="padding:24px 10px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #dcd9ee">' +
     '<tr><td bgcolor="#9c89f8" style="background:#9c89f8;background-image:radial-gradient(circle at 100% 0,rgba(255,255,255,.45) 0,rgba(255,255,255,0) 46%),radial-gradient(circle at 0 100%,rgba(255,255,255,.32) 0,rgba(255,255,255,0) 42%),radial-gradient(circle at 88% 62%,rgba(255,255,255,.20) 0,rgba(255,255,255,.20) 34px,rgba(255,255,255,0) 35px),radial-gradient(circle at 8% 22%,rgba(255,255,255,0) 0,rgba(255,255,255,0) 52px,rgba(255,255,255,.38) 53px,rgba(255,255,255,.38) 54px,rgba(255,255,255,0) 55px),radial-gradient(circle at 62% 105%,rgba(255,255,255,0) 0,rgba(255,255,255,0) 70px,rgba(255,255,255,.30) 71px,rgba(255,255,255,.30) 72px,rgba(255,255,255,0) 73px),repeating-linear-gradient(118deg,rgba(255,255,255,.09) 0,rgba(255,255,255,.09) 1px,rgba(255,255,255,0) 1px,rgba(255,255,255,0) 26px),repeating-radial-gradient(circle at 100% 0,rgba(255,255,255,.18) 0,rgba(255,255,255,.18) 1px,rgba(255,255,255,0) 1px,rgba(255,255,255,0) 30px),repeating-radial-gradient(circle at 0 100%,rgba(255,255,255,.15) 0,rgba(255,255,255,.15) 1px,rgba(255,255,255,0) 1px,rgba(255,255,255,0) 34px);padding:0">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
     '<tr><td style="padding:28px 28px 20px">' + logo + '</td></tr>' +
@@ -1830,33 +1830,33 @@ function mailFrame(inner, o){
     '<tr><td class="mp" style="padding:30px 28px;' + MF + 'color:#14141a">' + inner +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:30px 0 0;border-top:1px solid #ececf3"><tr><td style="padding:22px 0 0;font-size:15px;line-height:23px;color:#14141a;' + MF + '">Hormat kami,<br><span style="color:#5b5499;font-weight:bold">' + esc(BRAND) + '</span></td></tr></table>' +
     '</td></tr>' +
-    '<tr><td bgcolor="#14141a" style="background:#14141a;background-image:linear-gradient(#14141a,#14141a);padding:24px 28px;' + MF + '">' +
+    '<tr><td bgcolor="#14141a" style="background:#14141a;padding:24px 28px;' + MF + '">' +
     '<p style="margin:0 0 6px;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#ffffff;' + MF + '">' + esc(BRAND) + '</p>' +
     '<p style="margin:0 0 10px;font-size:12px;line-height:18px;color:#9a9db0;' + MF + '">Email ini dikirim dari ' + esc(PRODUCT) + (PRODUCT === BRAND ? '' : ' oleh ' + esc(BRAND)) + '. Apabila ada pertanyaan, cukup balas email ini.</p>' +
     '<p style="margin:0;font-size:11px;line-height:16px;color:#6f7280;' + MF + '">&copy; ' + new Date().getFullYear() + ' ' + esc(BRAND) + '</p></td></tr>' +
     '</table></td></tr></table>';
 }
 function mailBtn(label, url){
-  return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 0"><tr><td bgcolor="#5b5499" style="background:#5b5499;background-image:linear-gradient(135deg,#7772a8 0%,#4a4388 100%);border-radius:12px;padding:15px 30px">' +
+  return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 0"><tr><td bgcolor="#9c89f8" style="background:#9c89f8;background-image:radial-gradient(circle at 100% 0,rgba(255,255,255,.38) 0,rgba(255,255,255,0) 62%);border-radius:12px;padding:15px 30px">' +
     '<a href="' + esc(url) + '" target="_blank" style="font-size:16px;line-height:20px;font-weight:bold;color:#ffffff;text-decoration:none;' + MF + '">' + esc(label) + ' &rarr;</a></td></tr></table>';
 }
 /* tombol pil berpusat (gaya sama dengan "Unduh Laporan" di email rekap) */
 function mailPill(label, url){
-  return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 0"><tr><td align="center" bgcolor="#5b5499" style="background:#5b5499;background-image:linear-gradient(135deg,#7772a8 0%,#4a4388 100%);border-radius:30px;padding:15px 36px">' +
+  return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 0"><tr><td align="center" bgcolor="#9c89f8" style="background:#9c89f8;background-image:radial-gradient(circle at 100% 0,rgba(255,255,255,.38) 0,rgba(255,255,255,0) 62%);border-radius:30px;padding:15px 36px">' +
     '<a href="' + esc(url) + '" target="_blank" style="display:block;font-size:16px;line-height:20px;font-weight:bold;color:#ffffff;text-decoration:none;' + MF + '">' + esc(label) + '</a></td></tr></table>';
 }
 /* kartu info berdampingan: [[label, nilai], [label, nilai]] */
 function mailCards(rows){
   return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 6px"><tr>' + rows.map((r, i) =>
     (i ? '<td width="12" style="font-size:1px;line-height:1px">&nbsp;</td>' : '') +
-    '<td valign="top" bgcolor="#ffffff" style="background:#ffffff;background-image:linear-gradient(#ffffff,#ffffff);border:1px solid #e1def2;border-radius:12px;padding:14px 16px;' + MF + '">' +
+    '<td valign="top" bgcolor="#ffffff" style="background:#ffffff;border:1px solid #e1def2;border-radius:12px;padding:14px 16px;' + MF + '">' +
     '<p style="margin:0 0 5px;font-size:10px;line-height:13px;font-weight:bold;letter-spacing:1.4px;text-transform:uppercase;color:#8a8d9b;' + MF + '">' + esc(r[0]) + '</p>' +
     '<p style="margin:0;font-size:15px;line-height:21px;font-weight:bold;color:#14141a;' + MF + '">' + esc(r[1]) + '</p></td>').join("") + '</tr></table>';
 }
 /* langkah bernomor */
 function mailSteps(list){
   return list.map((t, i) => '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 10px"><tr>' +
-    '<td width="38" valign="top"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="28" height="28" align="center" bgcolor="#5b5499" style="background:#5b5499;background-image:linear-gradient(#5b5499,#5b5499);border-radius:14px;font-size:12px;font-weight:bold;color:#ffffff;' + MF + '">' + (i + 1) + '</td></tr></table></td>' +
+    '<td width="38" valign="top"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="28" height="28" align="center" bgcolor="#9c89f8" style="background:#9c89f8;border-radius:14px;font-size:12px;font-weight:bold;color:#ffffff;' + MF + '">' + (i + 1) + '</td></tr></table></td>' +
     '<td valign="middle" style="font-size:14px;line-height:21px;color:#3b3d49;' + MF + '">' + t + '</td></tr></table>').join("");
 }
 /* daftar artis: avatar + nama + bar porsi + nominal; kotak total gelap di bawahnya */
@@ -1866,15 +1866,15 @@ function mailShell(title, introText, items, total, m, o){
     const ini = esc(String(x[0]).trim().charAt(0).toUpperCase() || "A");
     const pct = total ? Math.max(3, Math.min(100, Math.round(x[1] / total * 100))) : 0;
     const bar = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:9px 0 0"><tr>' +
-      '<td width="' + pct + '%" height="4" bgcolor="#7772a8" style="background:#7772a8;background-image:linear-gradient(#7772a8,#7772a8);height:4px;line-height:4px;font-size:1px;border-radius:2px">&nbsp;</td>' +
-      (pct < 100 ? '<td height="4" bgcolor="#ececf3" style="background:#ececf3;background-image:linear-gradient(#ececf3,#ececf3);height:4px;line-height:4px;font-size:1px;border-radius:2px">&nbsp;</td>' : '') + '</tr></table>';
+      '<td width="' + pct + '%" height="4" bgcolor="#7772a8" style="background:#7772a8;height:4px;line-height:4px;font-size:1px;border-radius:2px">&nbsp;</td>' +
+      (pct < 100 ? '<td height="4" bgcolor="#ececf3" style="background:#ececf3;height:4px;line-height:4px;font-size:1px;border-radius:2px">&nbsp;</td>' : '') + '</tr></table>';
     const cell = "padding:14px 0;border-bottom:1px solid #ececf3;" + MF;
-    return '<tr><td width="54" valign="top" style="' + cell + '"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="40" height="40" align="center" bgcolor="#ebeaf6" style="background:#ebeaf6;background-image:linear-gradient(#ebeaf6,#ebeaf6);border-radius:20px;font-size:15px;font-weight:bold;color:#5b5499;' + MF + '">' + ini + '</td></tr></table></td>' +
+    return '<tr><td width="54" valign="top" style="' + cell + '"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="40" height="40" align="center" bgcolor="#ebeaf6" style="background:#ebeaf6;border-radius:20px;font-size:15px;font-weight:bold;color:#5b5499;' + MF + '">' + ini + '</td></tr></table></td>' +
       '<td valign="top" style="' + cell + 'padding-right:16px"><p style="margin:2px 0 0;font-size:15px;line-height:21px;font-weight:bold;color:#14141a;' + MF + '">' + esc(x[0]) + '</p>' + bar + '</td>' +
       '<td valign="top" align="right" style="' + cell + 'white-space:nowrap"><p style="margin:2px 0 0;font-size:15px;line-height:21px;font-weight:bold;color:#14141a;' + MF + '">' + esc(rp(x[1])) + '</p>' +
       '<p style="margin:2px 0 0;font-size:11px;line-height:15px;color:#8a8d9b;' + MF + '">' + (total ? Math.round(x[1] / total * 100) : 0) + '%</p></td></tr>';
   }).join("");
-  const totalBox = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1c1a33" style="background:#1c1a33;background-image:linear-gradient(#1c1a33,#1c1a33);border-radius:14px;margin:20px 0 0"><tr>' +
+  const totalBox = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1c1a33" style="background:#1c1a33;border-radius:14px;margin:20px 0 0"><tr>' +
     '<td style="padding:20px 22px;' + MF + '"><p style="margin:0 0 4px;font-size:10px;line-height:13px;font-weight:bold;letter-spacing:1.4px;text-transform:uppercase;color:#a9a3f2;' + MF + '">' + esc(o.totalLabel || "Total") + '</p>' +
     '<p style="margin:0;font-size:12px;line-height:17px;color:#9a9db0;' + MF + '">' + items.length + ' artis</p></td>' +
     '<td align="right" style="padding:20px 22px;font-size:24px;line-height:30px;font-weight:bold;letter-spacing:-.5px;color:#ffffff;white-space:nowrap;' + MF + '">' + esc(rp(total)) + '</td></tr></table>';
@@ -2004,7 +2004,7 @@ function tplRecap(r, m){
   const html = mailFrame(
     '<p style="margin:0 0 14px;font-size:15px;line-height:22px;font-weight:bold;color:#14141a;' + MF + '">Halo ' + esc(m.nama || "Bapak/Ibu") + ',</p>' +
     '<p style="' + P + '">Kabar baik! ' + esc(what) + ' sudah tersedia. Terima kasih sudah berkarya dan mempercayakan distribusi musikmu kepada kami. Laporan rincian pendapatanmu bisa diunduh lewat tombol di bawah ini.</p>' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 0"><tr><td align="center" bgcolor="#5b5499" style="background:#5b5499;background-image:linear-gradient(135deg,#7772a8 0%,#4a4388 100%);border-radius:30px;padding:15px 36px">' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 0"><tr><td align="center" bgcolor="#9c89f8" style="background:#9c89f8;background-image:radial-gradient(circle at 100% 0,rgba(255,255,255,.38) 0,rgba(255,255,255,0) 62%);border-radius:30px;padding:15px 36px">' +
       '<a href="' + esc(r.url) + '" target="_blank" style="display:block;font-size:16px;line-height:20px;font-weight:bold;color:#ffffff;text-decoration:none;' + MF + '">Unduh Laporan</a></td></tr></table>' +
     '<p style="margin:26px 0 0;font-size:14px;line-height:22px;color:#6f7280;' + MF + '">Laporan juga tersedia di dashboard ' + esc(PRODUCT) + ' pada menu <b>Transaction</b>. Kalau tombol belum bisa dibuka, coba lagi beberapa menit kemudian.</p>',
     { title: title, fixed: true, pill: ["\u2022 LAPORAN TERSEDIA", "#ebeaf6", "#5b5499"] });
