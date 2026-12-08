@@ -400,6 +400,56 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .tdv2 .m-acts .btn.line{flex:0 0 auto;padding:0 22px}
 .tdv2 .m-acts .btn.red{flex:1}
 @media(max-width:560px){.tdv2 .nb{padding:16px 18px 20px}.tdv2 .td-rel .td-live{display:none}}
+
+/* ===== ISRC / PLAYER / UNDUH / ALASAN TAKEDOWN ===== */
+.info button.cp{display:inline-flex;align-items:center;gap:7px;margin-top:3px;font-size:14px;font-weight:500;letter-spacing:.01em}
+.pl-card h2{display:flex;align-items:center;gap:9px}
+.pl-card h2 .i{width:17px;height:17px;color:var(--accent)}
+.pl{display:flex;align-items:center;gap:16px}
+.pl-btn{width:56px;height:56px;border-radius:50%;flex-shrink:0;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(20,20,26,.22);transition:transform .25s var(--ease),box-shadow .25s}
+.pl-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(20,20,26,.28)}
+.pl-btn:active{transform:scale(.93)}
+.pl-btn .i{width:22px;height:22px;fill:currentColor;stroke:currentColor;stroke-width:1.6}
+.pl-btn.busy .i{animation:spin 1s linear infinite;fill:none;stroke-width:2.4}
+.pl-main{flex:1;min-width:0}
+.pl-name{font-size:14px;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-name small{font-size:12px;font-weight:500;color:var(--muted);margin-left:6px}
+.pl-seek{-webkit-appearance:none;appearance:none;display:block;width:100%;height:22px;margin:4px 0 0;background:transparent;cursor:pointer;--p:0%}
+.pl-seek::-webkit-slider-runnable-track{height:5px;border-radius:99px;background:linear-gradient(to right,var(--ink) var(--p),#e4e4ee var(--p))}
+.pl-seek::-moz-range-track{height:5px;border-radius:99px;background:#e4e4ee}
+.pl-seek::-moz-range-progress{height:5px;border-radius:99px;background:var(--ink)}
+.pl-seek::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-5px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 2px 6px rgba(20,20,26,.25)}
+.pl-seek::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.pl-time{display:flex;justify-content:space-between;margin-top:1px;font-size:11.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.dl-box{max-width:420px}
+.dl-body{display:flex;flex-direction:column;gap:10px}
+.dl-opt{display:flex;align-items:center;gap:14px;width:100%;padding:13px 14px;border-radius:20px;border:1.5px solid var(--line);background:#fff;text-align:left;transition:border-color .2s,transform .2s var(--ease),background .2s}
+.dl-opt:hover{border-color:#cfcfdb;background:#fafafd}
+.dl-opt:active{transform:scale(.98)}
+.dl-opt:disabled{opacity:.55;cursor:progress}
+.dl-ic{width:48px;height:48px;border-radius:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#eeedf9,#e0defa);color:#4f46a0}
+.dl-ic.au{background:linear-gradient(135deg,#e5f6ee,#cdeedd);color:#15803d}
+.dl-ic .i{width:23px;height:23px}
+.dl-tx{flex:1;min-width:0}
+.dl-tx b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.dl-tx span{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
+.dl-go{width:34px;height:34px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dl-go .i{width:16px;height:16px}
+.dl-hint{margin-top:4px;font-size:11.5px;line-height:1.6;color:var(--muted);text-align:center}
+
+.tdcard{border-color:#f3cfd1;background:linear-gradient(180deg,#fff,#fffafa)}
+.tdc-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.tdc-head .ic{width:42px;height:42px;border-radius:14px;background:var(--danger-soft);color:var(--danger);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tdc-head .ic .i{width:20px;height:20px}
+.tdc-head h2{margin:0}
+.tdc-by{display:inline-flex;align-items:center;margin-top:3px;height:22px;padding:0 9px;border-radius:999px;background:#f0eff8;color:#4f46a0;font-size:10.5px;font-weight:700;letter-spacing:.03em}
+.tdc-row{padding:12px 14px;border-radius:16px;background:#fff;border:1px solid #f0dcdc}
+.tdc-row+.tdc-row{margin-top:8px}
+.tdc-row small{display:block;font-size:11px;font-weight:600;color:#a3a5b0}
+.tdc-row p{margin-top:4px;font-size:14px;line-height:1.7;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.tdc-meta{margin-top:10px;font-size:12px;color:var(--muted)}
 </style>
 </head>
 
@@ -442,6 +492,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-dl-cover" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="9" cy="9" r="1.7"/><path d="m21 15.5-4.6-4.6L6 21"/></symbol>
+  <symbol id="i-dl-audio" viewBox="0 0 24 24"><path d="M3 12h2M7.5 8v8M12 4v16M16.5 7.5v9M21 11v2"/></symbol>
+  <symbol id="i-play-s" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.6.6 0 0 0 .9.5l11-6.8a.6.6 0 0 0 0-1L8.9 4.7a.6.6 0 0 0-.9.5z"/></symbol>
+  <symbol id="i-pause-s" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></symbol>
+  <symbol id="i-load" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m5 5 14 14"/></symbol>
 <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol></svg>
 
 <aside class="sidebar">
@@ -578,6 +634,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     <p id="okText"></p>
     <span class="ok-st">Pengajuan Takedown · menunggu peninjauan</span>
     <button class="btn" type="button" id="okBtn">Mengerti</button>
+  </div>
+</div>
+
+<div class="modal nm" id="dlModal" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
+  <div class="nbox dl-box">
+    <div class="nh">
+      <div class="nic"><svg class="i"><use href="#i-down"/></svg></div>
+      <div><h3 id="dlTitle">Unduh file</h3><p>Pilih file rilisan yang ingin disimpan.</p></div>
+      <button class="nx" type="button" id="dlClose" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="nb"><div class="dl-body" id="dlBody"></div></div>
   </div>
 </div>
 
@@ -844,7 +911,7 @@ function emptyBox(icon, title, text){
   return '<div class="empty"><div class="ic"><svg class="i"><use href="#' + icon + '"/></svg></div><h3>' + esc(title) + '</h3><p>' + esc(text) + '</p></div>';
 }
 
-/* daftar track: dukung array atau object (ISRC sengaja tidak dibaca) */
+/* daftar track: dukung array atau object */
 function tracksHtml(d){
   let t = d.tracks || d.trackList;
   if(!t) return "";
@@ -888,12 +955,164 @@ function panelHtml(d, status, smart){
     (plat || emptyBox("i-store", "Platform belum tersedia", "Status per platform muncul setelah rilisan disetujui.")) + '</section>';
 }
 
+/* ================= ISRC · PLAYER · UNDUH · ALASAN TAKEDOWN ================= */
+const fmtIsrc = v => String(v || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+
+/* elemen audio dibuat sekali di luar render(), jadi update realtime Firebase
+   (yang menggambar ulang halaman) tidak memutus lagu yang sedang diputar */
+const aud = new Audio();
+aud.preload = "none";
+let audSrc = "", audSeeking = false, audLoading = false;
+
+function syncAudio(url){
+  if(!url || url === audSrc) return;
+  aud.pause();
+  aud.src = url;
+  audSrc = url;
+  audLoading = false;
+}
+function paintPlayer(){
+  const btn = $("plBtn");
+  if(!btn) return;
+  const playing = !aud.paused && !aud.ended;
+  btn.classList.toggle("busy", audLoading && playing);
+  btn.innerHTML = '<svg class="i"><use href="#' + (audLoading && playing ? "i-load" : playing ? "i-pause-s" : "i-play-s") + '"/></svg>';
+  btn.setAttribute("aria-label", playing ? "Jeda" : "Putar");
+  const dur = isFinite(aud.duration) ? aud.duration : 0;
+  const cur = aud.currentTime || 0;
+  const seek = $("plSeek");
+  if(seek && !audSeeking){
+    const p = dur ? Math.min(1000, cur / dur * 1000) : 0;
+    seek.value = p;
+    seek.style.setProperty("--p", (p / 10) + "%");
+  }
+  $("plCur").textContent = fmtClock(Math.floor(cur));
+  $("plDur").textContent = dur ? fmtClock(Math.floor(dur)) : "--:--";
+}
+["timeupdate","play","pause","ended","loadedmetadata","durationchange","seeked"].forEach(ev => aud.addEventListener(ev, paintPlayer));
+aud.addEventListener("waiting", () => { audLoading = true; paintPlayer(); });
+aud.addEventListener("playing", () => { audLoading = false; paintPlayer(); });
+aud.addEventListener("error", () => { audLoading = false; paintPlayer(); if(audSrc) toast("Audio tidak bisa diputar."); });
+
+function bindPlayer(){
+  const btn = $("plBtn"), seek = $("plSeek");
+  if(!btn || !seek) return;
+  btn.addEventListener("click", () => {
+    if(aud.paused){
+      audLoading = true; paintPlayer();
+      aud.play().catch(() => { audLoading = false; paintPlayer(); toast("Audio tidak bisa diputar."); });
+    }else aud.pause();
+  });
+  const start = () => { audSeeking = true; }, end = () => { audSeeking = false; paintPlayer(); };
+  seek.addEventListener("pointerdown", start);
+  seek.addEventListener("pointerup", end);
+  seek.addEventListener("change", end);
+  seek.addEventListener("input", () => {
+    seek.style.setProperty("--p", (seek.value / 10) + "%");
+    if(isFinite(aud.duration) && aud.duration) aud.currentTime = seek.value / 1000 * aud.duration;
+  });
+  paintPlayer();
+}
+function playerHtml(d){
+  if(!safeUrl(d.audio)) return "";
+  return '<section class="card pl-card"><h2><svg class="i"><use href="#i-headphones"/></svg>Dengarkan</h2>' +
+    '<div class="pl"><button class="pl-btn" type="button" id="plBtn" aria-label="Putar"><svg class="i"><use href="#i-play-s"/></svg></button>' +
+    '<div class="pl-main"><div class="pl-name">' + esc(d.title || "-") + '<small>' + esc(d.artist || "") + '</small></div>' +
+    '<input class="pl-seek" id="plSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="Posisi lagu">' +
+    '<div class="pl-time"><span id="plCur">00:00</span><span id="plDur">--:--</span></div></div></div></section>';
+}
+
+/* ---- unduh ---- */
+function fileBase(d){
+  return ((d.artist ? d.artist + " - " : "") + (d.title || "rilisan")).replace(/[\\/:*?"<>|]+/g, "").replace(/\s+/g, " ").trim().slice(0, 100) || "rilisan";
+}
+function extOf(url, blob, kind){
+  const m = (String(url).split("?")[0].match(/\.([a-z0-9]{2,5})$/i) || [])[1];
+  if(m) return m.toLowerCase();
+  const t = (blob && blob.type) || "";
+  if(/mpeg/.test(t)) return "mp3";
+  if(/wav/.test(t)) return "wav";
+  if(/flac/.test(t)) return "flac";
+  if(/mp4|m4a|aac/.test(t)) return "m4a";
+  if(/png/.test(t)) return "png";
+  if(/jpe?g/.test(t)) return "jpg";
+  return kind === "cover" ? "jpg" : "wav";
+}
+async function downloadFile(url, d, kind, btn){
+  const label = kind === "cover" ? "Cover Art" : "Audio";
+  const tx = btn.querySelector(".dl-tx span"), old = tx.textContent;
+  btn.disabled = true; tx.textContent = "Mengunduh…";
+  try{
+    const r = await fetch(url, { mode:"cors" });
+    if(!r.ok) throw new Error("http " + r.status);
+    const blob = await r.blob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = fileBase(d) + (kind === "cover" ? " (Cover)" : "") + "." + extOf(url, blob, kind);
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    toast(label + " diunduh.");
+    $("dlModal").classList.remove("show");
+  }catch(e){
+    /* CORS bucket belum aktif / jaringan: buka file langsung di tab baru */
+    window.open(url, "_blank", "noopener");
+    toast("File dibuka di tab baru. Simpan dari sana.");
+  }finally{
+    btn.disabled = false; tx.textContent = old;
+  }
+}
+function openDownload(d){
+  const audio = safeUrl(d.audio), cover = safeUrl(d.cover);
+  const body = $("dlBody");
+  body.innerHTML = "";
+  const opt = (kind, icon, cls, name, sub, url) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "dl-opt";
+    b.innerHTML = '<span class="dl-ic ' + cls + '"><svg class="i"><use href="#' + icon + '"/></svg></span>' +
+      '<span class="dl-tx"><b></b><span></span></span><span class="dl-go"><svg class="i"><use href="#i-down"/></svg></span>';
+    b.querySelector("b").textContent = name;
+    b.querySelector(".dl-tx span").textContent = sub;
+    b.addEventListener("click", () => downloadFile(url, d, kind, b));
+    body.appendChild(b);
+  };
+  if(cover) opt("cover", "i-dl-cover", "", "Unduh Cover Art", "Gambar sampul rilisan", cover);
+  if(audio) opt("audio", "i-dl-audio", "au", "Unduh Audio", "File audio asli rilisan", audio);
+  const hint = document.createElement("p");
+  hint.className = "dl-hint";
+  hint.textContent = "Jika unduhan tidak mulai, file akan dibuka di tab baru.";
+  body.appendChild(hint);
+  $("dlModal").classList.add("show");
+}
+$("dlClose").addEventListener("click", () => $("dlModal").classList.remove("show"));
+$("dlModal").addEventListener("click", e => { if(e.target === $("dlModal")) $("dlModal").classList.remove("show"); });
+
+/* ---- alasan takedown (oleh admin atau pengajuan artis) ---- */
+const isAdminTd = d => String(d.takedownBy || "").toLowerCase() === "admin";
+function takedownCardHtml(d, status){
+  if(status !== "takedown" && status !== "request_takedown") return "";
+  const reason = String(d.takedownReason || "").trim(), note = String(d.takedownNote || "").trim();
+  if(!reason && !note) return "";
+  const byAdmin = isAdminTd(d);
+  const when = byAdmin ? (d.takedownAt || d.takedownApprovedAt) : d.takedownRequestedAt;
+  const cat = !byAdmin && d.takedownCategory ? '<div class="tdc-row"><small>Kategori</small><p>' + esc(d.takedownCategory) + '</p></div>' : "";
+  return '<section class="card tdcard"><div class="tdc-head"><div class="ic"><svg class="i"><use href="#i-ban"/></svg></div>' +
+    '<div><h2>Alasan takedown</h2><span class="tdc-by">' + (byAdmin ? 'Dilakukan oleh admin Dynotic' : 'Pengajuan darimu') + '</span></div></div>' +
+    cat +
+    (reason ? '<div class="tdc-row"><small>' + (byAdmin ? 'Alasan' : 'Alasan yang kamu tulis') + '</small><p>' + esc(reason) + '</p></div>' : '') +
+    (note ? '<div class="tdc-row"><small>Catatan dari tim</small><p>' + esc(note) + '</p></div>' : '') +
+    (fmtDate(when) !== "-" ? '<div class="tdc-meta">' + (byAdmin ? 'Ditakedown pada ' : 'Diajukan pada ') + esc(fmtDate(when)) + '</div>' : '') +
+    '</section>';
+}
+
 /* nilai kosong / "-" dianggap tidak terisi */
 const isBlank = v => v === undefined || v === null || String(v).trim() === "" || String(v).trim() === "-";
 
 function render(d){
   const status = getStatus(d);
   const st = statusInfo(status);
+  const stNote = (status === "takedown" && isAdminTd(d))
+    ? "Rilisan di-takedown oleh tim Dynotic dan tidak lagi tayang di platform. Alasannya ada di bawah. Hubungi tim kami jika butuh bantuan."
+    : st.note;
   const feat = d.featuring ? " · feat. " + esc(d.featuring) : "";
   const smart = safeUrl(d.smartlink || "");
 
@@ -905,13 +1124,14 @@ function render(d){
     acts += '<button class="btn" type="button" id="editBtn"><svg class="i"><use href="#i-edit"/></svg>Edit</button>';
     acts += '<button class="btn ghost" type="button" id="deleteBtn"><svg class="i"><use href="#i-trash"/></svg>Hapus</button>';
   }
+  if(safeUrl(d.audio) || safeUrl(d.cover)) acts += '<button class="btn ghost" type="button" id="dlBtn"><svg class="i"><use href="#i-down"/></svg>Unduh</button>';
   if(td.requested) acts += '<button class="btn ghost" type="button" disabled><svg class="i"><use href="#i-down"/></svg>Takedown diajukan</button>';
   else if(td.show) acts += '<button class="btn ghost' + (td.lock ? ' locked' : '') + '" type="button" id="takedownBtn"' + (td.lock ? ' aria-disabled="true"' : '') + '><svg class="i"><use href="#i-down"/></svg>Takedown</button>';
 
   const tracks = tracksHtml(d);
 
   /* semua field mengikuti data yang disimpan form Original Asset.
-     ISRC dan UPC dari form sengaja TIDAK dibaca; UPC hanya diambil dari EAN.
+     UPC hanya diambil dari EAN; ISRC dibaca dari field isrc yang diisi admin.
      Link Spotify/Apple Music artis tampil di bawah nama artis (hero), bukan di sini.
      Field yang kosong atau bernilai "-" tidak ditampilkan sama sekali. */
   const composer = toArr(d.composer), lyricist = toArr(d.lyricist), legacyNames = toArr(d.fullname);
@@ -957,6 +1177,7 @@ function render(d){
   const topItems = [
     isBlank(fmtDate(d.date || d.releaseDate)) ? "" : '<div><small>Tanggal rilis</small><span>' + esc(fmtDate(d.date || d.releaseDate)) + '</span></div>',
     isBlank(d.ean) ? "" : '<div><small>UPC</small><button type="button" id="copyUpc">' + esc(d.ean) + '<svg class="i"><use href="#i-copy"/></svg></button></div>',
+    isBlank(d.isrc) ? "" : '<div><small>ISRC</small><button type="button" class="cp" id="copyIsrc">' + esc(fmtIsrc(d.isrc)) + '<svg class="i"><use href="#i-copy"/></svg></button></div>',
     isBlank(d.label) ? "" : '<div><small>Label</small><span>' + esc(d.label) + '</span></div>',
     isBlank(genreTxt) ? "" : '<div><small>Genre</small><span>' + esc(genreTxt) + '</span></div>'
   ].filter(Boolean);
@@ -973,7 +1194,9 @@ function render(d){
         '<div class="h-acts">' + acts + '</div>' +
       '</div>' +
     '</section>' +
-    (st.note ? '<div class="note"><svg class="i"><use href="#i-info"/></svg><span>' + esc(st.note) + '</span></div>' : '') +
+    (stNote ? '<div class="note"><svg class="i"><use href="#i-info"/></svg><span>' + esc(stNote) + '</span></div>' : '') +
+    takedownCardHtml(d, status) +
+    playerHtml(d) +
 
     '<section class="card"><div class="card-head"><h2>Informasi rilisan</h2>' + moreBtn + '</div>' +
       (topItems.length ? '<div class="info">' + topItems.join("") + '</div>' : '') + moreHtml +
@@ -997,6 +1220,10 @@ function render(d){
 
   const on = (id, fn) => { const el = $(id); if(el) el.addEventListener("click", fn); };
   on("copyUpc", () => copyText(d.ean, "UPC disalin."));
+  on("copyIsrc", () => copyText(fmtIsrc(d.isrc), "ISRC disalin."));
+  on("dlBtn", () => openDownload(d));
+  syncAudio(safeUrl(d.audio));
+  bindPlayer();
   on("copySmart", () => copyText(smart, "Smartlink disalin."));
   on("editBtn", () => { location.href = editHref(d); });
   on("deleteBtn", () => $("modal").classList.add("show"));
@@ -1218,7 +1445,7 @@ $("notifBtn").addEventListener("click", openDrawer);
 $("drawerClose").addEventListener("click", closeDrawer);
 overlay.addEventListener("click", closeDrawer);
 document.addEventListener("keydown", e => {
-  if(e.key === "Escape"){ closeDrawer(); setProfile(false); $("modal").classList.remove("show"); closeTd(); closeOk(); }
+  if(e.key === "Escape"){ closeDrawer(); setProfile(false); $("modal").classList.remove("show"); $("dlModal").classList.remove("show"); closeTd(); closeOk(); }
 });
 
 /* ================= TOPBAR SCROLL ================= */
