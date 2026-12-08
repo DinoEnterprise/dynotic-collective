@@ -443,59 +443,8 @@ body.lock{overflow:hidden}
   <!-- ADD RELEASE -->
   <section class="card">
     <div class="card-head">
-      <div><h3>Tambah Rilisan Manual</h3><p class="desc">Untuk rilisan yang diproses manual, misalnya dari pengajuan WhatsApp.</p></div>
-      <button class="toggle-card" id="toggleForm" type="button"><svg class="i"><use href="#i-plus"/></svg>Baru</button>
-    </div>
-    <div class="form" id="addForm">
-      <div class="field full">
-        <label for="manualEmail">Cari akun artist *</label>
-        <div class="a-wrap">
-          <input class="input" id="manualEmail" type="text" placeholder="Cari email atau nama artist..." autocomplete="off">
-          <div id="artistRes" class="a-res" hidden></div>
-        </div>
-        <input type="hidden" id="manualArtistUid">
-        <span class="help" id="selectedInfo">Ketik email atau nama artist, lalu pilih akun yang sesuai.</span>
-      </div>
-
-      <div class="field full">
-        <div class="yt-preview">
-          <img id="ytThumb" alt="Preview" src="https://placehold.co/320x180?text=YouTube+Preview">
-          <div class="pt"><strong id="ytTitle">Preview YouTube</strong>
-            <div class="help" id="ytChannel">Tempel link YouTube untuk memuat preview.</div>
-            <div class="help" id="ytMsg"></div></div>
-        </div>
-      </div>
-      <div class="field full">
-        <label for="manualYoutube">Link YouTube *</label>
-        <input class="input" id="manualYoutube" type="url" placeholder="https://www.youtube.com/watch?v=...">
-        <button type="button" class="btn btn-light" id="fetchYt" style="height:42px;margin-top:4px">Ambil metadata YouTube</button>
-      </div>
-      <div class="field"><label for="manualTitle">Judul lagu *</label><input class="input" id="manualTitle" maxlength="180" placeholder="Judul rilisan"></div>
-      <div class="field"><label for="manualArtist">Nama artis *</label><input class="input" id="manualArtist" maxlength="180" placeholder="Nama artis rilisan"></div>
-      <div class="field"><label for="manualUpc">UPC</label><input class="input" id="manualUpc" maxlength="20" inputmode="numeric" placeholder="Kosongkan jika belum ada"></div>
-      <div class="field"><label for="manualDate">Tanggal rilis *</label><input class="input" id="manualDate" type="date"></div>
-      <div class="field"><label for="manualLabel">Label</label><input class="input" id="manualLabel" value="Dynotic" maxlength="120"></div>
-      <div class="field"><label for="manualStatus">Status rilisan *</label>
-        <select class="select" id="manualStatus">
-          <option value="approved">Approved</option><option value="schedule">Schedule</option>
-          <option value="process">Process</option><option value="proposal">Proposal</option><option value="rejected">Rejected</option>
-        </select></div>
-      <div class="field full">
-        <span class="lbl">Platform distribusi</span>
-        <div class="platform-grid" id="platformGrid">
-          <label class="platform-option"><input type="checkbox" value="Spotify" checked> Spotify</label>
-          <label class="platform-option"><input type="checkbox" value="Apple Music"> Apple Music</label>
-          <label class="platform-option"><input type="checkbox" value="YouTube Music" checked> YouTube Music</label>
-          <label class="platform-option"><input type="checkbox" value="Amazon Music"> Amazon Music</label>
-          <label class="platform-option"><input type="checkbox" value="Deezer"> Deezer</label>
-          <label class="platform-option"><input type="checkbox" value="TikTok"> TikTok</label>
-          <label class="platform-option"><input type="checkbox" value="Instagram / Facebook"> Instagram / Facebook</label>
-          <label class="platform-option"><input type="checkbox" value="Other"> Other</label>
-        </div>
-        <span class="help">Hanya metadata di dashboard; tidak mengirim musik ke platform otomatis. Audio tidak diunggah, thumbnail YouTube hanya preview.</span>
-      </div>
-      <button class="btn btn-dark full" id="saveBtn" type="button">Simpan Rilisan</button>
-      <div id="msg" class="full"></div>
+      <div><h3>Tambah Rilisan</h3><p class="desc">Input rilisan untuk artist (Original Asset atau Cover to Master) dari halaman khusus.</p></div>
+      <a class="toggle-card" href="../add-release"><svg class="i"><use href="#i-plus"/></svg>Baru</a>
     </div>
   </section>
 
@@ -717,13 +666,6 @@ const topbar=$("topbar");
 const onScroll=()=>topbar.classList.toggle("scrolled",scrollY>6);
 onScroll();addEventListener("scroll",onScroll,{passive:true});
 
-/* ---------- FORM TOGGLE ---------- */
-$("toggleForm").addEventListener("click",()=>{
-  const open=$("addForm").classList.toggle("show");
-  $("toggleForm").classList.toggle("open",open);
-  if(open)loadArtistOptions();
-});
-
 /* ---------- AUTH CHECK ---------- */
 auth.onAuthStateChanged(user=>{
   if(!user){location.href=LOGIN_URL;return}
@@ -735,117 +677,6 @@ auth.onAuthStateChanged(user=>{
     }
     loadReleases();
   }).catch(err=>console.error("Admin verification error:",err));
-});
-
-/* ---------- CARI AKUN ARTIST (FORM MANUAL) ---------- */
-let artistOptions=[],selectedArtist=null;
-function loadArtistOptions(){
-  const input=$("manualEmail");
-  input.value="";selectedArtist=null;$("manualArtistUid").value="";
-  $("selectedInfo").textContent="Ketik email atau nama artist, lalu pilih akun yang sesuai.";
-  $("artistRes").hidden=true;input.placeholder="Memuat daftar akun...";
-  db.ref("users").once("value").then(snap=>{
-    artistOptions=[];
-    snap.forEach(c=>{const d=c.val()||{};if(d.email)artistOptions.push({uid:c.key,email:d.email,name:d.nama||d.name||d.displayName||d.artist||""})});
-    artistOptions.sort((a,b)=>a.email.localeCompare(b.email));
-    input.placeholder=artistOptions.length?"Cari email atau nama artist...":"Tidak ada akun artist ditemukan";
-  }).catch(err=>{console.error(err);input.placeholder="Gagal memuat akun. Coba lagi."});
-}
-$("manualEmail").addEventListener("input",()=>{
-  const q=$("manualEmail").value.trim().toLowerCase(),res=$("artistRes");
-  selectedArtist=null;$("manualArtistUid").value="";
-  $("selectedInfo").textContent="Pilih akun dari hasil pencarian.";
-  res.innerHTML="";
-  if(!q){res.hidden=true;return}
-  const m=artistOptions.filter(u=>u.email.toLowerCase().includes(q)||u.name.toLowerCase().includes(q)).slice(0,20);
-  if(!m.length)res.innerHTML='<div class="a-empty">Akun tidak ditemukan.</div>';
-  m.forEach(u=>{
-    const b=document.createElement("button");b.type="button";b.className="a-item";
-    b.innerHTML="<b>"+esc(u.email)+"</b><span>"+esc(u.name||"Nama artist tidak tersedia")+"</span>";
-    b.addEventListener("click",()=>{
-      selectedArtist=u;$("manualArtistUid").value=u.uid;$("manualEmail").value=u.email;
-      $("selectedInfo").textContent="Akun terpilih: "+u.email+(u.name?" · "+u.name:"");
-      res.hidden=true;res.innerHTML="";
-    });
-    res.appendChild(b);
-  });
-  res.hidden=false;
-});
-document.addEventListener("click",e=>{const w=document.querySelector(".a-wrap");if(w&&!w.contains(e.target))$("artistRes").hidden=true});
-
-/* ---------- YOUTUBE ---------- */
-const PH="https://placehold.co/320x180?text=YouTube+Preview";
-function parseYouTubeId(input){
-  try{
-    const u=new URL(input.trim());let id="";
-    if(u.hostname==="youtu.be"||u.hostname.endsWith(".youtu.be"))id=u.pathname.split("/").filter(Boolean)[0]||"";
-    else if(u.hostname.includes("youtube.com")){
-      if(u.pathname==="/watch")id=u.searchParams.get("v")||"";
-      else if(/^\/(embed|shorts|live)\/[^/]+/.test(u.pathname))id=u.pathname.split("/")[2]||"";
-    }
-    return /^[A-Za-z0-9_-]{11}$/.test(id)?id:"";
-  }catch(e){return ""}
-}
-async function fetchYoutubeMetadata(){
-  const id=parseYouTubeId($("manualYoutube").value);
-  if(!id){$("ytMsg").textContent="Masukkan link YouTube yang valid terlebih dahulu.";return}
-  $("ytThumb").src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-  $("ytMsg").textContent="Mencoba mengambil metadata publik...";
-  try{
-    const r=await fetch("https://www.youtube.com/oembed?url="+encodeURIComponent("https://www.youtube.com/watch?v="+id)+"&format=json");
-    if(!r.ok)throw new Error("Metadata tidak tersedia");
-    const m=await r.json();
-    if(!$("manualTitle").value.trim())$("manualTitle").value=m.title||"";
-    if(!$("manualArtist").value.trim())$("manualArtist").value=m.author_name||"";
-    $("ytTitle").textContent=m.title||"Video YouTube terdeteksi";
-    $("ytChannel").textContent=m.author_name||`Video ID: ${id}`;
-    $("ytMsg").textContent="Metadata berhasil diambil. Judul dan artis masih bisa diedit.";
-  }catch(e){
-    $("ytTitle").textContent="Thumbnail siap";
-    $("ytChannel").textContent="Judul/channel tidak dapat diambil otomatis.";
-    $("ytMsg").textContent="Silakan isi judul dan artis secara manual.";
-  }
-}
-$("manualYoutube").addEventListener("input",()=>{
-  const id=parseYouTubeId($("manualYoutube").value);
-  if(id){$("ytThumb").src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;$("ytTitle").textContent="Video YouTube terdeteksi";$("ytChannel").textContent=`Video ID: ${id}`}
-});
-$("manualYoutube").addEventListener("change",fetchYoutubeMetadata);
-$("fetchYt").addEventListener("click",fetchYoutubeMetadata);
-$("ytThumb").addEventListener("error",()=>{$("ytThumb").src="https://placehold.co/320x180?text=Thumbnail+Unavailable"});
-
-/* ---------- SIMPAN RILISAN MANUAL ---------- */
-$("saveBtn").addEventListener("click",async()=>{
-  const msg=$("msg"),btn=$("saveBtn");
-  const uid=selectedArtist?selectedArtist.uid:"",email=selectedArtist?selectedArtist.email:"";
-  const youtube=$("manualYoutube").value.trim(),videoId=parseYouTubeId(youtube);
-  const title=$("manualTitle").value.trim(),artist=$("manualArtist").value.trim(),date=$("manualDate").value;
-  if(!uid)return showAlert("Pilih email akun artist terlebih dahulu.","Akun Belum Dipilih","warn");
-  if(!videoId)return showAlert("Link YouTube tidak valid. Gunakan link video YouTube yang benar.","Link Tidak Valid","warn");
-  if(!title||!artist||!date)return showAlert("Judul, artis, dan tanggal rilis wajib diisi.","Data Belum Lengkap","warn");
-  const platforms=[...document.querySelectorAll("#platformGrid input:checked")].map(e=>e.value);
-  const release={
-    title,artist,cover:`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,date,
-    ean:$("manualUpc").value.trim(),status:$("manualStatus").value,
-    label:$("manualLabel").value.trim()||"Dynotic",time:Date.now(),
-    youtube,youtubeVideoId:videoId,platforms,manualEntry:true,entrySource:"admin_manual",email
-  };
-  btn.disabled=true;btn.textContent="Menyimpan...";msg.textContent="";
-  try{
-    await db.ref("releases/"+uid).push().set(release);
-    msg.style.color="#15803d";msg.textContent="✔ Rilisan berhasil disimpan ke akun "+email+".";
-    ["manualEmail","manualYoutube","manualTitle","manualArtist","manualUpc","manualDate"].forEach(id=>$(id).value="");
-    selectedArtist=null;$("manualArtistUid").value="";$("artistRes").hidden=true;
-    $("selectedInfo").textContent="Ketik email atau nama artist, lalu pilih akun yang sesuai.";
-    $("manualLabel").value="Dynotic";$("manualStatus").value="approved";
-    document.querySelectorAll("#platformGrid input").forEach(e=>e.checked=["Spotify","YouTube Music"].includes(e.value));
-    $("ytThumb").src=PH;$("ytTitle").textContent="Preview YouTube";
-    $("ytChannel").textContent="Tempel link YouTube untuk memuat preview.";$("ytMsg").textContent="";
-    await loadReleases();
-  }catch(err){
-    console.error(err);msg.style.color="#d13a3a";
-    msg.textContent="❌ Gagal menyimpan rilisan. Periksa koneksi dan izin Firebase.";
-  }finally{btn.disabled=false;btn.textContent="Simpan Rilisan"}
 });
 
 /* ---------- LOAD & RENDER ---------- */
