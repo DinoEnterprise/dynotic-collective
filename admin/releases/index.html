@@ -367,6 +367,7 @@ body.lock{overflow:hidden}
 .td-head{flex-wrap:wrap}
 .td-all{width:100%}
 }
+.u-codes{margin-top:3px;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11px;color:var(--muted);line-height:1.5}.u-codes b{font-weight:600;color:#454852;letter-spacing:.01em}
 .u-reason{margin-top:7px;padding:7px 10px;border-radius:10px;background:#fff4e8;color:#9a4a0c;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 </style>
 </head>
@@ -709,7 +710,7 @@ function matchRel(d,f){
   if(f.labels.size&&!f.labels.has(labelOf(d)))return false;
   if(f.emails.size&&!f.emails.has(emailOf(d)))return false;
   if(!f.q)return true;
-  return[d.title,d.artist,d.label,d.email,d.upc,d.ean,d.genre,d.featuring].some(v=>String(v||"").toLowerCase().includes(f.q));
+  return[d.title,d.artist,d.label,d.email,d.upc,d.ean,d.isrc,d.genre,d.featuring].some(v=>String(v||"").toLowerCase().includes(f.q));
 }
 function applyFilter(){
   const f=curF();
@@ -942,6 +943,13 @@ document.addEventListener("click",closeMenus);
 
 function relType(d){const t=String(d.type||"").toLowerCase();return(t==="cover"||t==="remix"||d.songId)?"cover":"original"}
 function typeTag(d){const c=relType(d)==="cover";return'<span class="typ'+(c?' cv':'')+'">'+(c?"Cover to Master":"Original Asset")+(String(d.type||"").toLowerCase()==="remix"?" · Remix":"")+'</span>'}
+function codesHtml(d){
+  const upc=String(d.ean||d.upc||"").trim(),isrc=String(d.isrc||"").trim();
+  const bad=v=>!v||v==="-";
+  if(bad(upc)&&bad(isrc))return"";
+  return'<div class="u-codes">'+(bad(upc)?"":'<span>UPC <b>'+esc(upc)+'</b></span>')+(bad(isrc)?"":'<span>ISRC <b>'+esc(isrc)+'</b></span>')+'</div>';
+}
+const canAdminTd=d=>["approved","schedule","live"].includes(statusKey(d));
 function releaseRow(d){
   const el=document.createElement("div");el.className="user";
   const ava=d.cover?'<img src="'+esc(d.cover)+'" alt="" loading="lazy">':esc((d.title||"-").charAt(0).toUpperCase());
@@ -949,8 +957,8 @@ function releaseRow(d){
     '<div class="u-ava">'+ava+'</div>'+
     '<div class="u-info"><div class="u-name">'+esc(d.title||"-")+'</div>'+
       '<div class="u-email">'+esc(d.artist||"-")+' · '+esc(d.email||"-")+'</div>'+
-      '<div class="u-meta">'+statusBadge(statusKey(d))+typeTag(d)+'<span class="help">'+esc(labelOf(d))+'</span></div>'+
-      (d.status==="request_takedown"&&d.takedownReason?'<div class="u-reason"><b>Alasan takedown:</b> '+esc(String(d.takedownReason).length>140?String(d.takedownReason).slice(0,140)+'…':d.takedownReason)+'</div>':'')+'</div>'+
+      codesHtml(d)+'<div class="u-meta">'+statusBadge(statusKey(d))+typeTag(d)+'<span class="help">'+esc(labelOf(d))+'</span></div>'+
+      ((d.status==="request_takedown"||d.status==="takedown")&&d.takedownReason?'<div class="u-reason"><b>Alasan takedown:</b> '+esc(String(d.takedownReason).length>140?String(d.takedownReason).slice(0,140)+'…':d.takedownReason)+'</div>':'')+'</div>'+
     '<div class="u-actions"><button class="detail-btn" type="button" data-a="detail">Detail</button>'+
       '<div class="menu-wrap"><button class="menu-btn" type="button" aria-label="Menu aksi"><svg class="i"><use href="#i-dots"/></svg></button>'+
       '<div class="menu-dropdown">'+
@@ -961,6 +969,7 @@ function releaseRow(d){
         (d.status==="request_takedown"?
           '<button type="button" data-a="td_ok"><i class="mi tone-success"><svg class="i"><use href="#i-check"/></svg></i><span><b>Setujui Takedown</b><small>Tandai rilisan takedown</small></span></button>'+
           '<button type="button" data-a="td_no"><i class="mi tone-danger"><svg class="i"><use href="#i-xc"/></svg></i><span><b>Tolak Takedown</b><small>Kembalikan ke status sebelumnya</small></span></button>':'')+
+        (canAdminTd(d)?'<button type="button" data-a="td_admin"><i class="mi tone-warn"><svg class="i"><use href="#i-alert"/></svg></i><span><b>Takedown</b><small>Turunkan rilisan, sertakan alasan</small></span></button>':'')+
         '<hr>'+
         '<button type="button" data-a="account"><i class="mi tone-warn"><svg class="i"><use href="#i-swap"/></svg></i><span><b>Ganti Akun Artist</b><small>Pindahkan ke akun lain</small></span></button>'+
         '<button type="button" data-a="delete" class="danger"><i class="mi tone-danger"><svg class="i"><use href="#i-trash"/></svg></i><span><b>Delete</b><small>Hapus permanen</small></span></button>'+
@@ -981,6 +990,7 @@ function releaseRow(d){
     if(a==="delete")deleteRelease(d.uid,d.rid);
     if(a==="td_ok")approveTakedown(d.uid,d.rid);
     if(a==="td_no")rejectTakedown(d.uid,d.rid);
+    if(a==="td_admin")openAdminTakedown(d.uid,d.rid);
   }));
   return el;
 }
@@ -1002,6 +1012,11 @@ $("searchInput").addEventListener("input",()=>{
   $("clearSearch").classList.toggle("show",$("searchInput").value.length>0);
   searchTimer=setTimeout(()=>{applyFilter();renderPage(1)},250);
 });
+function openAdminTakedown(uid,rid){
+  if(!uid||!rid)return showAlert("ID akun atau ID rilisan tidak ditemukan.","Data Tidak Lengkap","warn");
+  try{localStorage.setItem("lastPage",currentPage)}catch(e){}
+  location.href=`/releases/release-details?uid=${encodeURIComponent(uid)}&rid=${encodeURIComponent(rid)}&takedown=1`;
+}
 function openPlatform(uid,rid){
   if(!uid||!rid)return showAlert("ID akun atau ID rilisan tidak ditemukan.","Data Tidak Lengkap","warn");
   try{localStorage.setItem("lastPage",currentPage)}catch(e){}
@@ -1052,7 +1067,7 @@ function fmtDate(s){
   return isNaN(d)?s:d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
 }
 function detailsBlock(c){
-  return `Detail Rilisan\nJudul : ${c.title}\nArtis : ${c.artist}\nTanggal Rilis : ${c.date}\nUPC : ${c.upc}`;
+  return `Detail Rilisan\nJudul : ${c.title}\nArtis : ${c.artist}\nTanggal Rilis : ${c.date}\nUPC : ${c.upc}${c.isrc&&c.isrc!=="-"?"\nISRC : "+c.isrc:""}`;
 }
 function getTemplates(kind,c){
   const d=detailsBlock(c);
@@ -1101,7 +1116,7 @@ async function openComposer(kind,uid,rid){
   try{rel=(await db.ref(`releases/${uid}/${rid}`).once("value")).val()||item}
   catch(err){console.error(err);hideLoading();return showAlert("Tanggal rilis dan UPC tidak bisa diambil. Periksa koneksi lalu coba lagi.","Gagal Membuka Template","danger")}
   hideLoading();
-  const ctx={title:rel.title||"-",artist:rel.artist||"-",date:fmtDate(rel.date),upc:String(rel.ean||rel.upc||"").trim()||"-"};
+  const ctx={title:rel.title||"-",artist:rel.artist||"-",date:fmtDate(rel.date),upc:String(rel.ean||rel.upc||"").trim()||"-",isrc:String(rel.isrc||"").trim()};
   C={kind,uid,rid,ctx,email:item.email||"",idx:0,tpls:[],grp:relType(rel)==="cover"?"cover":"original"};
   const ok=kind==="approve";
   setIcon($("cmpIcon"),ok?"success":"danger",ok?"check":"xc");
@@ -1282,6 +1297,7 @@ const MAIL_BRAND = "Dynotic Collective";
 const MAIL_LOGO = "https://dynoticcollective.com/assets/logo/logo2.png";
 const MAIL_F = "font-family:Arial,Helvetica,sans-serif;";
 /* URL Cloudflare Worker pengirim email Zoho (sama seperti halaman Royalty) */
+const MAIL_BG = "https://dynoticcollective.com/assets/header-bg.png";
 const MAIL_API = "https://dynotic-mail.dynotic-bot.workers.dev";
 
 function mailHtml(subject, body){
@@ -1311,7 +1327,7 @@ function mailHtml(subject, body){
   const css = '<meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><style>:root{color-scheme:light dark;supported-color-schemes:light dark}@media (prefers-color-scheme:dark){[bgcolor="#ffffff"],[style*="background:#ffffff"]{background-color:#121118!important}[style*="max-width:600px"]{background-color:#1d1c27!important}[style*="border:1px solid #e1def2"]{background-color:#292836!important;border-color:#3d3b52!important}[style*="#ececf3"]{border-color:#34324a!important}[style*="background:#ececf3"]{background-color:#34324a!important}[style*="background:#ebeaf6"]{background-color:#2c2a40!important}[bgcolor="#1c1a33"]{background-color:#2a2750!important}[style*="color:#14141a"]{color:#f4f3fa!important}[style*="color:#3b3d49"]{color:#dedcec!important}[style*="color:#6f7280"],[style*="color:#8a8d9b"]{color:#b3b1c4!important}[style*="color:#5b5499"]{color:#c9c1ff!important}[bgcolor="#9c89f8"]{background-color:#5f50c9!important}[bgcolor="#14141a"]{background-color:#ffffff!important}[bgcolor="#14141a"] p{color:#4a4d5e!important}[bgcolor="#14141a"] p[style*="letter-spacing:2px"]{color:#14141a!important}}@media only screen and (max-width:480px){.mo{padding:0!important}.mp{padding-left:20px!important;padding-right:20px!important}}</style>';
   return css + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background:#ffffff"><tr><td align="center" class="mo" style="padding:24px 10px">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #dcd9ee">' +
-    '<tr><td bgcolor="#9c89f8" style="background:#9c89f8;background-image:radial-gradient(circle at 100% 0,rgba(255,255,255,.45) 0,rgba(255,255,255,0) 46%),radial-gradient(circle at 0 100%,rgba(255,255,255,.32) 0,rgba(255,255,255,0) 42%),radial-gradient(circle at 88% 62%,rgba(255,255,255,.20) 0,rgba(255,255,255,.20) 34px,rgba(255,255,255,0) 35px),radial-gradient(circle at 8% 22%,rgba(255,255,255,0) 0,rgba(255,255,255,0) 52px,rgba(255,255,255,.38) 53px,rgba(255,255,255,.38) 54px,rgba(255,255,255,0) 55px),radial-gradient(circle at 62% 105%,rgba(255,255,255,0) 0,rgba(255,255,255,0) 70px,rgba(255,255,255,.30) 71px,rgba(255,255,255,.30) 72px,rgba(255,255,255,0) 73px),repeating-linear-gradient(118deg,rgba(255,255,255,.09) 0,rgba(255,255,255,.09) 1px,rgba(255,255,255,0) 1px,rgba(255,255,255,0) 26px),repeating-radial-gradient(circle at 100% 0,rgba(255,255,255,.18) 0,rgba(255,255,255,.18) 1px,rgba(255,255,255,0) 1px,rgba(255,255,255,0) 30px),repeating-radial-gradient(circle at 0 100%,rgba(255,255,255,.15) 0,rgba(255,255,255,.15) 1px,rgba(255,255,255,0) 1px,rgba(255,255,255,0) 34px);padding:0">' +
+    '<tr><td bgcolor="#9c89f8" background="' + MAIL_BG + '" style="background:#9c89f8 url(' + MAIL_BG + ') center center/cover no-repeat;padding:0">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
     '<tr><td style="padding:28px 28px 20px">' + logo + '</td></tr>' +
     '<tr><td class="mp" style="padding:0 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" bgcolor="#c4b9fb" style="height:1px;line-height:1px;font-size:1px;background:#c4b9fb">&nbsp;</td></tr></table></td></tr>' +
