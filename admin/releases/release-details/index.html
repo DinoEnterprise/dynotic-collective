@@ -219,6 +219,29 @@ body{padding-left:var(--side)}
 }
 @media(max-width:700px){.pop{right:12px;top:66px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ISRC, ganti file, takedown admin */
+#isrc{text-transform:uppercase;letter-spacing:.04em}
+textarea{display:block;width:100%;min-width:0;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fafafd;color:var(--ink);font-size:16px;line-height:1.5;resize:vertical;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+textarea:focus{border-color:var(--ink);background:#fff;box-shadow:0 0 0 4px rgba(119,114,168,.14)}
+textarea.err{border-color:var(--red);background:#fff8f8}
+.replace{margin-top:10px}
+.replace .btn.light{width:100%}
+.up-prog{display:none;height:6px;margin-top:10px;border-radius:99px;background:#e4e4ee;overflow:hidden}
+.up-prog.show{display:block}
+.up-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:99px;transition:width .15s}
+.atd-card{margin-top:0;padding:18px;border-radius:24px;background:#fff;border:1px solid #f3d3d3}
+.atd-card .th{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.atd-card .th .ic{width:40px;height:40px;border-radius:14px;background:#fdecec;color:#c62828;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.atd-card .th .t{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.atd-card .th .s{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.atd-card .btn{height:46px;font-size:13px}
+.tdm .bx.atd{max-width:420px;max-height:92dvh;overflow-y:auto;text-align:left}
+.tdm .bx.atd h3,.tdm .bx.atd>p{text-align:center}
+.atd-reasons{display:grid;gap:8px;margin-top:16px}
+.atd-l{margin:16px 0 7px}
+.atd-l em{font-style:normal;font-weight:500;color:var(--muted)}
+#atdMsg{display:block;min-height:0;margin-top:6px;font-size:11px;color:var(--muted)}
+#atdMsg.er{color:var(--red);font-weight:600}
 .td-card{margin-top:14px;padding:18px;border-radius:24px;background:#fff;border:1px solid #f1d6b8}
 .td-card .th{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .td-card .th .ic{width:40px;height:40px;border-radius:14px;background:#fff1dc;color:#b45f06;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -256,6 +279,7 @@ body{padding-left:var(--side)}
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></symbol>
   <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></symbol>
 </svg>
 
 <aside class="sidebar">
@@ -302,7 +326,7 @@ body{padding-left:var(--side)}
 
   <!-- PENGAJUAN TAKEDOWN -->
   <section class="td-card" id="secTd" hidden>
-    <div class="th"><div class="ic"><svg class="i"><use href="#i-info"/></svg></div><div><div class="t">Pengajuan Takedown</div><span class="s" id="tdSub"></span></div></div>
+    <div class="th"><div class="ic"><svg class="i"><use href="#i-info"/></svg></div><div><div class="t" id="tdTitle">Pengajuan Takedown</div><span class="s" id="tdSub"></span></div></div>
     <div class="g" id="gTd"></div>
     <div class="td-acts" id="tdActs" hidden>
       <button class="btn del" type="button" id="tdNo">Tolak</button>
@@ -339,7 +363,7 @@ body{padding-left:var(--side)}
   <details class="card" id="secFiles" hidden>
     <summary>
       <div class="ic"><svg class="i"><use href="#i-file"/></svg></div>
-      <div class="st"><div class="t">Audio &amp; Cover</div><span class="s">Preview dan kelola file di Cloudflare R2</span></div>
+      <div class="st"><div class="t">Audio &amp; Cover</div><span class="s">Preview, ganti, dan kelola file di Cloudflare R2</span></div>
       <div class="arrow"><svg class="i"><use href="#i-chev"/></svg></div>
     </summary>
     <div class="body" id="files"></div>
@@ -349,7 +373,7 @@ body{padding-left:var(--side)}
   <details class="card" id="secRel" open hidden>
     <summary>
       <div class="ic"><svg class="i"><use href="#i-cal"/></svg></div>
-      <div class="st"><div class="t">Release Information</div><span class="s">UPC (EAN), tanggal rilis, dan Smartlink</span></div>
+      <div class="st"><div class="t">Release Information</div><span class="s">UPC (EAN), ISRC, tanggal rilis, dan Smartlink</span></div>
       <div class="arrow"><svg class="i"><use href="#i-chev"/></svg></div>
     </summary>
     <div class="body">
@@ -357,6 +381,11 @@ body{padding-left:var(--side)}
         <label for="ean">UPC (EAN)</label>
         <div class="ean-row"><input type="text" id="ean" inputmode="numeric" placeholder="12 atau 13 angka" autocomplete="off"><button type="button" id="copyEan" aria-label="Salin kode"><svg class="i"><use href="#i-copy"/></svg></button></div>
         <small id="eanMsg">Kode ini tampil sebagai UPC di halaman user.</small>
+      </div>
+      <div class="fg">
+        <label for="isrc">ISRC</label>
+        <div class="ean-row"><input type="text" id="isrc" placeholder="Contoh: IDA012600001" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="15"><button type="button" id="copyIsrc" aria-label="Salin ISRC"><svg class="i"><use href="#i-copy"/></svg></button></div>
+        <small id="isrcMsg">Kode ini tampil sebagai ISRC di halaman user (12 karakter).</small>
       </div>
       <div class="fg">
         <label for="releaseDate">Release Date</label>
@@ -389,6 +418,12 @@ body{padding-left:var(--side)}
       <div class="plats" id="platformWrap"></div>
     </div>
   </details>
+
+  <!-- TAKEDOWN OLEH ADMIN -->
+  <section class="atd-card" id="secAdminTd" hidden>
+    <div class="th"><div class="ic"><svg class="i"><use href="#i-down"/></svg></div><div><div class="t">Takedown oleh Admin</div><span class="s">Turunkan rilisan dan catat alasannya. Alasan tampil di halaman artis dan admin.</span></div></div>
+    <button class="btn del" type="button" id="atdOpen">Takedown Rilisan</button>
+  </section>
 </div>
 
 <div class="bar" id="bar" hidden>
@@ -401,6 +436,17 @@ body{padding-left:var(--side)}
   <div class="bx">
     <h3 id="tdmTitle"></h3><p id="tdmText"></p>
     <div class="row"><button class="btn light" type="button" id="tdmCancel">Batal</button><button class="btn" type="button" id="tdmGo"></button></div>
+  </div>
+</div>
+<div class="tdm" id="atd" role="dialog" aria-modal="true" aria-labelledby="atdTitle">
+  <div class="bx atd">
+    <h3 id="atdTitle">Takedown rilisan ini?</h3>
+    <p>Status rilisan menjadi Takedown. Pastikan rilisan juga sudah diturunkan dari semua platform.</p>
+    <div class="atd-reasons" id="atdReasons"></div>
+    <label class="atd-l" for="atdNote">Catatan tambahan <em id="atdReq">(opsional)</em></label>
+    <textarea id="atdNote" rows="3" maxlength="500" placeholder="Jelaskan singkat supaya artis paham alasannya"></textarea>
+    <small id="atdMsg"></small>
+    <div class="row"><button class="btn light" type="button" id="atdCancel">Batal</button><button class="btn del" type="button" id="atdGo">Takedown</button></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -535,14 +581,20 @@ function addItem(box, label, value, opt){
   }
   box.appendChild(div);
 }
+/* kolom yang kosong atau "-" tidak ditampilkan; judul sub-bagian ikut disembunyikan jika semua kolomnya kosong */
+const isBlank = v => isEmpty(v) || String(v).trim() === "-";
 function fill(id, rows){
   const box = $(id);
   box.innerHTML = "";
-  rows.forEach(r => addItem(box, r[0], r[1], r[2]));
+  rows.forEach(r => { if(isBlank(r[1])) return; addItem(box, r[0], r[1], r[2]); });
+  const has = box.children.length > 0;
+  box.hidden = !has;
+  const prev = box.previousElementSibling;
+  if(prev && prev.classList.contains("sub")) prev.hidden = !has;
 }
 
-/* isrc & upc sengaja tetap ada di sini supaya tidak muncul di "Data lainnya" (sudah tidak dipakai) */
-const KNOWN = ["title","version","artist","artistId","artistKey","featuring","label","genre","genre2","type","releaseType","releaseDate","date","previouslyReleased","originalReleaseDate","explicit","instrumental","audioLanguage","titleLanguage","tiktokPreviewStart","composer","lyricist","fullname","producer","publisher","isrc","upc","pLine","cLine","spotifyUrl","appleUrl","appleId","status","time","termsAccepted","termsAcceptedAt","rightsConfirmed","lyrics","audio","cover","platformStatus","smartlink","ean","statusBeforeTakedown","takedownReasonCode","takedownReason","takedownNote","takedownRequestedAt","takedownDecision","takedownApprovedAt","takedownRejectedAt"];
+/* isrc & upc ada di sini supaya tidak muncul di "Data lainnya" (keduanya punya kolom sendiri) */
+const KNOWN = ["title","version","artist","artistId","artistKey","featuring","label","genre","genre2","type","releaseType","releaseDate","date","previouslyReleased","originalReleaseDate","explicit","instrumental","audioLanguage","titleLanguage","tiktokPreviewStart","composer","lyricist","fullname","producer","publisher","isrc","upc","pLine","cLine","spotifyUrl","appleUrl","appleId","status","time","termsAccepted","termsAcceptedAt","rightsConfirmed","lyrics","audio","cover","platformStatus","smartlink","ean","statusBeforeTakedown","takedownReasonCode","takedownReason","takedownNote","takedownRequestedAt","takedownDecision","takedownApprovedAt","takedownRejectedAt","takedownBy","takedownAt"];
 
 /* ===== cocokkan artis ===== */
 function findArtist(d){
@@ -570,6 +622,13 @@ function extractDriveId(url){
   const m = String(url || "").match(/\/d\/([^\/]+)/);
   return m ? m[1] : "";
 }
+function setHeroCover(d){
+  const coverUrl = safeUrl(d.cover);
+  const driveId = extractDriveId(coverUrl);
+  const img = $("heroCover");
+  if(coverUrl) img.src = driveId ? "https://drive.google.com/thumbnail?id=" + encodeURIComponent(driveId) + "&sz=w400" : coverUrl;
+  else img.removeAttribute("src");
+}
 
 function render(d){
   $("loading").hidden = true;
@@ -579,11 +638,7 @@ function render(d){
   $("title").textContent = d.title || "-";
   $("artist").textContent = (d.artist || "-") + (d.featuring ? " feat. " + d.featuring : "") + (d.version ? " • " + d.version : "");
   $("heroType").textContent = (typeOf(d) === "cover" ? "Cover to Master" : "Original Asset") + (String(d.type || "").toLowerCase() === "remix" ? " · Remix" : "");
-  const coverUrl = safeUrl(d.cover);
-  const driveId = extractDriveId(coverUrl);
-  const img = $("heroCover");
-  if(coverUrl) img.src = driveId ? "https://drive.google.com/thumbnail?id=" + encodeURIComponent(driveId) + "&sz=w400" : coverUrl;
-  else img.removeAttribute("src");
+  setHeroCover(d);
 
   const chips = $("chips");
   chips.innerHTML = "";
@@ -599,6 +654,7 @@ function render(d){
   if(d.releaseDate || d.date) chip("Rilis " + fDate(d.date || d.releaseDate));
 
   renderTd(d);
+  $("secAdminTd").hidden = !canAdminTd(d);
 
   /* link artis (Spotify / Apple Music) */
   const L = artistLinks(d);
@@ -681,11 +737,13 @@ function render(d){
   $("releaseDate").value = d.date || d.releaseDate || "";
   $("smartlink").value = d.smartlink || "";
   $("ean").value = d.ean || "";
+  $("isrc").value = d.isrc || "";
   $("reqDate").textContent = d.releaseDate ? "Permintaan user: " + fDate(d.releaseDate) : "";
 
   saved = snapshot();
   ready = true;
   updateDirty();
+  if(params.get("takedown") === "1" && canAdminTd(d)) setTimeout(openAtd, 350);
 }
 
 /* ===== template ===== */
@@ -826,15 +884,17 @@ function snapshot(){
     p: PLAT_NAMES.map(p => plat[p]),
     d: $("releaseDate").value,
     s: $("smartlink").value.trim(),
-    e: $("ean").value.trim()
+    e: $("ean").value.trim(),
+    i: $("isrc").value.trim()
   });
 }
 function updateDirty(){
   if(!ready) return;
   $("dirty").classList.toggle("show", snapshot() !== saved);
 }
-["releaseDate","smartlink","ean"].forEach(id => $(id).addEventListener("input", () => {
+["releaseDate","smartlink","ean","isrc"].forEach(id => $(id).addEventListener("input", () => {
   $(id).classList.remove("err");
+  if(id === "isrc"){ $("isrcMsg").textContent = "Kode ini tampil sebagai ISRC di halaman user (12 karakter)."; $("isrcMsg").className = ""; }
   if(id === "ean"){ $("eanMsg").textContent = "Kode ini tampil sebagai UPC di halaman user."; $("eanMsg").className = ""; }
   if(id === "smartlink"){ $("slMsg").textContent = ""; $("slMsg").className = ""; }
   updateDirty();
@@ -847,6 +907,11 @@ $("copyEan").addEventListener("click", () => {
   const v = $("ean").value.trim();
   if(!v){ toast("Kode masih kosong."); return; }
   if(navigator.clipboard) navigator.clipboard.writeText(v).then(() => toast("Kode disalin."), () => toast("Gagal menyalin."));
+});
+$("copyIsrc").addEventListener("click", () => {
+  const v = $("isrc").value.trim().toUpperCase();
+  if(!v){ toast("ISRC masih kosong."); return; }
+  if(navigator.clipboard) navigator.clipboard.writeText(v).then(() => toast("ISRC disalin."), () => toast("Gagal menyalin."));
 });
 $("copyLyrics").addEventListener("click", () => {
   if(navigator.clipboard) navigator.clipboard.writeText(lyricsText).then(() => toast("Lirik disalin."), () => toast("Gagal menyalin."));
@@ -905,6 +970,113 @@ function addStorageControls(box, type, url){
   checkFile();
 }
 
+/* ===== ganti audio / cover =====
+   Alur: pilih file -> upload ke Cloudflare R2 lewat Worker -> simpan URL baru di Firebase
+   -> hapus file lama dari R2.
+   CATATAN: kontrak upload Worker di bawah adalah asumsi (POST multipart/form-data dengan field
+   file, type, uid, releaseId; balasan JSON { success:true, url }). Jika Worker kamu memakai
+   endpoint/field lain, cukup ubah fungsi uploadToWorker() dan UPLOAD_URL. */
+const UPLOAD_URL = STORAGE_WORKER;
+const MAX_AUDIO = 300 * 1024 * 1024, MAX_COVER = 25 * 1024 * 1024;
+const fmtSize = b => b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+
+function uploadToWorker(file, kind, onProgress){
+  return new Promise((resolve, reject) => {
+    const fd = new FormData();
+    fd.append("file", file, file.name);
+    fd.append("type", kind);
+    fd.append("uid", uid);
+    fd.append("releaseId", rid);
+    const x = new XMLHttpRequest();
+    x.open("POST", UPLOAD_URL);
+    x.upload.onprogress = e => { if(e.lengthComputable) onProgress(e.loaded / e.total); };
+    x.onload = () => {
+      let j = {};
+      try{ j = JSON.parse(x.responseText); }catch(e){}
+      const url = j.url || j.fileUrl || j.publicUrl || (j.data && j.data.url) || "";
+      if(x.status >= 200 && x.status < 300 && j.success !== false && safeUrl(url)) resolve(safeUrl(url));
+      else reject(new Error(j.error || ("Upload gagal (HTTP " + x.status + ")")));
+    };
+    x.onerror = () => reject(new Error("Koneksi ke storage gagal"));
+    x.send(fd);
+  });
+}
+function imageSize(file){
+  return new Promise(res => {
+    const im = new Image(), u = URL.createObjectURL(file);
+    im.onload = () => { res({ w:im.naturalWidth, h:im.naturalHeight }); URL.revokeObjectURL(u); };
+    im.onerror = () => { res(null); URL.revokeObjectURL(u); };
+    im.src = u;
+  });
+}
+
+function addReplaceControl(box, kind, d){
+  const isAudio = kind === "audio";
+  const label = isAudio ? "Audio" : "Cover";
+  const hasFile = !!safeUrl(d[kind]);
+  const wrap = document.createElement("div");
+  wrap.className = "replace";
+  const inp = document.createElement("input");
+  inp.type = "file"; inp.hidden = true;
+  inp.accept = isAudio ? "audio/*,.wav,.flac,.mp3,.m4a" : "image/jpeg,image/png";
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "btn light";
+  btn.textContent = (hasFile ? "Ganti " : "Unggah ") + label;
+  const prog = document.createElement("div");
+  prog.className = "up-prog";
+  const bar = document.createElement("i");
+  prog.appendChild(bar);
+  const msg = document.createElement("span");
+  msg.className = "storage-status";
+  msg.hidden = true;
+  btn.onclick = () => inp.click();
+
+  inp.onchange = async () => {
+    const f = inp.files && inp.files[0];
+    inp.value = "";
+    if(!f) return;
+    const okType = isAudio ? (/^audio\//.test(f.type) || /\.(mp3|wav|flac|m4a)$/i.test(f.name)) : /^image\/(jpeg|png)$/.test(f.type);
+    if(!okType){ toast(isAudio ? "File harus berupa audio (MP3, WAV, FLAC, M4A)." : "Cover harus berformat JPG atau PNG."); return; }
+    if(f.size > (isAudio ? MAX_AUDIO : MAX_COVER)){ toast("Ukuran file terlalu besar (maks " + fmtSize(isAudio ? MAX_AUDIO : MAX_COVER) + ")."); return; }
+
+    let warn = "";
+    if(!isAudio){
+      const dim = await imageSize(f);
+      if(dim){
+        if(dim.w !== dim.h) warn += "\n\n⚠ Gambar tidak persegi (" + dim.w + "×" + dim.h + ").";
+        else if(dim.w < 1400) warn += "\n\n⚠ Resolusi rendah (" + dim.w + "×" + dim.h + "), disarankan minimal 1400×1400.";
+      }
+    }
+    if(!confirm((hasFile ? "Ganti file " : "Unggah file ") + label.toLowerCase() + " rilisan ini?\n\n" + f.name + " (" + fmtSize(f.size) + ")" +
+      (hasFile ? "\n\nFile lama akan dihapus dari Cloudflare R2." : "") + warn)) return;
+
+    btn.disabled = true; btn.textContent = "MENGUNGGAH...";
+    prog.classList.add("show"); bar.style.width = "0%";
+    msg.hidden = false; msg.style.color = ""; msg.textContent = "Mengunggah " + f.name + "...";
+    const oldUrl = safeUrl(d[kind]);
+    try{
+      const newUrl = await uploadToWorker(f, kind, p => { bar.style.width = Math.round(p * 100) + "%"; msg.textContent = "Mengunggah " + Math.round(p * 100) + "%"; });
+      await db.ref("releases/" + uid + "/" + rid).update({ [kind]: newUrl });
+      d[kind] = newUrl;
+      if(currentRelease) currentRelease[kind] = newUrl;
+      if(oldUrl && oldUrl !== newUrl && oldUrl.includes(".r2.dev/")){
+        storageRequest("delete", oldUrl).catch(e => console.warn("File lama tidak terhapus:", e));
+      }
+      if(!isAudio) setHeroCover(d);
+      toast("✔ " + label + " berhasil diganti");
+      renderFiles(d);
+    }catch(e){
+      console.error(e);
+      msg.style.color = "#c62828";
+      msg.textContent = "Gagal: " + e.message;
+      prog.classList.remove("show");
+      btn.disabled = false; btn.textContent = (hasFile ? "Ganti " : "Unggah ") + label;
+    }
+  };
+  wrap.appendChild(inp); wrap.appendChild(btn); wrap.appendChild(prog); wrap.appendChild(msg);
+  box.appendChild(wrap);
+}
+
 function renderFiles(d){
   const wrap = $("files");
   wrap.innerHTML = "";
@@ -926,6 +1098,7 @@ function renderFiles(d){
   }else{
     const b = document.createElement("i"); b.textContent = "Kosong"; a.appendChild(b);
   }
+  addReplaceControl(a, "audio", d);
   wrap.appendChild(a);
 
   const c = document.createElement("div");
@@ -950,6 +1123,7 @@ function renderFiles(d){
   }else{
     const b = document.createElement("i"); b.textContent = "Kosong"; c.appendChild(b);
   }
+  addReplaceControl(c, "cover", d);
   wrap.appendChild(c);
 }
 
@@ -958,16 +1132,93 @@ function renderTd(d){
   const st = normSt(d.status), sec = $("secTd");
   if(!(st === "request_takedown" || st === "takedown" || d.takedownReason || d.takedownNote)){ sec.hidden = true; return; }
   sec.hidden = false;
-  $("tdSub").textContent = st === "request_takedown" ? "Menunggu keputusan admin" : st === "takedown" ? "Disetujui, rilisan sudah di-takedown" : d.takedownDecision === "rejected" ? "Pengajuan terakhir ditolak" : "Riwayat pengajuan";
+  const byAdmin = String(d.takedownBy || "").toLowerCase() === "admin";
+  $("tdTitle").textContent = byAdmin ? "Takedown oleh Admin" : "Pengajuan Takedown";
+  $("tdSub").textContent = st === "request_takedown" ? "Menunggu keputusan admin"
+    : st === "takedown" ? (byAdmin ? "Rilisan di-takedown oleh admin" : "Disetujui, rilisan sudah di-takedown")
+    : d.takedownDecision === "rejected" ? "Pengajuan terakhir ditolak" : "Riwayat pengajuan";
   const dec = d.takedownDecision === "approved" ? "Disetujui " + fTime(d.takedownApprovedAt) : d.takedownDecision === "rejected" ? "Ditolak " + fTime(d.takedownRejectedAt) : "";
   fill("gTd", [
-    ["Alasan takedown (ditulis artis)", [d.takedownReason, d.takedownNote].filter(Boolean).join(" — "), { full:true }],
-    ["Diajukan", fTime(d.takedownRequestedAt)],
-    ["Tanggal tayang", fDate(d.date || d.releaseDate)], ["Status sebelum diajukan", d.statusBeforeTakedown],
-    ["Keputusan", dec]
+    [byAdmin ? "Alasan takedown (dicatat admin)" : "Alasan takedown (ditulis artis)", byAdmin ? d.takedownReason : [d.takedownReason, d.takedownNote].filter(Boolean).join(" — "), { full:true }],
+    ["Catatan tambahan", byAdmin ? d.takedownNote : "", { full:true }],
+    [byAdmin ? "Dilakukan" : "Diajukan", fTime(byAdmin ? (d.takedownAt || d.takedownApprovedAt) : d.takedownRequestedAt)],
+    ["Tanggal tayang", fDate(d.date || d.releaseDate)], ["Status sebelum takedown", d.statusBeforeTakedown],
+    ["Keputusan", byAdmin ? "" : dec]
   ]);
   $("tdActs").hidden = st !== "request_takedown";
 }
+
+/* ===== takedown oleh admin ===== */
+const TD_REASONS = [
+  { code:"copyright",     label:"Pelanggaran hak cipta" },
+  { code:"rights_holder", label:"Permintaan pemilik hak / label" },
+  { code:"content_policy",label:"Konten melanggar ketentuan platform" },
+  { code:"metadata",      label:"Data atau metadata rilisan tidak sesuai" },
+  { code:"file_issue",    label:"Audio atau cover bermasalah" },
+  { code:"duplicate",     label:"Rilisan duplikat" },
+  { code:"other",         label:"Alasan lain (tulis sendiri)" }
+];
+const canAdminTd = d => ["approved","schedule","live"].includes(normSt(d.status));
+let atdCode = "";
+function buildAtdReasons(){
+  const wrap = $("atdReasons");
+  wrap.innerHTML = "";
+  TD_REASONS.forEach(r => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "tpl"; b.dataset.code = r.code;
+    b.innerHTML = '<span class="dot"><svg class="i"><use href="#i-check"/></svg></span><span><b></b></span>';
+    b.querySelector("b").textContent = r.label;
+    b.addEventListener("click", () => {
+      atdCode = r.code;
+      wrap.querySelectorAll(".tpl").forEach(x => x.classList.toggle("on", x === b));
+      const other = r.code === "other";
+      $("atdReq").textContent = other ? "(wajib)" : "(opsional)";
+      $("atdMsg").textContent = ""; $("atdMsg").className = "";
+      $("atdNote").classList.remove("err");
+    });
+    wrap.appendChild(b);
+  });
+}
+function openAtd(){
+  if(!currentRelease || !canAdminTd(currentRelease)) return;
+  if(saved !== snapshot()){ toast("Simpan perubahan dulu sebelum takedown."); return; }
+  atdCode = "";
+  $("atdNote").value = ""; $("atdNote").classList.remove("err");
+  $("atdReq").textContent = "(opsional)";
+  $("atdMsg").textContent = ""; $("atdMsg").className = "";
+  buildAtdReasons();
+  $("atd").classList.add("show");
+}
+function closeAtd(){ $("atd").classList.remove("show"); }
+$("atdOpen").addEventListener("click", openAtd);
+$("atdCancel").addEventListener("click", closeAtd);
+$("atd").addEventListener("click", e => { if(e.target === $("atd")) closeAtd(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeAtd(); });
+$("atdGo").addEventListener("click", () => {
+  const msg = $("atdMsg");
+  const note = $("atdNote").value.trim();
+  if(!atdCode){ msg.textContent = "Pilih alasan takedown dulu."; msg.className = "er"; return; }
+  if(atdCode === "other" && note.length < 5){
+    $("atdNote").classList.add("err");
+    msg.textContent = "Tulis alasan takedown (minimal 5 karakter)."; msg.className = "er"; return;
+  }
+  const r = TD_REASONS.find(x => x.code === atdCode);
+  let prev = normSt(currentRelease && currentRelease.status);
+  if(!["approved","schedule"].includes(prev)) prev = "approved";
+  const TS = firebase.database.ServerValue.TIMESTAMP;
+  const upd = {
+    status:"takedown", takedownBy:"admin", takedownReasonCode:r.code,
+    takedownReason: atdCode === "other" ? note : r.label,
+    takedownNote: atdCode === "other" ? null : (note || null),
+    statusBeforeTakedown: prev, takedownDecision:"approved", takedownAt:TS, takedownApprovedAt:TS
+  };
+  $("atdGo").disabled = true;
+  db.ref("releases/" + uid + "/" + rid).update(upd)
+    .then(() => { closeAtd(); toast("✔ Rilisan di-takedown"); setTimeout(() => location.reload(), 700); })
+    .catch(e => { console.error(e); toast("Gagal takedown: " + e.message); })
+    .finally(() => { $("atdGo").disabled = false; });
+});
+
 let tdAct = null;
 function openTdm(kind){
   if(saved !== snapshot()){ toast("Simpan perubahan dulu sebelum memproses takedown."); return; }
@@ -1015,18 +1266,22 @@ $("saveButton").addEventListener("click", () => {
   const ean = $("ean").value.replace(/[\s-]/g, "");
   const smart = $("smartlink").value.trim();
 
+  const isrc = $("isrc").value.replace(/[\s-]/g, "").toUpperCase();
+
   if(ean && !/^\d{12,13}$/.test(ean)){ fail("ean", "eanMsg", "UPC (EAN) harus 12 atau 13 angka."); return; }
+  if(isrc && !/^[A-Z]{2}[A-Z0-9]{3}\d{7}$/.test(isrc)){ fail("isrc", "isrcMsg", "ISRC harus 12 karakter: 2 huruf negara, 3 kode, 2 angka tahun, 5 angka urut."); return; }
   if(smart && !/^https?:\/\//i.test(smart)){ fail("smartlink", "slMsg", "Smartlink harus diawali https://"); return; }
 
   const result = {};
   PLAT_NAMES.forEach(p => { result[p] = plat[p]; });
 
-  /* hanya 4 data ini yang disimpan; ISRC & UPC lama tidak disentuh */
+  /* hanya 5 data ini yang disimpan (UPC/EAN, ISRC, tanggal rilis, smartlink, status platform) */
   const updates = {
     platformStatus: result,
     date: $("releaseDate").value || null,
     smartlink: smart || null,
-    ean: ean || null
+    ean: ean || null,
+    isrc: isrc || null
   };
 
   const btn = $("saveButton");
@@ -1035,6 +1290,8 @@ $("saveButton").addEventListener("click", () => {
   db.ref("releases/" + uid + "/" + rid).update(updates)
     .then(() => {
       $("ean").value = ean;
+      $("isrc").value = isrc;
+      if(currentRelease){ currentRelease.isrc = isrc || undefined; currentRelease.ean = ean || undefined; }
       saved = snapshot();
       updateDirty();
       toast("✔ Data berhasil diperbarui");
