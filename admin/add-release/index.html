@@ -484,7 +484,7 @@ textarea.input{font-family:inherit}
       <div class="field"><label for="genre">Genre utama *</label><select class="select" id="genre"></select></div>
       <div class="field"><label for="genre2">Genre kedua</label><select class="select" id="genre2"></select></div>
       <div class="field"><label for="label">Label</label><input class="input" id="label" value="Dynotic Collective"></div>
-      <div class="field"><label for="date">Tanggal rilis *</label><input class="input" type="date" id="date"><span class="help">Admin tidak dibatasi minimal 14 hari.</span></div>
+      <div class="field"><label for="date">Tanggal rilis <small>opsional</small></label><input class="input" type="date" id="date"><span class="help">Boleh dikosongkan. Admin tidak dibatasi minimal 14 hari.</span></div>
       <div class="field"><label for="status">Status *</label><select class="select" id="status"><option value="approved">Approved</option><option value="schedule">Schedule</option><option value="process">Process</option><option value="proposal">Proposal</option><option value="rejected">Rejected</option></select></div>
       <div class="field" data-org><label for="explicit">Konten explicit</label><select class="select" id="explicit"><option value="no">Tidak explicit</option><option value="yes">Explicit</option></select></div>
       <div class="field" data-org><label for="vocal">Jenis audio</label><select class="select" id="vocal"><option value="vocal">Vokal</option><option value="instrumental">Instrumen</option></select></div>
@@ -698,7 +698,7 @@ async function save(){
   const artist=v("artistManual")||v("artistSel"),art=artistMap[artist]||{};
   const composer=parseNames(v("composer")),cover=v("coverUrl"),audio=v("audioUrl");
   if(!acct)return warn("Pilih akun artist terlebih dahulu.");
-  if(!artist||!v("title")||!v("date")||!v("genre"))return warn("Nama artist, judul, tanggal rilis, dan genre wajib diisi.");
+  if(!artist||!v("title")||!v("genre"))return warn("Nama artist, judul, dan genre wajib diisi.");
   if(!composer.length)return warn("Composer wajib diisi.");
   if(kind==="cover"&&!v("songId"))return warn("Song ID wajib diisi untuk Cover to Master.");
   if(!cover||!audio)return warn("Cover art dan file audio wajib diisi.");
@@ -707,10 +707,11 @@ async function save(){
   const d={
     releaseType:"single",title:v("title"),artist,genre:v("genre"),label:v("label")||"Dynotic Collective",
     audio,cover,spotifyUrl:art.spotify||"",appleUrl:art.apple||"",composer,
-    date:v("date"),releaseDate:v("date"),status:v("status"),time:Date.now(),
+    status:v("status"),time:Date.now(),
     manualEntry:true,entrySource:"admin_manual",addedBy:adminUid,email:acct.email,
     pLine:"℗ "+yr+" "+owner,cLine:"© "+yr+" "+owner
   };
+  if(v("date")){d.date=v("date");d.releaseDate=v("date")}
   if(v("featuring"))d.featuring=v("featuring");
   if(tk.length===4)d.tiktokPreviewStart=parseInt(tk.slice(0,2),10)*60+parseInt(tk.slice(2),10);
   if(kind==="cover"){
