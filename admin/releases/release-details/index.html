@@ -194,6 +194,24 @@ input.err{border-color:var(--red);background:#fff8f8}
 .ean-row button:hover{background:var(--bg)}
 .ean-row input{padding-right:50px}
 
+/* ===== smartlink ===== */
+select{width:100%;min-width:0;height:50px;padding:0 12px;border:1.5px solid var(--line);border-radius:14px;background:#fafafd;color:var(--ink);font-size:15px;font-weight:600;outline:none;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236f7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+select:focus{border-color:var(--ink);background-color:#fff;box-shadow:0 0 0 4px rgba(119,114,168,.14)}
+.sl-res{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding:12px 12px 12px 14px;border-radius:16px;background:#eef9f3;border:1px solid #cdeedd}
+.sl-res[hidden]{display:none}
+.sl-res .u{flex:1;min-width:0}
+.sl-res small{display:block;font-size:11px;font-weight:600;color:#2f7a55}
+.sl-res b{display:block;margin-top:2px;font-size:13px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl-res button,.sl-res a{width:38px;height:38px;border-radius:11px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #cdeedd;color:var(--ink)}
+.sl-res .i{width:17px;height:17px}
+.sl-row{display:grid;grid-template-columns:150px minmax(0,1fr) 42px;gap:8px;margin-bottom:8px;align-items:center}
+.sl-row .x{width:42px;height:50px;border-radius:14px;background:#fff0f0;color:#c62828;display:flex;align-items:center;justify-content:center}
+.sl-row .x .i{width:16px;height:16px}
+@media(max-width:520px){.sl-row{grid-template-columns:minmax(0,1fr) 42px;grid-template-areas:"p x" "u u"}.sl-row select{grid-area:p}.sl-row .x{grid-area:x}.sl-row input{grid-area:u}}
+.sl-sw{display:flex;align-items:center;gap:12px;margin:16px 0;padding:13px 14px;border-radius:14px;background:var(--soft);font-size:13px;font-weight:600;cursor:pointer}
+.sl-sw input{width:20px;height:20px;flex-shrink:0;accent-color:var(--ink);padding:0}
+.sl-add{margin-top:2px}
+
 /* bar simpan */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(243,243,248,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
 .bar-in{max-width:780px;margin:0 auto;display:grid;gap:8px}
@@ -261,6 +279,7 @@ textarea.err{border-color:var(--red);background:#fff8f8}
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
@@ -397,6 +416,34 @@ textarea.err{border-color:var(--red);background:#fff8f8}
         <input type="url" id="smartlink" inputmode="url" placeholder="https://..." autocomplete="off">
         <small id="slMsg"></small>
       </div>
+    </div>
+  </details>
+
+  <!-- SMARTLINK -->
+  <details class="card" id="secSmart" open hidden>
+    <summary>
+      <div class="ic"><svg class="i"><use href="#i-link"/></svg></div>
+      <div class="st"><div class="t">Smartlink</div><span class="s">Halaman publik: cover, platform, preview YouTube, dan QR</span></div>
+      <div class="arrow"><svg class="i"><use href="#i-chev"/></svg></div>
+    </summary>
+    <div class="body">
+      <div class="sl-res" id="slRes" hidden>
+        <div class="u"><small>Link smartlink</small><b id="slUrl">-</b></div>
+        <button type="button" id="slCopy" aria-label="Salin smartlink"><svg class="i"><use href="#i-copy"/></svg></button>
+        <a id="slOpen" href="#" target="_blank" rel="noopener noreferrer" aria-label="Buka smartlink"><svg class="i"><use href="#i-ext"/></svg></a>
+      </div>
+      <div class="sub">Link platform</div>
+      <div id="slRows"></div>
+      <button class="btn light sl-add" type="button" id="slAdd">+ Tambah platform</button>
+      <div class="fg" style="margin-top:18px">
+        <label for="slYt">Video YouTube untuk preview lagu</label>
+        <input type="url" id="slYt" inputmode="url" placeholder="https://youtu.be/..." autocomplete="off">
+        <small id="slYtMsg">Pakai link video, bukan link channel. Kosongkan untuk memakai link YouTube di daftar platform.</small>
+      </div>
+      <label class="sl-sw" for="slActive"><input type="checkbox" id="slActive" checked>Smartlink aktif (bisa dibuka publik)</label>
+      <button class="btn" type="button" id="slGen">Generate Smartlink</button>
+      <button class="btn del" type="button" id="slDel" style="margin-top:8px" hidden>Hapus Smartlink</button>
+      <div class="fg" style="margin-top:12px"><small>Cover, judul, dan artis disalin dari rilisan saat disimpan. Kalau cover diganti, simpan ulang smartlink.</small></div>
     </div>
   </details>
 
@@ -594,7 +641,7 @@ function fill(id, rows){
 }
 
 /* isrc & upc ada di sini supaya tidak muncul di "Data lainnya" (keduanya punya kolom sendiri) */
-const KNOWN = ["title","version","artist","artistId","artistKey","featuring","label","genre","genre2","type","releaseType","releaseDate","date","previouslyReleased","originalReleaseDate","explicit","instrumental","audioLanguage","titleLanguage","tiktokPreviewStart","composer","lyricist","fullname","producer","publisher","isrc","upc","pLine","cLine","spotifyUrl","appleUrl","appleId","status","time","termsAccepted","termsAcceptedAt","rightsConfirmed","lyrics","audio","cover","platformStatus","smartlink","ean","statusBeforeTakedown","takedownReasonCode","takedownReason","takedownNote","takedownRequestedAt","takedownDecision","takedownApprovedAt","takedownRejectedAt","takedownBy","takedownAt"];
+const KNOWN = ["title","version","artist","artistId","artistKey","featuring","label","genre","genre2","type","releaseType","releaseDate","date","previouslyReleased","originalReleaseDate","explicit","instrumental","audioLanguage","titleLanguage","tiktokPreviewStart","composer","lyricist","fullname","producer","publisher","isrc","upc","pLine","cLine","spotifyUrl","appleUrl","appleId","status","time","termsAccepted","termsAcceptedAt","rightsConfirmed","lyrics","audio","cover","platformStatus","smartlink","ean","statusBeforeTakedown","takedownReasonCode","takedownReason","takedownNote","takedownRequestedAt","takedownDecision","takedownApprovedAt","takedownRejectedAt","takedownBy","takedownAt","smartlinkId"];
 
 /* ===== cocokkan artis ===== */
 function findArtist(d){
@@ -632,7 +679,7 @@ function setHeroCover(d){
 
 function render(d){
   $("loading").hidden = true;
-  ["hero","secPlat","secRel","secInfo","secFiles","bar"].forEach(id => { $(id).hidden = false; });
+  ["hero","secPlat","secRel","secSmart","secInfo","secFiles","bar"].forEach(id => { $(id).hidden = false; });
 
   /* hero */
   $("title").textContent = d.title || "-";
@@ -739,6 +786,7 @@ function render(d){
   $("ean").value = d.ean || "";
   $("isrc").value = d.isrc || "";
   $("reqDate").textContent = d.releaseDate ? "Permintaan user: " + fDate(d.releaseDate) : "";
+  slLoad(d);
 
   saved = snapshot();
   ready = true;
@@ -1299,6 +1347,175 @@ $("saveButton").addEventListener("click", () => {
     .catch(e => { console.error(e); toast("Gagal menyimpan: " + e.message); })
     .finally(() => { btn.disabled = false; btn.textContent = "SIMPAN PERUBAHAN"; });
 });
+
+/* ===== SMARTLINK =====
+   Data publik di smartlinks/{id}: title, artist, cover, links[{p,url}], youtubeId, active, uid, rid, createdAt, updatedAt.
+   Halaman publik dilayani Cloudflare Worker (smartlink-worker.js) di dynoticcollective.com/smartlink/{id}.
+   Saat disimpan, releases/{uid}/{rid}/smartlink dan smartlinkId ikut diisi supaya tampil di tab Smartlink artis. */
+const SL_BASE = "https://dynoticcollective.com/smartlink/";
+const SL_PLATFORMS = [["spotify","Spotify"],["apple","Apple Music"],["youtube","YouTube"],["ytmusic","YouTube Music"],["tidal","Tidal"],["amazon","Amazon Music"],["deezer","Deezer"],["soundcloud","SoundCloud"],["other","Lainnya"]];
+let slId = "";
+
+function slAddRow(p, url){
+  const row = document.createElement("div");
+  row.className = "sl-row";
+  const sel = document.createElement("select");
+  SL_PLATFORMS.forEach(x => { const o = document.createElement("option"); o.value = x[0]; o.textContent = x[1]; sel.appendChild(o); });
+  sel.value = SL_PLATFORMS.some(x => x[0] === p) ? p : "other";
+  const inp = document.createElement("input");
+  inp.type = "url"; inp.inputMode = "url"; inp.placeholder = "https://..."; inp.autocomplete = "off";
+  inp.value = url || "";
+  inp.addEventListener("input", () => inp.classList.remove("err"));
+  const x = document.createElement("button");
+  x.type = "button"; x.className = "x"; x.setAttribute("aria-label", "Hapus baris");
+  x.innerHTML = '<svg class="i"><use href="#i-x"/></svg>';
+  x.addEventListener("click", () => row.remove());
+  row.append(sel, inp, x);
+  $("slRows").appendChild(row);
+  return row;
+}
+function slCollect(){
+  return [...document.querySelectorAll(".sl-row")].map(r => ({ p:r.querySelector("select").value, url:r.querySelector("input").value.trim(), el:r.querySelector("input") }));
+}
+function ytId(u){
+  try{
+    const x = new URL(String(u).trim());
+    const h = x.hostname.replace(/^www\./, "");
+    let id = "";
+    if(h === "youtu.be") id = x.pathname.slice(1).split("/")[0];
+    else if(h === "youtube.com" || h.endsWith(".youtube.com")){
+      if(x.pathname === "/watch") id = x.searchParams.get("v") || "";
+      else{ const m = x.pathname.match(/^\/(?:embed|shorts|live)\/([\w-]{11})/); if(m) id = m[1]; }
+    }
+    return /^[\w-]{11}$/.test(id) ? id : "";
+  }catch(e){ return ""; }
+}
+/* ID = kata judul (maks 3) + "-" + 5 karakter acak.
+   Kata pendek (maks 4 huruf, mis. dia/kamu) ditulis utuh; kata panjang disingkat
+   jadi huruf pertama + konsonan (maks 4). Contoh: "Abang Dia" -> abng-dia-k7x2m.
+   Judul tanpa huruf latin (mis. Jepang) memakai "sl". */
+function slAbbr(t){
+  const words = String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(Boolean).slice(0, 3);
+  const parts = words.map(w => w.length <= 4 ? w : (w[0] + w.slice(1).replace(/[aeiou]/g, "")).slice(0, 4));
+  return parts.join("-") || "sl";
+}
+function slNewId(title){
+  const A = "23456789abcdefghjkmnpqrstuvwxyz", b = new Uint8Array(5);
+  crypto.getRandomValues(b);
+  return slAbbr(title) + "-" + [...b].map(n => A[n % A.length]).join("");
+}
+async function slUniqueId(title){
+  for(let i = 0; i < 6; i++){
+    const id = slNewId(title);
+    if(!(await db.ref("smartlinks/" + id).once("value")).exists()) return id;
+  }
+  throw new Error("Gagal membuat ID unik, coba lagi.");
+}
+function slShow(){
+  const on = !!slId;
+  $("slRes").hidden = !on;
+  $("slDel").hidden = !on;
+  $("slGen").textContent = on ? "Simpan Smartlink" : "Generate Smartlink";
+  if(on){ $("slUrl").textContent = SL_BASE + slId; $("slOpen").href = SL_BASE + slId; }
+}
+function slSetReleaseLink(url){
+  $("smartlink").value = url;
+  if(currentRelease) currentRelease.smartlink = url || undefined;
+  try{ const o = JSON.parse(saved); o.s = url; saved = JSON.stringify(o); }catch(e){}
+  updateDirty();
+}
+async function slLoad(d){
+  $("slRows").innerHTML = "";
+  slId = "";
+  $("slYt").value = ""; $("slActive").checked = true;
+  if(d.smartlinkId){
+    try{
+      const s = await db.ref("smartlinks/" + d.smartlinkId).once("value");
+      if(s.exists()){
+        const v = s.val() || {};
+        slId = d.smartlinkId;
+        const links = Array.isArray(v.links) ? v.links : Object.values(v.links || {});
+        links.forEach(l => { if(l && l.url) slAddRow(l.p, l.url); });
+        if(v.youtubeId) $("slYt").value = "https://youtu.be/" + v.youtubeId;
+        $("slActive").checked = v.active !== false;
+      }
+    }catch(e){ console.warn("Smartlink tidak terbaca:", e); }
+  }
+  if(!document.querySelector(".sl-row")) slAddRow("spotify", "");
+  slShow();
+}
+$("slAdd").addEventListener("click", () => slAddRow("spotify", "").querySelector("input").focus());
+$("slCopy").addEventListener("click", () => {
+  (navigator.clipboard ? navigator.clipboard.writeText(SL_BASE + slId) : Promise.reject())
+    .then(() => toast("Smartlink disalin.")).catch(() => toast("Gagal menyalin."));
+});
+
+$("slGen").addEventListener("click", async () => {
+  const rows = slCollect().filter(r => r.url);
+  if(!rows.length){ toast("Tambahkan minimal satu link platform."); return; }
+  const bad = rows.find(r => !/^https:\/\//i.test(r.url));
+  if(bad){ bad.el.classList.add("err"); bad.el.scrollIntoView({ behavior:"smooth", block:"center" }); toast("Link harus diawali https://"); return; }
+  let yt = "";
+  const ytRaw = $("slYt").value.trim();
+  if(ytRaw){
+    yt = ytId(ytRaw);
+    if(!yt){ $("slYt").classList.add("err"); toast("Link video YouTube tidak valid."); return; }
+  }else{
+    const r = rows.find(x => (x.p === "youtube" || x.p === "ytmusic") && ytId(x.url));
+    if(r) yt = ytId(r.url);
+  }
+  const btn = $("slGen"), label = btn.textContent;
+  btn.disabled = true; btn.textContent = "MENYIMPAN...";
+  try{
+    const d = currentRelease || {};
+    const isNew = !slId;
+    const id = slId || await slUniqueId(d.title);
+    const TS = firebase.database.ServerValue.TIMESTAMP;
+    const base = "smartlinks/" + id + "/", upd = {};
+    upd[base + "title"] = d.title || "";
+    upd[base + "artist"] = d.artist || "";
+    upd[base + "cover"] = safeUrl(d.cover) || null;
+    upd[base + "links"] = rows.map(r => ({ p:r.p, url:r.url }));
+    upd[base + "youtubeId"] = yt || null;
+    upd[base + "active"] = $("slActive").checked;
+    upd[base + "uid"] = uid;
+    upd[base + "rid"] = rid;
+    upd[base + "updatedAt"] = TS;
+    if(isNew) upd[base + "createdAt"] = TS;
+    upd["releases/" + uid + "/" + rid + "/smartlink"] = SL_BASE + id;
+    upd["releases/" + uid + "/" + rid + "/smartlinkId"] = id;
+    await db.ref().update(upd);
+    slId = id;
+    slSetReleaseLink(SL_BASE + id);
+    slShow();
+    toast(isNew ? "✔ Smartlink dibuat" : "✔ Smartlink diperbarui");
+  }catch(e){
+    console.error(e);
+    toast("Gagal menyimpan smartlink: " + e.message);
+  }finally{
+    btn.disabled = false;
+    if(btn.textContent === "MENYIMPAN...") btn.textContent = label;
+    slShow();
+  }
+});
+
+$("slDel").addEventListener("click", async () => {
+  if(!slId || !confirm("Hapus smartlink ini? Link publiknya akan berhenti bekerja.")) return;
+  const upd = {};
+  upd["smartlinks/" + slId] = null;
+  upd["releases/" + uid + "/" + rid + "/smartlink"] = null;
+  upd["releases/" + uid + "/" + rid + "/smartlinkId"] = null;
+  try{
+    await db.ref().update(upd);
+    slId = "";
+    slSetReleaseLink("");
+    $("slRows").innerHTML = ""; $("slYt").value = ""; $("slActive").checked = true;
+    slAddRow("spotify", "");
+    slShow();
+    toast("Smartlink dihapus.");
+  }catch(e){ console.error(e); toast("Gagal menghapus: " + e.message); }
+});
+$("slYt").addEventListener("input", () => $("slYt").classList.remove("err"));
 
 /* ===== topbar scroll ===== */
 const topEl = $("top");
