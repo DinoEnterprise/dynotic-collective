@@ -483,7 +483,7 @@ a.rel:hover .cover img.loaded{transform:scale(1.05)}
     <div class="toolbar">
       <div class="search">
         <svg class="i"><use href="#i-search"/></svg>
-        <input type="search" id="searchInput" placeholder="Cari judul, artis, label, UPC…" autocomplete="off" enterkeyhint="search">
+        <input type="search" id="searchInput" placeholder="Cari judul, artis, label, UPC, ISRC…" autocomplete="off" enterkeyhint="search">
         <button class="clear" id="clearSearch" type="button" aria-label="Hapus pencarian"><svg class="i"><use href="#i-x"/></svg></button>
       </div>
       <button class="fbtn" id="filterBtn" type="button" aria-haspopup="dialog">
@@ -988,7 +988,7 @@ function match(r, f){
   if(f.artists.size && !f.artists.has(artistOf(r))) return false;
   if(f.labels.size && !f.labels.has(labelOf(r))) return false;
   if(!f.q) return true;
-  const hay = [r.title, r.artist, r.label, r.ean, r.upc, r.featuring, r.genre, r.songId, r._songId, TYPE_INFO[r._type].label]
+  const hay = [r.title, r.artist, r.label, r.ean, r.upc, r.isrc, r.featuring, r.genre, r.songId, r._songId, TYPE_INFO[r._type].label]
     .map(v => String(v || "").toLowerCase());
   return hay.some(h => h.includes(f.q));
 }
@@ -1363,6 +1363,7 @@ function renderReleases(){
       metaHtml =
         '<div><small>Tanggal rilis</small><span>' + esc(formatDate(r)) + '</span></div>' +
         '<div><small>UPC</small><span>' + esc(r.ean || r.upc || "-") + '</span></div>' +
+        (String(r.isrc || "").trim() && String(r.isrc).trim() !== "-" ? '<div><small>ISRC</small><span>' + esc(String(r.isrc).trim()) + '</span></div>' : '') +
         '<div><small>Label</small><span>' + esc(labelOf(r)) + '</span></div>' +
         '<div><small>Genre</small><span>' + esc(r.genre || "-") + '</span></div>';
     }
