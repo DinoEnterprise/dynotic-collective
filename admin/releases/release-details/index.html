@@ -1349,7 +1349,7 @@ $("saveButton").addEventListener("click", () => {
 });
 
 /* ===== SMARTLINK =====
-   Data publik di smartlinks/{id}: title, artist, cover, links[{p,url}], youtubeId, active, uid, rid, createdAt, updatedAt.
+   Data publik di smartlinks/{id}: title, artist, cover, links[{p,url}], youtubeId, active, createdAt, updatedAt.
    Halaman publik dilayani Cloudflare Worker (smartlink-worker.js) di dynoticcollective.com/smartlink/{id}.
    Saat disimpan, releases/{uid}/{rid}/smartlink dan smartlinkId ikut diisi supaya tampil di tab Smartlink artis. */
 const SL_BASE = "https://dynoticcollective.com/smartlink/";
@@ -1478,8 +1478,6 @@ $("slGen").addEventListener("click", async () => {
     upd[base + "links"] = rows.map(r => ({ p:r.p, url:r.url }));
     upd[base + "youtubeId"] = yt || null;
     upd[base + "active"] = $("slActive").checked;
-    upd[base + "uid"] = uid;
-    upd[base + "rid"] = rid;
     upd[base + "updatedAt"] = TS;
     if(isNew) upd[base + "createdAt"] = TS;
     upd["releases/" + uid + "/" + rid + "/smartlink"] = SL_BASE + id;
