@@ -211,6 +211,7 @@ select:focus{border-color:var(--ink);background-color:#fff;box-shadow:0 0 0 4px 
 .sl-sw{display:flex;align-items:center;gap:12px;margin:16px 0;padding:13px 14px;border-radius:14px;background:var(--soft);font-size:13px;font-weight:600;cursor:pointer}
 .sl-sw input{width:20px;height:20px;flex-shrink:0;accent-color:var(--ink);padding:0}
 .sl-add{margin-top:2px}
+#slRows{max-height:340px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:4px;margin-right:-4px;scrollbar-width:thin}
 
 /* bar simpan */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(243,243,248,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
@@ -423,7 +424,7 @@ textarea.err{border-color:var(--red);background:#fff8f8}
   <details class="card" id="secSmart" open hidden>
     <summary>
       <div class="ic"><svg class="i"><use href="#i-link"/></svg></div>
-      <div class="st"><div class="t">Smartlink</div><span class="s">Halaman publik: cover, platform, preview YouTube, dan QR</span></div>
+      <div class="st"><div class="t">Smartlink</div><span class="s">Halaman publik: cover, platform, dan preview lagu 30 detik</span></div>
       <div class="arrow"><svg class="i"><use href="#i-chev"/></svg></div>
     </summary>
     <div class="body">
@@ -436,7 +437,19 @@ textarea.err{border-color:var(--red);background:#fff8f8}
       <div id="slRows"></div>
       <button class="btn light sl-add" type="button" id="slAdd">+ Tambah platform</button>
       <div class="fg" style="margin-top:18px">
-        <label for="slYt">Video YouTube untuk preview lagu</label>
+        <label for="slPv">Sumber preview lagu (30 detik)</label>
+        <select id="slPv">
+          <option value="auto">Otomatis (disarankan)</option>
+          <option value="apple">Apple Music</option>
+          <option value="deezer">Deezer</option>
+          <option value="spotify">Spotify</option>
+          <option value="youtube">YouTube</option>
+          <option value="none">Tanpa preview</option>
+        </select>
+        <small>Otomatis memakai link platform di atas. Link harus ke lagunya (track), bukan halaman artis. Preview dibatasi 30 detik.</small>
+      </div>
+      <div class="fg">
+        <label for="slYt">Video YouTube untuk preview (opsional)</label>
         <input type="url" id="slYt" inputmode="url" placeholder="https://youtu.be/..." autocomplete="off">
         <small id="slYtMsg">Pakai link video, bukan link channel. Kosongkan untuk memakai link YouTube di daftar platform.</small>
       </div>
@@ -1349,10 +1362,12 @@ $("saveButton").addEventListener("click", () => {
 });
 
 /* ===== SMARTLINK =====
-   Data publik di smartlinks/{id}: title, artist, cover, links[{p,url}], youtubeId, active, createdAt, updatedAt.
+   Data publik di smartlinks/{id}: title, artist, cover, links[{p,url}], youtubeId, previewSource, active, createdAt, updatedAt.
    Halaman publik dilayani Cloudflare Worker (smartlink-worker.js) di dynoticcollective.com/smartlink/{id}.
    Saat disimpan, releases/{uid}/{rid}/smartlink dan smartlinkId ikut diisi supaya tampil di tab Smartlink artis. */
 const SL_BASE = "https://dynoticcollective.com/smartlink/";
+const SL_SUFFIX = "?v=2"; /* semua link smartlink dibuat dengan ini, supaya preview WhatsApp selalu segar */
+const slLink = id => SL_BASE + id + SL_SUFFIX;
 const SL_PLATFORMS = [["spotify","Spotify"],["apple","Apple Music"],["youtube","YouTube"],["ytmusic","YouTube Music"],["tidal","Tidal"],["amazon","Amazon Music"],["deezer","Deezer"],["soundcloud","SoundCloud"],["other","Lainnya"]];
 let slId = "";
 
@@ -1416,7 +1431,7 @@ function slShow(){
   $("slRes").hidden = !on;
   $("slDel").hidden = !on;
   $("slGen").textContent = on ? "Simpan Smartlink" : "Generate Smartlink";
-  if(on){ $("slUrl").textContent = SL_BASE + slId; $("slOpen").href = SL_BASE + slId; }
+  if(on){ $("slUrl").textContent = slLink(slId); $("slOpen").href = slLink(slId); }
 }
 function slSetReleaseLink(url){
   $("smartlink").value = url;
@@ -1427,7 +1442,7 @@ function slSetReleaseLink(url){
 async function slLoad(d){
   $("slRows").innerHTML = "";
   slId = "";
-  $("slYt").value = ""; $("slActive").checked = true;
+  $("slYt").value = ""; $("slActive").checked = true; $("slPv").value = "auto";
   if(d.smartlinkId){
     try{
       const s = await db.ref("smartlinks/" + d.smartlinkId).once("value");
@@ -1437,6 +1452,7 @@ async function slLoad(d){
         const links = Array.isArray(v.links) ? v.links : Object.values(v.links || {});
         links.forEach(l => { if(l && l.url) slAddRow(l.p, l.url); });
         if(v.youtubeId) $("slYt").value = "https://youtu.be/" + v.youtubeId;
+        $("slPv").value = ["apple","deezer","spotify","youtube","none"].includes(v.previewSource) ? v.previewSource : "auto";
         $("slActive").checked = v.active !== false;
       }
     }catch(e){ console.warn("Smartlink tidak terbaca:", e); }
@@ -1446,7 +1462,7 @@ async function slLoad(d){
 }
 $("slAdd").addEventListener("click", () => slAddRow("spotify", "").querySelector("input").focus());
 $("slCopy").addEventListener("click", () => {
-  (navigator.clipboard ? navigator.clipboard.writeText(SL_BASE + slId) : Promise.reject())
+  (navigator.clipboard ? navigator.clipboard.writeText(slLink(slId)) : Promise.reject())
     .then(() => toast("Smartlink disalin.")).catch(() => toast("Gagal menyalin."));
 });
 
@@ -1477,14 +1493,15 @@ $("slGen").addEventListener("click", async () => {
     upd[base + "cover"] = safeUrl(d.cover) || null;
     upd[base + "links"] = rows.map(r => ({ p:r.p, url:r.url }));
     upd[base + "youtubeId"] = yt || null;
+    upd[base + "previewSource"] = ($("slPv").value && $("slPv").value !== "auto") ? $("slPv").value : null;
     upd[base + "active"] = $("slActive").checked;
     upd[base + "updatedAt"] = TS;
     if(isNew) upd[base + "createdAt"] = TS;
-    upd["releases/" + uid + "/" + rid + "/smartlink"] = SL_BASE + id;
+    upd["releases/" + uid + "/" + rid + "/smartlink"] = slLink(id);
     upd["releases/" + uid + "/" + rid + "/smartlinkId"] = id;
     await db.ref().update(upd);
     slId = id;
-    slSetReleaseLink(SL_BASE + id);
+    slSetReleaseLink(slLink(id));
     slShow();
     toast(isNew ? "✔ Smartlink dibuat" : "✔ Smartlink diperbarui");
   }catch(e){
@@ -1507,7 +1524,7 @@ $("slDel").addEventListener("click", async () => {
     await db.ref().update(upd);
     slId = "";
     slSetReleaseLink("");
-    $("slRows").innerHTML = ""; $("slYt").value = ""; $("slActive").checked = true;
+    $("slRows").innerHTML = ""; $("slYt").value = ""; $("slActive").checked = true; $("slPv").value = "auto";
     slAddRow("spotify", "");
     slShow();
     toast("Smartlink dihapus.");
