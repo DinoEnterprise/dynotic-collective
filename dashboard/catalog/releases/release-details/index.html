@@ -152,11 +152,23 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .tag{height:24px;padding:0 10px;display:inline-flex;align-items:center;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff);border:1px solid color-mix(in srgb,var(--c) 28%,#fff)}
 
 /* SMARTLINK */
-.sl{display:flex;align-items:center;gap:8px;height:48px;padding:0 6px 0 14px;border-radius:15px;border:1.5px solid var(--line);background:#fafafd}
-.sl span{flex:1;min-width:0;font-size:13px;color:#575a67;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sl button{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;transition:background .2s}
-.sl button:hover{background:var(--bg)}
-.sl button .i{width:17px;height:17px}
+.sl-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sl-head h2{margin:0}
+.sl-head p{margin-top:2px;font-size:12.5px;color:var(--muted)}
+.sl-badge{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 18px rgba(110,100,210,.28)}
+.sl-badge .i{width:22px;height:22px}
+.sl-prev{display:flex;align-items:center;gap:12px;padding:10px;border-radius:18px;background:#fafafd;border:1px solid var(--line)}
+.sl-prev img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--bg);flex-shrink:0}
+.sl-prev div{min-width:0}
+.sl-prev b{display:block;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl-prev span{display:block;margin-top:2px;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl-res{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 12px 12px 14px;border-radius:16px;background:#eef9f3;border:1px solid #cdeedd}
+.sl-res .u{flex:1;min-width:0}
+.sl-res small{display:block;font-size:11px;font-weight:600;color:#2f7a55}
+.sl-res b{display:block;margin-top:2px;font-size:13px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl-res button,.sl-res a{width:40px;height:40px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #cdeedd;color:var(--ink);transition:transform .2s var(--ease)}
+.sl-res button:active,.sl-res a:active{transform:scale(.9)}
+.sl-res .i{width:17px;height:17px}
 
 .empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:26px 10px}
 .empty .ic{width:50px;height:50px;border-radius:17px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:6px}
@@ -477,6 +489,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></symbol>
+  <symbol id="i-smart" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><path d="M8 12h8"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
   <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></symbol>
   <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2s1.3 1.8 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-3-1.5M12 6v2M12 16v2"/></symbol>
@@ -675,9 +688,7 @@ const PLATFORMS = {
 };
 
 const TABS = [
-  { id:"analytics", label:"Analitik Rilisan", icon:"i-chart", soon:true },
-  { id:"sales",     label:"Penjualan",             icon:"i-coin",  soon:true },
-  { id:"smartlink", label:"Smartlink",         icon:"i-link" },
+  { id:"smartlink", label:"Smartlink",         icon:"i-smart" },
   { id:"stores",    label:"Toko & Layanan",   icon:"i-store" }
 ];
 
@@ -926,14 +937,17 @@ function tracksHtml(d){
 }
 
 function panelHtml(d, status, smart){
-  if(activeTab === "analytics") return '<section class="card">' + emptyBox("i-chart", "Analitik Rilisan segera hadir", "Statistik streaming dan pendengar untuk rilisan ini akan muncul di sini.") + '</section>';
-  if(activeTab === "sales") return '<section class="card">' + emptyBox("i-coin", "Penjualan segera hadir", "Rincian pendapatan per rilisan akan muncul di sini.") + '</section>';
-
   if(activeTab === "smartlink"){
-    return '<section class="card"><h2>Smartlink</h2>' + (smart
-      ? '<div class="sl"><span>' + esc(smart) + '</span><button type="button" id="copySmart" aria-label="Salin smartlink"><svg class="i"><use href="#i-copy"/></svg></button></div>' +
-        '<a class="btn full" href="' + esc(smart) + '" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-ext"/></svg>Buka Smartlink</a>'
-      : emptyBox("i-link", "Smartlink belum tersedia", "Link akan muncul di sini setelah rilisan tayang.")) + '</section>';
+    if(!smart) return '<section class="card"><h2>Smartlink</h2>' + emptyBox("i-smart", "Smartlink belum tersedia", "Link akan muncul di sini setelah rilisan tayang.") + '</section>';
+    const shown = smart.replace(/^https?:\/\//i, "");
+    return '<section class="card">' +
+      '<div class="sl-head"><span class="sl-badge"><svg class="i"><use href="#i-smart"/></svg></span>' +
+        '<div><h2>Smartlink</h2><p>Satu link untuk semua platform musik.</p></div></div>' +
+      '<div class="sl-prev"><img id="slCover" alt=""><div><b>' + esc(d.title || "Tanpa judul") + '</b><span>' + esc(d.artist || "-") + '</span></div></div>' +
+      '<div class="sl-res"><div class="u"><small>Link smartlink</small><b>' + esc(shown) + '</b></div>' +
+        '<button type="button" id="copySmart" aria-label="Salin smartlink"><svg class="i"><use href="#i-copy"/></svg></button>' +
+        '<a href="' + esc(smart) + '" target="_blank" rel="noopener noreferrer" aria-label="Buka smartlink"><svg class="i"><use href="#i-ext"/></svg></a></div>' +
+    '</section>';
   }
 
   /* stores */
@@ -1107,6 +1121,16 @@ function takedownCardHtml(d, status){
 /* nilai kosong / "-" dianggap tidak terisi */
 const isBlank = v => v === undefined || v === null || String(v).trim() === "" || String(v).trim() === "-";
 
+function bindSmart(d, smart){
+  const c = $("slCover");
+  if(c){
+    c.addEventListener("error", () => { if(c.src !== DEFAULT_COVER) c.src = DEFAULT_COVER; });
+    c.src = safeUrl(d.cover || "") || DEFAULT_COVER;
+  }
+  const cs = $("copySmart");
+  if(cs) cs.addEventListener("click", () => copyText(smart, "Smartlink disalin."));
+}
+
 function render(d){
   const status = getStatus(d);
   const st = statusInfo(status);
@@ -1224,7 +1248,7 @@ function render(d){
   on("dlBtn", () => openDownload(d));
   syncAudio(safeUrl(d.audio));
   bindPlayer();
-  on("copySmart", () => copyText(smart, "Smartlink disalin."));
+  bindSmart(d, smart);
   on("editBtn", () => { location.href = editHref(d); });
   on("deleteBtn", () => $("modal").classList.add("show"));
   on("takedownBtn", () => { if(td.open) openTakedown(d); else if(td.lock) openLock(td); });
@@ -1243,8 +1267,7 @@ function render(d){
       x.setAttribute("aria-selected", String(a));
     });
     $("panel").innerHTML = panelHtml(d, status, smart);
-    const cs = $("copySmart");
-    if(cs) cs.addEventListener("click", () => copyText(smart, "Smartlink disalin."));
+    bindSmart(d, smart);
   }));
 }
 
