@@ -12,10 +12,11 @@ window.addEventListener("resize",function(){if(window.innerWidth>1000)setMenu(fa
 
 /* menu aktif: link #bagian di beranda ikut scroll, link halaman ikut alamat */
 var links=[].slice.call(document.querySelectorAll(".nav-links a")),secs=[];
-var path=location.pathname.replace(/index\.html$/,"").replace(/\/?$/,"/");
+function np(p){p=p.replace(/index\.html$/,"").replace(/\.html$/,"").replace(/\/+$/,"");return p||"/"}
+var path=np(location.pathname);
 links.forEach(function(a){var h=a.getAttribute("href"),m=h.match(/^\/?#(.+)$/);
 if(m&&path==="/"){var s=document.getElementById(m[1]);if(s){a._s=s;secs.push(s)}}
-else if(!m&&h.replace(/\/?$/,"/")===path)a.classList.add("active")});
+else if(!m&&np(h)===path)a.classList.add("active")});
 if("IntersectionObserver"in window){
 var spy=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)links.forEach(function(a){if(a._s)a.classList.toggle("active",a._s===en.target)})})},{rootMargin:"-45% 0px -50% 0px"});
 secs.forEach(function(s){spy.observe(s)});

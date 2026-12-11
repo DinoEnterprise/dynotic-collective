@@ -423,3 +423,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 
 /* halaman dalam (Cover to Master, FAQ): beri ruang di bawah navbar */
 .page-top{padding-top:clamp(112px,14vw,130px)}
+
+/* tombol pilihan kalkulator: sama seperti tombol Get Started / Login */
+.seg{display:flex;flex-wrap:wrap;gap:12px;padding:0;background:none;border-radius:0}
+.seg button{min-height:48px;padding:0 24px;font-size:14px;border:1px solid rgba(160,142,248,.7);background:var(--glass);color:#fff;box-shadow:var(--sh),var(--shine);transition:transform .2s var(--ease),box-shadow .2s,background .3s,color .3s}
+.seg button:hover{background:var(--glass-hi);transform:translateY(-2px)}
+.seg button:active{transform:translateY(4px)}
+.seg button.on,.seg button.on:hover{background:var(--pbtn);border-color:var(--pbtn);color:#fff;box-shadow:var(--sh),var(--shine)}
+
+/* footer padat, tidak transparan */
+footer{background:#1b1730;border:0 solid rgba(160,142,248,.25);border-top-width:1px}
