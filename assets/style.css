@@ -433,3 +433,32 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 
 /* footer padat, tidak transparan */
 footer{background:#1b1730;border:0 solid rgba(160,142,248,.25);border-top-width:1px}
+
+
+/* ===== halaman legal (Terms, Privacy): kartu teks panjang, ringan & terbaca ===== */
+.legal .big{max-width:760px}
+.legal .body{max-width:560px}
+.legal .note{margin-top:14px}
+.legal .pdf{margin-top:22px}
+.legal .bento{margin-top:clamp(28px,4vw,44px)}
+.legal .tile{rotate:0deg;min-height:0}
+.legal .tile:hover{rotate:0deg;translate:0 0}
+.legal .tile h3{margin-top:26px}
+.legal .tile .ico b{font-size:18px;font-weight:800;line-height:1}
+.legal .tile.wide{grid-column:span 6}
+.legal .tile p{max-width:none}
+.legal .tile p+p,.legal .tile ul+p,.legal .tile p+ul{margin-top:12px}
+.legal .tile ul{margin:10px 0 0;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:1.75;font-weight:500;color:var(--mut)}
+.legal .tile a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.endcta{margin-top:clamp(40px,6vw,70px)}
+@media(max-width:1000px){.legal .tile.wide{grid-column:span 2}}
+@media(max-width:620px){.legal .tile.wide{grid-column:span 1}}
+@media print{
+html,body{background:#fff!important}
+body::before,#flow,.curtain,.nav,.sheet,footer,.pdf,.endcta,.tile::after{display:none!important}
+*{background:none!important;color:#000!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.rv,.rv .wi{opacity:1!important;transform:none!important}
+.legal{padding-top:0}
+.legal .tile{break-inside:avoid;border:1px solid #bbb!important}
+.legal .big,.legal .body,.legal .note{color:#000!important}
+}
