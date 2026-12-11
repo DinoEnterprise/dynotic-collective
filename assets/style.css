@@ -462,3 +462,18 @@ body::before,#flow,.curtain,.nav,.sheet,footer,.pdf,.endcta,.tile::after{display
 .legal .tile{break-inside:avoid;border:1px solid #bbb!important}
 .legal .big,.legal .body,.legal .note{color:#000!important}
 }
+
+/* tombol pilihan kalkulator (80%/20%, 60%/30%/10%): bentuk & ukuran persis tombol Login / Get Started */
+.seg{display:flex;flex-wrap:wrap;gap:12px}
+.seg .btn{min-height:48px;padding:0 24px;font-size:14px;font-weight:700;border-radius:999px;border-width:1px;cursor:pointer}
+@media(max-width:620px){.seg .btn{flex:1 1 0;padding:0 16px}}
+
+/* bar pembagian (80%/20%, 60%/30%/10%): bentuk pill seperti tombol Login / Get Started */
+.split{height:auto;gap:8px;align-items:stretch}
+.split span{min-height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.6);font-size:14px;font-weight:700;box-shadow:var(--sh),var(--shine)}
+.split span:nth-child(1){border-color:var(--pbtn)}
+.split span:empty{border:0;box-shadow:none;margin-left:-8px}
+
+/* menu bawah (footer) & menu HP: warna padat, tidak transparan */
+footer{background:#1b1730!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;opacity:1}
+.sheet{background:#1b1730!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
