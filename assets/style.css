@@ -477,3 +477,63 @@ body::before,#flow,.curtain,.nav,.sheet,footer,.pdf,.endcta,.tile::after{display
 /* menu bawah (footer) & menu HP: warna padat, tidak transparan */
 footer{background:#1b1730!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;opacity:1}
 .sheet{background:#1b1730!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* bar pembagian = tampilan sama persis dengan tombol Original release / Cover to Master */
+.split{gap:12px;height:auto;margin-top:24px}
+.split span{min-height:48px;border-radius:999px;font-size:14px;font-weight:700;color:#fff;text-shadow:none;border:1px solid rgba(160,142,248,.7);background:var(--glass);box-shadow:var(--sh),var(--shine)}
+.split span:nth-child(1){background:var(--pbtn);border-color:var(--pbtn);color:#fff}
+.split span:nth-child(2){background:rgba(160,142,248,.28),var(--glass);background:linear-gradient(rgba(160,142,248,.28),rgba(160,142,248,.28)),var(--glass)}
+.split span:nth-child(3){background:linear-gradient(rgba(160,142,248,.16),rgba(160,142,248,.16)),var(--glass)}
+.split span:nth-child(4){background:var(--glass);color:#fff}
+.split span:empty{border:0;box-shadow:none;margin-left:-12px}
+.lg i{border:1px solid rgba(160,142,248,.7);border-radius:50%}
+.d1{background:var(--pbtn)!important;border-color:var(--pbtn)!important}
+.d2{background:linear-gradient(rgba(160,142,248,.28),rgba(160,142,248,.28)),var(--glass)!important}
+.d3{background:linear-gradient(rgba(160,142,248,.16),rgba(160,142,248,.16)),var(--glass)!important}
+.d4{background:var(--glass)!important}
+
+/* ===== MENU HP v2: burger beranimasi + menu layar penuh (solid, bukan transparan) ===== */
+.burger{position:relative}
+.burger i{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:#fff;transition:transform .4s var(--ease),opacity .2s,top .4s var(--ease)}
+.burger i:nth-child(1){top:14px}.burger i:nth-child(2){top:20px;right:20px}.burger i:nth-child(3){top:26px}
+.burger.on i:nth-child(1){top:20px;transform:rotate(45deg)}
+.burger.on i:nth-child(2){opacity:0;transform:translateX(-8px)}
+.burger.on i:nth-child(3){top:20px;transform:rotate(-45deg)}
+
+.sheet{opacity:1!important;transform:none!important;counter-reset:n;padding:104px var(--pad) 28px;
+background:radial-gradient(120% 60% at 100% 0,rgba(134,112,238,.38),transparent 60%),radial-gradient(90% 50% at 0 100%,rgba(134,112,238,.2),transparent 60%),#14111f!important;
+-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+clip-path:circle(0px at calc(100% - 50px) 40px);visibility:hidden;transition:clip-path .6s var(--ease),visibility 0s .6s!important}
+.sheet.open{clip-path:circle(150vmax at calc(100% - 50px) 40px);visibility:visible;transition:clip-path .75s var(--ease),visibility 0s!important}
+
+.s-link{position:relative;justify-content:flex-start;gap:16px;padding:14px 4px;font-size:clamp(26px,8vw,34px);border-bottom:1px solid rgba(160,142,248,.22);color:#fff;transition:padding-left .3s var(--ease),color .3s}
+.s-link::before{counter-increment:n;content:"0" counter(n);width:26px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--p,#a08ef8)}
+.s-link .i{margin-left:auto;width:42px;height:42px;padding:12px;border-radius:50%;border:1px solid rgba(160,142,248,.45);transition:background .3s,border-color .3s,transform .3s var(--ease)}
+.s-link:active{padding-left:12px}
+.s-link:active .i{background:var(--pbtn,#8670ee);border-color:var(--pbtn,#8670ee);transform:rotate(-45deg)}
+.s-link.cur{color:var(--hi,#b4a4ff)}
+.s-link.cur .i{background:var(--pbtn,#8670ee);border-color:var(--pbtn,#8670ee)}
+
+.sheet .s-link,.sheet .s-tools,.sheet .s-act{opacity:0;transform:translateY(22px);transition:opacity .5s var(--ease),transform .6s var(--ease),padding-left .3s var(--ease),color .3s}
+.sheet.open .s-link,.sheet.open .s-tools,.sheet.open .s-act{opacity:1;transform:none;transition-delay:calc(var(--k,1)*55ms + .15s),calc(var(--k,1)*55ms + .15s),0s,0s}
+.sheet>:nth-child(1){--k:1}.sheet>:nth-child(2){--k:2}.sheet>:nth-child(3){--k:3}.sheet>:nth-child(4){--k:4}.sheet>:nth-child(5){--k:5}.sheet>:nth-child(6){--k:6}.sheet>:nth-child(7){--k:7}.sheet>:nth-child(8){--k:8}
+.sheet{padding-top:92px}
+.s-link{padding:11px 4px;font-size:clamp(22px,6.6vw,28px);gap:14px}
+.s-link .i{width:38px;height:38px;padding:11px}
+.s-tools{padding-top:14px}.s-act{padding-top:16px}
+
+/* ===== MENU HP v3: ringan (tanpa clip-path), canvas berhenti saat menu terbuka ===== */
+.sheet{clip-path:none!important;opacity:0!important;transform:translate3d(0,-14px,0)!important;visibility:hidden;will-change:opacity,transform;transition:opacity .3s ease,transform .35s var(--ease),visibility 0s .35s!important}
+.sheet.open{opacity:1!important;transform:translate3d(0,0,0)!important;visibility:visible;transition:opacity .3s ease,transform .45s var(--ease),visibility 0s!important}
+body.menu-open #flow{visibility:hidden}
+.sheet .s-link,.sheet .s-tools,.sheet .s-act{transform:translate3d(0,14px,0);transition:opacity .35s ease,transform .45s var(--ease),padding-left .3s var(--ease),color .3s}
+.sheet.open .s-link,.sheet.open .s-tools,.sheet.open .s-act{transform:none;transition-delay:calc(var(--k,1)*35ms),calc(var(--k,1)*35ms),0s,0s}
+.s-link .i{transition:background .25s,border-color .25s}
+.s-link:active .i{transform:none}
+/* burger: hanya transform (tanpa animasi layout) */
+.burger i{top:20px!important;transition:transform .3s var(--ease),opacity .2s}
+.burger i:nth-child(1){transform:translate3d(0,-6px,0)}
+.burger i:nth-child(3){transform:translate3d(0,6px,0)}
+.burger.on i:nth-child(1){transform:translate3d(0,0,0) rotate(45deg)}
+.burger.on i:nth-child(2){opacity:0;transform:none}
+.burger.on i:nth-child(3){transform:translate3d(0,0,0) rotate(-45deg)}
