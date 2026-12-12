@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Masuk | Dynotic Collective</title>
-<meta name="theme-color" content="#0d0d12">
+<title>Sign in | Dynotic Collective</title>
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow">
 
 <link rel="icon" type="image/png" href="../assets/favicon.png">
@@ -45,16 +45,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .panel::before{width:520px;height:520px;background:rgba(119,114,168,.5);top:-180px;right:-160px}
 .panel::after{width:420px;height:420px;background:rgba(79,70,160,.35);bottom:-180px;left:-140px}
 .panel .grid{position:absolute;inset:0;z-index:-1;opacity:.3;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:52px 52px;-webkit-mask-image:radial-gradient(ellipse at 40% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 40% 40%,#000 20%,transparent 75%)}
-.logo img{height:34px;width:auto;max-width:190px;object-fit:contain;filter:brightness(0) invert(1);display:block}
+.logo img{height:34px;width:auto;max-width:190px;object-fit:contain;display:block}
 .panel-body{margin:auto 0;padding:40px 0}
 .panel h1{font-size:clamp(34px,4.2vw,58px);line-height:1;letter-spacing:-.045em;font-weight:800}
 .panel h1 span{display:block;background:linear-gradient(90deg,var(--accent-2),#fff 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .panel p.tag{margin-top:18px;max-width:340px;font-size:15px;line-height:1.8;color:rgba(255,255,255,.58)}
-.eq{display:flex;align-items:flex-end;gap:5px;height:54px;margin-top:34px;max-width:300px}
-.eq span{flex:1;border-radius:4px;background:linear-gradient(to top,var(--accent),var(--accent-2));height:var(--h);transform-origin:bottom;animation:eq 1.1s ease-in-out infinite;opacity:.9}
-.eq span:nth-child(2n){animation-delay:.18s}
-.eq span:nth-child(3n){animation-delay:.36s}
-.eq span:nth-child(5n){animation-delay:.52s}
 .panel-foot{font-size:12px;color:rgba(255,255,255,.4)}
 
 /* ---------- FORM SIDE ---------- */
@@ -136,14 +131,12 @@ form{margin-top:30px}
 /* ---------- LOADER ---------- */
 .loader{position:fixed;inset:0;z-index:50;background:var(--dark);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;opacity:0;pointer-events:none;transition:opacity .4s}
 .loader.active{opacity:1;pointer-events:auto}
-.loader .eq{margin:0;height:44px;width:120px}
 .loader p{font-size:14px;font-weight:600;color:rgba(255,255,255,.75)}
 .fade-out{animation:exit .45s ease forwards}
 
 @keyframes enter{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes noticeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @keyframes exit{to{opacity:0;transform:scale(.97)}}
-@keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- RESPONSIVE ---------- */
@@ -174,6 +167,114 @@ form{margin-top:30px}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ===== TEMA: PUTIH + UNGU MUDA ===== */
+:root{--bg:#fff;--ink:#17142b;--muted:#6f7280;--line:#e7e3f7;--accent:#9580f4;--accent-2:#9580f4;--tint:#f4f1ff;--btn-h:#826cf0}
+html{background:#fff}
+body{background:#fff}
+.panel{background:var(--tint);color:var(--ink)}
+.panel::before,.panel::after{display:none}
+.panel h1 span{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--accent)}
+.panel p.tag,.panel-foot{color:var(--muted)}
+.input .lead,.input:focus-within .lead,.eye,.foot .i,.back .i,.who .i,.mail .i{color:var(--accent)}
+.eye:hover{background:var(--tint);color:var(--accent)}
+.back:hover{background:var(--tint);color:var(--ink)}
+.input input{border-color:var(--line)}
+.input input:hover{border-color:#d6cff5}
+.input input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(149,128,244,.2)}
+
+/* tombol pil */
+.submit,.btn,.btn-main{background:var(--accent);color:#fff;border-radius:999px;text-transform:uppercase;letter-spacing:.08em;font-size:14px;font-weight:700}
+.submit:hover,.btn:hover,.btn-main:hover{background:var(--btn-h);box-shadow:0 14px 30px rgba(149,128,244,.35);transform:translateY(-2px)}
+.btn.line,.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+.btn.line:hover,.btn-ghost:hover{background:var(--tint);border-color:var(--accent);box-shadow:none;transform:none}
+.btn.line .i,.btn-ghost .i{color:var(--accent)}
+.btn2{border-radius:999px;text-transform:uppercase;letter-spacing:.08em;font-size:14px}
+
+/* halaman Awaiting Activation */
+.stepper li.done::before{background:var(--accent)}
+.stepper li.done .dot{background:var(--accent);border-color:var(--accent);color:#fff}
+.stepper li.now .dot{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 5px rgba(149,128,244,.18)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 5px rgba(149,128,244,.18)}50%{box-shadow:0 0 0 9px rgba(149,128,244,.05)}}
+
+/* halaman Forgot Password */
+.ico{background:var(--tint);border-color:var(--line)}
+.ico.ok{background:#e9f9ef;border-color:#bfe9cd}
+.tips{background:var(--tint);border-color:var(--line);color:#5b4fb5}
+.tips .i{color:var(--accent)}
+
+/* loader: spinner polos */
+.loader{background:#fff;color:var(--ink)}
+.loader p{color:var(--muted)}
+.ld{width:36px;height:36px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}
+
+/* ===== PHONE MOCKUP ===== */
+.stage{display:none}
+@media(min-width:901px){
+  .panel-body{margin:0;padding:clamp(20px,5vh,56px) 0 0}
+  .stage{display:flex;flex:1;min-height:0;justify-content:center;align-items:flex-end;pointer-events:none}
+  .panel-foot{display:none}
+}
+.phone{font-size:clamp(8px,1.85vh,16.5px);width:20em;height:41em;flex-shrink:0;margin-bottom:-13em;border-radius:3.2em;background:#17142b;padding:.55em;box-shadow:0 3em 5em -1.5em rgba(120,100,230,.42);animation:phFloat 6s ease-in-out infinite}
+@keyframes phFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-.8em)}}
+.notch{position:absolute;top:.95em;left:50%;transform:translateX(-50%);width:5.6em;height:1.5em;border-radius:1em;background:#17142b;z-index:6;display:block}
+.phone{position:relative}
+.scr{position:relative;width:100%;height:100%;border-radius:2.7em;background:#fff;overflow:hidden;padding:3.6em 1.7em 1.6em;color:#17142b;display:flex;flex-direction:column}
+.scr::after{content:"";position:absolute;bottom:.7em;left:50%;transform:translateX(-50%);width:6em;height:.28em;border-radius:1em;background:#ddd8f4;z-index:7}
+.phone svg{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ph-h{font-size:1.8em;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.ph-h.sm{font-size:1.45em}
+.ph-sub{font-size:.8em;color:#6f7280;line-height:1.55;margin-top:.7em}
+.ph-lab{font-size:.74em;font-weight:600;color:#3b3d49;margin:1.3em 0 .5em}
+.ph-f{display:flex;align-items:center;gap:.7em;height:3em;padding:0 1em;border:.12em solid #e7e3f7;border-radius:1em;font-size:.85em;overflow:hidden}
+.ph-f svg{color:#9580f4}
+.ph-t{white-space:nowrap;font-weight:500;color:#17142b;clip-path:inset(0 100% 0 0)}
+.ph-link{align-self:flex-end;margin-top:.8em;font-size:.7em;font-weight:600;color:#6f7280}
+.ph-b{margin-top:1.5em;height:3.2em;border-radius:999px;background:#9580f4;color:#fff;font-size:.78em;font-weight:700;letter-spacing:.09em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.7em}
+.ph-b svg{width:1.3em;height:1.3em}
+.ph-meter{display:flex;gap:.4em;margin-top:.8em}
+.ph-meter i{flex:1;height:.35em;border-radius:1em;background:#e7e3f7}
+.ph-ico{width:3.8em;height:3.8em;border-radius:1.3em;background:#f4f1ff;border:.1em solid #e7e3f7;color:#9580f4;display:flex;align-items:center;justify-content:center;margin-bottom:1.1em}
+.ph-ico svg{width:1.7em;height:1.7em}
+.ph-ok{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:10em 2em 2em;opacity:0;z-index:4}
+.ph-ok b{font-size:1.35em;font-weight:800;letter-spacing:-.03em;margin-top:1em}
+.ph-ok small{font-size:.8em;color:#6f7280;margin-top:.5em}
+.ph-ckw{width:5em;height:5em;border-radius:50%;background:#f4f1ff;color:#9580f4;display:flex;align-items:center;justify-content:center}
+.ph-ckw svg{width:2.4em;height:2.4em;stroke-width:2.6}
+.ck{stroke-dasharray:1;stroke-dashoffset:1;animation:phCk var(--T) infinite}
+.ph-chip{display:inline-flex;align-items:center;gap:.6em;margin-top:1em;padding:.6em 1em;border-radius:999px;background:#f4f1ff;font-style:normal;font-size:.76em;font-weight:600;color:#3b3d49;align-self:flex-start}
+.ph-ok .ph-chip{align-self:center}
+.ph-chip svg{width:1.2em;height:1.2em;color:#9580f4}
+.ph-steps{list-style:none;margin-top:1.6em;display:grid;gap:1.3em}
+.ph-steps li{position:relative;display:flex;gap:.9em;align-items:flex-start}
+.ph-steps li::before{content:"";position:absolute;left:1.05em;top:2.4em;bottom:-1.2em;width:.16em;background:#e7e3f7}
+.ph-steps li:last-child::before{display:none}
+.ph-steps li.done::before{background:#9580f4}
+.ph-steps .dt{width:2.2em;height:2.2em;border-radius:50%;border:.14em solid #e7e3f7;display:flex;align-items:center;justify-content:center;font-size:.78em;font-weight:700;color:#a3a5b0;flex-shrink:0;background:#fff}
+.ph-steps .dt svg{width:1.3em;height:1.3em}
+.ph-steps li.done .dt{background:#9580f4;border-color:#9580f4;color:#fff}
+.ph-steps li.now .dt{border-color:#9580f4;animation:phPulse 1.8s ease-in-out infinite}
+.ph-steps b{display:block;font-size:.82em;font-weight:700;color:#a3a5b0;padding-top:.35em}
+.ph-steps small{display:block;font-size:.68em;line-height:1.5;color:#a3a5b0;margin-top:.2em}
+.ph-steps li.done b,.ph-steps li.now b{color:#17142b}
+.ph-steps li.done small,.ph-steps li.now small{color:#6f7280}
+.sp{width:1.1em;height:1.1em;border-radius:50%;border:.16em solid #e7e3f7;border-top-color:#9580f4;animation:spin .9s linear infinite}
+.ph-bars{display:block;margin-top:.6em}
+.ph-bars u{display:block;height:.5em;border-radius:1em;background:#ece9fa;margin-top:.4em;animation:phBar 1.6s ease-in-out infinite}
+.ph-bars u:nth-child(1){width:90%}.ph-bars u:nth-child(2){width:65%;animation-delay:.25s}.ph-bars u:nth-child(3){width:78%;animation-delay:.5s}
+.ph-steps + .ph-b{margin-top:1.8em}
+.ph-toast{position:absolute;left:1.5em;right:1.5em;bottom:2.4em;padding:.9em 1em;border-radius:1em;background:#17142b;color:#fff;font-size:.78em;font-weight:600;text-align:center;opacity:0;z-index:4}
+@keyframes phPulse{0%,100%{box-shadow:0 0 0 0 rgba(149,128,244,.32)}50%{box-shadow:0 0 0 .45em rgba(149,128,244,0)}}
+@keyframes phBar{0%,100%{opacity:.45}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ph-t{clip-path:none}.ck{stroke-dashoffset:0}}
+@keyframes rE{0%,8%{clip-path:inset(0 100% 0 0)}27%,94%{clip-path:inset(0)}98%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes fE{0%,7%{border-color:#e7e3f7;box-shadow:0 0 0 0 rgba(149,128,244,0)}8%,29%{border-color:#9580f4;box-shadow:0 0 0 .3em rgba(149,128,244,.2)}31%,100%{border-color:#e7e3f7;box-shadow:0 0 0 0 rgba(149,128,244,0)}}
+@keyframes rP{0%,33%{clip-path:inset(0 100% 0 0)}49%,94%{clip-path:inset(0)}98%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes fP{0%,32%{border-color:#e7e3f7;box-shadow:0 0 0 0 rgba(149,128,244,0)}33%,51%{border-color:#9580f4;box-shadow:0 0 0 .3em rgba(149,128,244,.2)}53%,100%{border-color:#e7e3f7;box-shadow:0 0 0 0 rgba(149,128,244,0)}}
+@keyframes pB{0%,58%{transform:scale(1)}60%{transform:scale(.94)}62.5%,100%{transform:scale(1)}}
+@keyframes phOk{0%,66%{opacity:0;transform:scale(.96)}70%,90%{opacity:1;transform:none}94%,100%{opacity:0;transform:scale(.96)}}
+@keyframes phCk{0%,68%{stroke-dashoffset:1}74%,90%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:1}}
+@keyframes phPop{0%,66%{transform:scale(.6)}71%{transform:scale(1.08)}74%,100%{transform:scale(1)}}
 </style>
 </head>
 
@@ -198,7 +299,7 @@ form{margin-top:30px}
 
   <!-- BRAND PANEL -->
   <aside class="panel">
-    <div class="grid"></div>
+    
 
     <a href="https://app.dynoticcollective.com" class="logo" aria-label="Dynotic Collective">
       <img src="../assets/dynotic-distribution.png" alt="Dynotic Collective">
@@ -207,14 +308,8 @@ form{margin-top:30px}
     <div class="panel-body">
       <h1>Welcome back,<span>artist.</span></h1>
 
-      <div class="eq" aria-hidden="true">
-        <span style="--h:55%"></span><span style="--h:80%"></span><span style="--h:45%"></span>
-        <span style="--h:95%"></span><span style="--h:60%"></span><span style="--h:75%"></span>
-        <span style="--h:40%"></span><span style="--h:100%"></span><span style="--h:65%"></span>
-        <span style="--h:85%"></span><span style="--h:50%"></span><span style="--h:70%"></span>
-        <span style="--h:90%"></span><span style="--h:45%"></span><span style="--h:60%"></span>
       </div>
-    </div>
+    <div class="stage" aria-hidden="true"><div class="phone"><i class="notch"></i><div class="scr "><div class="ph-h">Sign in</div><div class="ph-lab">Email</div><div class="ph-f" style="animation:fE 9s infinite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg><span class="ph-t" style="animation:rE 9s steps(13) infinite">you@email.com</span></div><div class="ph-lab">Password</div><div class="ph-f" style="animation:fP 9s infinite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="ph-t" style="animation:rP 9s steps(8) infinite">••••••••</span></div><div class="ph-link">Forgot password?</div><div class="ph-b" style="animation:pB 9s infinite">Sign in<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div><div class="ph-ok" style="animation:phOk 9s infinite"><div class="ph-ckw" style="animation:phPop 9s infinite"><svg viewBox="0 0 24 24" aria-hidden="true" style='--T:9s'><path pathLength="1" class="ck" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Welcome back</b><small>Opening your dashboard…</small></div></div></div></div>
 
   </aside>
 
@@ -223,14 +318,14 @@ form{margin-top:30px}
 
     <div class="topbar">
       <a href="https://dynoticcollective.com" class="back">
-        <svg class="i"><use href="#i-arrow-l"/></svg>Beranda
+        <svg class="i"><use href="#i-arrow-l"/></svg>Home
       </a>
     </div>
 
     <div class="center">
       <div class="card" id="card">
 
-        <h2>Masuk</h2>
+        <h2>Sign in</h2>
 
         <form id="loginForm" novalidate>
 
@@ -238,7 +333,7 @@ form{margin-top:30px}
             <label for="email">Email</label>
             <div class="input" id="emailWrap">
               <svg class="i lead"><use href="#i-mail"/></svg>
-              <input id="email" type="email" placeholder="nama@email.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false">
+              <input id="email" type="email" placeholder="name@email.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false">
             </div>
           </div>
 
@@ -247,20 +342,20 @@ form{margin-top:30px}
             <div class="input" id="passWrap">
               <svg class="i lead"><use href="#i-lock"/></svg>
               <input id="pass" type="password" placeholder="Password" autocomplete="current-password">
-              <button type="button" class="eye" id="eye" aria-label="Tampilkan password" aria-pressed="false">
+              <button type="button" class="eye" id="eye" aria-label="Show password" aria-pressed="false">
                 <svg class="i"><use href="#i-eye"/></svg>
               </button>
             </div>
-            <div class="caps" id="caps"><svg class="i"><use href="#i-alert"/></svg>Caps Lock sedang aktif</div>
+            <div class="caps" id="caps"><svg class="i"><use href="#i-alert"/></svg>Caps Lock is on</div>
           </div>
 
           <div class="row">
-            <a href="../forgot-password">Lupa password?</a>
+            <a href="../forgot-password">Forgot password?</a>
           </div>
 
           <button type="submit" class="submit" id="loginBtn">
             <span class="spin"></span>
-            <span id="btnText">Masuk</span>
+            <span id="btnText">Sign in</span>
             <svg class="i arrow"><use href="#i-arrow-r"/></svg>
           </button>
 
@@ -271,15 +366,15 @@ form{margin-top:30px}
             <div class="n-body">
               <div class="n-title" id="noticeTitle"></div>
               <div class="n-msg" id="noticeMessage"></div>
-              <a class="n-link" href="mailto:support@dynoticcollective.com?subject=Bantuan%20Login%20Dynotic">
-                <svg class="i"><use href="#i-mail"/></svg>Hubungi support
+              <a class="n-link" href="mailto:support@dynoticcollective.com?subject=Login%20Help%20-%20Dynotic">
+                <svg class="i"><use href="#i-mail"/></svg>Contact support
               </a>
             </div>
           </div>
 
         </form>
 
-        <p class="signup">Belum punya akun? <a href="https://app.dynoticcollective.com/register">Daftar</a></p>
+        <p class="signup">Don't have an account? <a href="https://app.dynoticcollective.com/register">Sign up</a></p>
 
       </div>
     </div>
@@ -292,12 +387,8 @@ form{margin-top:30px}
 </div>
 
 <div class="loader" id="loader">
-  <div class="eq" aria-hidden="true">
-    <span style="--h:55%"></span><span style="--h:90%"></span><span style="--h:45%"></span>
-    <span style="--h:100%"></span><span style="--h:60%"></span><span style="--h:80%"></span>
-    <span style="--h:50%"></span><span style="--h:95%"></span>
-  </div>
-  <p>Memuat…</p>
+  <div class="ld"></div>
+  <p>Loading…</p>
 </div>
 
 <!-- FIREBASE -->
@@ -361,7 +452,7 @@ function showError(msg, field){
 function setLoading(on){
   btn.disabled = on;
   btn.classList.toggle("loading", on);
-  btnText.textContent = on ? "Memproses..." : "Masuk";
+  btnText.textContent = on ? "Signing in..." : "Sign in";
 }
 
 function resetButton(){
@@ -378,7 +469,7 @@ $("eye").addEventListener("click", () => {
   const show = passInput.type === "password";
   passInput.type = show ? "text" : "password";
   $("eye").setAttribute("aria-pressed", String(show));
-  $("eye").setAttribute("aria-label", show ? "Sembunyikan password" : "Tampilkan password");
+  $("eye").setAttribute("aria-label", show ? "Hide password" : "Show password");
   $("eye").innerHTML = '<svg class="i"><use href="#' + (show ? "i-eye-off" : "i-eye") + '"/></svg>';
   passInput.focus();
 });
@@ -406,7 +497,7 @@ async function validateAccount(user){
 
   if(!data){
     await auth.signOut();
-    showNotification("danger","Akun tidak ditemukan","Data akun tidak ditemukan. Hubungi support untuk bantuan.");
+    showNotification("danger","Account not found","We couldn't find your account data. Please contact support for help.");
     return null;
   }
 
@@ -417,7 +508,7 @@ async function validateAccount(user){
 
   if(data.status !== "active"){
     await auth.signOut();
-    showNotification("danger","Akun dinonaktifkan","Akun kamu sedang dinonaktifkan. Hubungi support jika butuh bantuan.");
+    showNotification("danger","Account disabled","Your account is currently disabled. Contact support if you need help.");
     return null;
   }
 
@@ -425,7 +516,7 @@ async function validateAccount(user){
   const access = data.access || { dynotic:true, sixthgrade:false };
   if(access[SITE] !== true){
     await auth.signOut();
-    showNotification("danger","Tidak punya akses","Akun kamu tidak punya akses ke situs ini. Hubungi support.");
+    showNotification("danger","No access","Your account doesn't have access to this site. Please contact support.");
     return null;
   }
 
@@ -450,13 +541,13 @@ async function login(){
   const pass = passInput.value; // password tidak di-trim
 
   if(!email){
-    showError("Email wajib diisi.", "email");
+    showError("Email is required.", "email");
     emailInput.focus();
     return;
   }
 
   if(!pass){
-    showError("Password wajib diisi.", "pass");
+    showError("Password is required.", "pass");
     passInput.focus();
     return;
   }
@@ -491,37 +582,37 @@ async function login(){
     switch(error.code){
 
       case "auth/user-not-found":
-        showError("Email tidak ditemukan.", "email");
+        showError("Email not found.", "email");
         break;
 
       case "auth/wrong-password":
-        showError("Password yang kamu masukkan salah.", "pass");
+        showError("The password you entered is incorrect.", "pass");
         break;
 
       case "auth/invalid-email":
-        showError("Format email tidak valid.", "email");
+        showError("Invalid email format.", "email");
         break;
 
       case "auth/invalid-credential":
-        showError("Email atau password salah.");
+        showError("Incorrect email or password.");
         $("emailWrap").classList.add("invalid");
         $("passWrap").classList.add("invalid");
         break;
 
       case "auth/too-many-requests":
-        showError("Terlalu banyak percobaan. Silakan coba lagi nanti.");
+        showError("Too many attempts. Please try again later.");
         break;
 
       case "auth/network-request-failed":
-        showError("Koneksi bermasalah. Periksa internet kamu lalu coba lagi.");
+        showError("Connection problem. Check your internet and try again.");
         break;
 
       case "auth/user-disabled":
-        showNotification("danger","Akun dinonaktifkan","Akun kamu sedang dinonaktifkan. Hubungi support jika butuh bantuan.");
+        showNotification("danger","Account disabled","Your account is currently disabled. Contact support if you need help.");
         break;
 
       default:
-        showError("Terjadi kesalahan. Silakan coba kembali.");
+        showError("Something went wrong. Please try again.");
     }
 
     resetButton();
@@ -535,7 +626,7 @@ $("loginForm").addEventListener("submit", e => {
 
 // ---------- PESAN SETELAH DIKELUARKAN ADMIN ----------
 if(new URLSearchParams(location.search).get("reason") === "disabled"){
-  showNotification("danger","Sesi berakhir","Akun kamu dinonaktifkan atau aksesnya dicabut oleh admin. Hubungi support jika butuh bantuan.");
+  showNotification("danger","Session ended","Your account was disabled or your access was revoked by an admin. Contact support if you need help.");
 }
 
 // ---------- AUTO REDIRECT (VALIDATE EXISTING SESSION) ----------
