@@ -3,883 +3,242 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Home | Dynotic Collective</title>
-<meta name="theme-color" content="#f3f3f8">
-<meta name="robots" content="noindex, nofollow">
-
-<link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-android.png">
-<link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon-iphone.png">
-
+<title>Dynotic Collective | Free Music Distribution – Distribusi Musik Gratis</title>
+<meta name="description" content="Free music distribution for independent artists and labels. Distribusi musik gratis ke Spotify, Apple Music, YouTube Music, TikTok. Keep 80% royalties on Digital Music Distribution.">
+<meta name="theme-color" content="#121019">
+<meta name="keywords" content="distribusi musik gratis, free music distribution, distribusi lagu gratis, distribusi musik ke Spotify, upload lagu ke Spotify gratis, aggregator musik gratis, distribusi musik independen, distribusi musik untuk label, distribusi label musik, free music distribution for labels, distribute music for free, free music distributor, Dynotic, Dynotic Collective, Dynotic distribution, cover to master">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dynoticcollective.com/">
+<meta property="og:title" content="Dynotic Collective | Free Music Distribution – Distribusi Musik Gratis">
+<meta property="og:description" content="Free music distribution for independent artists and labels. Distribusi musik gratis ke Spotify, Apple Music, YouTube Music, dan lainnya.">
+<meta property="og:site_name" content="Dynotic Collective">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dynoticcollective.com/">
+<meta property="og:image" content="https://dynoticcollective.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dynotic Collective | Free Music Distribution – Distribusi Musik Gratis">
+<meta name="twitter:description" content="Free music distribution for independent artists and labels. Distribusi musik gratis ke Spotify, Apple Music, YouTube Music, TikTok. Keep 80% royalties on Digital Music Distribution.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-android.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-iphone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root{
-  --bg:#f3f3f8;
-  --paper:#fff;
-  --ink:#14141a;
-  --muted:#6f7280;
-  --line:#e6e6ee;
-  --dark:#0d0d12;
-  --accent:#7772a8;
-  --accent-2:#a9a3f2;
-  --red:#ef4444;
-  --side:260px;
-  --ease:cubic-bezier(.16,1,.3,1);
-}
-
-*{margin:0;padding:0;box-sizing:border-box;font-family:"Outfit",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;padding-bottom:110px}
-body.lock{overflow:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
-
-.i{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-
-/* ================= SIDEBAR (desktop) ================= */
-.sidebar{display:none;position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--dark);color:#fff;padding:26px 18px 20px;flex-direction:column;z-index:60;overflow-y:auto}
-.sidebar .logo img{height:32px;width:auto;max-width:180px;object-fit:contain;filter:brightness(0) invert(1);display:block;margin:0 8px 30px}
-.side-nav{display:flex;flex-direction:column;gap:4px}
-.side-nav a{display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:14px;font-size:14px;font-weight:500;color:rgba(255,255,255,.62);transition:background .2s,color .2s}
-.side-nav a .i{width:19px;height:19px}
-.side-nav a:hover{background:rgba(255,255,255,.07);color:#fff}
-.side-nav a.active{background:rgba(255,255,255,.1);color:#fff;font-weight:700}
-.side-create{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 18px;height:48px;border-radius:14px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;transition:transform .25s var(--ease),box-shadow .25s}
-.side-create:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,255,255,.14)}
-.side-create .i{width:18px;height:18px}
-.side-foot{margin-top:auto;padding-top:20px}
-.side-help{padding:16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
-.side-help strong{display:block;font-size:13px;font-weight:700}
-.side-help span{display:block;margin-top:3px;font-size:12px;line-height:1.6;color:rgba(255,255,255,.5)}
-.side-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:13px}
-.side-help a{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--accent-2)}
-.side-help a .i{width:14px;height:14px}
-.side-help a.wa{height:36px;padding:0 14px;border-radius:999px;background:#fff;color:var(--ink);transition:transform .25s var(--ease)}
-.side-help a.wa:hover{transform:translateY(-2px)}
-
-/* ================= TOPBAR ================= */
-.topbar{position:sticky;top:0;z-index:50;height:68px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;background:rgba(243,243,248,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .2s}
-.topbar.scrolled{border-bottom-color:var(--line)}
-.topbar .logo-m img{height:30px;width:auto;max-width:170px;object-fit:contain;display:block}
-.page-title{display:none;font-size:20px;font-weight:800;letter-spacing:-.03em}
-.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
-.icon-btn{position:relative;width:42px;height:42px;border-radius:14px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .2s var(--ease),border-color .2s}
-.icon-btn:hover{border-color:#cfcfdb}
-.icon-btn:active{transform:scale(.93)}
-.icon-btn .i{width:19px;height:19px}
-.badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);border:2px solid var(--bg);color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center}
-.avatar-btn{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);overflow:hidden;transition:transform .2s var(--ease)}
-.avatar-btn:active{transform:scale(.93)}
-.avatar-btn img,.pop-info .avatar img{width:100%;height:100%;object-fit:cover;display:block}
-
-/* ================= LAYOUT ================= */
-.wrap{width:100%;max-width:880px;margin:0 auto;padding:6px 16px 0}
-
-/* ================= HERO / WALLET ================= */
-.greet{padding:10px 2px 18px}
-.greet small{display:block;font-size:13px;color:var(--muted);font-weight:500}
-.greet h1{margin-top:2px;font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.04em;line-height:1.1}
-
-.wallet{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;background:var(--dark);color:#fff;padding:clamp(22px,4vw,34px);animation:up .6s var(--ease) both}
-.wallet::before,.wallet::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);z-index:-1;pointer-events:none}
-.wallet::before{width:360px;height:360px;background:rgba(119,114,168,.6);top:-160px;right:-80px}
-.wallet::after{width:300px;height:300px;background:rgba(79,70,160,.4);bottom:-170px;left:-80px}
-.wallet-grid{position:absolute;inset:0;z-index:-1;opacity:.25;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 80% 20%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 80% 20%,#000 10%,transparent 70%)}
-.w-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.w-label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:rgba(255,255,255,.65)}
-.w-label .i{width:17px;height:17px;color:var(--accent-2)}
-.eye-btn{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;transition:background .2s}
-.eye-btn:hover{background:rgba(255,255,255,.18)}
-.eye-btn .i{width:17px;height:17px}
-.w-amount{margin-top:14px;display:flex;align-items:baseline;gap:8px;font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap}
-.w-amount .cur{font-size:clamp(16px,2.6vw,22px);font-weight:600;opacity:.6;letter-spacing:0}
-.w-amount .val{font-size:clamp(36px,8vw,58px)}
-
-/* ================= SECTIONS ================= */
-.sec{margin-top:30px}
-.sec-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px}
-.sec-head h2{font-size:15px;font-weight:700;letter-spacing:-.01em}
-.sec-head button{font-size:12px;font-weight:700;color:var(--accent);padding:6px 10px;border-radius:999px;transition:background .2s}
-.sec-head button:hover{background:#e9e8f4}
-
-/* tools: app-icon style */
-.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.app{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 6px 14px;background:var(--paper);border:1px solid var(--line);border-radius:22px;text-align:center;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;animation:up .6s var(--ease) both}
-a.app:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(20,20,40,.09);border-color:#d3d1e6}
-a.app:active{transform:scale(.96)}
-.app .ic{width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 10px 20px -6px var(--sh,rgba(20,20,40,.3));transition:transform .3s var(--ease)}
-a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
-.app .ic .i{width:26px;height:26px}
-.app strong{font-size:12px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
-.app.soon{cursor:default}
-.app.soon .ic{filter:grayscale(.35);opacity:.6;box-shadow:none}
-.app.soon strong{color:var(--muted)}
-.tag{position:absolute;top:8px;right:8px;padding:3px 7px;border-radius:999px;background:var(--ink);color:#fff;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.g-red{background:linear-gradient(135deg,#ff6b6b,#e11d48);--sh:rgba(225,29,72,.45)}
-.g-violet{background:linear-gradient(135deg,#a78bfa,#6d28d9);--sh:rgba(109,40,217,.45)}
-.g-blue{background:linear-gradient(135deg,#38bdf8,#2563eb);--sh:rgba(37,99,235,.45)}
-.g-amber{background:linear-gradient(135deg,#fbbf24,#ea580c);--sh:rgba(234,88,12,.45)}
-.d1{animation-delay:.06s}.d2{animation-delay:.12s}.d3{animation-delay:.18s}.d4{animation-delay:.24s}
-
-/* inbox preview */
-.inbox{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.msg{display:flex;gap:13px;align-items:flex-start;width:100%;padding:16px 18px;text-align:left;border-bottom:1px solid var(--line);transition:background .2s}
-.msg:last-child{border-bottom:0}
-.msg:hover{background:#fafafd}
-.msg .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:6px;flex-shrink:0}
-.msg.read .dot{background:#d5d6de}
-.msg .mt{min-width:0;flex:1}
-.msg strong{display:block;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.msg.read strong{font-weight:600;color:#4a4c58}
-.msg p{margin-top:2px;font-size:12px;line-height:1.6;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:30px 20px;text-align:center;color:var(--muted);font-size:13px}
-.empty .ic{width:46px;height:46px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--accent)}
-.empty .ic .i{width:21px;height:21px}
-
-/* ================= BOTTOM NAV (mobile) ================= */
-.bottom{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100% - 28px);max-width:540px;height:70px;padding:0 8px;background:rgba(13,13,18,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:26px;box-shadow:0 18px 40px rgba(13,13,18,.3);display:flex;align-items:center;justify-content:space-around;z-index:70}
-.b-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;font-size:10px;font-weight:500;color:rgba(255,255,255,.5);transition:color .2s,transform .15s}
-.b-item .i{width:20px;height:20px}
-.b-item:active{transform:scale(.92)}
-.b-item.active{color:#fff;font-weight:700}
-.b-item.active .i{color:var(--accent-2)}
-.b-create{flex:1;display:flex;align-items:center;justify-content:center}
-.b-create span{width:54px;height:54px;border-radius:18px;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;margin-top:-30px;border:5px solid var(--bg);box-sizing:content-box;box-shadow:0 10px 24px rgba(0,0,0,.2);transition:transform .2s var(--ease)}
-.b-create:active span{transform:scale(.9)}
-.b-create .i{width:23px;height:23px}
-
-/* ================= PROFILE POPUP ================= */
-.pop{position:fixed;top:70px;right:14px;width:272px;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px rgba(20,20,40,.16);padding:10px;z-index:200;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:all .22s var(--ease)}
-.pop.show{opacity:1;visibility:visible;transform:none}
-.pop-info{display:flex;align-items:center;gap:12px;padding:10px 10px 14px}
-.pop-info .avatar{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;overflow:hidden}
-.pop-info .nm{min-width:0}
-.pop-info strong{display:block;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pop-info span{display:block;margin-top:2px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pop .lbl{padding:8px 10px 4px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a3a5b0}
-.pop hr{border:0;height:1px;background:var(--line);margin:2px 4px 6px}
-.pop a,.pop button.opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 10px;border-radius:12px;font-size:13px;font-weight:500;text-align:left;transition:background .2s}
-.pop a:hover,.pop button.opt:hover{background:var(--bg)}
-.pop .i{width:17px;height:17px;color:var(--muted)}
-.pop .logout,.pop .logout .i{color:#d83a3a}
-
-/* ================= NOTIFICATION DRAWER ================= */
-.overlay{position:fixed;inset:0;background:rgba(13,13,18,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:300;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
-.overlay.show{opacity:1;visibility:visible}
-.drawer{position:fixed;right:0;top:0;bottom:0;width:420px;max-width:100%;background:var(--paper);z-index:310;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .4s var(--ease);box-shadow:-20px 0 60px rgba(0,0,0,.12)}
-.drawer.show{transform:none}
-.d-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 20px 14px}
-.d-head h3{font-size:20px;font-weight:800;letter-spacing:-.03em}
-.d-head .acts{display:flex;align-items:center;gap:8px}
-.d-all{font-size:12px;font-weight:700;color:var(--accent);padding:8px 12px;border-radius:999px;transition:background .2s}
-.d-all:hover{background:#e9e8f4}
-.d-all:disabled{opacity:.4;cursor:default;background:none}
-.d-x{width:38px;height:38px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center}
-.d-x .i{width:17px;height:17px}
-.d-list{flex:1;overflow-y:auto;padding:0 12px 24px;overscroll-behavior:contain}
-.d-item{border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px;background:var(--paper);transition:border-color .2s}
-.d-item.unread{border-color:#d3d1e6;background:#fbfbfe}
-.d-item .row{display:flex;align-items:flex-start;gap:10px}
-.d-item .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:6px;flex-shrink:0}
-.d-item.read .dot{background:#d5d6de}
-.d-item strong{display:block;font-size:14px;font-weight:700;line-height:1.4}
-.d-item.read strong{color:#4a4c58;font-weight:600}
-.d-item p{margin-top:6px;font-size:13px;line-height:1.7;color:#5a5d6a;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
-.d-item .mark{margin-top:12px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--accent);padding:6px 11px;border-radius:999px;background:#eeedf7;transition:background .2s}
-.d-item .mark:hover{background:#e2e0f1}
-.d-item .mark .i{width:13px;height:13px}
-
-/* ================= TOAST ================= */
-.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:#fff;font-size:13px;font-weight:500;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:all .25s var(--ease);z-index:500;max-width:calc(100% - 32px);text-align:center}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* skeleton */
-.sk{display:inline-block;border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.2),rgba(255,255,255,.08));background-size:200% 100%;animation:sh 1.3s linear infinite;color:transparent!important}
-
-@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes sh{to{background-position:-200% 0}}
-
-/* ================= DESKTOP ================= */
-@media(min-width:1000px){
-  body{padding-bottom:40px;padding-left:var(--side)}
-  .sidebar{display:flex}
-  .bottom{display:none}
-  .topbar{height:78px;padding:0 36px}
-  .topbar .logo-m{display:none}
-  .page-title{display:block}
-  .wrap{max-width:960px;padding:6px 36px 0}
-  .pop{top:76px;right:34px}
-  .toast{bottom:30px}
-  .app{padding:22px 10px 18px}
-  .app .ic{width:64px;height:64px;border-radius:20px}
-  .app strong{font-size:13px}
-}
-
-/* ================= MOBILE ================= */
-@media(max-width:700px){
-  .wrap{padding:0 14px}
-  .wallet{border-radius:24px}
-  .apps{gap:8px}
-  .app{padding:16px 4px 12px;border-radius:20px}
-  .app .ic{width:52px;height:52px;border-radius:16px}
-  .app strong{font-size:11px}
-  .tag{top:6px;right:6px;font-size:8px;padding:2px 6px}
-  .drawer{top:auto;width:100%;height:84dvh;border-radius:26px 26px 0 0;transform:translateY(102%);box-shadow:0 -20px 60px rgba(0,0,0,.2)}
-  .drawer.show{transform:none}
-  .pop{right:12px;top:66px}
-}
-
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-
-/* ================= UI BARU: PUTIH + UNGU MUDA, FLAT ================= */
-:root{--bg:#fff;--ink:#17142b;--muted:#6f7280;--line:#e7e3f7;--accent:#9580f4;--accent-2:#9580f4;--accent-h:#826cf0;--tint:#f4f1ff;--dark:#17142b}
-
-/* sidebar */
-.sidebar{background:var(--tint);color:var(--ink);border-right:1px solid var(--line)}
-.sidebar .logo img{filter:none}
-.side-create{background:var(--accent);color:#fff;border-radius:999px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.side-create:hover{background:var(--accent-h);box-shadow:0 14px 30px rgba(149,128,244,.35)}
-.side-nav a{color:#5a5d6a;border-radius:999px}
-.side-nav a:hover{background:#fff;color:var(--ink)}
-.side-nav a.active{background:#fff;color:var(--accent);box-shadow:0 0 0 1px var(--line)}
-.side-help{background:#fff;border:1px solid var(--line)}
-.side-help strong{color:var(--ink)}
-.side-help span{color:var(--muted)}
-.side-help a{color:var(--accent)}
-.side-help a.wa{background:var(--accent);color:#fff}
-.side-help a.wa:hover{background:var(--accent-h)}
-
-/* topbar */
-.topbar{background:rgba(255,255,255,.88)}
-.icon-btn{color:var(--accent);background:#fff}
-.icon-btn:hover{border-color:var(--accent);background:var(--tint)}
-.avatar-btn{background:var(--accent);box-shadow:0 0 0 1px var(--line)}
-.pop-info .avatar{background:var(--accent)}
-
-/* kartu saldo: ungu muda solid, tanpa gradien/blob/grid */
-.wallet{background:var(--accent);color:#fff;border-radius:32px}
-.wallet::before,.wallet::after,.wallet-grid{display:none}
-.w-label{color:rgba(255,255,255,.85)}
-.w-label .i{color:#fff}
-.eye-btn{background:rgba(255,255,255,.22)}
-.eye-btn:hover{background:rgba(255,255,255,.34)}
-.w-actions{margin-top:clamp(18px,3vw,26px);display:flex;flex-wrap:wrap;gap:10px}
-.w-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 22px;border-radius:999px;background:#fff;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:transform .25s var(--ease),box-shadow .25s}
-.w-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(70,50,170,.28)}
-.w-btn .i{width:16px;height:16px}
-.sk{background:rgba(255,255,255,.4);animation:skp 1.2s ease-in-out infinite}
-@keyframes skp{0%,100%{opacity:.45}50%{opacity:1}}
-
-/* section */
-.sec-head button{color:var(--accent)}
-.sec-head button:hover{background:var(--tint)}
-
-/* alat: ikon flat, satu keluarga warna */
-a.app:hover{border-color:var(--accent);box-shadow:0 18px 36px rgba(149,128,244,.18)}
-.app .ic{background:var(--accent);color:#fff;box-shadow:none;border-radius:50%}
-a.app:hover .ic{transform:scale(1.06)}
-.app.soon .ic{background:var(--tint);color:var(--accent);filter:none;opacity:1;box-shadow:none}
-.app.soon strong{color:var(--muted)}
-.tag{background:var(--tint);color:var(--accent)}
-
-/* kotak masuk */
-.msg:hover{background:var(--tint)}
-.empty .ic{background:var(--tint)}
-
-/* navigasi bawah (mobile): putih, mengambang */
-.bottom{background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:0 14px 34px rgba(120,100,230,.2)}
-.b-item{color:#8a8d9a}
-.b-item.active{color:var(--accent)}
-.b-item.active .i{color:var(--accent)}
-.b-create span{background:var(--accent);color:#fff;border-radius:50%;border-color:#fff;box-shadow:0 12px 26px rgba(149,128,244,.45)}
-
-/* popup & drawer */
-.pop a:hover,.pop button.opt:hover{background:var(--tint)}
-.d-all:hover{background:var(--tint)}
-.d-x{background:var(--tint)}
-.d-item.unread{border-color:#d9d2fb;background:#faf8ff}
-.d-item .mark{background:var(--tint)}
-.d-item .mark:hover{background:#e9e3ff}
-.drawer:not(.show){box-shadow:none}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Organization", "name": "Dynotic Collective", "alternateName": ["Dynotic", "Dynotic Distribution", "Dynotic Distribusi Musik Gratis"], "url": "https://dynoticcollective.com/", "logo": "https://dynoticcollective.com/assets/dynotic-distribution.png", "description": "Free music distribution for independent artists. Distribusi musik gratis untuk artis independen.", "email": "support@dynoticcollective.com", "sameAs": ["https://instagram.com/dynoticcollective"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebSite", "name": "Dynotic Collective", "alternateName": "Dynotic Distribusi Musik Gratis", "url": "https://dynoticcollective.com/", "inLanguage": ["en", "id"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Service", "name": "Free Music Distribution", "alternateName": "Distribusi Musik Gratis", "serviceType": "Music distribution", "provider": {"@type": "Organization", "name": "Dynotic Collective", "url": "https://dynoticcollective.com/"}, "areaServed": "Worldwide", "description": "Free music distribution to Spotify, Apple Music, YouTube Music, TikTok, Amazon Music and more. Digital Music Distribution releases earn 80% royalties for the artist.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Dynotic music distribution really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, there are no upfront fees to distribute through Dynotic. Dynotic takes a share of royalties instead: Digital Music Distribution releases earn the artist 80%."}}, {"@type": "Question", "name": "Which streaming platforms can I distribute to?", "acceptedAnswer": {"@type": "Answer", "text": "Dynotic distributes your music to platforms such as Spotify, Apple Music, YouTube Music, TikTok, and Amazon Music, among others."}}, {"@type": "Question", "name": "Who can join Dynotic Collective?", "acceptedAnswer": {"@type": "Answer", "text": "Dynotic is open to independent artists and labels. You must own or hold the rights to the music you release. Create an account to get started, and reach out to support if you need help."}}]}
+</script>
+<link rel="stylesheet" href="/assets/style.css?v=35e79c">
+<noscript><style>.rv,.in{opacity:1!important;transform:none!important}.curtain{display:none!important}body:not(.go) .hero *{animation-play-state:running!important}body:not(.go){overflow:auto!important}</style></noscript>
 </head>
-
 <body>
-
-<!-- ICON SPRITE -->
+<canvas id="flow" aria-hidden="true"></canvas>
+<div class="curtain" id="curtain" aria-hidden="true"><svg class="spin" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10.5 9-7.5 9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
-  <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
-  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
-  <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24.1 24.1 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
-  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
-  <symbol id="i-userpage" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></symbol>
-  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.4 0 10 8 10 8a17 17 0 0 1-3.2 4.2M6.6 6.6A16.7 16.7 0 0 0 2 12s3.6 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M2 2l20 20"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
-<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+<symbol id="i-ur" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+<symbol id="i-r" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+<symbol id="i-life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+<symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
 </svg>
 
-<!-- ================= SIDEBAR (desktop) ================= -->
-<aside class="sidebar">
-  <a href="../dashboard" class="logo"><img src="../assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
+<header class="nav" id="nav"><div class="nav-in">
+<a href="/" class="logo"><img src="/assets/dynotic-distribution.png" alt="Dynotic Collective – Free Music Distribution"></a>
+<nav class="nav-links" aria-label="Main navigation">
+<a href="#home">Home</a><a href="#features">Features</a><a href="#ctm">Cover to Master</a><a href="#how">How it works</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+</nav>
+<div class="nav-cta">
+<button class="tool tool-lang" type="button" aria-label="Change language">EN</button>
+<a href="https://app.dynoticcollective.com/login" class="btn b-out">Login</a>
+<a href="https://app.dynoticcollective.com/register" class="btn b-white nav-join">Get Started</a>
+<button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg class="i"><use href="#i-menu"/></svg></button>
+</div></div></header>
 
-  <a href="https://app.dynoticcollective.com/catalog/releases/create" class="side-create">
-    <svg class="i"><use href="#i-plus"/></svg>New Release
-  </a>
+<div class="sheet" id="sheet">
+<a class="s-link" href="#home">Home <svg class="i"><use href="#i-r"/></svg></a>
+<a class="s-link" href="#features">Features <svg class="i"><use href="#i-r"/></svg></a>
+<a class="s-link" href="#ctm">Cover to Master <svg class="i"><use href="#i-r"/></svg></a>
+<a class="s-link" href="#how">How it works <svg class="i"><use href="#i-r"/></svg></a>
+<a class="s-link" href="#about">About <svg class="i"><use href="#i-r"/></svg></a>
+<a class="s-link" href="#faq">FAQ <svg class="i"><use href="#i-r"/></svg></a>
+<a class="s-link" href="#contact">Contact <svg class="i"><use href="#i-r"/></svg></a>
+<div class="s-tools"><button class="tool tool-lang" type="button" aria-label="Change language">EN</button></div>
+<div class="s-act">
+<a href="https://app.dynoticcollective.com/register" class="btn b-white">Get Started <svg class="i"><use href="#i-ur"/></svg></a>
+<a href="https://app.dynoticcollective.com/login" class="btn b-out">Login to Artist Portal</a>
+</div></div>
 
-  <nav class="side-nav" aria-label="Main navigation">
-    <a href="../dashboard" class="active"><svg class="i"><use href="#i-home"/></svg>Home</a>
-    <a href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
-    <a href="../transactions"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
-    <a href="../analytics"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
-    <a href="../account"><svg class="i"><use href="#i-gear"/></svg>Account</a>
-  </nav>
-
-  <div class="side-foot">
-    <div class="side-help">
-      <strong>Need help?</strong>
-      <span>Our team is ready to help with distribution, releases, and your catalog.</span>
-      <div class="side-acts">
-        <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" class="wa"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
-      </div>
-    </div>
-  </div>
-</aside>
-
-<!-- ================= TOPBAR ================= -->
-<header class="topbar" id="topbar">
-  <a href="../dashboard" class="logo-m"><img src="../assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
-  <h2 class="page-title">Home</h2>
-
-  <div class="top-actions">
-    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifications">
-      <svg class="i"><use href="#i-bell"/></svg>
-      <span class="badge" id="notifBadge">0</span>
-    </button>
-    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profile" aria-expanded="false">A</button>
-  </div>
-</header>
-
-<!-- ================= PROFILE POPUP ================= -->
-<div class="pop" id="profilePopup" role="menu">
-  <div class="pop-info">
-    <div class="avatar" id="popAvatar">A</div>
-    <div class="nm">
-      <strong id="profileName">Partner</strong>
-      <span id="profileEmail">-</span>
-    </div>
-  </div>
-  <hr>
-  <a href="../account" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Account Settings</a>
-  <div class="lbl">Help</div>
-  <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" role="menuitem"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
-  <hr>
-  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Sign out</button>
+<main>
+<div class="hero" id="home"><div class="wrap"><div class="hero-l">
+<div>
+<h1><span class="l"><b>Distribute Your</b></span><span class="l"><b>Music to Digital</b></span><span class="l"><b>Platforms</b></span><span class="l"><b>Worldwide.</b></span></h1>
+<p class="lead in in2">Get your songs onto Spotify, Apple Music, YouTube Music, TikTok and more.</p>
+<div class="acts in in3">
+<a href="https://app.dynoticcollective.com/register" class="btn b-white">Get Started <svg class="i"><use href="#i-ur"/></svg></a>
+<a href="#about" class="btn b-out">Discover Dynotic</a>
+</div>
+<p class="note in in4">Free to join. Keep 80% royalties on Digital Music Distribution releases.</p>
 </div>
 
-<!-- ================= NOTIFICATION DRAWER ================= -->
-<div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Notifications" aria-hidden="true">
-  <div class="d-head">
-    <h3>Notifications</h3>
-    <div class="acts">
-      <button class="d-all" id="markAll" type="button">Mark all as read</button>
-      <button class="d-x" id="drawerClose" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
-    </div>
-  </div>
-  <div class="d-list" id="drawerList"></div>
-</aside>
+<div class="mock in in3">
+<div class="dash playing">
+<h4>YOUR RELEASE</h4>
+<div class="trk"><div class="cv"><svg class="i"><use href="#i-music"/></svg></div><div><b>Your First Release</b><small>Spotify · Apple Music</small></div></div>
+<ol class="rs" id="rs"><li>Submitted</li><li>In review</li><li>Approved</li><li>Live</li></ol>
+<div class="chips" id="chips"><span>Spotify</span><span>Apple Music</span><span>YouTube Music</span><span>TikTok</span></div>
+</div></div>
+</div></div></div>
 
-<!-- ================= MAIN ================= -->
-<main class="wrap">
+<div class="mq" id="platforms">
+<p class="sr">Spotify, Apple Music, YouTube Music, TikTok, Amazon Music, and more</p>
+<div aria-hidden="true"><div class="track">
+<span>Spotify</span><span>Apple Music</span><span>YouTube Music</span><span>TikTok</span><span>Amazon Music</span><span>Other</span>
+<span>Spotify</span><span>Apple Music</span><span>YouTube Music</span><span>TikTok</span><span>Amazon Music</span><span>Other</span>
+<span>Spotify</span><span>Apple Music</span><span>YouTube Music</span><span>TikTok</span><span>Amazon Music</span><span>Other</span>
+<span>Spotify</span><span>Apple Music</span><span>YouTube Music</span><span>TikTok</span><span>Amazon Music</span><span>Other</span>
+</div><div class="track" style="animation-direction:reverse;margin-top:14px">
+<span>Amazon Music</span><span>TikTok</span><span>YouTube Music</span><span>Apple Music</span><span>Spotify</span><span>Other</span>
+<span>Amazon Music</span><span>TikTok</span><span>YouTube Music</span><span>Apple Music</span><span>Spotify</span><span>Other</span>
+<span>Amazon Music</span><span>TikTok</span><span>YouTube Music</span><span>Apple Music</span><span>Spotify</span><span>Other</span>
+<span>Amazon Music</span><span>TikTok</span><span>YouTube Music</span><span>Apple Music</span><span>Spotify</span><span>Other</span>
+</div></div></div>
 
-  <div class="greet">
-    <small id="greetTime">Welcome back</small>
-    <h1 id="namaArtis">Hi, Partner</h1>
-  </div>
+<section id="ways"><div class="wrap">
+<div class="head rv"><h2 class="h2">Two ways to release.</h2><p class="sub">Choose the path that fits your music.</p></div>
+<div class="ways">
+<article class="tile deep way rv"><span class="tag">Music distribution</span><h3>Digital Music Distribution</h3><span class="price">No upfront fees</span><p>Send your music to Spotify, Apple Music, YouTube Music, TikTok, and more. Keep 80% of your royalties and follow every release in your artist dashboard.</p><a href="#features" class="btn b-white">Learn more <svg class="i"><use href="#i-ur"/></svg></a></article>
+<article class="tile way rv"><span class="tag">Music licensing</span><h3>Cover to Master</h3><span class="price">No upfront fees</span><p>Release a cover or remix of songs from the Dynotic Licensed Song list, with royalties split 50% artist, 35% publisher, 15% Dynotic. Follow every update in your dashboard.</p><a href="#ctm" class="btn b-white">Learn more <svg class="i"><use href="#i-ur"/></svg></a></article>
+</div></div></section>
 
-  <!-- WALLET -->
-  <section class="wallet">
-    <div class="wallet-grid"></div>
+<section id="features"><div class="wrap">
+<div class="head rv"><h2 class="h2">Everything an independent artist needs to release.</h2><p class="sub">Upload once, reach Spotify, Apple Music and more, and keep 80% of your royalties. Support is there when you need it.</p></div>
+<div class="bento">
+<article class="tile deep t6 rv"><div class="ico"><svg class="i"><use href="#i-music"/></svg></div><div><h3>Music Distribution</h3><p>Free music distribution to digital streaming platforms, helping artists reach listeners around the world.</p></div></article>
+<article class="tile t2 rv"><div class="ico"><svg class="i"><use href="#i-folder"/></svg></div><h3>Catalog Management</h3><p>Organized tools to help you maintain and manage your distributed music.</p></article>
+<article class="tile t2 rv"><div class="ico"><svg class="i"><use href="#i-life"/></svg></div><h3>Artist Support</h3><p>Help with distribution questions, release issues, and other technical matters.</p></article>
+<article class="tile t2 rv"><div class="ico"><svg class="i"><use href="#i-chart"/></svg></div><h3>Royalty Information</h3><p>Digital Music Distribution releases earn 80% royalties for the artist. Reports and revenue information are available in your dashboard.</p></article>
+<article class="tile pur t6 rv"><div class="ico"><svg class="i"><use href="#i-heart"/></svg></div><div><h3>Independent Spirit</h3><p>Supporting independent creativity through collaboration and mutual respect.</p></div></article>
+</div></div></section>
 
-    <div class="w-top">
-      <div class="w-label"><svg class="i"><use href="#i-wallet"/></svg>Available balance</div>
-      <button class="eye-btn" id="eyeBtn" type="button" aria-label="Hide balance" aria-pressed="false">
-        <svg class="i"><use href="#i-eye"/></svg>
-      </button>
-    </div>
+<section id="ctm"><div class="wrap">
+<div class="head rv"><h2 class="h2">Cover or remix licensed songs. Legally.</h2><p class="sub">Choose from the Dynotic Licensed Song list and release your own cover or remix with royalties already cleared.</p></div>
+<div class="bento">
+<article class="tile deep t3 rv"><div class="ico"><svg class="i"><use href="#i-music"/></svg></div><h3>How it works</h3><p>Pick a song from the licensed list, submit your cover or remix, and we handle the rest. Review time varies, with no official estimate.</p></article>
+<article class="tile t3 rv"><div class="ico"><svg class="i"><use href="#i-chart"/></svg></div><h3>50 / 35 / 15 split</h3><p>50% to the artist, 35% to the publisher, and 15% to Dynotic.</p></article>
+</div>
+<div class="calc rv">
+<h3 class="ctitle">See how the split works</h3>
+<div class="seg"><button type="button" class="on" data-m="o" aria-pressed="true">Digital Music Distribution</button><button type="button" data-m="c" aria-pressed="false">Cover to Master</button></div>
+<p class="mdesc" id="mdesc"></p>
+<div class="crow"><span>Example revenue</span><output id="cvv"></output></div>
+<input type="range" id="rng" min="100" max="10000" step="100" value="100" aria-label="Example revenue">
+<div class="split"><span></span><span></span><span></span><span></span></div>
+<div class="legend">
+<span class="lg"><i class="d1"></i><em>Artist</em><b></b></span>
+<span class="lg"><i class="d2"></i><em>Publisher</em><b></b></span>
+<span class="lg"><i class="d3"></i><em>Dynotic</em><b></b></span>
+<span class="lg"><i class="d4"></i><em>Remaining</em><b></b></span>
+</div>
+<p class="fine">Illustration only. Actual earnings depend on the platforms and your releases.</p>
+</div>
+</div></section>
 
-    <div class="w-amount" id="saldo">
-      <span class="cur">Rp</span><span class="val sk" id="saldoValue">00.000</span>
-    </div>
+<section id="how"><div class="wrap">
+<div class="head rv"><h2 class="h2">From sign-up to release, kept simple.</h2></div>
+<div class="steps">
+<svg class="sline" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 70 C160 10 230 190 340 130 S560 20 670 150 S880 210 1000 80"/></svg>
+<div class="step rv"><span class="n">1</span><h3>Create your account</h3><p>Sign up to Dynotic and start your artist journey.</p></div>
+<div class="step rv"><span class="n">2</span><h3>Log in to the portal</h3><p>Sign in to your artist dashboard and set up your profile.</p></div>
+<div class="step rv"><span class="n">3</span><h3>Create a release</h3><p>Upload your music and details, then submit it for distribution.</p></div>
+<div class="step rv"><span class="n">4</span><h3>Track your catalog</h3><p>Manage your releases and follow your royalty information in one place.</p></div>
+</div>
+</div></section>
 
-    <div class="w-actions">
-      <a href="../transactions" class="w-btn">View Transactions<svg class="i"><use href="#i-arrow"/></svg></a>
-    </div>
+<section id="support"><div class="wrap"><div class="sup">
+<div class="rv">
+<h2 class="h2">Stuck? Just ask.</h2>
+<p class="sub">Watch how a conversation with Dynotic support goes. This is a sample chat, real answers come from our team.</p>
+<div class="acts" style="margin-top:28px">
+<a href="mailto:support@dynoticcollective.com" class="btn b-white">Email Support <svg class="i"><use href="#i-ur"/></svg></a>
+<a href="https://instagram.com/dynoticcollective" target="_blank" rel="noopener noreferrer" class="btn b-out">Message on Instagram</a>
+</div></div>
+<div class="phone rv"><div class="scr">
+<div class="ph-top"><div class="av">D</div><div><b>Dynotic Support</b><small id="cst"></small></div></div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="ph-in"><span id="phin"></span><i class="snd"><svg class="i"><use href="#i-r"/></svg></i></div>
+</div></div>
+</div></div></section>
 
-  </section>
+<section id="about"><div class="wrap"><div class="about">
+<div class="rv">
+<h2 class="big"><span>Built around artists.</span><br><span class="dp">Driven by music.</span></h2>
+<p class="body">Dynotic Collective is a free music distribution service for independent artists, built to support them and their musical projects. We believe that music should be a journey built through creativity, collaboration, and trust — not just numbers.</p>
+</div>
+<div class="values">
+<div class="value rv"><div class="ck"><svg class="i"><use href="#i-check"/></svg></div><div><h3>Artist-centered</h3><p>Putting artists and their creative journey at the heart of everything we do.</p></div></div>
+<div class="value rv"><div class="ck"><svg class="i"><use href="#i-check"/></svg></div><div><h3>Simple &amp; transparent</h3><p>Clear communication and a straightforward approach to working together.</p></div></div>
+<div class="value rv"><div class="ck"><svg class="i"><use href="#i-check"/></svg></div><div><h3>Independent by nature</h3><p>We value independent creativity and collaboration.</p></div></div>
+</div></div></div></section>
 
-  <!-- TOOLS -->
-  <section class="sec">
-    <div class="sec-head"><h2>Tools</h2></div>
-    <div class="apps">
-      <a href="../oac" class="app d1" title="Official Artist Channel">
-        <div class="ic g-red"><svg class="i"><use href="#i-youtube"/></svg></div>
-        <strong>Artist Channel</strong>
-      </a>
-      <a href="../artwork-generate" class="app d2" title="Cover Generator">
-        <div class="ic g-violet"><svg class="i"><use href="#i-image"/></svg></div>
-        <strong>Cover Generator</strong>
-      </a>
-      <div class="app soon d3" title="Smartlink (coming soon)" aria-disabled="true">
-        <span class="tag">Soon</span>
-        <div class="ic g-blue"><svg class="i"><use href="#i-link"/></svg></div>
-        <strong>Smartlink</strong>
-      </div>
-      <div class="app soon d4" title="Artist Page (coming soon)" aria-disabled="true">
-        <span class="tag">Soon</span>
-        <div class="ic g-amber"><svg class="i"><use href="#i-userpage"/></svg></div>
-        <strong>Artist Page</strong>
-      </div>
-    </div>
-  </section>
+<section id="join"><div class="wrap"><div class="cta rv">
+<h2>Ready to release your music?</h2>
+<p>Create your account, upload your first release, and reach listeners around the world.</p>
+<a href="https://app.dynoticcollective.com/register" class="btn b-white">Get Started <svg class="i"><use href="#i-ur"/></svg></a>
+</div></div></section>
 
-  <!-- INBOX -->
-  <section class="sec">
-    <div class="sec-head">
-      <h2>Inbox</h2>
-      <button type="button" id="viewAll">View all</button>
-    </div>
-    <div class="inbox" id="inbox">
-      <div class="empty">
-        <div class="ic"><svg class="i"><use href="#i-bell"/></svg></div>
-        Loading messages…
-      </div>
-    </div>
-  </section>
+<section id="faq"><div class="wrap">
+<div class="head rv"><h2 class="h2">Quick answers.</h2></div>
+<div class="faq rv">
+<details><summary>Who can join Dynotic Collective? <svg class="i"><use href="#i-plus"/></svg></summary><p>Dynotic is open to independent artists and labels. You must own or hold the rights to the music you release. Create an account to get started, and reach out to support if you need help.</p></details>
+<details><summary>Is Dynotic music distribution really free? <svg class="i"><use href="#i-plus"/></svg></summary><p>Yes, there are no upfront fees to distribute through Dynotic. Dynotic takes a share of royalties instead: Digital Music Distribution releases earn the artist 80%.</p></details>
+<details><summary>Which streaming platforms can I distribute to? <svg class="i"><use href="#i-plus"/></svg></summary><p>Dynotic distributes your music to platforms such as Spotify, Apple Music, YouTube Music, TikTok, and Amazon Music, among others.</p></details>
+<details><summary>What can I do in the artist portal? <svg class="i"><use href="#i-plus"/></svg></summary><p>Set up your profile, create and submit releases for distribution, manage your catalog, and follow the royalty reports and revenue information available for your releases.</p></details>
+<details><summary>What is Cover to Master? <svg class="i"><use href="#i-plus"/></svg></summary><p>A way to release covers or remixes of songs from the Dynotic Licensed Song list. Royalties are split 50% artist, 35% publisher, 15% Dynotic.</p></details>
+<details><summary>How long until my release goes live? <svg class="i"><use href="#i-plus"/></svg></summary><p>Digital Music Distribution releases usually go live within 7-14 days, depending on each platform. Cover to Master submissions have no official estimate. Some are approved quickly, others take longer.</p></details>
+<details><summary>Where can I see my royalties? <svg class="i"><use href="#i-plus"/></svg></summary><p>Royalty reports and revenue information appear in your artist dashboard once received from the platforms. There is no fixed reporting schedule. For questions about a specific report or payment, reach out to support.</p></details>
+<details><summary>How do I get help? <svg class="i"><use href="#i-plus"/></svg></summary><p>Email support@dynoticcollective.com or message us on Instagram at @dynoticcollective for distribution questions, release issues, and technical matters.</p></details>
+</div></div></section>
 
+<section id="contact"><div class="wrap"><div class="contact">
+<div class="rv"><h2 class="h2">Let's stay connected.</h2><p class="sub">Questions about Dynotic Collective, music distribution, or your existing catalog? Reach out through our official channels.</p></div>
+<div class="links">
+<a href="mailto:support@dynoticcollective.com" class="link rv"><span class="lic"><svg class="i"><use href="#i-mail"/></svg></span><span class="lt"><strong>Email Support</strong><span class="d">support@dynoticcollective.com</span></span><svg class="i go"><use href="#i-ur"/></svg></a>
+<a href="https://instagram.com/dynoticcollective" target="_blank" rel="noopener noreferrer" class="link rv"><span class="lic"><svg class="i"><use href="#i-ig"/></svg></span><span class="lt"><strong>Instagram</strong><span class="d">@dynoticcollective</span></span><svg class="i go"><use href="#i-ur"/></svg></a>
+<a href="https://app.dynoticcollective.com/login" class="link rv"><span class="lic"><svg class="i"><use href="#i-dash"/></svg></span><span class="lt"><strong>Artist Portal</strong><span class="d">Access your artist dashboard</span></span><svg class="i go"><use href="#i-ur"/></svg></a>
+</div></div></div></section>
 </main>
 
-<!-- ================= BOTTOM NAV (mobile) ================= -->
-<nav class="bottom" aria-label="Main navigation">
-  <a href="../dashboard" class="b-item active"><svg class="i"><use href="#i-home"/></svg>Home</a>
-  <a href="https://app.dynoticcollective.com/catalog/releases" class="b-item"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
-  <a href="../catalog/releases/create" class="b-create" aria-label="Create new release"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
-  <a href="../transactions" class="b-item"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
-  <a href="../analytics" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
-</nav>
-
-<div class="toast" id="toast" role="status"></div>
-
-<!-- FIREBASE -->
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-
-<script>
-/* ================= ROUTES ================= */
-const ROUTES = {
-  login: "../login"
-};
-
-/* ================= FIREBASE ================= */
-firebase.initializeApp({
-  apiKey: "AIzaSyBRSkmZXbTPNupefSmjXvlKLDNsaeQ2zag",
-  authDomain: "dynopay-2513c.firebaseapp.com",
-  databaseURL: "https://dynopay-2513c-default-rtdb.asia-southeast1.firebasedatabase.app"
-});
-
-const db = firebase.database();
-const $ = id => document.getElementById(id);
-
-let currentUser = null;
-let displayedSaldo = 0;
-let currentSaldo = 0;
-let saldoRaf = null;
-let saldoHidden = false;
-let messages = [];
-let dataRef = null;
-let msgRef = null;
-let earnRef = null;
-
-/* ================= HELPERS ================= */
-
-function toast(text){
-  const t = $("toast");
-  t.textContent = text;
-  t.classList.add("show");
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.classList.remove("show"), 2200);
-}
-
-function greeting(){
-  const h = new Date().getHours();
-  if(h < 11) return "Good morning";
-  if(h < 15) return "Good afternoon";
-  if(h < 18) return "Good evening";
-  return "Good evening";
-}
-
-function fmt(n){ return Number(n || 0).toLocaleString("id-ID"); }
-
-/* foto profil: <img> object-fit cover, sama seperti halaman Akun */
-function paintAvatar(el, foto, letter){
-  el.textContent = "";
-  if(foto){
-    const img = document.createElement("img");
-    img.alt = "";
-    img.referrerPolicy = "no-referrer";
-    img.onerror = () => { el.textContent = letter; };
-    img.src = foto;
-    el.appendChild(img);
-  }else{
-    el.textContent = letter;
-  }
-}
-function setAvatar(letter, foto){
-  [$("profileBtn"), $("popAvatar")].forEach(el => paintAvatar(el, foto, letter));
-}
-
-/* lepas semua listener Firebase (cegah listener dobel & error saat logout) */
-function detachAll(){
-  if(dataRef){ dataRef.off(); dataRef = null; }
-  if(msgRef){ msgRef.off(); msgRef = null; }
-  if(earnRef){ earnRef.off(); earnRef = null; }
-}
-
-/* ================= AUTH ================= */
-
-firebase.auth().onAuthStateChanged(user => {
-
-  detachAll();
-
-  if(!user){
-    location.href = ROUTES.login;
-    return;
-  }
-
-  currentUser = user;
-  $("profileEmail").textContent = user.email || "-";
-  $("greetTime").textContent = greeting();
-
-  // restore hide-balance preference
-  try{ saldoHidden = localStorage.getItem("dyn_hide_balance") === "1"; }catch(e){}
-  updateEye();
-
-  loadMessages(user.uid);
-  loadSaldo(user.uid);
-
-  // realtime artist data (nama & foto)
-  dataRef = db.ref("users/" + user.uid);
-  dataRef.on("value", snap => {
-
-    if(!snap.exists()) return;
-
-    const d = snap.val();
-    const nama = d.nama || "Partner";
-    const letter = nama.trim().charAt(0).toUpperCase() || "A";
-
-    $("namaArtis").textContent = "Hi, " + nama;
-    $("profileName").textContent = nama;
-    setAvatar(letter, d.foto);
-
-  }, error => {
-    console.error("Failed to load artist data:", error);
-    toast("Couldn't load data. Please refresh the page.");
-  });
-
-});
-
-/* ================= SALDO (sama dengan "Available balance" di Transaksi) ================= */
-
-/* saldo = royalti yang sudah diinput admin dan belum punya paymentId.
-   Begitu admin membayar, entri dapat paymentId dan saldo otomatis berkurang. */
-function loadSaldo(uid){
-
-  earnRef = db.ref("royalty_earnings/" + uid);
-
-  earnRef.on("value", snap => {
-
-    let unpaid = 0;
-    const all = snap.val() || {};
-
-    Object.keys(all).forEach(aid => {
-      const src = all[aid] || {};
-      Object.keys(src).forEach(k => {
-        const e = src[k];
-        if(/^\d{4}-\d{2}(_\w+)?$/.test(k) && e && typeof e === "object" && !e.paymentId){
-          unpaid += Number(e.amount || 0);
-        }
-      });
-    });
-
-    currentSaldo = unpaid;
-    $("saldoValue").classList.remove("sk");
-    animateSaldo(unpaid);
-
-  }, error => {
-    console.error("Failed to load balance:", error);
-    $("saldoValue").classList.remove("sk");
-    renderSaldo(0);
-  });
-}
-
-function renderSaldo(n){
-  $("saldoValue").textContent = saldoHidden ? "••••••" : fmt(n);
-}
-
-function animateSaldo(target){
-
-  if(saldoRaf) cancelAnimationFrame(saldoRaf);
-
-  if(saldoHidden){
-    displayedSaldo = target;
-    renderSaldo(target);
-    return;
-  }
-
-  const from = displayedSaldo;
-  const diff = target - from;
-  const start = performance.now();
-  const duration = 700;
-
-  function frame(now){
-    const p = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - p, 3);
-    displayedSaldo = Math.round(from + diff * eased);
-    renderSaldo(displayedSaldo);
-
-    if(p < 1){
-      saldoRaf = requestAnimationFrame(frame);
-    }else{
-      displayedSaldo = target;
-      renderSaldo(target);
-    }
-  }
-
-  saldoRaf = requestAnimationFrame(frame);
-}
-
-function updateEye(){
-  const b = $("eyeBtn");
-  b.setAttribute("aria-pressed", String(saldoHidden));
-  b.setAttribute("aria-label", saldoHidden ? "Show balance" : "Hide balance");
-  b.innerHTML = '<svg class="i"><use href="#' + (saldoHidden ? "i-eye-off" : "i-eye") + '"/></svg>';
-}
-
-$("eyeBtn").addEventListener("click", () => {
-  saldoHidden = !saldoHidden;
-  try{ localStorage.setItem("dyn_hide_balance", saldoHidden ? "1" : "0"); }catch(e){}
-  updateEye();
-  displayedSaldo = currentSaldo;
-  renderSaldo(currentSaldo);
-});
-
-/* ================= PROFILE POPUP ================= */
-
-const popup = $("profilePopup");
-const profileBtn = $("profileBtn");
-
-function setProfile(open){
-  popup.classList.toggle("show", open);
-  profileBtn.setAttribute("aria-expanded", String(open));
-}
-
-profileBtn.addEventListener("click", e => {
-  e.stopPropagation();
-  setProfile(!popup.classList.contains("show"));
-});
-
-document.addEventListener("click", e => {
-  if(!popup.contains(e.target) && !profileBtn.contains(e.target)) setProfile(false);
-});
-
-$("logoutBtn").addEventListener("click", () => {
-  detachAll();
-  firebase.auth().signOut()
-    .then(() => { location.href = ROUTES.login; })
-    .catch(error => {
-      console.error("Sign out failed:", error);
-      toast("Sign out failed. Please try again.");
-    });
-});
-
-/* ================= MESSAGES ================= */
-
-function loadMessages(uid){
-
-  msgRef = db.ref("messages_inbox/" + uid);
-
-  msgRef.on("value", snap => {
-
-    messages = [];
-
-    snap.forEach(i => {
-      const m = i.val();
-      if(m) messages.push({ ...m, key: i.key });
-    });
-
-    // terbaru di atas (key Firebase berurutan waktu), belum dibaca lebih dulu
-    messages.reverse();
-    messages.sort((a, b) => (a.read ? 1 : 0) - (b.read ? 1 : 0));
-
-    renderBadge();
-    renderInbox();
-    renderDrawer();
-
-  }, error => {
-    console.error("Failed to load notifications:", error);
-  });
-}
-
-function unreadCount(){
-  return messages.filter(m => !m.read).length;
-}
-
-function renderBadge(){
-  const n = unreadCount();
-  const b = $("notifBadge");
-  b.style.display = n > 0 ? "flex" : "none";
-  b.textContent = n > 99 ? "99+" : n;
-  $("markAll").disabled = n === 0;
-}
-
-function emptyState(text){
-  const d = document.createElement("div");
-  d.className = "empty";
-  d.innerHTML = '<div class="ic"><svg class="i"><use href="#i-check"/></svg></div>';
-  d.appendChild(document.createTextNode(text));
-  return d;
-}
-
-function renderInbox(){
-  const box = $("inbox");
-  box.innerHTML = "";
-
-  const unread = messages.filter(m => !m.read).slice(0, 3);
-
-  if(unread.length === 0){
-    box.appendChild(emptyState("All messages are read."));
-    return;
-  }
-
-  unread.forEach(m => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "msg";
-    b.innerHTML = '<span class="dot"></span><div class="mt"><strong></strong><p></p></div>';
-    b.querySelector("strong").textContent = m.subject || "-";
-    b.querySelector("p").textContent = m.body || "-";
-    b.addEventListener("click", openDrawer);
-    box.appendChild(b);
-  });
-}
-
-function renderDrawer(){
-  const list = $("drawerList");
-  list.innerHTML = "";
-
-  if(messages.length === 0){
-    list.appendChild(emptyState("No notifications yet."));
-    return;
-  }
-
-  messages.slice(0, 50).forEach(m => {
-    const item = document.createElement("div");
-    item.className = "d-item " + (m.read ? "read" : "unread");
-    item.innerHTML = '<div class="row"><span class="dot"></span><div><strong></strong><p></p></div></div>';
-    item.querySelector("strong").textContent = m.subject || "-";
-    item.querySelector("p").textContent = m.body || "-";
-
-    if(!m.read){
-      const mark = document.createElement("button");
-      mark.type = "button";
-      mark.className = "mark";
-      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Mark as read';
-      mark.addEventListener("click", () => markRead(m.key));
-      item.querySelector(".row > div").appendChild(mark);
-    }
-
-    list.appendChild(item);
-  });
-}
-
-function markRead(key){
-  if(!currentUser) return;
-  db.ref("messages_inbox/" + currentUser.uid + "/" + key + "/read").set(true)
-    .catch(() => toast("Couldn't mark the message."));
-}
-
-$("markAll").addEventListener("click", () => {
-  if(!currentUser) return;
-  const updates = {};
-  messages.forEach(m => { if(!m.read) updates[m.key + "/read"] = true; });
-  if(Object.keys(updates).length === 0) return;
-
-  db.ref("messages_inbox/" + currentUser.uid).update(updates)
-    .then(() => toast("All messages marked as read."))
-    .catch(() => toast("Couldn't mark the message."));
-});
-
-/* ================= DRAWER ================= */
-
-const drawer = $("drawer");
-const overlay = $("overlay");
-
-function openDrawer(){
-  setProfile(false);
-  drawer.classList.add("show");
-  overlay.classList.add("show");
-  drawer.setAttribute("aria-hidden", "false");
-  document.body.classList.add("lock");
-}
-
-function closeDrawer(){
-  drawer.classList.remove("show");
-  overlay.classList.remove("show");
-  drawer.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("lock");
-}
-
-$("notifBtn").addEventListener("click", openDrawer);
-$("viewAll").addEventListener("click", openDrawer);
-$("drawerClose").addEventListener("click", closeDrawer);
-overlay.addEventListener("click", closeDrawer);
-
-document.addEventListener("keydown", e => {
-  if(e.key === "Escape"){
-    closeDrawer();
-    setProfile(false);
-  }
-});
-
-/* ================= TOPBAR SCROLL ================= */
-
-const topbar = $("topbar");
-function onScroll(){ topbar.classList.toggle("scrolled", window.scrollY > 6); }
-onScroll();
-window.addEventListener("scroll", onScroll, { passive:true });
-</script>
-
-<script src="https://app.dynoticcollective.com/assets/session-guard.js"></script>
+<footer><div class="wrap">
+<div class="f-top">
+<div class="f-brand"><a href="/" class="logo"><img src="/assets/dynotic-distribution.png" alt="Dynotic Collective – Free Music Distribution"></a><p>Free music distribution for independent artists, built on collaboration, creativity, and mutual respect.</p></div>
+<div class="f-col"><h4>Explore</h4><a href="#features">Features</a><a href="#ctm">Cover to Master</a><a href="#how">How it works</a><a href="#support">Support</a><a href="#about">About</a><a href="#faq">FAQ</a></div>
+<div class="f-col"><h4>Artist Portal</h4><a href="https://app.dynoticcollective.com/login">Login</a><a href="https://app.dynoticcollective.com/register">Get Started</a></div>
+<div class="f-col"><h4>Legal</h4><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></div>
+<div class="f-col"><h4>Contact</h4><a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Support</a><a href="https://instagram.com/dynoticcollective" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-ig"/></svg>Instagram</a></div>
+</div>
+<div class="f-bot"><p>© <span id="yr">2026</span> Dynotic Collective. All rights reserved.</p><p>Simple. Honest. Independent.</p></div>
+</div></footer>
+
+<script src="/assets/app.js?v=d1a290"></script>
 </body>
 </html>
