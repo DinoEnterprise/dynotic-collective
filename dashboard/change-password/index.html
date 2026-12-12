@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ganti Password | Dynotic Collective</title>
+<title>Change Password | Dynotic Collective</title>
 <meta name="theme-color" content="#f3f3f8">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="https://dynoticcollective.com/assets/favicon.png">
@@ -227,6 +227,128 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .toast{bottom:96px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ================= UI BARU: PUTIH + UNGU MUDA, FLAT ================= */
+:root{--bg:#fff;--ink:#17142b;--muted:#6f7280;--line:#e7e3f7;--accent:#9580f4;--accent-2:#9580f4;--accent-h:#826cf0;--tint:#f4f1ff;--dark:#17142b}
+
+/* sidebar */
+.sidebar{background:var(--tint);color:var(--ink);border-right:1px solid var(--line)}
+.sidebar .logo img{filter:none}
+.side-create{background:var(--accent);color:#fff;border-radius:999px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.side-create:hover{background:var(--accent-h);box-shadow:0 14px 30px rgba(149,128,244,.35)}
+.side-nav a{color:#5a5d6a;border-radius:999px}
+.side-nav a:hover{background:#fff;color:var(--ink)}
+.side-nav a.active{background:#fff;color:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.side-help{background:#fff;border:1px solid var(--line)}
+.side-help strong{color:var(--ink)}
+.side-help span{color:var(--muted)}
+.side-help a{color:var(--accent)}
+.side-help a.wa{background:var(--accent);color:#fff}
+.side-help a.wa:hover{background:var(--accent-h)}
+
+/* topbar */
+.topbar{background:rgba(255,255,255,.88)}
+.icon-btn{color:var(--accent);background:#fff}
+.icon-btn:hover{border-color:var(--accent);background:var(--tint)}
+.avatar-btn{background:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.pop-info .avatar{background:var(--accent)}
+
+/* tombol pil */
+.btn{background:var(--accent);color:#fff;text-transform:uppercase;letter-spacing:.08em;font-size:12.5px}
+.btn:hover{background:var(--accent-h);box-shadow:0 12px 26px rgba(149,128,244,.35)}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.line:hover{background:var(--tint);border-color:var(--accent);box-shadow:none}
+.ffoot .btn{border-radius:999px}
+.btn.danger{background:#d83a3a}
+
+/* panel & tab */
+.panel{border-color:var(--line)}
+.tabs{background:var(--tint)}
+.tab:hover{color:var(--ink)}
+.tab.active{background:var(--accent);color:#fff;box-shadow:none}
+
+/* toolbar */
+.search input{background:#fff;border-color:var(--line)}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(149,128,244,.2)}
+.search .clear:hover{background:var(--tint)}
+.fbtn,.sort select{background:#fff;border-color:var(--line)}
+.fbtn:hover{border-color:var(--accent);background:var(--tint)}
+.fbtn .fc{background:var(--accent)}
+.fbtn.on{border-color:var(--accent);background:var(--tint)}
+.sort select:focus{border-color:var(--accent)}
+.af{background:var(--tint);color:#5b4fb5}
+.af button{background:rgba(149,128,244,.16)}
+.af button:hover{background:rgba(149,128,244,.3)}
+
+/* chip status */
+.chip:hover{border-color:var(--accent)}
+.chip .c{background:var(--tint)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.active .c{background:rgba(255,255,255,.25)}
+
+/* kartu rilisan */
+a.rel:hover{border-color:var(--accent);box-shadow:0 16px 34px rgba(149,128,244,.16)}
+.rel.is-draft{border-color:#cfc6fa;background:#fbfaff}
+.cover{background:var(--tint)}
+.go-ic{background:var(--tint)}
+.kick.cv{color:#5b4fb5}
+.sk{background:var(--tint);animation:skp 1.2s ease-in-out infinite}
+@keyframes skp{0%,100%{opacity:.55}50%{opacity:1}}
+.abtn{border-radius:999px}
+.abtn.dark{background:var(--accent);border-color:var(--accent)}
+.abtn.dark:hover{background:var(--accent-h)}
+.empty .ic,.d-empty .ic{background:var(--tint)}
+.pager button{border-radius:50%}
+.pager button:not(:disabled):hover{border-color:var(--accent);background:var(--tint)}
+
+/* sheet filter */
+.fx,.d-x{background:var(--tint)}
+.tile{background:#fff}
+.tile.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(149,128,244,.16);background:#fff}
+.tile.on .ti{background:var(--accent)}
+.tile .ti{background:var(--tint)}
+.ms-search input{background:#fff}
+.ms-search input:focus{border-color:var(--accent)}
+.ms-row:hover{background:var(--tint)}
+.ms-row.on .ms-box{background:var(--accent);border-color:var(--accent)}
+.ms-av{background:var(--tint)}
+.ms-c{background:var(--tint)}
+
+/* navigasi bawah (mobile) */
+.bottom{background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:0 14px 34px rgba(120,100,230,.2)}
+.b-item{color:#8a8d9a}
+.b-item.active{color:var(--accent)}
+.b-item.active .i{color:var(--accent)}
+.b-create span{background:var(--accent);color:#fff;border-radius:50%;border-color:#fff;box-shadow:0 12px 26px rgba(149,128,244,.45)}
+
+/* popup & drawer */
+.pop a:hover,.pop button.opt:hover{background:var(--tint)}
+.d-all:hover{background:var(--tint)}
+.d-item.unread{border-color:#d9d2fb;background:#faf8ff}
+.d-item .mark{background:var(--tint)}
+.d-item .mark:hover{background:#e9e3ff}
+
+/* ================= DISAMAKAN DENGAN TRANSACTIONS ================= */
+.head{padding:14px 4px 20px}
+.head small{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.head small::before{content:"";width:18px;height:3px;border-radius:3px;background:var(--accent)}
+.head h1{margin-top:8px;font-size:clamp(30px,6.4vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1.04}
+.btn{text-transform:none;letter-spacing:0;font-size:13px}
+.btn.line{color:var(--accent)}
+.sheet{border-radius:30px}
+.toast{background:var(--ink)}
+.panel{box-shadow:0 1px 2px rgba(40,24,110,.04),0 12px 28px -16px rgba(120,100,230,.28)}
+.btn.main,.btn-s:not(.line){background:var(--accent);color:#fff}
+.btn-s.line,.back,.back-m{color:var(--accent)}
+.back:hover,.back-m:hover,.btn-s.line:hover{border-color:var(--accent);background:var(--tint)}
+.card{border-color:var(--line);box-shadow:0 1px 2px rgba(40,24,110,.04),0 12px 28px -16px rgba(120,100,230,.28)}
+.input input,.input select,.pick,.ps-search input{border-color:#e8e3f9;background-color:#fbfaff}
+.input input:focus,.input select:focus,.pick:focus-visible,.pick:active,.ps-search input:focus{border-color:var(--accent);background-color:#fff;box-shadow:0 0 0 4px rgba(149,128,244,.16)}
+.input:focus-within .lead,.popt .ck{color:var(--accent)}
+.opt[aria-checked="true"]{border-color:var(--accent);background:var(--tint)}
+.opt[aria-checked="true"] .ic,.opt[aria-checked="true"] .tick{background:var(--accent);border-color:var(--accent);color:#fff}
+.pf-av{background:var(--accent)}
+.zoom input::-webkit-slider-thumb{background:var(--accent)}
+.zoom input::-moz-range-thumb{background:var(--accent)}
 </style>
 </head>
 
@@ -258,21 +380,21 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <!-- SIDEBAR -->
 <aside class="sidebar">
   <a href="https://app.dynoticcollective.com/home/" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="side-create"><svg class="i"><use href="#i-plus"/></svg>Rilis Baru</a>
-  <nav class="side-nav" aria-label="Navigasi utama">
-    <a href="https://app.dynoticcollective.com/home/"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-    <a href="https://app.dynoticcollective.com/catalog/"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-    <a href="https://app.dynoticcollective.com/transactions/"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-    <a href="https://app.dynoticcollective.com/analytics/"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
-    <a href="https://app.dynoticcollective.com/account/" class="active"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="side-create"><svg class="i"><use href="#i-plus"/></svg>New Release</a>
+  <nav class="side-nav" aria-label="Main navigation">
+    <a href="https://app.dynoticcollective.com/home/"><svg class="i"><use href="#i-home"/></svg>Home</a>
+    <a href="https://app.dynoticcollective.com/catalog/"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
+    <a href="https://app.dynoticcollective.com/transactions/"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
+    <a href="https://app.dynoticcollective.com/analytics/"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
+    <a href="https://app.dynoticcollective.com/account/" class="active"><svg class="i"><use href="#i-gear"/></svg>Account</a>
   </nav>
   <div class="side-foot">
     <div class="side-help">
-      <strong>Butuh bantuan?</strong>
-      <span>Tim kami siap membantu soal distribusi, rilis, dan katalog.</span>
+      <strong>Need help?</strong>
+      <span>Our team is ready to help with distribution, releases, and your catalog.</span>
       <div class="side-acts">
         <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" class="wa"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
       </div>
     </div>
   </div>
@@ -280,11 +402,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
 <!-- TOPBAR -->
 <header class="topbar" id="topbar">
-  <a class="back-m" href="https://app.dynoticcollective.com/account/" aria-label="Kembali ke Akun"><svg class="i"><use href="#i-left"/></svg></a>
-  <h2 class="page-title"><span class="pt-m">Ganti password</span><span class="pt-d">Akun</span></h2>
+  <a class="back-m" href="https://app.dynoticcollective.com/account/" aria-label="Back to Account"><svg class="i"><use href="#i-left"/></svg></a>
+  <h2 class="page-title"><span class="pt-m">Change password</span><span class="pt-d">Account</span></h2>
   <div class="top-actions">
-    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
-    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false"><span id="avatarLetter">A</span></button>
+    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
+    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profile" aria-expanded="false"><span id="avatarLetter">A</span></button>
   </div>
 </header>
 
@@ -292,25 +414,25 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <div class="pop" id="profilePopup" role="menu">
   <div class="pop-info">
     <div class="avatar" id="popAvatar">A</div>
-    <div class="nm"><strong id="profileName">Artis</strong><span id="profileEmail">-</span></div>
+    <div class="nm"><strong id="profileName">Artist</strong><span id="profileEmail">-</span></div>
   </div>
   <hr>
-  <a href="https://app.dynoticcollective.com/account/" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
-  <div class="lbl">Bantuan</div>
+  <a href="https://app.dynoticcollective.com/account/" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Account Settings</a>
+  <div class="lbl">Help</div>
   <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" role="menuitem"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
   <hr>
-  <button class="opt2 logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
+  <button class="opt2 logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Sign out</button>
 </div>
 
 <!-- NOTIFICATION DRAWER -->
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Notifikasi" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="Notifications" aria-hidden="true">
   <div class="d-head">
-    <h3>Notifikasi</h3>
+    <h3>Notifications</h3>
     <div class="dacts">
-      <button class="d-all" id="markAll" type="button">Tandai semua dibaca</button>
-      <button class="d-x" id="drawerClose" type="button" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+      <button class="d-all" id="markAll" type="button">Mark all as read</button>
+      <button class="d-x" id="drawerClose" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
   </div>
   <div class="d-list" id="drawerList"></div>
@@ -320,54 +442,54 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <main class="wrap">
 
   <div class="head">
-  <a class="back" href="https://app.dynoticcollective.com/account/"><svg class="i"><use href="#i-left"/></svg>Kembali ke Akun</a>
-    <small>Pengaturan Akun</small>
-    <h1>Ganti password</h1>
+  <a class="back" href="https://app.dynoticcollective.com/account/"><svg class="i"><use href="#i-left"/></svg>Back to Account</a>
+    <small>Account Settings</small>
+    <h1>Change password</h1>
   </div>
 
   <div class="grid">
 
     <div>
       <section class="card" id="formCard">
-        <h2>Password akun</h2>
+        <h2>Account password</h2>
 
         <form id="form" novalidate>
 
           <div class="field" id="f-currentPassword">
-            <label for="currentPassword">Password saat ini</label>
+            <label for="currentPassword">Current password</label>
             <div class="input"><svg class="i lead"><use href="#i-lock"/></svg>
-              <input id="currentPassword" type="password" placeholder="Masukkan password saat ini" autocomplete="current-password">
-              <button type="button" class="eye" data-for="currentPassword" aria-label="Tampilkan password" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button>
+              <input id="currentPassword" type="password" placeholder="Enter your current password" autocomplete="current-password">
+              <button type="button" class="eye" data-for="currentPassword" aria-label="Show password" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button>
             </div>
-            <div class="caps"><svg class="i"><use href="#i-alert"/></svg>Caps Lock sedang aktif</div>
+            <div class="caps"><svg class="i"><use href="#i-alert"/></svg>Caps Lock is on</div>
             <div class="fe"></div>
           </div>
 
           <div class="field" id="f-newPassword">
-            <label for="newPassword">Password baru</label>
+            <label for="newPassword">New password</label>
             <div class="input"><svg class="i lead"><use href="#i-key"/></svg>
-              <input id="newPassword" type="password" placeholder="Minimal 6 karakter" autocomplete="new-password">
-              <button type="button" class="eye" data-for="newPassword" aria-label="Tampilkan password" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button>
+              <input id="newPassword" type="password" placeholder="At least 6 characters" autocomplete="new-password">
+              <button type="button" class="eye" data-for="newPassword" aria-label="Show password" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button>
             </div>
             <div class="meter" id="meter" data-s="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <div id="strengthText">Disarankan 8+ karakter dengan huruf besar, angka, atau simbol.</div>
-            <div class="caps"><svg class="i"><use href="#i-alert"/></svg>Caps Lock sedang aktif</div>
+            <div id="strengthText">8+ characters with a capital, number, or symbol is recommended.</div>
+            <div class="caps"><svg class="i"><use href="#i-alert"/></svg>Caps Lock is on</div>
             <div class="fe"></div>
           </div>
 
           <div class="field" id="f-confirmPassword">
-            <label for="confirmPassword">Ulangi password baru</label>
+            <label for="confirmPassword">Repeat new password</label>
             <div class="input"><svg class="i lead"><use href="#i-key"/></svg>
-              <input id="confirmPassword" type="password" placeholder="Ketik ulang password baru" autocomplete="new-password">
-              <button type="button" class="eye" data-for="confirmPassword" aria-label="Tampilkan password" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button>
+              <input id="confirmPassword" type="password" placeholder="Retype new password" autocomplete="new-password">
+              <button type="button" class="eye" data-for="confirmPassword" aria-label="Show password" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button>
             </div>
-            <div class="ok-note"><svg class="i"><use href="#i-check"/></svg>Password cocok</div>
+            <div class="ok-note"><svg class="i"><use href="#i-check"/></svg>Passwords match</div>
             <div class="fe"></div>
           </div>
 
           <div class="acts">
-            <button type="submit" class="btn main" id="saveBtn"><span class="spin"></span><svg class="i"><use href="#i-shield"/></svg><span id="saveText">Ubah password</span></button>
-            <a class="btn line" href="https://app.dynoticcollective.com/account/">Batal</a>
+            <button type="submit" class="btn main" id="saveBtn"><span class="spin"></span><svg class="i"><use href="#i-shield"/></svg><span id="saveText">Update password</span></button>
+            <a class="btn line" href="https://app.dynoticcollective.com/account/">Cancel</a>
           </div>
 
           <div class="alert" id="alert" role="alert"><svg class="i"><use href="#i-alert"/></svg><span id="alertText"></span></div>
@@ -376,25 +498,25 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
       <section class="card done" id="doneCard" hidden>
         <div class="ico"><svg class="i"><use href="#i-check"/></svg></div>
-        <h2>Password berhasil diubah</h2>
-        <p>Gunakan password baru saat login berikutnya. Kamu tetap masuk di perangkat ini.</p>
+        <h2>Password changed</h2>
+        <p>Use the new password next time you log in. You stay signed in on this device.</p>
         <div class="acts" style="margin-top:18px">
-          <a class="btn main" href="https://app.dynoticcollective.com/account/">Kembali ke Akun</a>
-          <a class="btn line" href="https://app.dynoticcollective.com/home/">Ke Beranda</a>
+          <a class="btn main" href="https://app.dynoticcollective.com/account/">Back to Account</a>
+          <a class="btn line" href="https://app.dynoticcollective.com/home/">Go to Home</a>
         </div>
       </section>
     </div>
 
     <section class="card">
-      <h2>Tips password aman</h2>
+      <h2>Password safety tips</h2>
       <ul class="tips">
-        <li><svg class="i"><use href="#i-check"/></svg><span>Gunakan 8 karakter atau lebih, campur huruf besar, kecil, angka, dan simbol.</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg><span>Jangan memakai password yang sama dengan akun lain.</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg><span>Hindari nama, tanggal lahir, atau nama artis yang mudah ditebak.</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span>Use 8 or more characters, mixing upper and lower case, numbers, and symbols.</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span>Do not reuse a password from another account.</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span>Avoid easy guesses like names, birthdays, or artist names.</span></li>
       </ul>
       <div class="warn">
         <svg class="i"><use href="#i-info"/></svg>
-        <span>Lupa password saat ini? Keluar lalu pakai "Lupa password" di halaman login untuk membuat password baru lewat email.</span>
+        <span>Forgot your current password? Sign out and use “Forgot password” on the login page to set a new one by email.</span>
       </div>
     </section>
 
@@ -476,13 +598,13 @@ function paintAvatar(el, foto, letter){
 function loadProfile(uid){
   db.ref("users/" + uid).once("value").then(snap => {
     if(!snap.exists()) return;
-    const nama = snap.val().nama || "Artis";
+    const nama = snap.val().nama || "Artist";
     const l = nama.trim().charAt(0).toUpperCase() || "A";
     $("profileName").textContent = nama;
     const foto = snap.val().foto || "";
     paintAvatar($("profileBtn"), foto, l);
     paintAvatar($("popAvatar"), foto, l);
-  }).catch(e => console.error("Gagal memuat profil:", e));
+  }).catch(e => console.error("Failed to load profile:", e));
 }
 
 /* ================= PASSWORD UI ================= */
@@ -492,7 +614,7 @@ document.querySelectorAll(".eye").forEach(btn => {
     const show = input.type === "password";
     input.type = show ? "text" : "password";
     btn.setAttribute("aria-pressed", String(show));
-    btn.setAttribute("aria-label", show ? "Sembunyikan password" : "Tampilkan password");
+    btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
     btn.innerHTML = '<svg class="i"><use href="#' + (show ? "i-eye-off" : "i-eye") + '"/></svg>';
     input.focus();
   });
@@ -520,7 +642,7 @@ function strength(p){
   else if(/\d|[^A-Za-z0-9]/.test(p) && p.length >= 8) s++;
   return Math.min(4, p.length < 6 ? 1 : Math.max(1, s));
 }
-const LABELS = ["Disarankan 8+ karakter dengan huruf besar, angka, atau simbol.","Terlalu lemah","Cukup","Bagus","Kuat"];
+const LABELS = ["8+ characters with a capital, number, or symbol is recommended.","Too weak","Fair","Good","Strong"];
 
 function checkMatch(){
   const n = $("newPassword").value, c = $("confirmPassword").value;
@@ -542,7 +664,7 @@ function setLoading(on){
   busy = on;
   $("saveBtn").disabled = on;
   $("saveBtn").classList.toggle("loading", on);
-  $("saveText").textContent = on ? "Memproses…" : "Ubah password";
+  $("saveText").textContent = on ? "Processing…" : "Update password";
 }
 
 $("form").addEventListener("submit", e => { e.preventDefault(); changePassword(); });
@@ -562,12 +684,12 @@ async function changePassword(){
   let first = null;
   const bad = (id, m) => { setBad(id, m); if(!first) first = id; };
 
-  if(!cur) bad("currentPassword", "Masukkan password saat ini.");
-  if(!np) bad("newPassword", "Masukkan password baru.");
-  else if(np.length < 6) bad("newPassword", "Password baru minimal 6 karakter.");
-  else if(cur && np === cur) bad("newPassword", "Password baru tidak boleh sama dengan password saat ini.");
-  if(!cp) bad("confirmPassword", "Ketik ulang password baru.");
-  else if(np && cp !== np) bad("confirmPassword", "Password tidak cocok.");
+  if(!cur) bad("currentPassword", "Enter your current password.");
+  if(!np) bad("newPassword", "Enter a new password.");
+  else if(np.length < 6) bad("newPassword", "New password needs at least 6 characters.");
+  else if(cur && np === cur) bad("newPassword", "New password must differ from your current one.");
+  if(!cp) bad("confirmPassword", "Retype your new password.");
+  else if(np && cp !== np) bad("confirmPassword", "Passwords do not match.");
 
   if(first){ $(first).focus(); return; }
 
@@ -582,28 +704,28 @@ async function changePassword(){
     $("meter").dataset.s = 0;
     $("formCard").hidden = true;
     $("doneCard").hidden = false;
-    toast("Password berhasil diubah.");
+    toast("Password changed.");
     setLoading(false);
 
   }catch(err){
-    console.error("Ubah password gagal:", err.code, err.message);
+    console.error("Password change failed:", err.code, err.message);
 
     switch(err.code){
       case "auth/wrong-password":
       case "auth/invalid-credential":
-        setBad("currentPassword", "Password saat ini salah."); $("currentPassword").focus(); break;
+        setBad("currentPassword", "Current password is incorrect."); $("currentPassword").focus(); break;
       case "auth/weak-password":
-        setBad("newPassword", "Password baru terlalu lemah. Gunakan kombinasi yang lebih kuat."); $("newPassword").focus(); break;
+        setBad("newPassword", "New password is too weak. Use a stronger combination."); $("newPassword").focus(); break;
       case "auth/requires-recent-login":
       case "auth/invalid-user-token":
       case "auth/user-token-expired":
-        showAlert("Sesi login sudah tidak valid. Silakan keluar, masuk kembali, lalu coba lagi."); break;
+        showAlert("Your session has expired. Sign out, sign back in, and try again."); break;
       case "auth/too-many-requests":
-        showAlert("Terlalu banyak percobaan. Coba lagi beberapa saat."); break;
+        showAlert("Too many attempts. Try again later."); break;
       case "auth/network-request-failed":
-        showAlert("Koneksi ke server gagal. Periksa koneksi internet kamu."); break;
+        showAlert("Could not reach the server. Check your internet connection."); break;
       default:
-        showAlert("Gagal mengubah password. Silakan coba lagi.");
+        showAlert("Failed to change password. Please try again.");
     }
     setLoading(false);
   }
@@ -620,7 +742,7 @@ document.addEventListener("click", e => { if(!popup.contains(e.target) && !profi
 $("logoutBtn").addEventListener("click", () => {
   auth.signOut()
     .then(() => { location.href = ROUTES.login; })
-    .catch(e => { console.error("Gagal keluar:", e); toast("Gagal keluar, coba lagi."); });
+    .catch(e => { console.error("Sign out failed:", e); toast("Failed to sign out, please try again."); });
 });
 
 /* ================= MESSAGES ================= */
@@ -633,7 +755,7 @@ function loadMessages(uid){
     messages.sort((a, b) => (a.read ? 1 : 0) - (b.read ? 1 : 0));
     renderBadge();
     renderDrawer();
-  }, e => console.error("Gagal memuat notifikasi:", e));
+  }, e => console.error("Failed to load notifications:", e));
 }
 function renderBadge(){
   const n = messages.filter(m => !m.read).length;
@@ -646,7 +768,7 @@ function renderDrawer(){
   const list = $("drawerList");
   list.innerHTML = "";
   if(!messages.length){
-    list.innerHTML = '<div class="d-empty"><svg class="i"><use href="#i-check"/></svg>Belum ada notifikasi.</div>';
+    list.innerHTML = '<div class="d-empty"><svg class="i"><use href="#i-check"/></svg>No notifications yet.</div>';
     return;
   }
   messages.slice(0, 50).forEach(m => {
@@ -659,7 +781,7 @@ function renderDrawer(){
       const mark = document.createElement("button");
       mark.type = "button";
       mark.className = "mark";
-      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Tandai dibaca';
+      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Mark as read';
       mark.addEventListener("click", () => markRead(m.key));
       item.querySelector(".row > div").appendChild(mark);
     }
@@ -668,7 +790,7 @@ function renderDrawer(){
 }
 function markRead(key){
   if(!currentUser) return;
-  db.ref("messages_inbox/" + currentUser.uid + "/" + key + "/read").set(true).catch(() => toast("Gagal menandai pesan."));
+  db.ref("messages_inbox/" + currentUser.uid + "/" + key + "/read").set(true).catch(() => toast("Failed to mark message."));
 }
 $("markAll").addEventListener("click", () => {
   if(!currentUser) return;
@@ -676,8 +798,8 @@ $("markAll").addEventListener("click", () => {
   messages.forEach(m => { if(!m.read) u[m.key + "/read"] = true; });
   if(!Object.keys(u).length) return;
   db.ref("messages_inbox/" + currentUser.uid).update(u)
-    .then(() => toast("Semua pesan ditandai dibaca."))
-    .catch(() => toast("Gagal menandai pesan."));
+    .then(() => toast("All messages marked as read."))
+    .catch(() => toast("Failed to mark message."));
 });
 
 /* ================= DRAWER ================= */
