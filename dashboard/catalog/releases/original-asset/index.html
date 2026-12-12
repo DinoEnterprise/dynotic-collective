@@ -1711,7 +1711,7 @@ function handleAudio(file){
   if(!ok){ toast("Choose an MP3 or WAV audio file."); $("audio").value = ""; return; }
   $("audioName").textContent = file.name;
   $("audioSub").textContent = fmtSize(file.size) + " • " + (/\.wav$/i.test(file.name) ? "WAV" : "MP3");
-  $("audioPillTx").textContent = "Ganti";
+  $("audioPillTx").textContent = "Replace";
   if(audioObjURL) URL.revokeObjectURL(audioObjURL);
   audioObjURL = URL.createObjectURL(file);
   $("audioPlayer").src = audioObjURL;
@@ -1989,7 +1989,7 @@ function applyDraft(dd){
     Object.assign(up.audio, { url:d.audio.url, state:"done", pct:100 });
     $("audioName").textContent = d.audio.name;
     $("audioSub").textContent = d.audio.sub;
-    $("audioPillTx").textContent = "Ganti";
+    $("audioPillTx").textContent = "Replace";
     $("audioPlayer").src = d.audio.url;
     $("audioPlayer").hidden = false;
     renderUpload("audio");
@@ -2028,7 +2028,7 @@ function startEdit(u){
   }).catch(e => { console.error("Failed to load release:", e); toast("Failed to load the release for editing."); });
 }
 $("draftBtn").addEventListener("click", saveDraft);
-$("draftUse").addEventListener("click", applyDraft);
+$("draftUse").addEventListener("click", () => applyDraft());
 $("draftDel").addEventListener("click", () => { clearDraft(); $("draftBar").hidden = true; toast("Draft deleted."); });
 
 /* ===== preview ===== */
