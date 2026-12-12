@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buat Rilis Baru | Dynotic Collective</title>
-<meta name="theme-color" content="#f3f3f8">
+<title>Create New Release | Dynotic Collective</title>
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow">
 
 <link rel="icon" type="image/png" href="https://dynoticcollective.com/assets/favicon.png">
@@ -261,6 +261,71 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ================= UI BARU: PUTIH + UNGU MUDA, FLAT (sama seperti halaman Releases) ================= */
+:root{--bg:#fff;--ink:#17142b;--muted:#6f7280;--line:#e7e3f7;--accent:#9580f4;--accent-2:#9580f4;--accent-h:#826cf0;--tint:#f4f1ff;--dark:#17142b}
+.sidebar{background:var(--tint);color:var(--ink);border-right:1px solid var(--line)}
+.sidebar .logo img{filter:none}
+.side-create{background:var(--accent);color:#fff;border-radius:999px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.side-create:hover{background:var(--accent-h);box-shadow:0 14px 30px rgba(149,128,244,.35)}
+.side-create[aria-current]{box-shadow:0 0 0 3px rgba(149,128,244,.3)}
+.side-nav a{color:#5a5d6a;border-radius:999px}
+.side-nav a:hover{background:#fff;color:var(--ink)}
+.side-nav a.active{background:#fff;color:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.side-help{background:#fff;border:1px solid var(--line)}
+.side-help strong{color:var(--ink)}
+.side-help span{color:var(--muted)}
+.side-help a{color:var(--accent)}
+.side-help a.wa{background:var(--accent);color:#fff}
+.side-help a.wa:hover{background:var(--accent-h)}
+.topbar{background:rgba(255,255,255,.88)}
+.icon-btn{color:var(--accent);background:#fff}
+.icon-btn:hover{border-color:var(--accent);background:var(--tint)}
+.avatar-btn{background:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.pop-info .avatar{background:var(--accent)}
+.pop a:hover,.pop button.opt:hover{background:var(--tint)}
+
+.btn{background:var(--accent);color:#fff;text-transform:uppercase;letter-spacing:.08em;font-size:11.5px}
+.btn:hover{background:var(--accent-h);box-shadow:0 12px 26px rgba(149,128,244,.35)}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.line:hover{background:var(--tint);border-color:var(--accent);box-shadow:none}
+.back:hover{border-color:var(--accent);background:var(--tint)}
+
+.step.on .n{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px rgba(149,128,244,.2)}
+
+/* kartu pilihan tipe */
+.otype::before{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(149,128,244,.16),transparent 60%)}
+.otype:hover{border-color:var(--accent);box-shadow:0 22px 44px rgba(149,128,244,.16)}
+.ico{background:var(--tint)}
+.chip2{background:var(--tint);color:#5b4fb5}
+.otype:hover .go span{background:var(--accent);border-color:var(--accent);color:#fff}
+.otype.dark{background:var(--tint);border-color:var(--line);color:var(--ink)}
+.otype.dark::before{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(149,128,244,.24),transparent 60%)}
+.otype.dark::after{background:radial-gradient(circle,rgba(149,128,244,.28),transparent 70%)}
+.opt-grid{display:none}
+.otype.dark .ico{background:#fff;color:var(--accent)}
+.otype.dark p{color:var(--muted)}
+.otype.dark .chip2{background:#fff;color:#5b4fb5}
+.otype.dark .feat li{color:#3b3d49}
+.otype.dark .feat .i{color:var(--accent)}
+.otype.dark .go span{background:#fff;border-color:var(--line)}
+.otype.dark:hover{border-color:var(--accent);box-shadow:0 22px 44px rgba(149,128,244,.2)}
+.otype.dark:hover .go span{background:var(--accent);border-color:var(--accent);color:#fff}
+.tip .ic,.d-empty .ic{background:var(--tint)}
+
+/* navigasi bawah (mobile) */
+.bottom{background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:0 14px 34px rgba(120,100,230,.2)}
+.b-item{color:#8a8d9a}
+.b-item.active{color:var(--accent)}
+.b-item.active .i{color:var(--accent)}
+.b-create span{background:var(--accent);color:#fff;border-radius:50%;border-color:#fff;box-shadow:0 12px 26px rgba(149,128,244,.45)}
+
+/* drawer notifikasi */
+.d-x{background:var(--tint)}
+.d-all:hover{background:var(--tint)}
+.d-item.unread{border-color:#d9d2fb;background:#faf8ff}
+.d-item .mark{background:var(--tint)}
+.d-item .mark:hover{background:#e9e3ff}
 </style>
 </head>
 
@@ -298,24 +363,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   <a href="https://app.dynoticcollective.com/dashboard" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
 
   <a href="https://app.dynoticcollective.com/catalog/releases/create" class="side-create" aria-current="page">
-    <svg class="i"><use href="#i-plus"/></svg>Rilis Baru
+    <svg class="i"><use href="#i-plus"/></svg>New Release
   </a>
 
-  <nav class="side-nav" aria-label="Navigasi utama">
-    <a href="https://app.dynoticcollective.com/dashboard"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-    <a href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-    <a href="https://app.dynoticcollective.com/transactions"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-    <a href="https://app.dynoticcollective.com/analytics"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
-    <a href="https://app.dynoticcollective.com/account"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
+  <nav class="side-nav" aria-label="Main navigation">
+    <a href="https://app.dynoticcollective.com/dashboard"><svg class="i"><use href="#i-home"/></svg>Home</a>
+    <a href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
+    <a href="https://app.dynoticcollective.com/transactions"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
+    <a href="https://app.dynoticcollective.com/analytics"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
+    <a href="https://app.dynoticcollective.com/account"><svg class="i"><use href="#i-gear"/></svg>Account</a>
   </nav>
 
   <div class="side-foot">
     <div class="side-help">
-      <strong>Butuh bantuan?</strong>
-      <span>Tim kami siap membantu soal distribusi, rilis, dan katalog.</span>
+      <strong>Need help?</strong>
+      <span>Our team is ready to help with distribution, releases, and your catalog.</span>
       <div class="side-acts">
         <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" class="wa"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
       </div>
     </div>
   </div>
@@ -324,14 +389,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <!-- TOPBAR -->
 <header class="topbar" id="topbar">
   <a href="https://app.dynoticcollective.com/dashboard" class="logo-m"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
-  <h2 class="page-title">Rilis Baru</h2>
+  <h2 class="page-title">Create New Release</h2>
 
   <div class="top-actions">
-    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi">
+    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifications">
       <svg class="i"><use href="#i-bell"/></svg>
       <span class="badge" id="notifBadge">0</span>
     </button>
-    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false">A</button>
+    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profile" aria-expanded="false">A</button>
   </div>
 </header>
 
@@ -340,27 +405,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   <div class="pop-info">
     <div class="avatar" id="popAvatar">A</div>
     <div class="nm">
-      <strong id="profileName">Artis</strong>
+      <strong id="profileName">Artist</strong>
       <span id="profileEmail">-</span>
     </div>
   </div>
   <hr>
-  <a href="https://app.dynoticcollective.com/account" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
-  <div class="lbl">Bantuan</div>
+  <a href="https://app.dynoticcollective.com/account" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Account Settings</a>
+  <div class="lbl">Help</div>
   <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" role="menuitem"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
   <hr>
-  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
+  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Sign out</button>
 </div>
 
 <!-- NOTIFICATION DRAWER -->
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Notifikasi" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="Notifications" aria-hidden="true">
   <div class="d-head">
-    <h3>Notifikasi</h3>
+    <h3>Notifications</h3>
     <div class="acts">
-      <button class="d-all" id="markAll" type="button">Tandai semua dibaca</button>
-      <button class="d-x" id="drawerClose" type="button" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+      <button class="d-all" id="markAll" type="button">Mark all as read</button>
+      <button class="d-x" id="drawerClose" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
   </div>
   <div class="d-list" id="drawerList"></div>
@@ -369,20 +434,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <!-- MAIN -->
 <main class="wrap">
 
-  <a class="back" href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-left"/></svg>Kembali ke Katalog</a>
-
   <div class="head">
-    <small>Buat rilis baru</small>
-    <h1>Pilih tipe rilisan</h1>
-    <p>Pilih jenis musik yang ingin kamu distribusikan.</p>
+    <small>Create a new release</small>
+    <h1>Choose a release type</h1>
+    <p>Choose the kind of music you want to distribute.</p>
   </div>
 
-  <div class="steps" aria-label="Langkah membuat rilisan">
-    <div class="step on"><span class="n">1</span><span>Pilih tipe</span></div>
+  <div class="steps" aria-label="Release creation steps">
+    <div class="step on"><span class="n">1</span><span>Choose type</span></div>
     <div class="step-sep"></div>
-    <div class="step"><span class="n">2</span><span>Isi detail rilisan</span></div>
+    <div class="step"><span class="n">2</span><span>Fill in details</span></div>
     <div class="step-sep"></div>
-    <div class="step"><span class="n">3</span><span>Kirim untuk ditinjau</span></div>
+    <div class="step"><span class="n">3</span><span>Submit for review</span></div>
   </div>
 
   <div class="opts">
@@ -393,15 +456,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         <div class="chips2"><span class="chip2">Single</span><span class="chip2">EP</span><span class="chip2">Album</span></div>
       </div>
       <div>
-        <h2>Original Asset</h2>
-        <p>Rilis musik orisinal yang kamu ciptakan dan kamu miliki sepenuhnya.</p>
+        <h2>Digital Music Distribution</h2>
+        <p>Original music you created and fully own.</p>
         <ul class="feat">
-          <li><svg class="i"><use href="#i-check"/></svg>Untuk single, EP, maupun album</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Hak karya sepenuhnya milikmu</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Isi detail lalu kirim untuk ditinjau</li>
+          <li><svg class="i"><use href="#i-check"/></svg>For singles, EPs, or albums</li>
+          <li><svg class="i"><use href="#i-check"/></svg>You keep full rights to your work</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Fill in the details, then submit for review</li>
         </ul>
       </div>
-      <div class="go">Mulai rilis<span><svg class="i"><use href="#i-right"/></svg></span></div>
+      <div class="go">Start release<span><svg class="i"><use href="#i-right"/></svg></span></div>
     </a>
 
     <a class="otype" href="https://app.dynoticcollective.com/catalog/releases/licensed-songs/">
@@ -411,39 +474,39 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       </div>
       <div>
         <h2>Cover to Master</h2>
-        <p>Jelajahi lagu berlisensi yang tersedia untuk pengajuan cover dan remix.</p>
+        <p>Browse licensed songs available for cover and remix submissions.</p>
         <ul class="feat">
-          <li><svg class="i"><use href="#i-check"/></svg>Pilih dari daftar lagu berlisensi</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Ajukan cover atau remix</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Ditinjau oleh tim kami</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Pick from the licensed song list</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Submit a cover or remix</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Reviewed by our team</li>
         </ul>
       </div>
-      <div class="go">Lihat lagu<span><svg class="i"><use href="#i-right"/></svg></span></div>
+      <div class="go">Browse songs<span><svg class="i"><use href="#i-right"/></svg></span></div>
     </a>
   </div>
 
   <div class="tips">
     <div class="tip">
       <span class="ic"><svg class="i"><use href="#i-users"/></svg></span>
-      <div><b>Artis belum ada?</b><small>Tambahkan artis dulu agar bisa dipilih saat membuat rilisan.</small></div>
-      <a class="btn line" href="https://app.dynoticcollective.com/catalog/artists/create/">Tambah artis</a>
+      <div><b>No artist yet?</b><small>Add an artist first so you can select them when creating a release.</small></div>
+      <a class="btn line" href="https://app.dynoticcollective.com/catalog/artists/create/">Add artist</a>
     </div>
     <div class="tip">
       <span class="ic"><svg class="i"><use href="#i-whatsapp"/></svg></span>
-      <div><b>Bingung memilih tipe?</b><small>Tim kami siap membantu menentukan yang paling cocok.</small></div>
-      <a class="btn line" href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer">Tanya tim</a>
+      <div><b>Not sure which type?</b><small>Our team can help you pick the best fit.</small></div>
+      <a class="btn line" href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer">Ask our team</a>
     </div>
   </div>
 
 </main>
 
 <!-- BOTTOM NAV (mobile) -->
-<nav class="bottom" aria-label="Navigasi utama">
-  <a href="https://app.dynoticcollective.com/dashboard" class="b-item"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-  <a href="https://app.dynoticcollective.com/catalog/releases" class="b-item"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create" class="b-create" aria-label="Buat rilis baru" aria-current="page"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
-  <a href="https://app.dynoticcollective.com/transactions" class="b-item"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-  <a href="https://app.dynoticcollective.com/analytics" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
+<nav class="bottom" aria-label="Main navigation">
+  <a href="https://app.dynoticcollective.com/dashboard" class="b-item"><svg class="i"><use href="#i-home"/></svg>Home</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases" class="b-item"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases/create" class="b-create" aria-label="Create new release" aria-current="page"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
+  <a href="https://app.dynoticcollective.com/transactions" class="b-item"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
+  <a href="https://app.dynoticcollective.com/analytics" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
 </nav>
 
 <div class="toast" id="toast" role="status"></div>
@@ -546,7 +609,7 @@ firebase.auth().onAuthStateChanged(user => {
     if(!snap.exists()) return;
 
     const d = snap.val();
-    const nama = d.nama || "Artis";
+    const nama = d.nama || "Artist";
     const letter = nama.trim().charAt(0).toUpperCase() || "A";
 
     $("profileName").textContent = nama;
@@ -578,13 +641,13 @@ $("logoutBtn").addEventListener("click", () => {
   detachAll();
   firebase.auth().signOut()
     .then(() => { location.href = ROUTES.login; })
-    .catch(e => { console.error("Logout gagal:", e); toast("Logout gagal, coba lagi."); });
+    .catch(e => { console.error("Logout gagal:", e); toast("Sign out failed. Please try again."); });
 });
 
 /* ================= TABS ================= */
 
 document.querySelectorAll(".tab.soon").forEach(t => {
-  t.addEventListener("click", () => toast(t.dataset.soon + " segera hadir."));
+  t.addEventListener("click", () => toast(t.dataset.soon + " coming soon."));
 });
 
 const activeTab = document.querySelector(".tab.active");
@@ -639,7 +702,7 @@ function renderDrawer(){
   list.innerHTML = "";
 
   if(messages.length === 0){
-    list.innerHTML = '<div class="d-empty"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div>Belum ada notifikasi.</div>';
+    list.innerHTML = '<div class="d-empty"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div>No notifications yet.</div>';
     return;
   }
 
@@ -655,7 +718,7 @@ function renderDrawer(){
       const mark = document.createElement("button");
       mark.type = "button";
       mark.className = "mark";
-      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Tandai dibaca';
+      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Mark as read';
       mark.addEventListener("click", () => markRead(m.key));
       item.querySelector(".row > div").appendChild(mark);
     }
@@ -667,7 +730,7 @@ function renderDrawer(){
 function markRead(key){
   if(!currentUser) return;
   db.ref("messages_inbox/" + currentUser.uid + "/" + key + "/read").set(true)
-    .catch(() => toast("Gagal menandai pesan."));
+    .catch(() => toast("Couldn't mark the message."));
 }
 
 $("markAll").addEventListener("click", () => {
@@ -677,8 +740,8 @@ $("markAll").addEventListener("click", () => {
   if(Object.keys(updates).length === 0) return;
 
   db.ref("messages_inbox/" + currentUser.uid).update(updates)
-    .then(() => toast("Semua pesan ditandai dibaca."))
-    .catch(() => toast("Gagal menandai pesan."));
+    .then(() => toast("All messages marked as read."))
+    .catch(() => toast("Couldn't mark the message."));
 });
 
 /* ================= DRAWER ================= */
