@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Analitik | Dynotic Collective</title>
+<title>Analytics | Dynotic Collective</title>
 <meta name="theme-color" content="#f3f3f8">
 <meta name="robots" content="noindex, nofollow">
 
@@ -251,6 +251,124 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* ================= UI BARU: PUTIH + UNGU MUDA, FLAT ================= */
+:root{--bg:#fff;--ink:#17142b;--muted:#6f7280;--line:#e7e3f7;--accent:#9580f4;--accent-2:#9580f4;--accent-h:#826cf0;--tint:#f4f1ff;--dark:#17142b}
+
+/* sidebar */
+.sidebar{background:var(--tint);color:var(--ink);border-right:1px solid var(--line)}
+.sidebar .logo img{filter:none}
+.side-create{background:var(--accent);color:#fff;border-radius:999px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.side-create:hover{background:var(--accent-h);box-shadow:0 14px 30px rgba(149,128,244,.35)}
+.side-nav a{color:#5a5d6a;border-radius:999px}
+.side-nav a:hover{background:#fff;color:var(--ink)}
+.side-nav a.active{background:#fff;color:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.side-help{background:#fff;border:1px solid var(--line)}
+.side-help strong{color:var(--ink)}
+.side-help span{color:var(--muted)}
+.side-help a{color:var(--accent)}
+.side-help a.wa{background:var(--accent);color:#fff}
+.side-help a.wa:hover{background:var(--accent-h)}
+
+/* topbar */
+.topbar{background:rgba(255,255,255,.88)}
+.icon-btn{color:var(--accent);background:#fff}
+.icon-btn:hover{border-color:var(--accent);background:var(--tint)}
+.avatar-btn{background:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.pop-info .avatar{background:var(--accent)}
+
+/* tombol pil */
+.btn{background:var(--accent);color:#fff;text-transform:uppercase;letter-spacing:.08em;font-size:12.5px}
+.btn:hover{background:var(--accent-h);box-shadow:0 12px 26px rgba(149,128,244,.35)}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.line:hover{background:var(--tint);border-color:var(--accent);box-shadow:none}
+.ffoot .btn{border-radius:999px}
+.btn.danger{background:#d83a3a}
+
+/* panel & tab */
+.panel{border-color:var(--line)}
+.tabs{background:var(--tint)}
+.tab:hover{color:var(--ink)}
+.tab.active{background:var(--accent);color:#fff;box-shadow:none}
+
+/* toolbar */
+.search input{background:#fff;border-color:var(--line)}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(149,128,244,.2)}
+.search .clear:hover{background:var(--tint)}
+.fbtn,.sort select{background:#fff;border-color:var(--line)}
+.fbtn:hover{border-color:var(--accent);background:var(--tint)}
+.fbtn .fc{background:var(--accent)}
+.fbtn.on{border-color:var(--accent);background:var(--tint)}
+.sort select:focus{border-color:var(--accent)}
+.af{background:var(--tint);color:#5b4fb5}
+.af button{background:rgba(149,128,244,.16)}
+.af button:hover{background:rgba(149,128,244,.3)}
+
+/* chip status */
+.chip:hover{border-color:var(--accent)}
+.chip .c{background:var(--tint)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.active .c{background:rgba(255,255,255,.25)}
+
+/* kartu rilisan */
+a.rel:hover{border-color:var(--accent);box-shadow:0 16px 34px rgba(149,128,244,.16)}
+.rel.is-draft{border-color:#cfc6fa;background:#fbfaff}
+.cover{background:var(--tint)}
+.go-ic{background:var(--tint)}
+.kick.cv{color:#5b4fb5}
+.sk{background:var(--tint);animation:skp 1.2s ease-in-out infinite}
+@keyframes skp{0%,100%{opacity:.55}50%{opacity:1}}
+.abtn{border-radius:999px}
+.abtn.dark{background:var(--accent);border-color:var(--accent)}
+.abtn.dark:hover{background:var(--accent-h)}
+.empty .ic,.d-empty .ic{background:var(--tint)}
+.pager button{border-radius:50%}
+.pager button:not(:disabled):hover{border-color:var(--accent);background:var(--tint)}
+
+/* sheet filter */
+.fx,.d-x{background:var(--tint)}
+.tile{background:#fff}
+.tile.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(149,128,244,.16);background:#fff}
+.tile.on .ti{background:var(--accent)}
+.tile .ti{background:var(--tint)}
+.ms-search input{background:#fff}
+.ms-search input:focus{border-color:var(--accent)}
+.ms-row:hover{background:var(--tint)}
+.ms-row.on .ms-box{background:var(--accent);border-color:var(--accent)}
+.ms-av{background:var(--tint)}
+.ms-c{background:var(--tint)}
+
+/* navigasi bawah (mobile) */
+.bottom{background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:0 14px 34px rgba(120,100,230,.2)}
+.b-item{color:#8a8d9a}
+.b-item.active{color:var(--accent)}
+.b-item.active .i{color:var(--accent)}
+.b-create span{background:var(--accent);color:#fff;border-radius:50%;border-color:#fff;box-shadow:0 12px 26px rgba(149,128,244,.45)}
+
+/* popup & drawer */
+.pop a:hover,.pop button.opt:hover{background:var(--tint)}
+.d-all:hover{background:var(--tint)}
+.d-item.unread{border-color:#d9d2fb;background:#faf8ff}
+.d-item .mark{background:var(--tint)}
+.d-item .mark:hover{background:#e9e3ff}
+
+/* ================= DISAMAKAN DENGAN TRANSACTIONS ================= */
+.head{padding:14px 4px 20px}
+.head small{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.head small::before{content:"";width:18px;height:3px;border-radius:3px;background:var(--accent)}
+.head h1{margin-top:8px;font-size:clamp(30px,6.4vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1.04}
+.btn{text-transform:none;letter-spacing:0;font-size:13px}
+.btn.line{color:var(--accent)}
+.sheet{border-radius:30px}
+.toast{background:var(--ink)}
+.panel{box-shadow:0 1px 2px rgba(40,24,110,.04),0 12px 28px -16px rgba(120,100,230,.28)}
+.panel,.stat,.soon-card{border-color:var(--line);box-shadow:0 1px 2px rgba(40,24,110,.04),0 12px 28px -16px rgba(120,100,230,.28)}
+.seg span.on,.road li.now .n,.peak,.peak::after{background:var(--accent)}
+.road li.now .n{border-color:var(--accent)}
+.stat.dark{background:#9580f4;border-color:#9580f4}
+.stat.dark em{background:rgba(255,255,255,.2);color:#fff}
+.stat.dark .spark path{stroke:#fff}
+.soon-ic{background:var(--accent)}
+.tagsoon{background:var(--tint)}
 </style>
 </head>
 
@@ -287,24 +405,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   <a href="https://app.dynoticcollective.com/dashboard" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
 
   <a href="https://app.dynoticcollective.com/catalog/releases/create" class="side-create">
-    <svg class="i"><use href="#i-plus"/></svg>Rilis Baru
+    <svg class="i"><use href="#i-plus"/></svg>New Release
   </a>
 
-  <nav class="side-nav" aria-label="Navigasi utama">
-    <a href="https://app.dynoticcollective.com/dashboard"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-    <a href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-    <a href="https://app.dynoticcollective.com/transactions"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-    <a href="https://app.dynoticcollective.com/analytics" class="active"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
-    <a href="https://app.dynoticcollective.com/account"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
+  <nav class="side-nav" aria-label="Main navigation">
+    <a href="https://app.dynoticcollective.com/dashboard"><svg class="i"><use href="#i-home"/></svg>Home</a>
+    <a href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
+    <a href="https://app.dynoticcollective.com/transactions"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
+    <a href="https://app.dynoticcollective.com/analytics" class="active"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
+    <a href="https://app.dynoticcollective.com/account"><svg class="i"><use href="#i-gear"/></svg>Account</a>
   </nav>
 
   <div class="side-foot">
     <div class="side-help">
-      <strong>Butuh bantuan?</strong>
-      <span>Tim kami siap membantu soal distribusi, rilis, dan katalog.</span>
+      <strong>Need help?</strong>
+      <span>Our team is ready to help with distribution, releases, and your catalog.</span>
       <div class="side-acts">
         <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" class="wa"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
       </div>
     </div>
   </div>
@@ -313,14 +431,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <!-- TOPBAR -->
 <header class="topbar" id="topbar">
   <a href="https://app.dynoticcollective.com/dashboard" class="logo-m"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
-  <h2 class="page-title">Analitik</h2>
+  <h2 class="page-title">Analytics</h2>
 
   <div class="top-actions">
-    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi">
+    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifications">
       <svg class="i"><use href="#i-bell"/></svg>
       <span class="badge" id="notifBadge">0</span>
     </button>
-    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false">A</button>
+    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profile" aria-expanded="false">A</button>
   </div>
 </header>
 
@@ -329,27 +447,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   <div class="pop-info">
     <div class="avatar" id="popAvatar">A</div>
     <div class="nm">
-      <strong id="profileName">Artis</strong>
+      <strong id="profileName">Artist</strong>
       <span id="profileEmail">-</span>
     </div>
   </div>
   <hr>
-  <a href="https://app.dynoticcollective.com/account" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
-  <div class="lbl">Bantuan</div>
+  <a href="https://app.dynoticcollective.com/account" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Account Settings</a>
+  <div class="lbl">Help</div>
   <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" role="menuitem"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
   <hr>
-  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
+  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Sign out</button>
 </div>
 
 <!-- NOTIFICATION DRAWER -->
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Notifikasi" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="Notifications" aria-hidden="true">
   <div class="d-head">
-    <h3>Notifikasi</h3>
+    <h3>Notifications</h3>
     <div class="acts">
-      <button class="d-all" id="markAll" type="button">Tandai semua dibaca</button>
-      <button class="d-x" id="drawerClose" type="button" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+      <button class="d-all" id="markAll" type="button">Mark all as read</button>
+      <button class="d-x" id="drawerClose" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
   </div>
   <div class="d-list" id="drawerList"></div>
@@ -359,39 +477,39 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <main class="wrap">
 
   <div class="head">
-    <small>Wawasan streaming</small>
-    <h1>Analitik kamu</h1>
+    <small>Streaming insights</small>
+    <h1>Your analytics</h1>
   </div>
 
   <section class="stage">
-    <span class="sample">CONTOH DATA</span>
+    <span class="sample">SAMPLE DATA</span>
 
     <!-- Pratinjau dengan data contoh, bukan data akunmu -->
     <div class="preview" aria-hidden="true" inert>
       <div class="bar">
-        <div class="seg" id="seg"><span class="on">7H</span><span>30H</span><span>90H</span><span>1T</span></div>
-        <div class="sel">Semua platform</div>
+        <div class="seg" id="seg"><span class="on">7D</span><span>30D</span><span>90D</span><span>1Y</span></div>
+        <div class="sel">All platforms</div>
       </div>
 
       <div class="stats">
         <div class="stat dark"><small>Total streams</small><strong id="v0">0</strong><em id="d0">+0%</em><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><path id="s0"/></svg></div>
-        <div class="stat"><small>Estimasi pendapatan</small><strong id="v1">0</strong><em id="d1">+0%</em><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><path id="s1"/></svg></div>
-        <div class="stat"><small>Pendengar bulanan</small><strong id="v2">0</strong><em id="d2">+0%</em><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><path id="s2"/></svg></div>
-        <div class="stat"><small>Negara</small><strong id="v3">0</strong><em id="d3">+0</em><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><path id="s3"/></svg></div>
+        <div class="stat"><small>Estimated revenue</small><strong id="v1">0</strong><em id="d1">+0%</em><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><path id="s1"/></svg></div>
+        <div class="stat"><small>Monthly listeners</small><strong id="v2">0</strong><em id="d2">+0%</em><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><path id="s2"/></svg></div>
+        <div class="stat"><small>Countries</small><strong id="v3">0</strong><em id="d3">+0</em><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><path id="s3"/></svg></div>
       </div>
 
       <div class="cols">
         <div class="panel">
-          <h3>Performa streaming</h3>
-          <p>Streams harian</p>
+          <h3>Streaming performance</h3>
+          <p>Daily streams</p>
           <div class="chartbox">
             <svg class="chart" viewBox="0 0 340 160" preserveAspectRatio="none">
-              <defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7772a8" stop-opacity=".3"/><stop offset="100%" stop-color="#7772a8" stop-opacity="0"/></linearGradient></defs>
+              <defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9580f4" stop-opacity=".3"/><stop offset="100%" stop-color="#9580f4" stop-opacity="0"/></linearGradient></defs>
               <line class="gl" x1="0" y1="25" x2="340" y2="25"/><line class="gl" x1="0" y1="65" x2="340" y2="65"/><line class="gl" x1="0" y1="105" x2="340" y2="105"/><line class="gl" x1="0" y1="145" x2="340" y2="145"/>
               <path class="ar" id="area" fill="url(#gA)"/>
               <path class="ln" id="line" pathLength="1"/>
             </svg>
-            <span class="peak" id="peak">Puncak</span>
+            <span class="peak" id="peak">Peak</span>
             <span class="edot" id="edot"></span>
           </div>
         </div>
@@ -401,7 +519,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
           <div class="plat"><div class="ico" style="background:#ef4444">Y</div><div class="pb"><b>YouTube</b><small id="n0">0 streams</small></div><div class="track"><span id="b0"></span></div><div class="pc" id="p0">0%</div></div>
           <div class="plat"><div class="ico" style="background:#1db954">S</div><div class="pb"><b>Spotify</b><small id="n1">0 streams</small></div><div class="track"><span id="b1"></span></div><div class="pc" id="p1">0%</div></div>
           <div class="plat"><div class="ico" style="background:#e45b70">A</div><div class="pb"><b>Apple Music</b><small id="n2">0 streams</small></div><div class="track"><span id="b2"></span></div><div class="pc" id="p2">0%</div></div>
-          <div class="plat"><div class="ico" style="background:#858891">+</div><div class="pb"><b>Lainnya</b><small id="n3">0 streams</small></div><div class="track"><span id="b3"></span></div><div class="pc" id="p3">0%</div></div>
+          <div class="plat"><div class="ico" style="background:#858891">+</div><div class="pb"><b>Other</b><small id="n3">0 streams</small></div><div class="track"><span id="b3"></span></div><div class="pc" id="p3">0%</div></div>
         </div>
       </div>
     </div>
@@ -409,19 +527,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
     <div class="soon">
       <div class="soon-card">
         <div class="soon-ic"><svg class="i"><use href="#i-bars"/></svg></div>
-        <span class="tagsoon">Segera hadir</span>
-        <h2>Analitik real-time sedang disiapkan</h2>
-        <p>Performa streaming harian per platform akan muncul di sini. Tampilan di belakang hanyalah contoh data, bukan data akunmu.</p>
+        <span class="tagsoon">Coming soon</span>
+        <h2>Real-time analytics is on the way</h2>
+        <p>Daily streaming performance for each platform will appear here. The preview behind this is sample data, not your account data.</p>
 
         <ol class="road">
-          <li class="now"><span class="n">1</span><div>Hubungkan feed DSP<small>Sedang dikerjakan</small></div></li>
-          <li><span class="n">2</span><div>Streams harian per platform<small>Berikutnya</small></div></li>
-          <li><span class="n">3</span><div>Laporan dan insight otomatis<small>Menyusul</small></div></li>
+          <li class="now"><span class="n">1</span><div>Connect DSP feeds<small>In progress</small></div></li>
+          <li><span class="n">2</span><div>Daily streams by platform<small>Up next</small></div></li>
+          <li><span class="n">3</span><div>Automatic reports and insights<small>Later</small></div></li>
         </ol>
 
         <div class="soon-acts">
-          <a class="btn" href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-disc"/></svg>Lihat katalog</a>
-          <a class="btn line" href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-whatsapp"/></svg>Tanya tim</a>
+          <a class="btn" href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-disc"/></svg>View catalog</a>
+          <a class="btn line" href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-whatsapp"/></svg>Ask the team</a>
         </div>
       </div>
     </div>
@@ -430,12 +548,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 </main>
 
 <!-- BOTTOM NAV (mobile) -->
-<nav class="bottom" aria-label="Navigasi utama">
-  <a href="https://app.dynoticcollective.com/dashboard" class="b-item"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-  <a href="https://app.dynoticcollective.com/catalog/releases" class="b-item"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create" class="b-create" aria-label="Buat rilis baru"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
-  <a href="https://app.dynoticcollective.com/transactions" class="b-item"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-  <a href="https://app.dynoticcollective.com/analytics" class="b-item active"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
+<nav class="bottom" aria-label="Main navigation">
+  <a href="https://app.dynoticcollective.com/dashboard" class="b-item"><svg class="i"><use href="#i-home"/></svg>Home</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases" class="b-item"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases/create" class="b-create" aria-label="Create new release"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
+  <a href="https://app.dynoticcollective.com/transactions" class="b-item"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
+  <a href="https://app.dynoticcollective.com/analytics" class="b-item active"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
 </nav>
 
 <div class="toast" id="toast" role="status"></div>
@@ -488,7 +606,7 @@ function debounce(fn, ms){
   return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
 }
 
-/* foto profil: <img> object-fit cover, sama seperti halaman Akun */
+/* foto profil: <img> object-fit cover, sama seperti halaman Account */
 function paintAvatar(el, foto, letter){
   el.textContent = "";
   const ok = typeof foto === "string" && /^(https?:|data:image\/)/i.test(foto);
@@ -537,13 +655,13 @@ firebase.auth().onAuthStateChanged(user => {
     if(!snap.exists()) return;
 
     const d = snap.val();
-    const nama = d.nama || "Artis";
+    const nama = d.nama || "Artist";
     const letter = nama.trim().charAt(0).toUpperCase() || "A";
 
     $("profileName").textContent = nama;
     setAvatar(letter, d.foto);
 
-  }, error => console.error("Gagal memuat data artis:", error));
+  }, error => console.error("Failed to load artist data:", error));
 });
 
 /* ================= PROFILE POPUP ================= */
@@ -569,7 +687,7 @@ $("logoutBtn").addEventListener("click", () => {
   detachAll();
   firebase.auth().signOut()
     .then(() => { location.href = ROUTES.login; })
-    .catch(e => { console.error("Logout gagal:", e); toast("Logout gagal, coba lagi."); });
+    .catch(e => { console.error("Sign out failed:", e); toast("Failed to sign out, please try again."); });
 });
 
 /* ================= TABS ================= */
@@ -627,15 +745,15 @@ function smoothPath(p){
   return d;
 }
 
-const nf = n => Math.round(n).toLocaleString("id-ID");
-const fmtRp = n => n >= 1e6 ? "Rp" + (n / 1e6).toFixed(1).replace(".", ",") + " jt" : "Rp" + nf(n);
+const nf = n => Math.round(n).toLocaleString("en-US");
+const fmtRp = n => n >= 1e6 ? "Rp" + (n / 1e6).toFixed(1) + "M" : "Rp" + nf(n);
 /* @pure-end */
 
 const PERIODS = [
-  { n:7,  seed:3, streams:184320,  rev:1250000,  listeners:41200,  countries:31, d:["+12,8%","+8,4%","+5,1%","+3"], split:[42,32,19,7] },
-  { n:30, seed:5, streams:812450,  rev:5400000,  listeners:96420,  countries:38, d:["+9,6%","+7,2%","+4,3%","+5"],  split:[40,34,19,7] },
-  { n:45, seed:8, streams:2380900, rev:15900000, listeners:128800, countries:44, d:["+15,2%","+11,9%","+6,8%","+9"], split:[38,35,20,7] },
-  { n:12, seed:11, streams:9120500, rev:61000000, listeners:176300, countries:52, d:["+28,4%","+22,1%","+14,5%","+21"], split:[36,36,21,7] }
+  { n:7,  seed:3, streams:184320,  rev:1250000,  listeners:41200,  countries:31, d:["+12.8%","+8.4%","+5.1%","+3"], split:[42,32,19,7] },
+  { n:30, seed:5, streams:812450,  rev:5400000,  listeners:96420,  countries:38, d:["+9.6%","+7.2%","+4.3%","+5"],  split:[40,34,19,7] },
+  { n:45, seed:8, streams:2380900, rev:15900000, listeners:128800, countries:44, d:["+15.2%","+11.9%","+6.8%","+9"], split:[38,35,20,7] },
+  { n:12, seed:11, streams:9120500, rev:61000000, listeners:176300, countries:52, d:["+28.4%","+22.1%","+14.5%","+21"], split:[36,36,21,7] }
 ];
 
 const REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -681,7 +799,7 @@ function drawChart(per){
   pts.forEach((p, i) => { if(p[1] < pts[mi][1]) mi = i; });
   const peakStreams = Math.round(per.streams / per.n * (0.9 + s[mi] * 0.9));
   const pk = $("peak");
-  pk.textContent = "Puncak " + nf(peakStreams);
+  pk.textContent = "Peak " + nf(peakStreams);
   const px = Math.min(88, Math.max(12, pts[mi][0] / W * 100));
   pk.style.left = px + "%";
   pk.style.top = (pts[mi][1] / H * 100) + "%";
@@ -744,7 +862,7 @@ function loadMessages(uid){
     renderBadge();
     renderDrawer();
 
-  }, error => console.error("Gagal memuat notifikasi:", error));
+  }, error => console.error("Failed to load notifications:", error));
 }
 
 function renderBadge(){
@@ -761,7 +879,7 @@ function renderDrawer(){
   list.innerHTML = "";
 
   if(messages.length === 0){
-    list.innerHTML = '<div class="d-empty"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div>Belum ada notifikasi.</div>';
+    list.innerHTML = '<div class="d-empty"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div>No notifications yet.</div>';
     return;
   }
 
@@ -777,7 +895,7 @@ function renderDrawer(){
       const mark = document.createElement("button");
       mark.type = "button";
       mark.className = "mark";
-      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Tandai dibaca';
+      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Mark as read';
       mark.addEventListener("click", () => markRead(m.key));
       item.querySelector(".row > div").appendChild(mark);
     }
@@ -789,7 +907,7 @@ function renderDrawer(){
 function markRead(key){
   if(!currentUser) return;
   db.ref("messages_inbox/" + currentUser.uid + "/" + key + "/read").set(true)
-    .catch(() => toast("Gagal menandai pesan."));
+    .catch(() => toast("Failed to mark message."));
 }
 
 $("markAll").addEventListener("click", () => {
@@ -799,8 +917,8 @@ $("markAll").addEventListener("click", () => {
   if(Object.keys(updates).length === 0) return;
 
   db.ref("messages_inbox/" + currentUser.uid).update(updates)
-    .then(() => toast("Semua pesan ditandai dibaca."))
-    .catch(() => toast("Gagal menandai pesan."));
+    .then(() => toast("All messages marked as read."))
+    .catch(() => toast("Failed to mark message."));
 });
 
 /* ================= DRAWER ================= */
