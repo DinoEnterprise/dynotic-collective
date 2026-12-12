@@ -1,0 +1,23 @@
+/* ===== HALAMAN LEGAL ===== */
+section.page-top{min-height:0;display:block;padding:clamp(116px,14vw,150px) 0 0}
+.legal .big{font-size:clamp(34px,6vw,64px)}
+.legal .body{margin-top:14px;font-size:16px;max-width:620px}
+.legal .note{margin-top:12px}
+.legal .pdf{margin:22px 0 clamp(28px,4vw,44px);min-height:44px;font-size:13px}
+.legal .tile{min-height:0;rotate:0deg!important}
+.legal .tile:hover{translate:0 -4px}
+.legal .tile .ico b{font-size:18px;font-weight:800}
+.legal .tile h3{margin-top:26px}
+.legal .tile p{max-width:none}
+.legal .tile.wide{grid-column:span 6}
+.tile ul{margin:12px 0 0 20px;display:grid;gap:8px;font-size:14px;line-height:1.7;font-weight:500;color:var(--mut)}
+.tile p+p,.tile ul+p,.tile p+ul{margin-top:12px}
+.tile a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+@media(min-width:1001px){section,section.page-top{min-height:0;display:block;padding:60px 0 20px}section.page-top{padding:clamp(116px,14vw,150px) 0 0}}
+@media(max-width:1000px){.legal .tile.wide{grid-column:span 2}}
+@media(max-width:620px){.legal .tile.wide{grid-column:span 1}}
+@media print{.nav,#flow,.curtain,.sheet,footer,.pdf,.cta{display:none!important}
+html,body{background:#fff!important;color:#000!important}
+.legal .big,.legal .body,.legal .note,.tile,.tile *{color:#000!important;text-shadow:none!important}
+.tile{background:#fff!important;border:1px solid #bbb!important;box-shadow:none!important;break-inside:avoid;opacity:1!important;transform:none!important;rotate:0deg!important}
+.rv{opacity:1!important;transform:none!important}}
