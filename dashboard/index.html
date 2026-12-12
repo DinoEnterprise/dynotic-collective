@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Beranda | Dynotic Collective</title>
+<title>Home | Dynotic Collective</title>
 <meta name="theme-color" content="#f3f3f8">
 <meta name="robots" content="noindex, nofollow">
 
@@ -236,6 +236,77 @@ a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ================= UI BARU: PUTIH + UNGU MUDA, FLAT ================= */
+:root{--bg:#fff;--ink:#17142b;--muted:#6f7280;--line:#e7e3f7;--accent:#9580f4;--accent-2:#9580f4;--accent-h:#826cf0;--tint:#f4f1ff;--dark:#17142b}
+
+/* sidebar */
+.sidebar{background:var(--tint);color:var(--ink);border-right:1px solid var(--line)}
+.sidebar .logo img{filter:none}
+.side-create{background:var(--accent);color:#fff;border-radius:999px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.side-create:hover{background:var(--accent-h);box-shadow:0 14px 30px rgba(149,128,244,.35)}
+.side-nav a{color:#5a5d6a;border-radius:999px}
+.side-nav a:hover{background:#fff;color:var(--ink)}
+.side-nav a.active{background:#fff;color:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.side-help{background:#fff;border:1px solid var(--line)}
+.side-help strong{color:var(--ink)}
+.side-help span{color:var(--muted)}
+.side-help a{color:var(--accent)}
+.side-help a.wa{background:var(--accent);color:#fff}
+.side-help a.wa:hover{background:var(--accent-h)}
+
+/* topbar */
+.topbar{background:rgba(255,255,255,.88)}
+.icon-btn{color:var(--accent);background:#fff}
+.icon-btn:hover{border-color:var(--accent);background:var(--tint)}
+.avatar-btn{background:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.pop-info .avatar{background:var(--accent)}
+
+/* kartu saldo: ungu muda solid, tanpa gradien/blob/grid */
+.wallet{background:var(--accent);color:#fff;border-radius:32px}
+.wallet::before,.wallet::after,.wallet-grid{display:none}
+.w-label{color:rgba(255,255,255,.85)}
+.w-label .i{color:#fff}
+.eye-btn{background:rgba(255,255,255,.22)}
+.eye-btn:hover{background:rgba(255,255,255,.34)}
+.w-actions{margin-top:clamp(18px,3vw,26px);display:flex;flex-wrap:wrap;gap:10px}
+.w-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 22px;border-radius:999px;background:#fff;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:transform .25s var(--ease),box-shadow .25s}
+.w-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(70,50,170,.28)}
+.w-btn .i{width:16px;height:16px}
+.sk{background:rgba(255,255,255,.4);animation:skp 1.2s ease-in-out infinite}
+@keyframes skp{0%,100%{opacity:.45}50%{opacity:1}}
+
+/* section */
+.sec-head button{color:var(--accent)}
+.sec-head button:hover{background:var(--tint)}
+
+/* alat: ikon flat, satu keluarga warna */
+a.app:hover{border-color:var(--accent);box-shadow:0 18px 36px rgba(149,128,244,.18)}
+.app .ic{background:var(--accent);color:#fff;box-shadow:none;border-radius:50%}
+a.app:hover .ic{transform:scale(1.06)}
+.app.soon .ic{background:var(--tint);color:var(--accent);filter:none;opacity:1;box-shadow:none}
+.app.soon strong{color:var(--muted)}
+.tag{background:var(--tint);color:var(--accent)}
+
+/* kotak masuk */
+.msg:hover{background:var(--tint)}
+.empty .ic{background:var(--tint)}
+
+/* navigasi bawah (mobile): putih, mengambang */
+.bottom{background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:0 14px 34px rgba(120,100,230,.2)}
+.b-item{color:#8a8d9a}
+.b-item.active{color:var(--accent)}
+.b-item.active .i{color:var(--accent)}
+.b-create span{background:var(--accent);color:#fff;border-radius:50%;border-color:#fff;box-shadow:0 12px 26px rgba(149,128,244,.45)}
+
+/* popup & drawer */
+.pop a:hover,.pop button.opt:hover{background:var(--tint)}
+.d-all:hover{background:var(--tint)}
+.d-x{background:var(--tint)}
+.d-item.unread{border-color:#d9d2fb;background:#faf8ff}
+.d-item .mark{background:var(--tint)}
+.d-item .mark:hover{background:#e9e3ff}
+.drawer:not(.show){box-shadow:none}
 </style>
 </head>
 
@@ -262,6 +333,7 @@ a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
 </svg>
 
 <!-- ================= SIDEBAR (desktop) ================= -->
@@ -269,24 +341,24 @@ a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
   <a href="../dashboard" class="logo"><img src="../assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
 
   <a href="https://app.dynoticcollective.com/catalog/releases/create" class="side-create">
-    <svg class="i"><use href="#i-plus"/></svg>Rilis Baru
+    <svg class="i"><use href="#i-plus"/></svg>New Release
   </a>
 
-  <nav class="side-nav" aria-label="Navigasi utama">
-    <a href="../dashboard" class="active"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-    <a href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-    <a href="../transactions"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-    <a href="../analytics"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
-    <a href="../account"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
+  <nav class="side-nav" aria-label="Main navigation">
+    <a href="../dashboard" class="active"><svg class="i"><use href="#i-home"/></svg>Home</a>
+    <a href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
+    <a href="../transactions"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
+    <a href="../analytics"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
+    <a href="../account"><svg class="i"><use href="#i-gear"/></svg>Account</a>
   </nav>
 
   <div class="side-foot">
     <div class="side-help">
-      <strong>Butuh bantuan?</strong>
-      <span>Tim kami siap membantu soal distribusi, rilis, dan katalog.</span>
+      <strong>Need help?</strong>
+      <span>Our team is ready to help with distribution, releases, and your catalog.</span>
       <div class="side-acts">
         <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" class="wa"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
       </div>
     </div>
   </div>
@@ -295,14 +367,14 @@ a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
 <!-- ================= TOPBAR ================= -->
 <header class="topbar" id="topbar">
   <a href="../dashboard" class="logo-m"><img src="../assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
-  <h2 class="page-title">Beranda</h2>
+  <h2 class="page-title">Home</h2>
 
   <div class="top-actions">
-    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi">
+    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifications">
       <svg class="i"><use href="#i-bell"/></svg>
       <span class="badge" id="notifBadge">0</span>
     </button>
-    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false">A</button>
+    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profile" aria-expanded="false">A</button>
   </div>
 </header>
 
@@ -311,27 +383,27 @@ a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
   <div class="pop-info">
     <div class="avatar" id="popAvatar">A</div>
     <div class="nm">
-      <strong id="profileName">Artis</strong>
+      <strong id="profileName">Partner</strong>
       <span id="profileEmail">-</span>
     </div>
   </div>
   <hr>
-  <a href="../account" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
-  <div class="lbl">Bantuan</div>
+  <a href="../account" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Account Settings</a>
+  <div class="lbl">Help</div>
   <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" role="menuitem"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
   <hr>
-  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
+  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Sign out</button>
 </div>
 
 <!-- ================= NOTIFICATION DRAWER ================= -->
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Notifikasi" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="Notifications" aria-hidden="true">
   <div class="d-head">
-    <h3>Notifikasi</h3>
+    <h3>Notifications</h3>
     <div class="acts">
-      <button class="d-all" id="markAll" type="button">Tandai semua dibaca</button>
-      <button class="d-x" id="drawerClose" type="button" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+      <button class="d-all" id="markAll" type="button">Mark all as read</button>
+      <button class="d-x" id="drawerClose" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
   </div>
   <div class="d-list" id="drawerList"></div>
@@ -341,8 +413,8 @@ a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
 <main class="wrap">
 
   <div class="greet">
-    <small id="greetTime">Selamat datang kembali</small>
-    <h1 id="namaArtis">Halo, Artis</h1>
+    <small id="greetTime">Welcome back</small>
+    <h1 id="namaArtis">Hi, Partner</h1>
   </div>
 
   <!-- WALLET -->
@@ -350,8 +422,8 @@ a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
     <div class="wallet-grid"></div>
 
     <div class="w-top">
-      <div class="w-label"><svg class="i"><use href="#i-wallet"/></svg>Saldo tersedia</div>
-      <button class="eye-btn" id="eyeBtn" type="button" aria-label="Sembunyikan saldo" aria-pressed="false">
+      <div class="w-label"><svg class="i"><use href="#i-wallet"/></svg>Available balance</div>
+      <button class="eye-btn" id="eyeBtn" type="button" aria-label="Hide balance" aria-pressed="false">
         <svg class="i"><use href="#i-eye"/></svg>
       </button>
     </div>
@@ -360,29 +432,33 @@ a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
       <span class="cur">Rp</span><span class="val sk" id="saldoValue">00.000</span>
     </div>
 
+    <div class="w-actions">
+      <a href="../transactions" class="w-btn">View Transactions<svg class="i"><use href="#i-arrow"/></svg></a>
+    </div>
+
   </section>
 
   <!-- TOOLS -->
   <section class="sec">
-    <div class="sec-head"><h2>Alat</h2></div>
+    <div class="sec-head"><h2>Tools</h2></div>
     <div class="apps">
-      <a href="../oac" class="app d1" title="Saluran Artis Resmi">
+      <a href="../oac" class="app d1" title="Official Artist Channel">
         <div class="ic g-red"><svg class="i"><use href="#i-youtube"/></svg></div>
-        <strong>Saluran Artis</strong>
+        <strong>Artist Channel</strong>
       </a>
-      <a href="../artwork-generate" class="app d2" title="Pembuat Sampul">
+      <a href="../artwork-generate" class="app d2" title="Cover Generator">
         <div class="ic g-violet"><svg class="i"><use href="#i-image"/></svg></div>
-        <strong>Pembuat Sampul</strong>
+        <strong>Cover Generator</strong>
       </a>
-      <div class="app soon d3" title="Tautan Pintar (segera hadir)" aria-disabled="true">
-        <span class="tag">Segera</span>
+      <div class="app soon d3" title="Smartlink (coming soon)" aria-disabled="true">
+        <span class="tag">Soon</span>
         <div class="ic g-blue"><svg class="i"><use href="#i-link"/></svg></div>
-        <strong>Tautan Pintar</strong>
+        <strong>Smartlink</strong>
       </div>
-      <div class="app soon d4" title="Halaman Artis (segera hadir)" aria-disabled="true">
-        <span class="tag">Segera</span>
+      <div class="app soon d4" title="Artist Page (coming soon)" aria-disabled="true">
+        <span class="tag">Soon</span>
         <div class="ic g-amber"><svg class="i"><use href="#i-userpage"/></svg></div>
-        <strong>Halaman Artis</strong>
+        <strong>Artist Page</strong>
       </div>
     </div>
   </section>
@@ -390,13 +466,13 @@ a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
   <!-- INBOX -->
   <section class="sec">
     <div class="sec-head">
-      <h2>Kotak masuk</h2>
-      <button type="button" id="viewAll">Lihat semua</button>
+      <h2>Inbox</h2>
+      <button type="button" id="viewAll">View all</button>
     </div>
     <div class="inbox" id="inbox">
       <div class="empty">
         <div class="ic"><svg class="i"><use href="#i-bell"/></svg></div>
-        Memuat pesan…
+        Loading messages…
       </div>
     </div>
   </section>
@@ -404,12 +480,12 @@ a.app:hover .ic{transform:scale(1.08) rotate(-3deg)}
 </main>
 
 <!-- ================= BOTTOM NAV (mobile) ================= -->
-<nav class="bottom" aria-label="Navigasi utama">
-  <a href="../dashboard" class="b-item active"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-  <a href="https://app.dynoticcollective.com/catalog/releases" class="b-item"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-  <a href="../catalog/releases/create" class="b-create" aria-label="Buat rilis baru"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
-  <a href="../transactions" class="b-item"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-  <a href="../analytics" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
+<nav class="bottom" aria-label="Main navigation">
+  <a href="../dashboard" class="b-item active"><svg class="i"><use href="#i-home"/></svg>Home</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases" class="b-item"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
+  <a href="../catalog/releases/create" class="b-create" aria-label="Create new release"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
+  <a href="../transactions" class="b-item"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
+  <a href="../analytics" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
 </nav>
 
 <div class="toast" id="toast" role="status"></div>
@@ -457,10 +533,10 @@ function toast(text){
 
 function greeting(){
   const h = new Date().getHours();
-  if(h < 11) return "Selamat pagi";
-  if(h < 15) return "Selamat siang";
-  if(h < 18) return "Selamat sore";
-  return "Selamat malam";
+  if(h < 11) return "Good morning";
+  if(h < 15) return "Good afternoon";
+  if(h < 18) return "Good evening";
+  return "Good evening";
 }
 
 function fmt(n){ return Number(n || 0).toLocaleString("id-ID"); }
@@ -519,21 +595,21 @@ firebase.auth().onAuthStateChanged(user => {
     if(!snap.exists()) return;
 
     const d = snap.val();
-    const nama = d.nama || "Artis";
+    const nama = d.nama || "Partner";
     const letter = nama.trim().charAt(0).toUpperCase() || "A";
 
-    $("namaArtis").textContent = "Halo, " + nama;
+    $("namaArtis").textContent = "Hi, " + nama;
     $("profileName").textContent = nama;
     setAvatar(letter, d.foto);
 
   }, error => {
-    console.error("Gagal memuat data artist:", error);
-    toast("Gagal memuat data. Coba muat ulang halaman.");
+    console.error("Failed to load artist data:", error);
+    toast("Couldn't load data. Please refresh the page.");
   });
 
 });
 
-/* ================= SALDO (sama dengan "Saldo tersedia" di Transaksi) ================= */
+/* ================= SALDO (sama dengan "Available balance" di Transaksi) ================= */
 
 /* saldo = royalti yang sudah diinput admin dan belum punya paymentId.
    Begitu admin membayar, entri dapat paymentId dan saldo otomatis berkurang. */
@@ -561,7 +637,7 @@ function loadSaldo(uid){
     animateSaldo(unpaid);
 
   }, error => {
-    console.error("Gagal memuat saldo:", error);
+    console.error("Failed to load balance:", error);
     $("saldoValue").classList.remove("sk");
     renderSaldo(0);
   });
@@ -606,7 +682,7 @@ function animateSaldo(target){
 function updateEye(){
   const b = $("eyeBtn");
   b.setAttribute("aria-pressed", String(saldoHidden));
-  b.setAttribute("aria-label", saldoHidden ? "Tampilkan saldo" : "Sembunyikan saldo");
+  b.setAttribute("aria-label", saldoHidden ? "Show balance" : "Hide balance");
   b.innerHTML = '<svg class="i"><use href="#' + (saldoHidden ? "i-eye-off" : "i-eye") + '"/></svg>';
 }
 
@@ -642,8 +718,8 @@ $("logoutBtn").addEventListener("click", () => {
   firebase.auth().signOut()
     .then(() => { location.href = ROUTES.login; })
     .catch(error => {
-      console.error("Logout gagal:", error);
-      toast("Logout gagal, coba lagi.");
+      console.error("Sign out failed:", error);
+      toast("Sign out failed. Please try again.");
     });
 });
 
@@ -671,7 +747,7 @@ function loadMessages(uid){
     renderDrawer();
 
   }, error => {
-    console.error("Gagal memuat notifikasi:", error);
+    console.error("Failed to load notifications:", error);
   });
 }
 
@@ -702,7 +778,7 @@ function renderInbox(){
   const unread = messages.filter(m => !m.read).slice(0, 3);
 
   if(unread.length === 0){
-    box.appendChild(emptyState("Semua pesan sudah dibaca."));
+    box.appendChild(emptyState("All messages are read."));
     return;
   }
 
@@ -723,7 +799,7 @@ function renderDrawer(){
   list.innerHTML = "";
 
   if(messages.length === 0){
-    list.appendChild(emptyState("Belum ada notifikasi."));
+    list.appendChild(emptyState("No notifications yet."));
     return;
   }
 
@@ -738,7 +814,7 @@ function renderDrawer(){
       const mark = document.createElement("button");
       mark.type = "button";
       mark.className = "mark";
-      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Tandai dibaca';
+      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Mark as read';
       mark.addEventListener("click", () => markRead(m.key));
       item.querySelector(".row > div").appendChild(mark);
     }
@@ -750,7 +826,7 @@ function renderDrawer(){
 function markRead(key){
   if(!currentUser) return;
   db.ref("messages_inbox/" + currentUser.uid + "/" + key + "/read").set(true)
-    .catch(() => toast("Gagal menandai pesan."));
+    .catch(() => toast("Couldn't mark the message."));
 }
 
 $("markAll").addEventListener("click", () => {
@@ -760,8 +836,8 @@ $("markAll").addEventListener("click", () => {
   if(Object.keys(updates).length === 0) return;
 
   db.ref("messages_inbox/" + currentUser.uid).update(updates)
-    .then(() => toast("Semua pesan ditandai dibaca."))
-    .catch(() => toast("Gagal menandai pesan."));
+    .then(() => toast("All messages marked as read."))
+    .catch(() => toast("Couldn't mark the message."));
 });
 
 /* ================= DRAWER ================= */
@@ -804,5 +880,6 @@ onScroll();
 window.addEventListener("scroll", onScroll, { passive:true });
 </script>
 
+<script src="https://app.dynoticcollective.com/assets/session-guard.js"></script>
 </body>
 </html>
