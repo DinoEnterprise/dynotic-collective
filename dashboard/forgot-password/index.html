@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lupa Password | Dynotic Distribution</title>
-<meta name="theme-color" content="#0d0d12">
+<title>Forgot Password | Dynotic Distribution</title>
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow">
 
 <link rel="icon" type="image/png" href="https://dynoticcollective.com/assets/favicon.png">
@@ -34,16 +34,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .panel::before{width:520px;height:520px;background:rgba(119,114,168,.5);top:-180px;right:-160px}
 .panel::after{width:420px;height:420px;background:rgba(79,70,160,.35);bottom:-180px;left:-140px}
 .panel .grid{position:absolute;inset:0;z-index:-1;opacity:.3;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:52px 52px;-webkit-mask-image:radial-gradient(ellipse at 40% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 40% 40%,#000 20%,transparent 75%)}
-.logo img{height:34px;width:auto;max-width:190px;object-fit:contain;filter:brightness(0) invert(1);display:block}
+.logo img{height:34px;width:auto;max-width:190px;object-fit:contain;display:block}
 .panel-body{margin:auto 0;padding:40px 0}
 .panel h1{font-size:clamp(34px,4.2vw,58px);line-height:1;letter-spacing:-.045em;font-weight:800}
 .panel h1 span{display:block;background:linear-gradient(90deg,var(--accent-2),#fff 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .panel p.tag{margin-top:18px;max-width:340px;font-size:15px;line-height:1.8;color:rgba(255,255,255,.58)}
-.eq{display:flex;align-items:flex-end;gap:5px;height:54px;margin-top:34px;max-width:300px}
-.eq span{flex:1;border-radius:4px;background:linear-gradient(to top,var(--accent),var(--accent-2));height:var(--h);transform-origin:bottom;animation:eq 1.1s ease-in-out infinite;opacity:.9}
-.eq span:nth-child(2n){animation-delay:.18s}
-.eq span:nth-child(3n){animation-delay:.36s}
-.eq span:nth-child(5n){animation-delay:.52s}
 .panel-foot{font-size:12px;color:rgba(255,255,255,.4)}
 
 /* MAIN */
@@ -107,7 +102,6 @@ form{margin-top:28px}
 .foot .i{width:14px;height:14px}
 
 @keyframes enter{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-@keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 @media(max-width:900px){
@@ -131,6 +125,112 @@ form{margin-top:28px}
   .btn{height:54px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== TEMA: PUTIH + UNGU MUDA ===== */
+:root{--bg:#fff;--ink:#17142b;--muted:#6f7280;--line:#e7e3f7;--accent:#9580f4;--accent-2:#9580f4;--tint:#f4f1ff;--btn-h:#826cf0}
+html{background:#fff}
+body{background:#fff}
+.panel{background:var(--tint);color:var(--ink)}
+.panel::before,.panel::after{display:none}
+.panel h1 span{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--accent)}
+.panel p.tag,.panel-foot{color:var(--muted)}
+.input .lead,.input:focus-within .lead,.eye,.foot .i,.back .i,.who .i,.mail .i{color:var(--accent)}
+.eye:hover{background:var(--tint);color:var(--accent)}
+.back:hover{background:var(--tint);color:var(--ink)}
+.input input{border-color:var(--line)}
+.input input:hover{border-color:#d6cff5}
+.input input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(149,128,244,.2)}
+
+/* tombol pil */
+.submit,.btn,.btn-main{background:var(--accent);color:#fff;border-radius:999px;text-transform:uppercase;letter-spacing:.08em;font-size:14px;font-weight:700}
+.submit:hover,.btn:hover,.btn-main:hover{background:var(--btn-h);box-shadow:0 14px 30px rgba(149,128,244,.35);transform:translateY(-2px)}
+.btn.line,.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+.btn.line:hover,.btn-ghost:hover{background:var(--tint);border-color:var(--accent);box-shadow:none;transform:none}
+.btn.line .i,.btn-ghost .i{color:var(--accent)}
+.btn2{border-radius:999px;text-transform:uppercase;letter-spacing:.08em;font-size:14px}
+
+/* halaman Awaiting Activation */
+.stepper li.done::before{background:var(--accent)}
+.stepper li.done .dot{background:var(--accent);border-color:var(--accent);color:#fff}
+.stepper li.now .dot{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 5px rgba(149,128,244,.18)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 5px rgba(149,128,244,.18)}50%{box-shadow:0 0 0 9px rgba(149,128,244,.05)}}
+
+/* halaman Forgot Password */
+.ico{background:var(--tint);border-color:var(--line)}
+.ico.ok{background:#e9f9ef;border-color:#bfe9cd}
+.tips{background:var(--tint);border-color:var(--line);color:#5b4fb5}
+.tips .i{color:var(--accent)}
+
+/* loader: spinner polos */
+.loader{background:#fff;color:var(--ink)}
+.loader p{color:var(--muted)}
+.ld{width:36px;height:36px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}
+
+/* ===== PHONE MOCKUP ===== */
+.stage{display:none}
+@media(min-width:901px){
+  .panel-body{margin:0;padding:clamp(20px,5vh,56px) 0 0}
+  .stage{display:flex;flex:1;min-height:0;justify-content:center;align-items:flex-end;pointer-events:none}
+  .panel-foot{display:none}
+}
+.phone{font-size:clamp(8px,1.85vh,16.5px);width:20em;height:41em;flex-shrink:0;margin-bottom:-13em;border-radius:3.2em;background:#17142b;padding:.55em;box-shadow:0 3em 5em -1.5em rgba(120,100,230,.42);animation:phFloat 6s ease-in-out infinite}
+@keyframes phFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-.8em)}}
+.notch{position:absolute;top:.95em;left:50%;transform:translateX(-50%);width:5.6em;height:1.5em;border-radius:1em;background:#17142b;z-index:6;display:block}
+.phone{position:relative}
+.scr{position:relative;width:100%;height:100%;border-radius:2.7em;background:#fff;overflow:hidden;padding:3.6em 1.7em 1.6em;color:#17142b;display:flex;flex-direction:column}
+.scr::after{content:"";position:absolute;bottom:.7em;left:50%;transform:translateX(-50%);width:6em;height:.28em;border-radius:1em;background:#ddd8f4;z-index:7}
+.phone svg{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ph-h{font-size:1.8em;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.ph-h.sm{font-size:1.45em}
+.ph-sub{font-size:.8em;color:#6f7280;line-height:1.55;margin-top:.7em}
+.ph-lab{font-size:.74em;font-weight:600;color:#3b3d49;margin:1.3em 0 .5em}
+.ph-f{display:flex;align-items:center;gap:.7em;height:3em;padding:0 1em;border:.12em solid #e7e3f7;border-radius:1em;font-size:.85em;overflow:hidden}
+.ph-f svg{color:#9580f4}
+.ph-t{white-space:nowrap;font-weight:500;color:#17142b;clip-path:inset(0 100% 0 0)}
+.ph-link{align-self:flex-end;margin-top:.8em;font-size:.7em;font-weight:600;color:#6f7280}
+.ph-b{margin-top:1.5em;height:3.2em;border-radius:999px;background:#9580f4;color:#fff;font-size:.78em;font-weight:700;letter-spacing:.09em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.7em}
+.ph-b svg{width:1.3em;height:1.3em}
+.ph-meter{display:flex;gap:.4em;margin-top:.8em}
+.ph-meter i{flex:1;height:.35em;border-radius:1em;background:#e7e3f7}
+.ph-ico{width:3.8em;height:3.8em;border-radius:1.3em;background:#f4f1ff;border:.1em solid #e7e3f7;color:#9580f4;display:flex;align-items:center;justify-content:center;margin-bottom:1.1em}
+.ph-ico svg{width:1.7em;height:1.7em}
+.ph-ok{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:10em 2em 2em;opacity:0;z-index:4}
+.ph-ok b{font-size:1.35em;font-weight:800;letter-spacing:-.03em;margin-top:1em}
+.ph-ok small{font-size:.8em;color:#6f7280;margin-top:.5em}
+.ph-ckw{width:5em;height:5em;border-radius:50%;background:#f4f1ff;color:#9580f4;display:flex;align-items:center;justify-content:center}
+.ph-ckw svg{width:2.4em;height:2.4em;stroke-width:2.6}
+.ck{stroke-dasharray:1;stroke-dashoffset:1;animation:phCk var(--T) infinite}
+.ph-chip{display:inline-flex;align-items:center;gap:.6em;margin-top:1em;padding:.6em 1em;border-radius:999px;background:#f4f1ff;font-style:normal;font-size:.76em;font-weight:600;color:#3b3d49;align-self:flex-start}
+.ph-ok .ph-chip{align-self:center}
+.ph-chip svg{width:1.2em;height:1.2em;color:#9580f4}
+.ph-steps{list-style:none;margin-top:1.6em;display:grid;gap:1.3em}
+.ph-steps li{position:relative;display:flex;gap:.9em;align-items:flex-start}
+.ph-steps li::before{content:"";position:absolute;left:1.05em;top:2.4em;bottom:-1.2em;width:.16em;background:#e7e3f7}
+.ph-steps li:last-child::before{display:none}
+.ph-steps li.done::before{background:#9580f4}
+.ph-steps .dt{width:2.2em;height:2.2em;border-radius:50%;border:.14em solid #e7e3f7;display:flex;align-items:center;justify-content:center;font-size:.78em;font-weight:700;color:#a3a5b0;flex-shrink:0;background:#fff}
+.ph-steps .dt svg{width:1.3em;height:1.3em}
+.ph-steps li.done .dt{background:#9580f4;border-color:#9580f4;color:#fff}
+.ph-steps li.now .dt{border-color:#9580f4;animation:phPulse 1.8s ease-in-out infinite}
+.ph-steps b{display:block;font-size:.82em;font-weight:700;color:#a3a5b0;padding-top:.35em}
+.ph-steps small{display:block;font-size:.68em;line-height:1.5;color:#a3a5b0;margin-top:.2em}
+.ph-steps li.done b,.ph-steps li.now b{color:#17142b}
+.ph-steps li.done small,.ph-steps li.now small{color:#6f7280}
+.sp{width:1.1em;height:1.1em;border-radius:50%;border:.16em solid #e7e3f7;border-top-color:#9580f4;animation:spin .9s linear infinite}
+.ph-bars{display:block;margin-top:.6em}
+.ph-bars u{display:block;height:.5em;border-radius:1em;background:#ece9fa;margin-top:.4em;animation:phBar 1.6s ease-in-out infinite}
+.ph-bars u:nth-child(1){width:90%}.ph-bars u:nth-child(2){width:65%;animation-delay:.25s}.ph-bars u:nth-child(3){width:78%;animation-delay:.5s}
+.ph-steps + .ph-b{margin-top:1.8em}
+.ph-toast{position:absolute;left:1.5em;right:1.5em;bottom:2.4em;padding:.9em 1em;border-radius:1em;background:#17142b;color:#fff;font-size:.78em;font-weight:600;text-align:center;opacity:0;z-index:4}
+@keyframes phPulse{0%,100%{box-shadow:0 0 0 0 rgba(149,128,244,.32)}50%{box-shadow:0 0 0 .45em rgba(149,128,244,0)}}
+@keyframes phBar{0%,100%{opacity:.45}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ph-t{clip-path:none}.ck{stroke-dashoffset:0}}
+@keyframes rE{0%,10%{clip-path:inset(0 100% 0 0)}30%,94%{clip-path:inset(0)}98%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes fE{0%,9%{border-color:#e7e3f7;box-shadow:0 0 0 0 rgba(149,128,244,0)}10%,32%{border-color:#9580f4;box-shadow:0 0 0 .3em rgba(149,128,244,.2)}34%,100%{border-color:#e7e3f7;box-shadow:0 0 0 0 rgba(149,128,244,0)}}
+@keyframes pB{0%,40%{transform:scale(1)}42%{transform:scale(.94)}44.5%,100%{transform:scale(1)}}
+@keyframes phOk{0%,48%{opacity:0;transform:scale(.96)}52%,90%{opacity:1;transform:none}94%,100%{opacity:0;transform:scale(.96)}}
+@keyframes phCk{0%,50%{stroke-dashoffset:1}56%,90%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:1}}
+@keyframes phPop{0%,48%{transform:scale(.6)}53%{transform:scale(1.08)}56%,100%{transform:scale(1)}}
 </style>
 </head>
 
@@ -151,23 +251,17 @@ form{margin-top:28px}
 <div class="shell">
 
   <aside class="panel">
-    <div class="grid"></div>
+    
     <a href="https://app.dynoticcollective.com" class="logo" aria-label="Dynotic Distribution">
       <img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Distribution">
     </a>
 
     <div class="panel-body">
       <h1>Locked out?<span>No worries.</span></h1>
-      <p class="tag">Masukkan email akunmu dan kami kirim link untuk membuat password baru.</p>
+      <p class="tag">Enter your account email and we'll send you a link to create a new password.</p>
 
-      <div class="eq" aria-hidden="true">
-        <span style="--h:55%"></span><span style="--h:80%"></span><span style="--h:45%"></span>
-        <span style="--h:95%"></span><span style="--h:60%"></span><span style="--h:75%"></span>
-        <span style="--h:40%"></span><span style="--h:100%"></span><span style="--h:65%"></span>
-        <span style="--h:85%"></span><span style="--h:50%"></span><span style="--h:70%"></span>
-        <span style="--h:90%"></span><span style="--h:45%"></span><span style="--h:60%"></span>
       </div>
-    </div>
+    <div class="stage" aria-hidden="true"><div class="phone"><i class="notch"></i><div class="scr "><div class="ph-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/></svg></div><div class="ph-h">Forgot password?</div><div class="ph-sub">Enter your email and we'll send you a reset link.</div><div class="ph-lab">Email</div><div class="ph-f" style="animation:fE 9s infinite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg><span class="ph-t" style="animation:rE 9s steps(13) infinite">you@email.com</span></div><div class="ph-b" style="animation:pB 9s infinite">Send reset link<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></div><div class="ph-ok" style="animation:phOk 9s infinite"><div class="ph-ckw" style="animation:phPop 9s infinite"><svg viewBox="0 0 24 24" aria-hidden="true" style='--T:9s'><path pathLength="1" class="ck" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Check your email</b><small>We sent a reset link to</small><em class="ph-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg>you@email.com</em></div></div></div></div>
 
     <p class="panel-foot">Simple. Honest. Independent.</p>
   </aside>
@@ -183,50 +277,50 @@ form{margin-top:28px}
       <!-- STATE: FORM -->
       <div class="card" id="stForm">
         <div class="ico"><svg class="i"><use href="#i-key"/></svg></div>
-        <h2>Lupa password?</h2>
-        <p class="sub">Tenang, ini terjadi pada semua orang. Masukkan email yang kamu pakai saat mendaftar.</p>
+        <h2>Forgot password?</h2>
+        <p class="sub">Don't worry, it happens to everyone. Enter the email you used to register.</p>
 
         <form id="form" novalidate>
           <div class="field" id="f-email">
             <label for="email">Email</label>
             <div class="input" id="emailWrap">
               <svg class="i lead"><use href="#i-mail"/></svg>
-              <input id="email" type="email" placeholder="nama@email.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false">
+              <input id="email" type="email" placeholder="name@email.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false">
             </div>
             <div class="fe" id="emailErr"></div>
           </div>
 
           <button type="submit" class="btn" id="sendBtn">
-            <span class="spin"></span><svg class="i"><use href="#i-send"/></svg><span id="sendText">Kirim link reset</span>
+            <span class="spin"></span><svg class="i"><use href="#i-send"/></svg><span id="sendText">Send reset link</span>
           </button>
 
           <div id="error" role="alert" aria-live="polite"></div>
         </form>
 
-        <p class="signup">Ingat password? <a href="https://app.dynoticcollective.com/login/">Login</a></p>
+        <p class="signup">Remember your password? <a href="https://app.dynoticcollective.com/login/">Sign in</a></p>
       </div>
 
       <!-- STATE: TERKIRIM -->
       <div class="card" id="stSent" hidden>
         <div class="ico ok"><svg class="i"><use href="#i-check"/></svg></div>
-        <h2>Cek email kamu</h2>
-        <p class="sub">Jika email ini terdaftar, kami sudah mengirim link untuk membuat password baru ke:</p>
+        <h2>Check your email</h2>
+        <p class="sub">If this email is registered, we've sent a link to create a new password to:</p>
 
         <div class="mail"><svg class="i"><use href="#i-mail"/></svg><span id="sentEmail">-</span></div>
 
         <div class="tips">
           <svg class="i"><use href="#i-info"/></svg>
-          <span>Belum masuk? Tunggu beberapa menit dan cek folder Spam atau Promosi. Link hanya berlaku sementara.</span>
+          <span>Haven't received it? Wait a few minutes and check your Spam or Promotions folder. The link is only valid for a limited time.</span>
         </div>
 
         <div class="btns">
-          <a class="btn" id="mailBtn" href="#" target="_blank" rel="noopener noreferrer" hidden><svg class="i"><use href="#i-ext"/></svg><span id="mailText">Buka email</span></a>
-          <button type="button" class="btn line" id="resendBtn"><svg class="i"><use href="#i-refresh"/></svg><span id="resendText">Kirim ulang</span></button>
-          <a class="btn line" href="https://app.dynoticcollective.com/login/">Kembali ke login</a>
+          <a class="btn" id="mailBtn" href="#" target="_blank" rel="noopener noreferrer" hidden><svg class="i"><use href="#i-ext"/></svg><span id="mailText">Open email</span></a>
+          <button type="button" class="btn line" id="resendBtn"><svg class="i"><use href="#i-refresh"/></svg><span id="resendText">Resend</span></button>
+          <a class="btn line" href="https://app.dynoticcollective.com/login/">Back to sign in</a>
         </div>
 
         <div id="message" role="status" aria-live="polite"></div>
-        <button type="button" class="link" id="changeBtn">Pakai email lain</button>
+        <button type="button" class="link" id="changeBtn">Use a different email</button>
       </div>
 
     </div>
@@ -255,7 +349,7 @@ if(!firebase.apps.length){
 }
 
 const auth = firebase.auth();
-auth.languageCode = "id"; // email reset berbahasa Indonesia
+auth.languageCode = "en"; // reset email in English
 
 const $ = id => document.getElementById(id);
 let sending = false, cdTimer = null, sentTo = "";
@@ -278,7 +372,7 @@ $("email").addEventListener("input", clearBad);
 function setLoading(on){
   $("sendBtn").disabled = on;
   $("sendBtn").classList.toggle("loading", on);
-  $("sendText").textContent = on ? "Mengirim…" : "Kirim link reset";
+  $("sendText").textContent = on ? "Sending…" : "Send reset link";
 }
 function msg(text, type){
   $("message").textContent = text || "";
@@ -297,7 +391,7 @@ function setupMailButton(email){
   const hit = map.find(m => m[0].test(d));
   $("mailBtn").hidden = !hit;
   if(hit){
-    $("mailText").textContent = "Buka " + hit[1];
+    $("mailText").textContent = "Open " + hit[1];
     $("mailBtn").href = hit[2];
   }
 }
@@ -310,7 +404,7 @@ function remaining(){
 function tickCooldown(){
   const left = remaining();
   $("resendBtn").disabled = left > 0;
-  $("resendText").textContent = left > 0 ? "Kirim ulang dalam " + left + " dtk" : "Kirim ulang";
+  $("resendText").textContent = left > 0 ? "Resend in " + left + "s" : "Resend";
   if(left <= 0) clearInterval(cdTimer);
 }
 function startCooldown(){
@@ -330,10 +424,10 @@ async function sendReset(email){
     console.error(e);
     switch(e.code){
       case "auth/user-not-found":         return null; // jangan bocorkan apakah email terdaftar
-      case "auth/invalid-email":          return { field:true, text:"Format email tidak valid." };
-      case "auth/too-many-requests":      return { text:"Terlalu banyak permintaan. Silakan coba lagi nanti." };
-      case "auth/network-request-failed": return { text:"Koneksi bermasalah. Periksa internet kamu lalu coba lagi." };
-      default:                            return { text:"Gagal mengirim email. Silakan coba kembali." };
+      case "auth/invalid-email":          return { field:true, text:"Invalid email format." };
+      case "auth/too-many-requests":      return { text:"Too many requests. Please try again later." };
+      case "auth/network-request-failed": return { text:"Connection problem. Check your internet and try again." };
+      default:                            return { text:"Couldn't send the email. Please try again." };
     }
   }
 }
@@ -343,8 +437,8 @@ async function submit(){
   clearBad();
 
   const email = $("email").value.trim();
-  if(!email){ setBad("Email wajib diisi."); $("email").focus(); return; }
-  if(!validEmail(email)){ setBad("Format email tidak valid."); $("email").focus(); return; }
+  if(!email){ setBad("Email is required."); $("email").focus(); return; }
+  if(!validEmail(email)){ setBad("Invalid email format."); $("email").focus(); return; }
 
   sending = true;
   setLoading(true);
@@ -374,13 +468,13 @@ $("form").addEventListener("submit", e => { e.preventDefault(); submit(); });
 $("resendBtn").addEventListener("click", async () => {
   if(!sentTo || remaining() > 0) return;
   $("resendBtn").disabled = true;
-  $("resendText").textContent = "Mengirim…";
+  $("resendText").textContent = "Sending…";
   msg("");
   const err = await sendReset(sentTo);
   if(err){
     msg(err.text, "bad");
   }else{
-    msg("Link reset dikirim ulang. Cek inbox dan folder Spam.", "ok");
+    msg("Reset link resent. Check your inbox and Spam folder.", "ok");
     sessionStorage.setItem(COOLDOWN_KEY, String(Date.now()));
   }
   startCooldown();
