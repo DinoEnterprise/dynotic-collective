@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Edit Profil | Dynotic Collective</title>
+<title>Edit Profile | Dynotic Collective</title>
 <meta name="theme-color" content="#f3f3f8">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="https://dynoticcollective.com/assets/favicon.png">
@@ -282,6 +282,128 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .toast{bottom:96px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ================= UI BARU: PUTIH + UNGU MUDA, FLAT ================= */
+:root{--bg:#fff;--ink:#17142b;--muted:#6f7280;--line:#e7e3f7;--accent:#9580f4;--accent-2:#9580f4;--accent-h:#826cf0;--tint:#f4f1ff;--dark:#17142b}
+
+/* sidebar */
+.sidebar{background:var(--tint);color:var(--ink);border-right:1px solid var(--line)}
+.sidebar .logo img{filter:none}
+.side-create{background:var(--accent);color:#fff;border-radius:999px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.side-create:hover{background:var(--accent-h);box-shadow:0 14px 30px rgba(149,128,244,.35)}
+.side-nav a{color:#5a5d6a;border-radius:999px}
+.side-nav a:hover{background:#fff;color:var(--ink)}
+.side-nav a.active{background:#fff;color:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.side-help{background:#fff;border:1px solid var(--line)}
+.side-help strong{color:var(--ink)}
+.side-help span{color:var(--muted)}
+.side-help a{color:var(--accent)}
+.side-help a.wa{background:var(--accent);color:#fff}
+.side-help a.wa:hover{background:var(--accent-h)}
+
+/* topbar */
+.topbar{background:rgba(255,255,255,.88)}
+.icon-btn{color:var(--accent);background:#fff}
+.icon-btn:hover{border-color:var(--accent);background:var(--tint)}
+.avatar-btn{background:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.pop-info .avatar{background:var(--accent)}
+
+/* tombol pil */
+.btn{background:var(--accent);color:#fff;text-transform:uppercase;letter-spacing:.08em;font-size:12.5px}
+.btn:hover{background:var(--accent-h);box-shadow:0 12px 26px rgba(149,128,244,.35)}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.line:hover{background:var(--tint);border-color:var(--accent);box-shadow:none}
+.ffoot .btn{border-radius:999px}
+.btn.danger{background:#d83a3a}
+
+/* panel & tab */
+.panel{border-color:var(--line)}
+.tabs{background:var(--tint)}
+.tab:hover{color:var(--ink)}
+.tab.active{background:var(--accent);color:#fff;box-shadow:none}
+
+/* toolbar */
+.search input{background:#fff;border-color:var(--line)}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(149,128,244,.2)}
+.search .clear:hover{background:var(--tint)}
+.fbtn,.sort select{background:#fff;border-color:var(--line)}
+.fbtn:hover{border-color:var(--accent);background:var(--tint)}
+.fbtn .fc{background:var(--accent)}
+.fbtn.on{border-color:var(--accent);background:var(--tint)}
+.sort select:focus{border-color:var(--accent)}
+.af{background:var(--tint);color:#5b4fb5}
+.af button{background:rgba(149,128,244,.16)}
+.af button:hover{background:rgba(149,128,244,.3)}
+
+/* chip status */
+.chip:hover{border-color:var(--accent)}
+.chip .c{background:var(--tint)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.active .c{background:rgba(255,255,255,.25)}
+
+/* kartu rilisan */
+a.rel:hover{border-color:var(--accent);box-shadow:0 16px 34px rgba(149,128,244,.16)}
+.rel.is-draft{border-color:#cfc6fa;background:#fbfaff}
+.cover{background:var(--tint)}
+.go-ic{background:var(--tint)}
+.kick.cv{color:#5b4fb5}
+.sk{background:var(--tint);animation:skp 1.2s ease-in-out infinite}
+@keyframes skp{0%,100%{opacity:.55}50%{opacity:1}}
+.abtn{border-radius:999px}
+.abtn.dark{background:var(--accent);border-color:var(--accent)}
+.abtn.dark:hover{background:var(--accent-h)}
+.empty .ic,.d-empty .ic{background:var(--tint)}
+.pager button{border-radius:50%}
+.pager button:not(:disabled):hover{border-color:var(--accent);background:var(--tint)}
+
+/* sheet filter */
+.fx,.d-x{background:var(--tint)}
+.tile{background:#fff}
+.tile.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(149,128,244,.16);background:#fff}
+.tile.on .ti{background:var(--accent)}
+.tile .ti{background:var(--tint)}
+.ms-search input{background:#fff}
+.ms-search input:focus{border-color:var(--accent)}
+.ms-row:hover{background:var(--tint)}
+.ms-row.on .ms-box{background:var(--accent);border-color:var(--accent)}
+.ms-av{background:var(--tint)}
+.ms-c{background:var(--tint)}
+
+/* navigasi bawah (mobile) */
+.bottom{background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:0 14px 34px rgba(120,100,230,.2)}
+.b-item{color:#8a8d9a}
+.b-item.active{color:var(--accent)}
+.b-item.active .i{color:var(--accent)}
+.b-create span{background:var(--accent);color:#fff;border-radius:50%;border-color:#fff;box-shadow:0 12px 26px rgba(149,128,244,.45)}
+
+/* popup & drawer */
+.pop a:hover,.pop button.opt:hover{background:var(--tint)}
+.d-all:hover{background:var(--tint)}
+.d-item.unread{border-color:#d9d2fb;background:#faf8ff}
+.d-item .mark{background:var(--tint)}
+.d-item .mark:hover{background:#e9e3ff}
+
+/* ================= DISAMAKAN DENGAN TRANSACTIONS ================= */
+.head{padding:14px 4px 20px}
+.head small{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.head small::before{content:"";width:18px;height:3px;border-radius:3px;background:var(--accent)}
+.head h1{margin-top:8px;font-size:clamp(30px,6.4vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1.04}
+.btn{text-transform:none;letter-spacing:0;font-size:13px}
+.btn.line{color:var(--accent)}
+.sheet{border-radius:30px}
+.toast{background:var(--ink)}
+.panel{box-shadow:0 1px 2px rgba(40,24,110,.04),0 12px 28px -16px rgba(120,100,230,.28)}
+.btn.main,.btn-s:not(.line){background:var(--accent);color:#fff}
+.btn-s.line,.back,.back-m{color:var(--accent)}
+.back:hover,.back-m:hover,.btn-s.line:hover{border-color:var(--accent);background:var(--tint)}
+.card{border-color:var(--line);box-shadow:0 1px 2px rgba(40,24,110,.04),0 12px 28px -16px rgba(120,100,230,.28)}
+.input input,.input select,.pick,.ps-search input{border-color:#e8e3f9;background-color:#fbfaff}
+.input input:focus,.input select:focus,.pick:focus-visible,.pick:active,.ps-search input:focus{border-color:var(--accent);background-color:#fff;box-shadow:0 0 0 4px rgba(149,128,244,.16)}
+.input:focus-within .lead,.popt .ck{color:var(--accent)}
+.opt[aria-checked="true"]{border-color:var(--accent);background:var(--tint)}
+.opt[aria-checked="true"] .ic,.opt[aria-checked="true"] .tick{background:var(--accent);border-color:var(--accent);color:#fff}
+.pf-av{background:var(--accent)}
+.zoom input::-webkit-slider-thumb{background:var(--accent)}
+.zoom input::-moz-range-thumb{background:var(--accent)}
 </style>
 </head>
 
@@ -318,21 +440,21 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <!-- SIDEBAR -->
 <aside class="sidebar">
   <a href="https://app.dynoticcollective.com/home/" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="side-create"><svg class="i"><use href="#i-plus"/></svg>Rilis Baru</a>
-  <nav class="side-nav" aria-label="Navigasi utama">
-    <a href="https://app.dynoticcollective.com/home/"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-    <a href="https://app.dynoticcollective.com/catalog/"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-    <a href="https://app.dynoticcollective.com/transactions/"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-    <a href="https://app.dynoticcollective.com/analytics/"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
-    <a href="https://app.dynoticcollective.com/account/" class="active"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="side-create"><svg class="i"><use href="#i-plus"/></svg>New Release</a>
+  <nav class="side-nav" aria-label="Main navigation">
+    <a href="https://app.dynoticcollective.com/home/"><svg class="i"><use href="#i-home"/></svg>Home</a>
+    <a href="https://app.dynoticcollective.com/catalog/"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
+    <a href="https://app.dynoticcollective.com/transactions/"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
+    <a href="https://app.dynoticcollective.com/analytics/"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
+    <a href="https://app.dynoticcollective.com/account/" class="active"><svg class="i"><use href="#i-gear"/></svg>Account</a>
   </nav>
   <div class="side-foot">
     <div class="side-help">
-      <strong>Butuh bantuan?</strong>
-      <span>Tim kami siap membantu soal distribusi, rilis, dan katalog.</span>
+      <strong>Need help?</strong>
+      <span>Our team is ready to help with distribution, releases, and your catalog.</span>
       <div class="side-acts">
         <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" class="wa"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
       </div>
     </div>
   </div>
@@ -340,11 +462,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
 <!-- TOPBAR -->
 <header class="topbar" id="topbar">
-  <a class="back-m" href="https://app.dynoticcollective.com/account/" aria-label="Kembali ke Akun"><svg class="i"><use href="#i-left"/></svg></a>
-  <h2 class="page-title"><span class="pt-m">Edit profil</span><span class="pt-d">Akun</span></h2>
+  <a class="back-m" href="https://app.dynoticcollective.com/account/" aria-label="Back to Account"><svg class="i"><use href="#i-left"/></svg></a>
+  <h2 class="page-title"><span class="pt-m">Edit profile</span><span class="pt-d">Account</span></h2>
   <div class="top-actions">
-    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
-    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false"><span id="avatarLetter">A</span></button>
+    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
+    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profile" aria-expanded="false"><span id="avatarLetter">A</span></button>
   </div>
 </header>
 
@@ -352,25 +474,25 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <div class="pop" id="profilePopup" role="menu">
   <div class="pop-info">
     <div class="avatar" id="popAvatar">A</div>
-    <div class="nm"><strong id="profileName">Artis</strong><span id="profileEmail">-</span></div>
+    <div class="nm"><strong id="profileName">Artist</strong><span id="profileEmail">-</span></div>
   </div>
   <hr>
-  <a href="https://app.dynoticcollective.com/account/" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
-  <div class="lbl">Bantuan</div>
+  <a href="https://app.dynoticcollective.com/account/" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Account Settings</a>
+  <div class="lbl">Help</div>
   <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" role="menuitem"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
   <hr>
-  <button class="opt2 logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
+  <button class="opt2 logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Sign out</button>
 </div>
 
 <!-- NOTIFICATION DRAWER -->
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Notifikasi" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="Notifications" aria-hidden="true">
   <div class="d-head">
-    <h3>Notifikasi</h3>
+    <h3>Notifications</h3>
     <div class="dacts">
-      <button class="d-all" id="markAll" type="button">Tandai semua dibaca</button>
-      <button class="d-x" id="drawerClose" type="button" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+      <button class="d-all" id="markAll" type="button">Mark all as read</button>
+      <button class="d-x" id="drawerClose" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
   </div>
   <div class="d-list" id="drawerList"></div>
@@ -380,16 +502,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <main class="wrap">
 
   <div class="head">
-  <a class="back" href="https://app.dynoticcollective.com/account/"><svg class="i"><use href="#i-left"/></svg>Kembali ke Akun</a>
-    <small>Pengaturan Akun</small>
-    <h1>Edit profil</h1>
+  <a class="back" href="https://app.dynoticcollective.com/account/"><svg class="i"><use href="#i-left"/></svg>Back to Account</a>
+    <small>Account Settings</small>
+    <h1>Edit profile</h1>
   </div>
 
   <div class="grid">
 
     <!-- FORM -->
     <section class="card">
-      <h2>Profil</h2>
+      <h2>Profile</h2>
 
       <form id="profileForm" novalidate>
 
@@ -397,11 +519,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
           <div class="pf-av" id="pfAvatar">A</div>
           <div class="photo-side">
             <div class="photo-btns">
-              <button type="button" class="btn-s" id="photoPick"><svg class="i"><use href="#i-camera"/></svg><span id="photoPickText">Pilih foto</span></button>
-              <button type="button" class="btn-s line" id="photoAdj" hidden><svg class="i"><use href="#i-crop"/></svg>Atur posisi</button>
-              <button type="button" class="btn-s line" id="photoDel" hidden><svg class="i"><use href="#i-trash"/></svg>Hapus</button>
+              <button type="button" class="btn-s" id="photoPick"><svg class="i"><use href="#i-camera"/></svg><span id="photoPickText">Choose photo</span></button>
+              <button type="button" class="btn-s line" id="photoAdj" hidden><svg class="i"><use href="#i-crop"/></svg>Adjust</button>
+              <button type="button" class="btn-s line" id="photoDel" hidden><svg class="i"><use href="#i-trash"/></svg>Remove</button>
             </div>
-            <div class="photo-hint">JPG, PNG, atau WebP, maksimal 5 MB. Atur posisi dan zoom foto sebelum disimpan.</div>
+            <div class="photo-hint">JPG, PNG, or WebP, up to 5 MB. Position and zoom your photo before saving.</div>
             <div class="fe-photo" id="photoErr"></div>
           </div>
           <input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp" hidden>
@@ -410,15 +532,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         <div class="divider"></div>
 
         <div class="field" id="f-nama">
-          <label for="nama">Nama</label>
+          <label for="nama">Name</label>
           <div class="input"><svg class="i lead"><use href="#i-user"/></svg>
-            <input id="nama" type="text" placeholder="Nama kamu" autocomplete="name" maxlength="50"></div>
+            <input id="nama" type="text" placeholder="Your name" autocomplete="name" maxlength="50"></div>
           <div class="fe"></div>
-          <div class="note"><svg class="i"><use href="#i-info"/></svg><span>Nama harus sama dengan nama yang terdaftar di detail pembayaran.</span></div>
+          <div class="note"><svg class="i"><use href="#i-info"/></svg><span>Your name must match the name on your payout details.</span></div>
         </div>
 
         <div class="field" id="f-negara">
-          <label for="negara">Negara</label>
+          <label for="negara">Country</label>
           <div class="input"><svg class="i lead"><use href="#i-globe"/></svg>
             <button type="button" class="pick" id="negaraBtn" aria-haspopup="dialog"></button>
             <input type="hidden" id="negara"></div>
@@ -426,19 +548,19 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         </div>
 
         <div class="acts" id="profileActs">
-          <button type="submit" class="btn main" id="saveBtn" disabled><span class="spin"></span><svg class="i"><use href="#i-check"/></svg><span id="saveText">Simpan perubahan</span></button>
-          <a class="btn line" href="https://app.dynoticcollective.com/account/">Batal</a>
+          <button type="submit" class="btn main" id="saveBtn" disabled><span class="spin"></span><svg class="i"><use href="#i-check"/></svg><span id="saveText">Save changes</span></button>
+          <a class="btn line" href="https://app.dynoticcollective.com/account/">Cancel</a>
         </div>
       </form>
     </section>
 
     <!-- SIDE -->
     <section class="card">
-      <h2>Yang perlu diketahui</h2>
+      <h2>Good to know</h2>
       <ul class="tips">
-        <li><span class="ti"><svg class="i"><use href="#i-crop"/></svg></span><div><b>Atur foto sesuai keinginan</b>Geser foto untuk memilih bagian yang tampil, lalu zoom sampai pas. Bagian di dalam lingkaran yang akan dipakai.</div></li>
-        <li><span class="ti"><svg class="i"><use href="#i-wallet"/></svg></span><div><b>Nama sama dengan pembayaran</b>Pastikan nama di sini sama dengan nama pemilik pada detail pembayaran.</div></li>
-        <li><span class="ti"><svg class="i"><use href="#i-lock"/></svg></span><div><b>Email dan password</b>Diatur di menu Keamanan, bukan di halaman profil.</div></li>
+        <li><span class="ti"><svg class="i"><use href="#i-crop"/></svg></span><div><b>Frame your photo your way</b>Drag to choose what shows, then zoom until it fits. Only the area inside the circle is used.</div></li>
+        <li><span class="ti"><svg class="i"><use href="#i-wallet"/></svg></span><div><b>Match your payout name</b>Make sure this name matches the account holder on your payout details.</div></li>
+        <li><span class="ti"><svg class="i"><use href="#i-lock"/></svg></span><div><b>Email and password</b>Manage these under Security, not on the profile page.</div></li>
       </ul>
     </section>
 
@@ -449,25 +571,25 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <div class="cwrap" id="cropWrap" role="dialog" aria-modal="true" aria-labelledby="cTitle">
   <div class="csheet">
     <div class="c-head">
-      <h3 id="cTitle">Atur foto</h3>
+      <h3 id="cTitle">Adjust photo</h3>
       <div class="r">
-        <button type="button" class="c-reset" id="cReset"><svg class="i"><use href="#i-refresh"/></svg>Atur ulang</button>
-        <button type="button" class="d-x" id="cX" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+        <button type="button" class="c-reset" id="cReset"><svg class="i"><use href="#i-refresh"/></svg>Reset</button>
+        <button type="button" class="d-x" id="cX" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
       </div>
     </div>
-    <div class="cstage" id="cStage" tabindex="0" aria-label="Area pengaturan foto. Geser untuk memindahkan, gunakan plus dan minus untuk zoom.">
+    <div class="cstage" id="cStage" tabindex="0" aria-label="Photo editor. Drag to move, use plus and minus to zoom.">
       <img class="cimg" id="cImg" alt="" draggable="false">
       <div class="cmask"></div>
     </div>
     <div class="zoom">
-      <button type="button" id="cOut" aria-label="Perkecil"><svg class="i"><use href="#i-minus"/></svg></button>
+      <button type="button" id="cOut" aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button>
       <input type="range" id="cZoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom">
-      <button type="button" id="cIn" aria-label="Perbesar"><svg class="i"><use href="#i-plus"/></svg></button>
+      <button type="button" id="cIn" aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button>
     </div>
-    <div class="c-tip">Geser foto untuk mengatur posisi. Cubit atau geser slider untuk zoom.</div>
+    <div class="c-tip">Drag to position. Pinch or use the slider to zoom.</div>
     <div class="c-acts">
-      <button type="button" class="btn line" id="cCancel">Batal</button>
-      <button type="button" class="btn" id="cOk"><svg class="i"><use href="#i-check"/></svg>Pakai foto</button>
+      <button type="button" class="btn line" id="cCancel">Cancel</button>
+      <button type="button" class="btn" id="cOk"><svg class="i"><use href="#i-check"/></svg>Use photo</button>
     </div>
   </div>
 </div>
@@ -475,8 +597,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <!-- PICKER NEGARA -->
 <div class="pwrap" id="pk" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
   <div class="psheet">
-    <div class="ps-head"><h3 id="pkTitle">Pilih negara</h3><button class="d-x" type="button" id="pkX" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button></div>
-    <div class="ps-search"><svg class="i"><use href="#i-search"/></svg><input id="pkSearch" type="search" placeholder="Cari negara..." autocomplete="off"></div>
+    <div class="ps-head"><h3 id="pkTitle">Select country</h3><button class="d-x" type="button" id="pkX" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="ps-search"><svg class="i"><use href="#i-search"/></svg><input id="pkSearch" type="search" placeholder="Search country..." autocomplete="off"></div>
     <div class="ps-list" id="pkList"></div>
   </div>
 </div>
@@ -485,11 +607,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <div class="modal" id="leaveModal" role="dialog" aria-modal="true" aria-labelledby="lvTitle">
   <div class="m-box">
     <div class="ic"><svg class="i"><use href="#i-info"/></svg></div>
-    <h3 id="lvTitle">Keluar tanpa menyimpan?</h3>
-    <p>Perubahan pada profil yang belum disimpan akan hilang.</p>
+    <h3 id="lvTitle">Leave without saving?</h3>
+    <p>Your unsaved profile changes will be lost.</p>
     <div class="m-acts">
-      <button class="btn line" type="button" id="lvStay">Lanjut mengisi</button>
-      <button class="btn" type="button" id="lvLeave">Keluar</button>
+      <button class="btn line" type="button" id="lvStay">Keep editing</button>
+      <button class="btn" type="button" id="lvLeave">Sign out</button>
     </div>
   </div>
 </div>
@@ -516,7 +638,7 @@ const auth = firebase.auth();
 const db = firebase.database();
 const $ = id => document.getElementById(id);
 
-/* Worker upload-assets yang sama dengan halaman Tambah Artis (FormData field "file") */
+/* Worker upload-assets yang sama dengan halaman Tambah Artist (FormData field "file") */
 const UPLOAD_URL = "https://upload-assets.dynotic-bot.workers.dev/";
 const MAX_PHOTO_MB = 5;
 const PHOTO_SIZE = 800;   // px, hasil crop persegi
@@ -576,7 +698,7 @@ function paintAvatar(el, foto, letter){
 function letterOf(name){ return (cleanName(name).charAt(0) || "A").toUpperCase(); }
 
 function renderAvatars(){
-  const l = letterOf(profile.nama || "Artis");
+  const l = letterOf(profile.nama || "Artist");
   const savedFoto = profile.foto || "";
   paintAvatar($("profileBtn"), savedFoto, l);
   paintAvatar($("popAvatar"), savedFoto, l);
@@ -586,7 +708,7 @@ function renderPhotoBox(){
   paintAvatar($("pfAvatar"), foto, letterOf($("nama").value || profile.nama));
   $("photoDel").hidden = !foto;
   $("photoAdj").hidden = !(photoSrcFile && photoPreview);
-  $("photoPickText").textContent = foto ? "Ganti foto" : "Pilih foto";
+  $("photoPickText").textContent = foto ? "Change photo" : "Choose photo";
 }
 
 /* ================= AUTH ================= */
@@ -607,7 +729,7 @@ function loadProfile(user){
   db.ref("users/" + user.uid).once("value").then(snap => {
     profile = snap.exists() ? (snap.val() || {}) : {};
     loaded = true;
-    $("profileName").textContent = profile.nama || "Artis";
+    $("profileName").textContent = profile.nama || "Artist";
     $("nama").value = profile.nama || "";
     $("negara").value = profile.negara || "";
     renderPick();
@@ -615,9 +737,9 @@ function loadProfile(user){
     renderPhotoBox();
     updateDirty();
   }).catch(e => {
-    console.error("Gagal memuat profil:", e);
+    console.error("Failed to load profile:", e);
     loaded = true;
-    toast("Gagal memuat profil. Muat ulang halaman.");
+    toast("Failed to load profile. Please reload the page.");
   });
 }
 
@@ -633,7 +755,7 @@ const ISO = ("AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH 
 const COUNTRIES = (() => {
   let dnId = null, dnEn = null;
   try{
-    dnId = new Intl.DisplayNames(["id"], { type:"region" });
+    dnId = new Intl.DisplayNames(["en"], { type:"region" });
     dnEn = new Intl.DisplayNames(["en"], { type:"region" });
   }catch(_){}
   const out = [];
@@ -643,7 +765,7 @@ const COUNTRIES = (() => {
     if(!en || en === code) return;           // kode tidak dikenali browser
     out.push({ code:code, en:en, id:id && id !== code ? id : en });
   });
-  out.sort((a, b) => a.id.localeCompare(b.id, "id"));
+  out.sort((a, b) => a.id.localeCompare(b.id, "en"));
   const i = out.findIndex(c => c.code === "ID");
   if(i > 0) out.unshift(out.splice(i, 1)[0]); // Indonesia paling atas
   return out;
@@ -657,7 +779,7 @@ function renderPick(){
   const v = $("negara").value, c = countryByValue(v);
   $("negaraBtn").innerHTML = v
     ? '<span class="pv">' + esc(c ? c.id : v) + '</span>'
-    : '<span class="pp">Pilih negara</span>';
+    : '<span class="pp">Select country</span>';
 }
 function pkRender(){
   const v = $("negara").value.toLowerCase(), q = pkQ.toLowerCase();
@@ -667,7 +789,7 @@ function pkRender(){
     '<span class="pav" style="--h:' + hue(c.en) + '">' + esc(c.code) + '</span>' +
     '<span class="pt"><b>' + esc(c.id) + '</b><small>' + esc(c.id === c.en ? c.code : c.en) + '</small></span>' +
     '<svg class="i ck"><use href="#i-check"/></svg></button>').join("")
-    : '<div class="pnone">Negara tidak ditemukan</div>';
+    : '<div class="pnone">Country not found</div>';
 }
 function openPicker(){
   pkQ = "";
@@ -708,8 +830,8 @@ $("photoFile").addEventListener("change", e => {
   e.target.value = "";
   if(!file) return;
   photoError("");
-  if(!/^image\/(jpeg|png|webp)$/.test(file.type)){ photoError("Format harus JPG, PNG, atau WebP."); return; }
-  if(file.size > MAX_PHOTO_MB * 1024 * 1024){ photoError("Ukuran foto maksimal " + MAX_PHOTO_MB + " MB."); return; }
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type)){ photoError("Use a JPG, PNG, or WebP file."); return; }
+  if(file.size > MAX_PHOTO_MB * 1024 * 1024){ photoError("Maximum photo size is " + MAX_PHOTO_MB + " MB."); return; }
   openCrop(file, false);
 });
 
@@ -764,7 +886,7 @@ function openCrop(file, keepFile){
   im.onload = () => {
     if(Math.min(im.naturalWidth, im.naturalHeight) < MIN_SIDE){
       URL.revokeObjectURL(url);
-      photoError("Foto terlalu kecil. Sisi terpendek minimal " + MIN_SIDE + " px.");
+      photoError("Photo is too small. The shortest side must be at least " + MIN_SIDE + " px.");
       return;
     }
     if(C.url) URL.revokeObjectURL(C.url);
@@ -778,7 +900,7 @@ function openCrop(file, keepFile){
     requestAnimationFrame(() => { C.S = stage.clientWidth; cDraw(); });
     stage.focus({ preventScroll:true });
   };
-  im.onerror = () => { URL.revokeObjectURL(url); photoError("Foto tidak bisa dibaca. Coba file lain."); };
+  im.onerror = () => { URL.revokeObjectURL(url); photoError("Could not read this photo. Try another file."); };
   im.src = url;
 }
 function closeCrop(){
@@ -865,7 +987,7 @@ $("cOk").addEventListener("click", () => {
   ctx.drawImage(C.img, sx, sy, side, side, 0, 0, out, out);
 
   c.toBlob(b => {
-    if(!b){ photoError("Foto tidak bisa diproses. Coba lagi."); closeCrop(); return; }
+    if(!b){ photoError("Could not process this photo. Try again."); closeCrop(); return; }
     if(photoPreview) URL.revokeObjectURL(photoPreview);
     photoBlob = b;
     uploadedUrl = null;                 // foto berubah, unggahan sebelumnya tidak dipakai lagi
@@ -905,14 +1027,14 @@ $("profileForm").addEventListener("submit", async e => {
   let first = null;
   const bad = (id, m, focusId) => { setBad(id, m); if(!first) first = focusId || id; };
 
-  if(!nama) bad("nama", "Nama wajib diisi.");
-  else if(nama.length < 2) bad("nama", "Nama terlalu pendek.");
-  if(!negara) bad("negara", "Pilih negara.", "negaraBtn");
+  if(!nama) bad("nama", "Name is required.");
+  else if(nama.length < 2) bad("nama", "Name is too short.");
+  if(!negara) bad("negara", "Select a country.", "negaraBtn");
   if(first){ $(first).focus(); return; }
 
   saving = true;
   $("saveBtn").classList.add("loading");
-  $("saveText").textContent = photoBlob ? "Mengunggah foto…" : "Menyimpan…";
+  $("saveText").textContent = photoBlob ? "Uploading photo…" : "Saving…";
   $("saveBtn").disabled = true;
 
   let stage = "upload";
@@ -929,7 +1051,7 @@ $("profileForm").addEventListener("submit", async e => {
     }
 
     stage = "save";
-    $("saveText").textContent = "Menyimpan…";
+    $("saveText").textContent = "Saving…";
     await db.ref("users/" + uid).update(upd);
 
     profile.nama = nama;
@@ -941,14 +1063,14 @@ $("profileForm").addEventListener("submit", async e => {
     $("profileName").textContent = nama;
     renderAvatars();
     renderPhotoBox();
-    toast("Profil diperbarui.");
+    toast("Profile updated.");
   }catch(err){
-    console.error("Gagal menyimpan profil:", err);
-    toast(stage === "upload" ? "Gagal mengunggah foto, coba lagi." : "Gagal menyimpan. Coba lagi.");
+    console.error("Failed to save profile:", err);
+    toast(stage === "upload" ? "Photo upload failed, please try again." : "Failed to save. Please try again.");
   }finally{
     saving = false;
     $("saveBtn").classList.remove("loading");
-    $("saveText").textContent = "Simpan perubahan";
+    $("saveText").textContent = "Save changes";
     updateDirty();
   }
 });
@@ -990,7 +1112,7 @@ $("logoutBtn").addEventListener("click", () => {
   leaving = true;
   auth.signOut()
     .then(() => { location.href = ROUTES.login; })
-    .catch(e => { leaving = false; console.error("Gagal keluar:", e); toast("Gagal keluar, coba lagi."); });
+    .catch(e => { leaving = false; console.error("Sign out failed:", e); toast("Failed to sign out, please try again."); });
 });
 
 /* ================= NOTIFIKASI ================= */
@@ -1003,7 +1125,7 @@ function loadMessages(uid){
     messages.sort((a, b) => (a.read ? 1 : 0) - (b.read ? 1 : 0));
     renderBadge();
     renderDrawer();
-  }, e => console.error("Gagal memuat notifikasi:", e));
+  }, e => console.error("Failed to load notifications:", e));
 }
 function renderBadge(){
   const n = messages.filter(m => !m.read).length;
@@ -1016,7 +1138,7 @@ function renderDrawer(){
   const list = $("drawerList");
   list.innerHTML = "";
   if(!messages.length){
-    list.innerHTML = '<div class="d-empty"><svg class="i"><use href="#i-check"/></svg>Belum ada notifikasi.</div>';
+    list.innerHTML = '<div class="d-empty"><svg class="i"><use href="#i-check"/></svg>No notifications yet.</div>';
     return;
   }
   messages.slice(0, 50).forEach(m => {
@@ -1029,7 +1151,7 @@ function renderDrawer(){
       const mark = document.createElement("button");
       mark.type = "button";
       mark.className = "mark";
-      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Tandai dibaca';
+      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Mark as read';
       mark.addEventListener("click", () => markRead(m.key));
       item.querySelector(".row > div").appendChild(mark);
     }
@@ -1038,7 +1160,7 @@ function renderDrawer(){
 }
 function markRead(key){
   if(!currentUser) return;
-  db.ref("messages_inbox/" + currentUser.uid + "/" + key + "/read").set(true).catch(() => toast("Gagal menandai pesan."));
+  db.ref("messages_inbox/" + currentUser.uid + "/" + key + "/read").set(true).catch(() => toast("Failed to mark message."));
 }
 $("markAll").addEventListener("click", () => {
   if(!currentUser) return;
@@ -1046,8 +1168,8 @@ $("markAll").addEventListener("click", () => {
   messages.forEach(m => { if(!m.read) u[m.key + "/read"] = true; });
   if(!Object.keys(u).length) return;
   db.ref("messages_inbox/" + currentUser.uid).update(u)
-    .then(() => toast("Semua pesan ditandai dibaca."))
-    .catch(() => toast("Gagal menandai pesan."));
+    .then(() => toast("All messages marked as read."))
+    .catch(() => toast("Failed to mark message."));
 });
 
 /* ================= DRAWER ================= */
