@@ -158,8 +158,9 @@ html{background:#fff}
 body{background:#fff}
 .panel{background:var(--tint);color:var(--ink)}
 .panel::before,.panel::after{display:none}
-.panel h1 span{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--accent)}
+.panel h1 span{text-wrap:balance;background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--accent)}
 .panel p.tag,.panel-foot{color:var(--muted)}
+.panel p.tag{max-width:430px}
 .input .lead,.input:focus-within .lead,.eye,.foot .i,.back .i,.who .i,.mail .i{color:var(--accent)}
 .eye:hover{background:var(--tint);color:var(--accent)}
 .back:hover{background:var(--tint);color:var(--ink)}
@@ -288,7 +289,7 @@ body{background:#fff}
   <!-- BRAND PANEL -->
   <aside class="panel">
     
-    <a href="https://dynoticcollective.com" class="logo" aria-label="Dynotic Collective">
+    <a href="https://dynoticcollective.com/" class="logo" aria-label="Dynotic Collective">
       <img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective">
     </a>
 
