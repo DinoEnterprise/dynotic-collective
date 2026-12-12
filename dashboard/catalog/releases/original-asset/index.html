@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -770,24 +770,24 @@ audio{border-radius:999px;margin-top:16px}
   <a href="https://app.dynoticcollective.com/dashboard" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
 
   <a href="https://app.dynoticcollective.com/catalog/releases/create" class="side-create">
-    <svg class="i"><use href="#i-plus"/></svg>Rilis Baru
+    <svg class="i"><use href="#i-plus"/></svg>New Release
   </a>
 
-  <nav class="side-nav" aria-label="Navigasi utama">
-    <a href="https://app.dynoticcollective.com/dashboard"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-    <a href="https://app.dynoticcollective.com/catalog/releases" class="active"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-    <a href="https://app.dynoticcollective.com/transactions"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-    <a href="https://app.dynoticcollective.com/analytics"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
-    <a href="https://app.dynoticcollective.com/account"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
+  <nav class="side-nav" aria-label="Main navigation">
+    <a href="https://app.dynoticcollective.com/dashboard"><svg class="i"><use href="#i-home"/></svg>Home</a>
+    <a href="https://app.dynoticcollective.com/catalog/releases" class="active"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
+    <a href="https://app.dynoticcollective.com/transactions"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
+    <a href="https://app.dynoticcollective.com/analytics"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
+    <a href="https://app.dynoticcollective.com/account"><svg class="i"><use href="#i-gear"/></svg>Account</a>
   </nav>
 
   <div class="side-foot">
     <div class="side-help">
-      <strong>Butuh bantuan?</strong>
-      <span>Tim kami siap membantu soal distribusi, rilis, dan katalog.</span>
+      <strong>Need help?</strong>
+      <span>Our team is ready to help with distribution, releases, and your catalog.</span>
       <div class="side-acts">
         <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" class="wa"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
       </div>
     </div>
   </div>
@@ -795,15 +795,15 @@ audio{border-radius:999px;margin-top:16px}
 
 <!-- TOPBAR -->
 <header class="topbar" id="topbar">
-  <a class="back-m" href="https://app.dynoticcollective.com/catalog/releases/create" aria-label="Kembali"><svg class="i"><use href="#i-left"/></svg></a>
+  <a class="back-m" href="https://app.dynoticcollective.com/catalog/releases/create" aria-label="Back"><svg class="i"><use href="#i-left"/></svg></a>
   <h2 class="page-title">Digital Music Distribution</h2>
 
   <div class="top-actions">
-    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi">
+    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifications">
       <svg class="i"><use href="#i-bell"/></svg>
       <span class="badge" id="notifBadge">0</span>
     </button>
-    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false">A</button>
+    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profile" aria-expanded="false">A</button>
   </div>
 </header>
 
@@ -812,27 +812,27 @@ audio{border-radius:999px;margin-top:16px}
   <div class="pop-info">
     <div class="avatar" id="popAvatar">A</div>
     <div class="nm">
-      <strong id="profileName">Artis</strong>
+      <strong id="profileName">Artist</strong>
       <span id="profileEmail">-</span>
     </div>
   </div>
   <hr>
-  <a href="https://app.dynoticcollective.com/account" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
-  <div class="lbl">Bantuan</div>
+  <a href="https://app.dynoticcollective.com/account" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Account Settings</a>
+  <div class="lbl">Help</div>
   <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" role="menuitem"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
   <hr>
-  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
+  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Log out</button>
 </div>
 
 <!-- NOTIFICATION DRAWER -->
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Notifikasi" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="Notifications" aria-hidden="true">
   <div class="d-head">
-    <h3>Notifikasi</h3>
+    <h3>Notifications</h3>
     <div class="acts">
-      <button class="d-all" id="markAll" type="button">Tandai semua dibaca</button>
-      <button class="d-x" id="drawerClose" type="button" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+      <button class="d-all" id="markAll" type="button">Mark all as read</button>
+      <button class="d-x" id="drawerClose" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
   </div>
   <div class="d-list" id="drawerList"></div>
@@ -840,17 +840,17 @@ audio{border-radius:999px;margin-top:16px}
 
 
 <main class="wrap">
-<a class="back-d" href="https://app.dynoticcollective.com/catalog/releases/create"><svg class="i"><use href="#i-left"/></svg>Kembali</a>
+<a class="back-d" href="https://app.dynoticcollective.com/catalog/releases/create"><svg class="i"><use href="#i-left"/></svg>Back</a>
 <div class="layout">
 
   <aside class="side">
-    <div class="h-label"><svg class="i"><use href="#i-disc"/></svg><span id="stepCount">Langkah 1 dari 3</span></div>
+    <div class="h-label"><svg class="i"><use href="#i-disc"/></svg><span id="stepCount">Step 1 of 3</span></div>
     <h1 class="h-title">Digital Music Distribution</h1>
-    <p class="h-sub">Distribusikan musik original kamu lewat Dynotic.</p>
-    <div class="stepper" role="tablist" aria-label="Langkah pengajuan">
-      <button type="button" class="st active" id="s1" role="tab"><span class="n"><span class="num">1</span><svg class="i ck"><use href="#i-check"/></svg></span><span class="tx"><b>Detail</b><span class="d">Informasi rilisan</span></span></button>
-      <button type="button" class="st" id="s2" role="tab"><span class="n"><span class="num">2</span><svg class="i ck"><use href="#i-check"/></svg></span><span class="tx"><b>Upload</b><span class="d">Cover art dan audio</span></span></button>
-      <button type="button" class="st" id="s3" role="tab"><span class="n"><span class="num">3</span><svg class="i ck"><use href="#i-check"/></svg></span><span class="tx"><b>Review</b><span class="d">Periksa dan kirim</span></span></button>
+    <p class="h-sub">Distribute your original music through Dynotic.</p>
+    <div class="stepper" role="tablist" aria-label="Request steps">
+      <button type="button" class="st active" id="s1" role="tab"><span class="n"><span class="num">1</span><svg class="i ck"><use href="#i-check"/></svg></span><span class="tx"><b>Detail</b><span class="d">Release information</span></span></button>
+      <button type="button" class="st" id="s2" role="tab"><span class="n"><span class="num">2</span><svg class="i ck"><use href="#i-check"/></svg></span><span class="tx"><b>Upload</b><span class="d">Cover art and audio</span></span></button>
+      <button type="button" class="st" id="s3" role="tab"><span class="n"><span class="num">3</span><svg class="i ck"><use href="#i-check"/></svg></span><span class="tx"><b>Review</b><span class="d">Check and submit</span></span></button>
     </div>
   </aside>
 
@@ -859,106 +859,106 @@ audio{border-radius:999px;margin-top:16px}
 
     <!-- ============ LANGKAH 1: DETAIL ============ -->
     <div id="step1" class="section">
-      <div class="sec-title">Detail rilisan</div>
-      <p class="sec-desc">Isi data rilisan dengan benar. Kolom bertanda <span style="color:var(--red)">*</span> wajib diisi.</p>
+      <div class="sec-title">Release details</div>
+      <p class="sec-desc">Fill in your release details accurately. Fields marked with <span style="color:var(--red)">*</span> are required.</p>
 
       <div class="note draft" id="draftBar" hidden>
-        <div><b>Ada draft tersimpan</b><span id="draftTitle"></span></div>
-        <div class="dbtn"><button type="button" class="btn sm" id="draftUse">Lanjutkan</button><button type="button" class="btn sm" id="draftDel">Hapus</button></div>
+        <div><b>You have a saved draft</b><span id="draftTitle"></span></div>
+        <div class="dbtn"><button type="button" class="btn sm" id="draftUse">Continue</button><button type="button" class="btn sm" id="draftDel">Delete</button></div>
       </div>
 
-      <div class="note"><b>Siapkan dulu:</b> cover art JPG/PNG persegi (1:1) minimal 3000×3000 px, file audio MP3 atau WAV, dan nama penulis lagu. Tanggal rilis minimal 14 hari dari hari ini. Saat ini hanya tipe <b>Single</b> yang didukung.</div>
+      <div class="note"><b>Have ready:</b> a square (1:1) JPG/PNG cover art of at least 3000×3000 px, an MP3 or WAV audio file, and the songwriter's name. The release date must be at least 14 days from today. Currently only the <b>Single</b> type is supported.</div>
 
       <section class="acc open" id="acc1">
-        <button type="button" class="acc-h" aria-expanded="true" aria-controls="acc1b"><span class="acc-ic"><svg class="i"><use href="#i-disc"/></svg></span><span class="acc-t"><b>Informasi Rilisan</b><small>Judul, tanggal rilis, label</small></span><span class="acc-dot">Lengkapi</span><svg class="i acc-chev"><use href="#i-chev-d"/></svg></button>
+        <button type="button" class="acc-h" aria-expanded="true" aria-controls="acc1b"><span class="acc-ic"><svg class="i"><use href="#i-disc"/></svg></span><span class="acc-t"><b>Release Information</b><small>Title, release date, label</small></span><span class="acc-dot">Incomplete</span><svg class="i acc-chev"><use href="#i-chev-d"/></svg></button>
         <div class="acc-b" id="acc1b">
 <div class="row2">
-  <div class="field" data-f="title"><label class="label" for="title">Judul Lagu <span class="req">*</span></label><input class="input" id="title" placeholder="Judul lagu kamu" autocomplete="off"><div class="err-msg"></div></div>
-  <div class="field"><label class="label" for="version">Versi <small>Opsional</small></label><input class="input" id="version" placeholder="mis. Akustik, Remix, Live" autocomplete="off"><div class="hint">Isi hanya jika ini versi lain dari lagu yang sama.</div></div>
+  <div class="field" data-f="title"><label class="label" for="title">Song Title <span class="req">*</span></label><input class="input" id="title" placeholder="Your song title" autocomplete="off"><div class="err-msg"></div></div>
+  <div class="field"><label class="label" for="version">Version <small>Optional</small></label><input class="input" id="version" placeholder="e.g. Acoustic, Remix, Live" autocomplete="off"><div class="hint">Only fill this in if this is another version of the same song.</div></div>
 </div>
 <div class="row2">
-  <div class="field" data-f="releaseDate"><label class="label" for="releaseDate">Tanggal Rilis <span class="req">*</span></label><input class="input" type="date" id="releaseDate"><div class="err-msg"></div><div class="hint">Minimal 14 hari dari hari ini.</div></div>
-  <div class="field" data-f="labelName"><label class="label" for="labelName">Label <small>Opsional</small></label><input class="input" id="labelName" value="Dynotic Collective" placeholder="Nama label (boleh dikosongkan)" autocomplete="off"><div class="err-msg"></div><div class="hint">Default Dynotic Collective. Boleh diubah atau dikosongkan.</div></div>
+  <div class="field" data-f="releaseDate"><label class="label" for="releaseDate">Release Date <span class="req">*</span></label><input class="input" type="date" id="releaseDate"><div class="err-msg"></div><div class="hint">At least 14 days from today.</div></div>
+  <div class="field" data-f="labelName"><label class="label" for="labelName">Label <small>Optional</small></label><input class="input" id="labelName" value="Dynotic Collective" placeholder="Label name (can be left empty)" autocomplete="off"><div class="err-msg"></div><div class="hint">Defaults to Dynotic Collective. You can change it or leave it empty.</div></div>
 </div>
 <div class="field" data-f="prevRel">
-  <label class="label" id="prevRelLbl">Apakah lagu ini sudah pernah dirilis sebelumnya? <span class="req">*</span></label>
+  <label class="label" id="prevRelLbl">Has this song been released before? <span class="req">*</span></label>
   <div class="tiles keep" id="prevRelSeg" role="radiogroup" aria-labelledby="prevRelLbl">
     <input type="hidden" id="prevRel">
-    <button type="button" class="tile" role="radio" aria-checked="false" data-v="no"><span class="dot"><svg class="i"><use href="#i-check"/></svg></span><span><b>Belum</b><small>Rilis perdana</small></span></button>
-    <button type="button" class="tile" role="radio" aria-checked="false" data-v="yes"><span class="dot"><svg class="i"><use href="#i-check"/></svg></span><span><b>Sudah</b><small>Pernah rilis di tempat lain</small></span></button>
+    <button type="button" class="tile" role="radio" aria-checked="false" data-v="no"><span class="dot"><svg class="i"><use href="#i-check"/></svg></span><span><b>No</b><small>First release</small></span></button>
+    <button type="button" class="tile" role="radio" aria-checked="false" data-v="yes"><span class="dot"><svg class="i"><use href="#i-check"/></svg></span><span><b>Yes</b><small>Released elsewhere before</small></span></button>
   </div>
   <div class="err-msg"></div>
 </div>
 <div class="field" data-f="prevDate" id="prevDateWrap" hidden>
-  <label class="label" for="prevDate">Tanggal Rilis Asli <span class="req">*</span></label>
-  <input class="input" type="date" id="prevDate"><div class="err-msg"></div><div class="hint">Tanggal pertama kali lagu ini dirilis ke publik.</div>
+  <label class="label" for="prevDate">Original Release Date <span class="req">*</span></label>
+  <input class="input" type="date" id="prevDate"><div class="err-msg"></div><div class="hint">The date this song was first released to the public.</div>
 </div>
 <div class="row2" id="prevCodes" hidden>
-  <div class="field" data-f="isrc"><label class="label" for="isrc">Kode ISRC <span class="req">*</span></label><input class="input" id="isrc" placeholder="mis. IDA012600001" autocomplete="off" autocapitalize="characters" maxlength="15"><div class="err-msg"></div><div class="hint">12 karakter, sesuai rilisan sebelumnya.</div></div>
-  <div class="field" data-f="upc"><label class="label" for="upc">Kode UPC <span class="req">*</span></label><input class="input" id="upc" inputmode="numeric" placeholder="mis. 123456789012" autocomplete="off" maxlength="13"><div class="err-msg"></div><div class="hint">12 atau 13 angka, sesuai rilisan sebelumnya.</div></div>
+  <div class="field" data-f="isrc"><label class="label" for="isrc">ISRC Code <span class="req">*</span></label><input class="input" id="isrc" placeholder="e.g. IDA012600001" autocomplete="off" autocapitalize="characters" maxlength="15"><div class="err-msg"></div><div class="hint">12 characters, matching the previous release.</div></div>
+  <div class="field" data-f="upc"><label class="label" for="upc">UPC Code <span class="req">*</span></label><input class="input" id="upc" inputmode="numeric" placeholder="e.g. 123456789012" autocomplete="off" maxlength="13"><div class="err-msg"></div><div class="hint">12 or 13 digits, matching the previous release.</div></div>
 </div>
         </div>
       </section>
       <section class="acc" id="acc2">
-        <button type="button" class="acc-h" aria-expanded="false" aria-controls="acc2b"><span class="acc-ic"><svg class="i"><use href="#i-music"/></svg></span><span class="acc-t"><b>Detail Audio</b><small>Explicit, jenis audio, bahasa, lirik</small></span><span class="acc-dot">Lengkapi</span><svg class="i acc-chev"><use href="#i-chev-d"/></svg></button>
+        <button type="button" class="acc-h" aria-expanded="false" aria-controls="acc2b"><span class="acc-ic"><svg class="i"><use href="#i-music"/></svg></span><span class="acc-t"><b>Detail Audio</b><small>Explicit, audio type, language, lyrics</small></span><span class="acc-dot">Incomplete</span><svg class="i acc-chev"><use href="#i-chev-d"/></svg></button>
         <div class="acc-b" id="acc2b" hidden>
 <div class="row2">
-  <div class="field" data-f="explicit"><div class="label" id="explicitLbl">Konten Explicit <span class="req">*</span></div><div class="combo" id="explicitCombo"></div><div class="err-msg"></div><div class="hint">Pilih Explicit jika lirik mengandung kata kasar, seksual, atau kekerasan.</div></div>
-  <div class="field" data-f="vocal"><div class="label" id="vocalLbl">Jenis Audio <span class="req">*</span></div><div class="combo" id="vocalCombo"></div><div class="err-msg"></div><div class="hint">Pilih Instrumen jika lagu tanpa vokal.</div></div>
+  <div class="field" data-f="explicit"><div class="label" id="explicitLbl">Explicit Content <span class="req">*</span></div><div class="combo" id="explicitCombo"></div><div class="err-msg"></div><div class="hint">Choose Explicit if the lyrics contain profanity, sexual content, or violence.</div></div>
+  <div class="field" data-f="vocal"><div class="label" id="vocalLbl">Audio Type <span class="req">*</span></div><div class="combo" id="vocalCombo"></div><div class="err-msg"></div><div class="hint">Choose Instrumental if the song has no vocals.</div></div>
 </div>
 <div class="row2">
-  <div class="field" data-f="audioLang" id="audioLangField"><label class="label" id="audioLangLbl">Bahasa Audio <span class="req">*</span></label><div class="combo" id="audioLangCombo"></div><div class="err-msg"></div><div class="hint">Bahasa yang dinyanyikan, mis. Indonesian.</div></div>
-  <div class="field" data-f="titleLang"><label class="label" id="titleLangLbl">Bahasa Judul <span class="req">*</span></label><div class="combo" id="titleLangCombo"></div><div class="err-msg"></div><div class="hint">Bahasa pada judul, mis. Indonesian.</div></div>
+  <div class="field" data-f="audioLang" id="audioLangField"><label class="label" id="audioLangLbl">Audio Language <span class="req">*</span></label><div class="combo" id="audioLangCombo"></div><div class="err-msg"></div><div class="hint">The language that is sung, e.g. Indonesian.</div></div>
+  <div class="field" data-f="titleLang"><label class="label" id="titleLangLbl">Title Language <span class="req">*</span></label><div class="combo" id="titleLangCombo"></div><div class="err-msg"></div><div class="hint">The language of the title, e.g. Indonesian.</div></div>
 </div>
 <div class="field" data-f="tiktokStart">
-  <label class="label" for="tiktokStart">Preview TikTok <small>Opsional</small></label>
-  <input class="input" id="tiktokStart" inputmode="numeric" placeholder="mis. 0030" maxlength="5" autocomplete="off"><div class="err-msg"></div>
-  <div class="hint">Ketik 4 angka menit dan detik bagian lagu yang jadi cuplikan TikTok. Mis. ketik 0030 jadi 00:30, atau 0145 jadi 01:45.</div>
+  <label class="label" for="tiktokStart">Preview TikTok <small>Optional</small></label>
+  <input class="input" id="tiktokStart" inputmode="numeric" placeholder="e.g. 0030" maxlength="5" autocomplete="off"><div class="err-msg"></div>
+  <div class="hint">Type 4 digits for the minutes and seconds of the part of the song used as the TikTok clip. E.g. type 0030 for 00:30, or 0145 for 01:45.</div>
 </div>
 <div class="field">
-  <label class="label" for="lyrics">Lirik <small>Opsional</small></label>
-  <textarea class="input" id="lyrics" placeholder="Tempel lirik lagu kamu di sini, satu baris per kalimat."></textarea>
-  <div class="hint" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">Dipakai untuk fitur lirik di Apple Music dan lainnya. <button type="button" class="btn sm" id="lyricsFileBtn"><svg class="i"><use href="#i-upload"/></svg>Impor file .txt</button></div>
+  <label class="label" for="lyrics">Lyrics <small>Optional</small></label>
+  <textarea class="input" id="lyrics" placeholder="Paste your song lyrics here, one line per sentence."></textarea>
+  <div class="hint" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">Used for lyrics features on Apple Music and others. <button type="button" class="btn sm" id="lyricsFileBtn"><svg class="i"><use href="#i-upload"/></svg>Import .txt file</button></div>
   <input type="file" id="lyricsFile" class="vh" accept=".txt,text/plain">
 </div>
         </div>
       </section>
       <section class="acc" id="acc3">
-        <button type="button" class="acc-h" aria-expanded="false" aria-controls="acc3b"><span class="acc-ic"><svg class="i"><use href="#i-user"/></svg></span><span class="acc-t"><b>Informasi Artis</b><small>Artist, featuring, genre</small></span><span class="acc-dot">Lengkapi</span><svg class="i acc-chev"><use href="#i-chev-d"/></svg></button>
+        <button type="button" class="acc-h" aria-expanded="false" aria-controls="acc3b"><span class="acc-ic"><svg class="i"><use href="#i-user"/></svg></span><span class="acc-t"><b>Artist Information</b><small>Artist, featuring, genre</small></span><span class="acc-dot">Incomplete</span><svg class="i acc-chev"><use href="#i-chev-d"/></svg></button>
         <div class="acc-b" id="acc3b" hidden>
 <div class="row2">
-  <div class="field" data-f="artist"><label class="label" id="artistLbl">Nama Artist <span class="req">*</span></label><div class="combo" id="artistCombo"></div><div class="err-msg"></div>
-    <div class="rt-warn" id="artistEmpty" hidden>Kamu belum punya artist. <a href="https://app.dynoticcollective.com/catalog/artists/create/">Buat artist dulu</a>, lalu kembali ke sini.</div></div>
-  <div class="field" data-f="featuring"><label class="label" id="featuringLbl">Featuring <small>Opsional</small></label><div class="combo" id="featuringCombo"></div><div class="err-msg"></div></div>
+  <div class="field" data-f="artist"><label class="label" id="artistLbl">Artist Name <span class="req">*</span></label><div class="combo" id="artistCombo"></div><div class="err-msg"></div>
+    <div class="rt-warn" id="artistEmpty" hidden>You don't have an artist yet. <a href="https://app.dynoticcollective.com/catalog/artists/create/">Create an artist first</a>, then come back here.</div></div>
+  <div class="field" data-f="featuring"><label class="label" id="featuringLbl">Featuring <small>Optional</small></label><div class="combo" id="featuringCombo"></div><div class="err-msg"></div></div>
 </div>
 <div class="row2">
-  <div class="field" data-f="genre"><label class="label" id="genreLbl">Genre Utama <span class="req">*</span></label><div class="combo" id="genreCombo"></div><div class="err-msg"></div></div>
-  <div class="field" data-f="genre2"><label class="label" id="genre2Lbl">Genre Kedua <small>Opsional</small></label><div class="combo" id="genre2Combo"></div><div class="err-msg"></div><div class="hint">mis. utama Pop, kedua R&amp;B/Soul.</div></div>
+  <div class="field" data-f="genre"><label class="label" id="genreLbl">Primary Genre <span class="req">*</span></label><div class="combo" id="genreCombo"></div><div class="err-msg"></div></div>
+  <div class="field" data-f="genre2"><label class="label" id="genre2Lbl">Secondary Genre <small>Optional</small></label><div class="combo" id="genre2Combo"></div><div class="err-msg"></div><div class="hint">e.g. primary Pop, secondary R&amp;B/Soul.</div></div>
 </div>
         </div>
       </section>
       <section class="acc" id="acc4">
-        <button type="button" class="acc-h" aria-expanded="false" aria-controls="acc4b"><span class="acc-ic"><svg class="i"><use href="#i-file"/></svg></span><span class="acc-t"><b>Informasi Tambahan</b><small>Kredit dan hak cipta</small></span><span class="acc-dot">Lengkapi</span><svg class="i acc-chev"><use href="#i-chev-d"/></svg></button>
+        <button type="button" class="acc-h" aria-expanded="false" aria-controls="acc4b"><span class="acc-ic"><svg class="i"><use href="#i-file"/></svg></span><span class="acc-t"><b>Additional Information</b><small>Credits and copyright</small></span><span class="acc-dot">Incomplete</span><svg class="i acc-chev"><use href="#i-chev-d"/></svg></button>
         <div class="acc-b" id="acc4b" hidden>
 <div class="row2">
-  <div class="field" data-f="composer"><label class="label" for="composer">Composer <small>Pencipta lagu</small> <span class="req">*</span></label><input class="input" id="composer" placeholder="Nama composer kamu" autocomplete="off"><div class="err-msg"></div><div class="hint">Nama asli sesuai data diri yang sah. Pisahkan beberapa nama dengan koma.</div></div>
-  <div class="field" data-f="lyricist" id="lyricistField"><label class="label" for="lyricist">Lyricist <small>Penulis lirik</small> <span class="req">*</span></label><input class="input" id="lyricist" placeholder="Nama lyricist kamu" autocomplete="off"><div class="err-msg"></div><div class="hint">Pisahkan beberapa nama dengan koma.</div></div>
+  <div class="field" data-f="composer"><label class="label" for="composer">Composer <small>Songwriter</small> <span class="req">*</span></label><input class="input" id="composer" placeholder="Your composer name" autocomplete="off"><div class="err-msg"></div><div class="hint">Your real name as shown on your legal ID. Separate multiple names with commas.</div></div>
+  <div class="field" data-f="lyricist" id="lyricistField"><label class="label" for="lyricist">Lyricist <small>Lyric writer</small> <span class="req">*</span></label><input class="input" id="lyricist" placeholder="Your lyricist name" autocomplete="off"><div class="err-msg"></div><div class="hint">Separate multiple names with commas.</div></div>
 </div>
-<div class="field"><label class="label" for="producer">Producer <small>Opsional</small></label><input class="input" id="producer" placeholder="Nama producer kamu" autocomplete="off"></div>
+<div class="field"><label class="label" for="producer">Producer <small>Optional</small></label><input class="input" id="producer" placeholder="Your producer name" autocomplete="off"></div>
 <div class="row2">
-  <div class="field"><label class="label" for="pOwner">Pemilik Hak Cipta (℗ &amp; ©) <small>Opsional</small></label><input class="input" id="pOwner" placeholder="Dynotic" autocomplete="off"><div class="hint">Nama yang tampil di toko musik. Kosongkan untuk memakai “Dynotic”.</div></div>
-  <div class="field" data-f="pYear"><div class="label" id="pYearLbl">Tahun Hak Cipta</div><div class="combo" id="pYearCombo"></div></div>
+  <div class="field"><label class="label" for="pOwner">Copyright Owner (℗ &amp; ©) <small>Optional</small></label><input class="input" id="pOwner" placeholder="Dynotic" autocomplete="off"><div class="hint">The name shown in music stores. Leave empty to use “Dynotic”.</div></div>
+  <div class="field" data-f="pYear"><div class="label" id="pYearLbl">Copyright Year</div><div class="combo" id="pYearCombo"></div></div>
 </div>
         </div>
       </section>
 
       <div class="grp">
-        <div class="grp-t">Deklarasi hak</div>
+        <div class="grp-t">Rights declaration</div>
         <div class="field" data-f="rights">
           <label class="agree rights">
             <input type="checkbox" id="rights" class="vh">
             <span class="box"><svg class="i"><use href="#i-check"/></svg></span>
-            <span>Saya menyatakan lagu ini adalah karya original saya, tidak mengandung sample atau rekaman milik orang lain tanpa izin, dan bukan cover lagu orang lain. (Untuk lagu cover, gunakan menu Cover to Master.)</span>
+            <span>I declare that this song is my original work, does not contain samples or recordings owned by others without permission, and is not a cover of someone else's song. (For cover songs, use the Cover to Master menu.)</span>
           </label>
           <div class="err-msg"></div>
         </div>
@@ -968,7 +968,7 @@ audio{border-radius:999px;margin-top:16px}
     <!-- ============ LANGKAH 2: UPLOAD ============ -->
     <div id="step2" class="section" hidden>
       <div class="sec-title">Upload file</div>
-      <p class="sec-desc">Pilih file cover art dan audio, upload berjalan otomatis. Untuk mengganti file, hapus dulu file yang lama.</p>
+      <p class="sec-desc">Choose your cover art and audio files; uploading starts automatically. To replace a file, delete the old one first.</p>
       <div class="up-grid">
         <div>
           <div class="label" style="margin-top:20px">Cover Art <span class="req">*</span></div>
@@ -979,42 +979,42 @@ audio{border-radius:999px;margin-top:16px}
               <img id="coverPreview" alt="" hidden>
               <span class="thumb-busy" id="coverPct">0%</span>
             </span>
-            <span class="up-info"><span class="up-t" id="coverName">Upload cover art</span><span class="up-s" id="coverSub">JPG atau PNG, persegi 1:1, minimal 3000×3000 px</span></span>
-            <span class="up-pill"><svg class="i"><use href="#i-plus"/></svg>Pilih gambar</span>
-            <button type="button" class="rm" id="coverRm" hidden aria-label="Hapus cover"><svg class="i"><use href="#i-trash"/></svg></button>
+            <span class="up-info"><span class="up-t" id="coverName">Upload cover art</span><span class="up-s" id="coverSub">JPG or PNG, square 1:1, at least 3000×3000 px</span></span>
+            <span class="up-pill"><svg class="i"><use href="#i-plus"/></svg>Choose image</span>
+            <button type="button" class="rm" id="coverRm" hidden aria-label="Remove cover"><svg class="i"><use href="#i-trash"/></svg></button>
             <div class="up-bar"><i id="coverBar"></i></div>
           </label>
           <div class="u-status" id="coverStatus"></div>
         </div>
         <div>
-          <div class="label" style="margin-top:20px">File Audio <span class="req">*</span></div>
+          <div class="label" style="margin-top:20px">Audio File <span class="req">*</span></div>
           <label class="drop" id="audioDrop">
             <input id="audio" class="vh" type="file" accept="audio/mpeg,audio/wav,audio/x-wav">
             <span class="thumb sm"><span class="up-ic"><svg class="i"><use href="#i-music"/></svg></span><span class="thumb-busy" id="audioPct">0%</span></span>
-            <span class="up-info"><span class="up-t" id="audioName">Upload file audio</span><span class="up-s" id="audioSub">MP3 atau WAV (disarankan WAV)</span></span>
-            <span class="up-pill"><svg class="i"><use href="#i-plus"/></svg><span id="audioPillTx">Pilih file</span></span>
-            <button type="button" class="rm" id="audioRm" hidden aria-label="Hapus audio"><svg class="i"><use href="#i-trash"/></svg></button>
+            <span class="up-info"><span class="up-t" id="audioName">Upload audio file</span><span class="up-s" id="audioSub">MP3 or WAV (WAV recommended)</span></span>
+            <span class="up-pill"><svg class="i"><use href="#i-plus"/></svg><span id="audioPillTx">Choose file</span></span>
+            <button type="button" class="rm" id="audioRm" hidden aria-label="Remove audio"><svg class="i"><use href="#i-trash"/></svg></button>
             <div class="up-bar"><i id="audioWave"></i></div>
           </label>
           <div class="u-status" id="audioStatus"></div>
           <audio id="audioPlayer" controls hidden></audio>
         </div>
       </div>
-      <div class="up-hint" id="upHint">Upload cover dan audio untuk melanjutkan ke preview.</div>
+      <div class="up-hint" id="upHint">Upload your cover and audio to continue to the preview.</div>
     </div>
 
     <!-- ============ LANGKAH 3: REVIEW ============ -->
     <div id="step3" class="section" hidden>
-      <div class="sec-title">Preview Rilisan</div>
-      <p class="sec-desc">Periksa kembali semua data sebelum dikirim.</p>
+      <div class="sec-title">Release Preview</div>
+      <p class="sec-desc">Double-check all details before submitting.</p>
       <div id="previewBox"></div>
-      <div class="note">Sebelum rilisan dikirim, kamu akan diminta menyetujui Ketentuan &amp; Privasi. Setelah dikirim, rilisan berstatus proposal dan ditinjau oleh tim Dynotic.</div>
+      <div class="note">Before the release is submitted, you will be asked to agree to the Terms &amp; Privacy. Once submitted, the release has "proposal" status and is reviewed by the Dynotic team.</div>
     </div>
 
     <div class="actions" id="actions">
       <div class="actions-in">
-        <button type="button" class="btn back" id="backA" hidden><svg class="i bk"><use href="#i-back"/></svg><span id="backLabel">Kembali</span></button>
-        <button type="button" class="btn ico" id="draftBtn" aria-label="Simpan draft"><svg class="i"><use href="#i-save"/></svg><span class="dl">Simpan draft</span></button>
+        <button type="button" class="btn back" id="backA" hidden><svg class="i bk"><use href="#i-back"/></svg><span id="backLabel">Back</span></button>
+        <button type="button" class="btn ico" id="draftBtn" aria-label="Save draft"><svg class="i"><use href="#i-save"/></svg><span class="dl">Save draft</span></button>
         <button type="button" class="btn dark" id="primaryBtn"></button>
       </div>
     </div>
@@ -1027,71 +1027,71 @@ audio{border-radius:999px;margin-top:16px}
   <div class="sheet">
     <div class="sheet-head">
       <div class="sheet-ic"><svg class="i"><use href="#i-shield"/></svg></div>
-      <div><h3 id="termsTitle">Ketentuan &amp; Privasi</h3><span>Baca sampai selesai sebelum mengirim rilisan.</span></div>
+      <div><h3 id="termsTitle">Terms &amp; Privacy</h3><span>Read to the end before submitting your release.</span></div>
     </div>
     <div class="sheet-body" id="termsBody">
-      <div class="q">Pastikan semua informasi yang kamu isi benar dan sesuai dengan rilisan ini.</div>
-      <p>Dengan menekan “Konfirmasi &amp; Kirim”, kamu menyetujui <b>Ketentuan Distribusi</b>, <b>Ketentuan Penggunaan</b>, dan <b>Kebijakan Privasi</b> Dynotic serta seluruh poin di bawah ini.</p>
+      <div class="q">Make sure all the information you enter is correct and matches this release.</div>
+      <p>By tapping “Confirm &amp; Submit”, you agree to Dynotic's <b>Distribution Terms</b>, <b>Terms of Use</b>, and <b>Privacy Policy</b>, as well as all the points below.</p>
 
-      <h4>1. Kepemilikan dan Lisensi</h4>
+      <h4>1. Ownership and Licensing</h4>
       <ul>
-        <li>Kamu adalah pemilik sah seluruh hak atas lagu, rekaman, cover art, dan metadata yang dikirim, atau telah memiliki lisensi tertulis yang cukup untuk mendistribusikannya.</li>
-        <li>Kamu memberi Dynotic hak non-eksklusif untuk mendistribusikan, menggandakan, dan mempromosikan rilisan ini ke toko dan platform musik digital sesuai tanggal rilis yang kamu pilih.</li>
-        <li>Seluruh pencipta, penulis lirik, produser, dan pihak lain yang berkontribusi sudah menyetujui rilisan ini, dan nama mereka dicantumkan dengan benar.</li>
+        <li>You are the legitimate owner of all rights to the song, recording, cover art, and metadata submitted, or you hold a written license sufficient to distribute them.</li>
+        <li>You grant Dynotic a non-exclusive right to distribute, reproduce, and promote this release to digital music stores and platforms on the release date you choose.</li>
+        <li>All songwriters, lyricists, producers, and other contributors have approved this release, and their names are credited correctly.</li>
       </ul>
 
-      <h4>2. Konten yang Diizinkan</h4>
+      <h4>2. Permitted Content</h4>
       <ul>
-        <li>Lagu bukan cover, remake, atau karya turunan milik orang lain, dan tidak memuat sample, loop, atau rekaman pihak lain tanpa izin. Untuk lagu cover, gunakan menu Cover to Master.</li>
-        <li>Konten tidak melanggar hukum, tidak mengandung ujaran kebencian, pornografi, kekerasan ekstrem, SARA, atau pelanggaran hak orang lain.</li>
-        <li>Konten tidak meniru suara atau identitas orang lain tanpa izin, termasuk lewat AI atau voice cloning.</li>
-        <li>Penandaan konten explicit dan jenis audio (vokal atau instrumental) kamu isi dengan jujur.</li>
+        <li>The song is not a cover, remake, or derivative work of someone else's work, and does not contain samples, loops, or recordings from other parties without permission. For cover songs, use the Cover to Master menu.</li>
+        <li>The content does not break the law and does not contain hate speech, pornography, extreme violence, ethnic/religious/racial discrimination (SARA), or violations of other people's rights.</li>
+        <li>The content does not imitate another person's voice or identity without permission, including through AI or voice cloning.</li>
+        <li>You fill in the explicit content flag and the audio type (vocal or instrumental) honestly.</li>
       </ul>
 
-      <h4>3. Peninjauan, Penolakan, dan Penurunan</h4>
+      <h4>3. Review, Rejection, and Takedown</h4>
       <ul>
-        <li>Setiap rilisan ditinjau tim Dynotic. Rilisan berstatus proposal sampai disetujui.</li>
-        <li>Dynotic berhak meminta perbaikan, menolak, menunda, atau menurunkan rilisan yang melanggar ketentuan, diklaim pihak lain, atau ditolak oleh toko musik.</li>
-        <li>Kamu wajib menyediakan bukti kepemilikan atau lisensi bila diminta.</li>
+        <li>Every release is reviewed by the Dynotic team. A release stays in "proposal" status until it is approved.</li>
+        <li>Dynotic has the right to request corrections, reject, postpone, or take down a release that violates the terms, is claimed by another party, or is rejected by a music store.</li>
+        <li>You must provide proof of ownership or a license when requested.</li>
       </ul>
 
-      <h4>4. Royalti dan Pembayaran</h4>
+      <h4>4. Royalties and Payments</h4>
       <ul>
-        <li>Pembagian dan pembayaran royalti mengikuti ketentuan layanan Dynotic yang berlaku dan laporan dari toko musik.</li>
-        <li>Royalti dapat ditahan, dikurangi, atau dibatalkan bila ada sengketa hak, pelanggaran ketentuan, atau streaming buatan.</li>
+        <li>Royalty splits and payments follow the applicable Dynotic terms of service and the reports from music stores.</li>
+        <li>Royalties may be withheld, reduced, or cancelled if there is a rights dispute, a violation of the terms, or artificial streaming.</li>
       </ul>
 
-      <h4>5. Privasi dan Data Pribadi</h4>
+      <h4>5. Privacy and Personal Data</h4>
       <ul>
-        <li>Dynotic memproses data akun, data rilisan, dan data identitas (termasuk data KYC) hanya untuk distribusi, pembayaran, verifikasi, dan kepatuhan hukum.</li>
-        <li>Data rilisan seperti judul, nama artist, cover, dan kredit akan diteruskan ke toko musik dan menjadi publik di sana.</li>
-        <li>Data pribadi dapat dibagikan kepada toko musik, mitra pembayaran, atau pihak berwenang bila diwajibkan hukum atau diperlukan untuk menangani pelanggaran. Dynotic tidak menjual datamu.</li>
+        <li>Dynotic processes account data, release data, and identity data (including KYC data) only for distribution, payments, verification, and legal compliance.</li>
+        <li>Release data such as the title, artist name, cover, and credits will be passed on to music stores and become public there.</li>
+        <li>Personal data may be shared with music stores, payment partners, or authorities when required by law or needed to handle violations. Dynotic does not sell your data.</li>
       </ul>
 
-      <h4>6. Pernyataan Streaming Buatan</h4>
+      <h4>6. Artificial Streaming Statement</h4>
       <ol>
-        <li>Saya tidak akan menggunakan bot, streaming farm, atau cara apa pun untuk memanipulasi jumlah stream dan metrik toko musik.</li>
-        <li>Saya tidak akan membayar atau menjanjikan pembayaran untuk penempatan playlist, dan tidak bekerja sama dengan pihak yang menjanjikan penempatan terjamin.</li>
-        <li>Saya memahami pelanggaran dapat berakibat penghentian layanan seketika, hilangnya royalti, denda, tuntutan hukum, dan pelaporan ke toko musik serta pihak berwenang.</li>
-        <li>Saya akan memberi tahu setiap artist atau klien yang bekerja sama dengan saya tentang aturan ini dan memastikan mereka mematuhinya.</li>
-        <li>Saya memahami data identitas saya (nama lengkap, alamat, data diri yang sah, dan data pribadi lain) dapat dibagikan kepada tim hukum toko musik bila terjadi pelanggaran.</li>
+        <li>I will not use bots, stream farms, or any other means to manipulate stream counts and music store metrics.</li>
+        <li>I will not pay or promise payment for playlist placement, and I will not work with parties that promise guaranteed placement.</li>
+        <li>I understand that violations may result in immediate termination of service, loss of royalties, fines, legal action, and reporting to music stores and authorities.</li>
+        <li>I will inform every artist or client I work with about these rules and make sure they comply.</li>
+        <li>I understand that my identity data (full name, address, legal identity details, and other personal data) may be shared with the legal teams of music stores if a violation occurs.</li>
       </ol>
 
-      <h4>7. Tanggung Jawab</h4>
+      <h4>7. Liability</h4>
       <ul>
-        <li>Kamu bertanggung jawab penuh atas informasi yang menyesatkan, pelanggaran hak cipta, penggunaan tanpa lisensi, dan sengketa atas rilisan ini.</li>
-        <li>Kamu membebaskan Dynotic dari klaim, kerugian, dan biaya hukum yang timbul akibat pelanggaran yang kamu lakukan.</li>
+        <li>You are fully responsible for misleading information, copyright violations, unlicensed use, and disputes over this release.</li>
+        <li>You release Dynotic from claims, losses, and legal costs arising from any violation you commit.</li>
       </ul>
     </div>
     <div class="sheet-foot">
       <label class="agree">
         <input type="checkbox" id="termsAgree" class="vh">
         <span class="box"><svg class="i"><use href="#i-check"/></svg></span>
-        <span>Saya telah membaca dan menyetujui Ketentuan Distribusi, Ketentuan Penggunaan, Kebijakan Privasi, dan Pernyataan Streaming Buatan.</span>
+        <span>I have read and agree to the Distribution Terms, Terms of Use, Privacy Policy, and the Artificial Streaming Statement.</span>
       </label>
       <div class="sheet-btns">
-        <button type="button" class="btn" id="termsCancel">Batal</button>
-        <button type="button" class="btn dark" id="termsConfirm" disabled><span>Konfirmasi &amp; Kirim</span><svg class="i go"><use href="#i-send"/></svg></button>
+        <button type="button" class="btn" id="termsCancel">Cancel</button>
+        <button type="button" class="btn dark" id="termsConfirm" disabled><span>Confirm &amp; Submit</span><svg class="i go"><use href="#i-send"/></svg></button>
       </div>
     </div>
   </div>
@@ -1101,14 +1101,14 @@ audio{border-radius:999px;margin-top:16px}
   <div class="sheet">
     <div class="sheet-head">
       <div class="sheet-ic"><svg class="i"><use href="#i-alert"/></svg></div>
-      <div><h3 id="lvTitle">Perubahan belum disimpan</h3><span>Pilih apa yang ingin kamu lakukan.</span></div>
+      <div><h3 id="lvTitle">Unsaved changes</h3><span>Choose what you'd like to do.</span></div>
     </div>
-    <div class="sheet-body"><p style="margin-top:0">Isian yang belum disimpan akan hilang jika kamu keluar. Simpan sebagai draft agar bisa dilanjutkan nanti.</p></div>
+    <div class="sheet-body"><p style="margin-top:0">Anything you haven't saved will be lost if you leave. Save it as a draft so you can continue later.</p></div>
     <div class="sheet-foot">
       <div class="lv-btns">
-        <button type="button" class="btn dark" id="lvSave"><span>Simpan Draft &amp; Keluar</span></button>
-        <button type="button" class="btn danger" id="lvOut"><span>Keluar Tanpa Menyimpan</span></button>
-        <button type="button" class="btn" id="lvStay"><span>Lanjut Mengisi</span></button>
+        <button type="button" class="btn dark" id="lvSave"><span>Save Draft &amp; Leave</span></button>
+        <button type="button" class="btn danger" id="lvOut"><span>Leave Without Saving</span></button>
+        <button type="button" class="btn" id="lvStay"><span>Keep Editing</span></button>
       </div>
     </div>
   </div>
@@ -1117,8 +1117,8 @@ audio{border-radius:999px;margin-top:16px}
 <div class="sent" id="done" role="alertdialog" aria-live="assertive" aria-labelledby="doneTitle">
   <div class="done-card">
     <div class="done-ic"><svg class="i"><use href="#i-check"/></svg></div>
-    <h3 id="doneTitle">Rilisan terkirim</h3>
-    <p>Rilisan kamu sudah masuk dan akan ditinjau oleh tim Dynotic. Mengalihkan ke katalog…</p>
+    <h3 id="doneTitle">Release submitted</h3>
+    <p>Your release has been received and will be reviewed by the Dynotic team. Redirecting to the catalog…</p>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -1156,10 +1156,10 @@ firebase.auth().onAuthStateChanged(user => {
   dataRef = db.ref("users/" + uid);
   dataRef.on("value", snap => {
     if(!snap.exists()) return;
-    const d = snap.val(), nama = d.nama || "Artis";
+    const d = snap.val(), nama = d.nama || "Artist";
     $("profileName").textContent = nama;
     setAvatar(nama.trim().charAt(0).toUpperCase() || "A", d.foto);
-  }, err => console.error("Gagal memuat data akun:", err));
+  }, err => console.error("Failed to load account data:", err));
 });
 
 /* ===== helpers ===== */
@@ -1229,7 +1229,7 @@ $("logoutBtn").addEventListener("click", () => {
   const out = () => {
     leaving = true; detachAll();
     firebase.auth().signOut().then(() => { location.href = ROUTES.login; })
-      .catch(e => { leaving = false; console.error("Logout gagal:", e); toast("Logout gagal, coba lagi."); });
+      .catch(e => { leaving = false; console.error("Logout failed:", e); toast("Logout failed, please try again."); });
   };
   if(isDirty()){ setProfile(false); askLeave(out); } else out();
 });
@@ -1256,7 +1256,7 @@ function loadMessages(uid){
     renderBadge();
     renderDrawer();
 
-  }, error => console.error("Gagal memuat notifikasi:", error));
+  }, error => console.error("Failed to load notifications:", error));
 }
 
 function renderBadge(){
@@ -1273,7 +1273,7 @@ function renderDrawer(){
   list.innerHTML = "";
 
   if(messages.length === 0){
-    list.innerHTML = '<div class="d-empty"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div>Belum ada notifikasi.</div>';
+    list.innerHTML = '<div class="d-empty"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div>No notifications yet.</div>';
     return;
   }
 
@@ -1289,7 +1289,7 @@ function renderDrawer(){
       const mark = document.createElement("button");
       mark.type = "button";
       mark.className = "mark";
-      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Tandai dibaca';
+      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Mark as read';
       mark.addEventListener("click", () => markRead(m.key));
       item.querySelector(".row > div").appendChild(mark);
     }
@@ -1301,7 +1301,7 @@ function renderDrawer(){
 function markRead(key){
   if(!currentUser) return;
   db.ref("messages_inbox/" + currentUser.uid + "/" + key + "/read").set(true)
-    .catch(() => toast("Gagal menandai pesan."));
+    .catch(() => toast("Failed to mark message."));
 }
 
 $("markAll").addEventListener("click", () => {
@@ -1311,8 +1311,8 @@ $("markAll").addEventListener("click", () => {
   if(Object.keys(updates).length === 0) return;
 
   db.ref("messages_inbox/" + currentUser.uid).update(updates)
-    .then(() => toast("Semua pesan ditandai dibaca."))
-    .catch(() => toast("Gagal menandai pesan."));
+    .then(() => toast("All messages marked as read."))
+    .catch(() => toast("Failed to mark message."));
 });
 
 /* ================= DRAWER ================= */
@@ -1366,7 +1366,7 @@ function makeCombo(id, opt){
   const root = $(id + "Combo"), input = $(id), btn = $(id + "Btn");
   const cv = btn.querySelector(".cv"), pop = root.querySelector(".combo-pop");
   const sbox = pop.querySelector(".combo-search"), search = sbox ? sbox.querySelector("input") : null, list = pop.querySelector(".combo-list");
-  let items = opt.items || [], shown = [], act = -1, ph = opt.placeholder || "Pilih";
+  let items = opt.items || [], shown = [], act = -1, ph = opt.placeholder || "Select";
 
   function avatar(it, small){
     const d = document.createElement("span");
@@ -1474,55 +1474,55 @@ function makeCombo(id, opt){
 const GENRES = ["Alternative","Anime","Antiques & Collectibles","Blues","Bossa Nova","Childrens Music","Chill Out","Christian","Classical","Comedy","Country","Dance","Dancehall","Devotional","Disco","Easy Listening","Educational","Electronic","Fitness & Workout","Folk","Health & Fitness","Holiday Music","House","Indian","Industrial","Inspirational","Instructional","Jazz","Latin","Lo-fi","Metal","Motown","Oldies","Pop","Phonk","R&B/Soul","Rap/Hip-Hop","Reggae","Rock","Samba","Soundtrack","Spoken Word","Unknown","World"];
 const LANGS = ["Indonesian","English","Javanese","Sundanese","Malay","Japanese","Korean","Chinese (Mandarin)","Arabic","Hindi","Thai","Vietnamese","Filipino","Spanish","French","German","Portuguese","Italian","Dutch","Russian","Turkish","Other"];
 const NOLING = "No Linguistic Content";
-const langItems = extra => LANGS.concat(extra || []).map(l => ({ value:l, label:l, sub: l === NOLING ? "Tanpa lirik (instrumental)" : "" }));
+const langItems = extra => LANGS.concat(extra || []).map(l => ({ value:l, label:l, sub: l === NOLING ? "No lyrics (instrumental)" : "" }));
 
-const NEW_ARTIST_LINK = '<a class="combo-foot" href="https://app.dynoticcollective.com/catalog/artists/create/">' + icon("plus") + 'Buat artist baru</a>';
-buildCombo("genre", "Cari genre…");
-buildCombo("genre2", "Cari genre…");
-buildCombo("artist", "Cari artist…", NEW_ARTIST_LINK);
-buildCombo("featuring", "Cari artist…", NEW_ARTIST_LINK);
-buildCombo("audioLang", "Cari bahasa…");
-buildCombo("titleLang", "Cari bahasa…");
+const NEW_ARTIST_LINK = '<a class="combo-foot" href="https://app.dynoticcollective.com/catalog/artists/create/">' + icon("plus") + 'Create new artist</a>';
+buildCombo("genre", "Search genres…");
+buildCombo("genre2", "Search genres…");
+buildCombo("artist", "Search artists…", NEW_ARTIST_LINK);
+buildCombo("featuring", "Search artists…", NEW_ARTIST_LINK);
+buildCombo("audioLang", "Search languages…");
+buildCombo("titleLang", "Search languages…");
 
 const genreCombo = makeCombo("genre", {
-  placeholder:"Pilih genre utama",
+  placeholder:"Select primary genre",
   items: GENRES.map(g => ({ value:g, label:g })),
-  empty: q => "Genre “" + q + "” tidak ditemukan."
+  empty: q => "Genre “" + q + "” not found."
 });
 const genre2Combo = makeCombo("genre2", {
-  placeholder:"Pilih genre kedua (opsional)", allowEmpty:true,
-  items: [{ value:"", label:"Tidak ada" }].concat(GENRES.map(g => ({ value:g, label:g }))),
-  empty: q => "Genre “" + q + "” tidak ditemukan."
+  placeholder:"Select secondary genre (optional)", allowEmpty:true,
+  items: [{ value:"", label:"None" }].concat(GENRES.map(g => ({ value:g, label:g }))),
+  empty: q => "Genre “" + q + "” not found."
 });
 const artistCombo = makeCombo("artist", {
-  placeholder:"Memuat artist…", avatar:true, items:[],
-  empty: q => q ? "Artist “" + q + "” tidak ditemukan. Buat dulu lewat tombol di bawah." : "Belum ada artist. Buat dulu lewat tombol di bawah.",
+  placeholder:"Loading artists…", avatar:true, items:[],
+  empty: q => q ? "Artist “" + q + "” not found. Create one using the button below." : "No artists yet. Create one using the button below.",
   onSelect: () => refreshFeat()
 });
 
 /* Featuring: pilih dari daftar artist yang sama, tanpa artist utama */
 let allArtists = [];
 const featuringCombo = makeCombo("featuring", {
-  placeholder:"Pilih featuring (opsional)", avatar:true, allowEmpty:true, items:[],
-  empty: q => q ? "Artist “" + q + "” tidak ditemukan. Buat dulu lewat tombol di bawah." : "Belum ada artist lain."
+  placeholder:"Select featuring artist (optional)", avatar:true, allowEmpty:true, items:[],
+  empty: q => q ? "Artist “" + q + "” not found. Create one using the button below." : "No other artists yet."
 });
 function refreshFeat(){
   const main = $("artist").value;
-  featuringCombo.setItems([{ value:"", label:"Tidak ada" }].concat(allArtists.filter(a => a.value !== main)));
+  featuringCombo.setItems([{ value:"", label:"None" }].concat(allArtists.filter(a => a.value !== main)));
 }
 
-const audioLangCombo = makeCombo("audioLang", { placeholder:"Pilih bahasa audio", items: langItems([NOLING]), empty: q => "Bahasa “" + q + "” tidak ditemukan." });
-const titleLangCombo = makeCombo("titleLang", { placeholder:"Pilih bahasa judul", items: langItems(), empty: q => "Bahasa “" + q + "” tidak ditemukan." });
+const audioLangCombo = makeCombo("audioLang", { placeholder:"Select audio language", items: langItems([NOLING]), empty: q => "Language “" + q + "” not found." });
+const titleLangCombo = makeCombo("titleLang", { placeholder:"Select title language", items: langItems(), empty: q => "Language “" + q + "” not found." });
 
 /* dropdown custom tanpa kolom cari: Explicit, Jenis Audio, Tahun */
 ["explicit","vocal","pYear"].forEach(id => buildCombo(id, "", "", true));
-const explicitCombo = makeCombo("explicit", { placeholder:"Pilih konten explicit", empty: () => "",
-  items:[{ value:"yes", label:"Explicit", sub:"Mengandung kata kasar, seksual, atau kekerasan" }, { value:"no", label:"Tidak", sub:"Aman untuk semua umur" }] });
-const vocalCombo = makeCombo("vocal", { placeholder:"Pilih jenis audio", empty: () => "", onSelect: () => onVocal(false),
-  items:[{ value:"vocal", label:"Vocal", sub:"Ada vokal atau lirik" }, { value:"instrumental", label:"Instrumen", sub:"Tanpa vokal" }] });
+const explicitCombo = makeCombo("explicit", { placeholder:"Select explicit content", empty: () => "",
+  items:[{ value:"yes", label:"Explicit", sub:"Contains profanity, sexual content, or violence" }, { value:"no", label:"No", sub:"Safe for all ages" }] });
+const vocalCombo = makeCombo("vocal", { placeholder:"Select audio type", empty: () => "", onSelect: () => onVocal(false),
+  items:[{ value:"vocal", label:"Vocal", sub:"Has vocals or lyrics" }, { value:"instrumental", label:"Instrumental", sub:"No vocals" }] });
 const yrNow = new Date().getFullYear(), yrItems = [];
 for(let y = yrNow + 1; y >= 2000; y--) yrItems.push({ value:String(y), label:String(y) });
-const pYearCombo = makeCombo("pYear", { placeholder:"Pilih tahun", items:yrItems, empty: () => "" });
+const pYearCombo = makeCombo("pYear", { placeholder:"Select year", items:yrItems, empty: () => "" });
 pYearCombo.set(String(yrNow));
 
 /* ===== tile pilihan ===== */
@@ -1570,7 +1570,7 @@ function loadArtists(u){
     snap.forEach(i => { const a = i.val(); if(a && a.name) list.push(a); });
     list.sort((a, b) => a.name.localeCompare(b.name));
     $("artistEmpty").hidden = list.length > 0;
-    artistCombo.setPlaceholder(list.length ? "Pilih artist" : "Belum ada artist");
+    artistCombo.setPlaceholder(list.length ? "Select artist" : "No artists yet");
     list.forEach(a => { artistMap[a.name] = a; });
     allArtists = list.map(a => ({
       value:a.name, label:a.name,
@@ -1581,9 +1581,9 @@ function loadArtists(u){
     refreshFeat();
     refreshGate();
   }).catch(e => {
-    console.error("Gagal memuat artist:", e);
-    artistCombo.setPlaceholder("Gagal memuat artist");
-    toast("Gagal memuat daftar artist.");
+    console.error("Failed to load artists:", e);
+    artistCombo.setPlaceholder("Failed to load artists");
+    toast("Failed to load the artist list.");
   });
 }
 
@@ -1598,11 +1598,11 @@ function uploadFile(file, onProgress, onDone){
     try{
       if(xhr.status === 200){
         const d = JSON.parse(xhr.responseText);
-        d.success ? onDone(d.url) : onDone(null, "Upload gagal: " + (d.error || "Unknown error"));
-      }else onDone(null, "Upload gagal (" + xhr.status + ").");
-    }catch(_){ onDone(null, "Respons upload tidak valid."); }
+        d.success ? onDone(d.url) : onDone(null, "Upload failed: " + (d.error || "Unknown error"));
+      }else onDone(null, "Upload failed (" + xhr.status + ").");
+    }catch(_){ onDone(null, "Invalid upload response."); }
   };
-  xhr.onerror = () => onDone(null, "Koneksi bermasalah saat upload.");
+  xhr.onerror = () => onDone(null, "Connection problem during upload.");
   xhr.send(fd);
   return xhr;
 }
@@ -1625,14 +1625,14 @@ function startUpload(kind, file){
       if(token !== u.token) return;
       u.xhr = null;
       if(url){ u.url = url; u.state = "done"; u.pct = 100; }
-      else{ u.state = "error"; u.error = err || "Upload gagal."; toast(u.error); }
+      else{ u.state = "error"; u.error = err || "Upload failed."; toast(u.error); }
       renderUpload(kind); refreshGate();
     });
 }
 function setCoverInfo(n, s){ $("coverName").textContent = n; $("coverSub").textContent = s; }
 function renderUpload(kind){
   const u = up[kind];
-  const retry = '<button type="button" class="btn sm" data-retry="' + kind + '">' + icon("refresh") + 'Coba lagi</button>';
+  const retry = '<button type="button" class="btn sm" data-retry="' + kind + '">' + icon("refresh") + 'Try again</button>';
   const status = $(kind + "Status"), drop = $(kind + "Drop");
   $(kind === "audio" ? "audioWave" : "coverBar").style.width = u.pct + "%";
   $(kind + "Pct").textContent = u.pct + "%";
@@ -1642,8 +1642,8 @@ function renderUpload(kind){
   drop.classList.toggle("locked", u.state !== "idle");
   /* ikon hapus: tidak tampil saat upload berjalan, tampil setelah berhasil atau gagal */
   $(kind + "Rm").hidden = !(u.state === "done" || u.state === "error");
-  const okTxt = kind === "audio" ? "Audio berhasil di-upload." : "Cover berhasil di-upload.";
-  if(u.state === "uploading") setStatus(status, "busy", "Mengunggah… " + u.pct + "%");
+  const okTxt = kind === "audio" ? "Audio uploaded successfully." : "Cover uploaded successfully.";
+  if(u.state === "uploading") setStatus(status, "busy", "Uploading… " + u.pct + "%");
   else if(u.state === "done") setStatus(status, "ok", okTxt);
   else if(u.state === "error") setStatus(status, "bad", u.error, retry);
   else setStatus(status, "", "");
@@ -1681,20 +1681,20 @@ function removeUpload(kind){
     $("audio").value = "";
     $("audioPlayer").removeAttribute("src");
     $("audioPlayer").hidden = true;
-    $("audioName").textContent = "Upload file audio";
-    $("audioSub").textContent = "MP3 atau WAV (disarankan WAV)";
-    $("audioPillTx").textContent = "Pilih file";
+    $("audioName").textContent = "Upload audio file";
+    $("audioSub").textContent = "MP3 or WAV (WAV recommended)";
+    $("audioPillTx").textContent = "Choose file";
   }else{
     if(coverObjURL){ URL.revokeObjectURL(coverObjURL); coverObjURL = null; }
     $("cover").value = "";
     const p = $("coverPreview");
     p.removeAttribute("src"); p.hidden = true;
-    setCoverInfo("Upload cover art", "JPG atau PNG, persegi 1:1, minimal 3000×3000 px");
+    setCoverInfo("Upload cover art", "JPG or PNG, square 1:1, at least 3000×3000 px");
     $("coverPlaceholder").style.display = "";
   }
   forgetInDraft(kind);
   renderUpload(kind); refreshGate();
-  toast(kind === "audio" ? "Audio dihapus." : "Cover dihapus.");
+  toast(kind === "audio" ? "Audio removed." : "Cover removed.");
 }
 [["coverDrop","cover"], ["audioDrop","audio"]].forEach(([id, k]) => {
   $(id).addEventListener("click", e => {
@@ -1706,9 +1706,9 @@ function removeUpload(kind){
 
 function handleAudio(file){
   if(!file) return;
-  if(up.audio.state !== "idle"){ toast("Hapus audio lama dulu sebelum mengganti."); return; }
+  if(up.audio.state !== "idle"){ toast("Remove the old audio first before replacing it."); return; }
   const ok = /^audio\/(mpeg|mp3|wav|x-wav|wave|vnd\.wave)$/.test(file.type) || /\.(mp3|wav)$/i.test(file.name);
-  if(!ok){ toast("Pilih file audio MP3 atau WAV."); $("audio").value = ""; return; }
+  if(!ok){ toast("Choose an MP3 or WAV audio file."); $("audio").value = ""; return; }
   $("audioName").textContent = file.name;
   $("audioSub").textContent = fmtSize(file.size) + " • " + (/\.wav$/i.test(file.name) ? "WAV" : "MP3");
   $("audioPillTx").textContent = "Ganti";
@@ -1722,18 +1722,18 @@ function handleAudio(file){
 const MIN_COVER = 3000;
 function handleCover(file){
   if(!file) return;
-  if(up.cover.state !== "idle"){ toast("Hapus cover lama dulu sebelum mengganti."); return; }
-  if(!/^image\/(jpeg|png)$/.test(file.type)){ toast("Cover harus berformat JPG atau PNG."); $("cover").value = ""; return; }
+  if(up.cover.state !== "idle"){ toast("Remove the old cover first before replacing it."); return; }
+  if(!/^image\/(jpeg|png)$/.test(file.type)){ toast("Cover must be a JPG or PNG."); $("cover").value = ""; return; }
   const objURL = URL.createObjectURL(file);
   const img = new Image();
-  img.onerror = () => { URL.revokeObjectURL(objURL); $("cover").value = ""; toast("Gambar tidak bisa dibaca."); };
+  img.onerror = () => { URL.revokeObjectURL(objURL); $("cover").value = ""; toast("The image could not be read."); };
   img.onload = () => {
     const w = img.naturalWidth, h = img.naturalHeight;
     if(w !== h || w < MIN_COVER){
       URL.revokeObjectURL(objURL);
       $("cover").value = "";
-      setStatus($("coverStatus"), "bad", "Cover ditolak (" + w + "×" + h + " px). Harus persegi 1:1 dan minimal " + MIN_COVER + "×" + MIN_COVER + " px.");
-      toast("Ukuran cover belum memenuhi syarat toko musik.");
+      setStatus($("coverStatus"), "bad", "Cover rejected (" + w + "×" + h + " px). It must be square 1:1 and at least " + MIN_COVER + "×" + MIN_COVER + " px.");
+      toast("Cover size doesn't meet music store requirements.");
       setTimeout(() => { if(up.cover.state === "idle") renderUpload("cover"); }, 6000);
       return;
     }
@@ -1762,9 +1762,9 @@ $("lyricsFileBtn").addEventListener("click", () => $("lyricsFile").click());
 $("lyricsFile").addEventListener("change", e => {
   const f = e.target.files[0];
   if(!f) return;
-  if(f.size > 200 * 1024){ toast("File lirik terlalu besar (maks 200 KB)."); return; }
+  if(f.size > 200 * 1024){ toast("Lyrics file is too large (max 200 KB)."); return; }
   const r = new FileReader();
-  r.onload = () => { $("lyrics").value = String(r.result || "").trim(); toast("Lirik berhasil diimpor."); };
+  r.onload = () => { $("lyrics").value = String(r.result || "").trim(); toast("Lyrics imported successfully."); };
   r.readAsText(f);
   e.target.value = "";
 });
@@ -1773,12 +1773,12 @@ $("lyricsFile").addEventListener("change", e => {
 const FIELDS = ["title","version","artist","featuring","genre","genre2","labelName","releaseDate","prevRel","prevDate","explicit","vocal","audioLang","titleLang","tiktokStart","lyrics","composer","lyricist","producer","isrc","upc","pOwner","pYear"];
 const VALIDATED = ["title","artist","genre","genre2","releaseDate","prevRel","prevDate","explicit","vocal","audioLang","titleLang","tiktokStart","composer","lyricist","isrc","upc","rights"];
 const MSG = {
-  title:"Judul lagu wajib diisi.", artist:"Pilih artist terlebih dahulu.", genre:"Pilih genre utama.",
-  labelName:"Nama label wajib diisi.", prevRel:"Pilih sudah atau belum pernah dirilis.",
-  explicit:"Pilih apakah konten explicit atau tidak.", vocal:"Pilih ada vokal atau instrumental.",
-  audioLang:"Pilih bahasa audio.", titleLang:"Pilih bahasa judul.",
-  composer:"Nama composer wajib diisi.", lyricist:"Nama lyricist wajib diisi (kosongkan hanya jika instrumental).",
-  rights:"Kamu harus menyetujui deklarasi hak untuk melanjutkan."
+  title:"Song title is required.", artist:"Select an artist first.", genre:"Select a primary genre.",
+  labelName:"Label name is required.", prevRel:"Select whether it has been released before.",
+  explicit:"Select whether the content is explicit.", vocal:"Select vocal or instrumental.",
+  audioLang:"Select the audio language.", titleLang:"Select the title language.",
+  composer:"Composer name is required.", lyricist:"Lyricist name is required (leave empty only if instrumental).",
+  rights:"You must agree to the rights declaration to continue."
 };
 const ISRC_RE = /^[A-Z]{2}[A-Z0-9]{3}\d{7}$/;
 const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -1796,27 +1796,27 @@ const fmtClock = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String
 function fieldError(f){
   const v = $(f).value.trim();
   switch(f){
-    case "tiktokStart": return v && !/^\d{2}:[0-5]\d$/.test(v) ? "Ketik 4 angka, mis. 0030 jadi 00:30 (detik maksimal 59)." : "";
+    case "tiktokStart": return v && !/^\d{2}:[0-5]\d$/.test(v) ? "Type 4 digits, e.g. 0030 becomes 00:30 (seconds max 59)." : "";
     case "rights": return $("rights").checked ? "" : MSG.rights;
-    case "genre2": return v && v === $("genre").value ? "Genre kedua tidak boleh sama dengan genre utama." : "";
+    case "genre2": return v && v === $("genre").value ? "Secondary genre cannot be the same as the primary genre." : "";
     case "isrc":
       if($("prevRel").value !== "yes") return "";
-      if(!v) return "ISRC wajib diisi untuk lagu yang sudah pernah dirilis.";
-      return ISRC_RE.test(normIsrc(v)) ? "" : "Format ISRC tidak valid. Contoh: IDA012600001 (12 karakter).";
+      if(!v) return "ISRC is required for songs that have been released before.";
+      return ISRC_RE.test(normIsrc(v)) ? "" : "Invalid ISRC format. Example: IDA012600001 (12 characters).";
     case "upc":
       if($("prevRel").value !== "yes") return "";
-      if(!v) return "UPC wajib diisi untuk lagu yang sudah pernah dirilis.";
-      return /^\d{12,13}$/.test(v) ? "" : "UPC harus 12 atau 13 angka.";
+      if(!v) return "UPC is required for songs that have been released before.";
+      return /^\d{12,13}$/.test(v) ? "" : "UPC must be 12 or 13 digits.";
     case "composer": return parseNames(v).length ? "" : MSG.composer;
     case "lyricist": return $("vocal").value === "instrumental" || parseNames(v).length ? "" : MSG.lyricist;
     case "prevDate":
       if($("prevRel").value !== "yes") return "";
-      if(!v) return "Tanggal rilis asli wajib diisi.";
-      return new Date(v + "T00:00:00") >= new Date(new Date().setHours(0,0,0,0)) ? "Tanggal rilis asli harus sebelum hari ini." : "";
+      if(!v) return "Original release date is required.";
+      return new Date(v + "T00:00:00") >= new Date(new Date().setHours(0,0,0,0)) ? "Original release date must be before today." : "";
     case "releaseDate": {
-      if(!v) return "Tanggal rilis wajib diisi.";
+      if(!v) return "Release date is required.";
       const d = new Date(v + "T00:00:00");
-      return isNaN(d) || d < minReleaseDate() ? "Tanggal rilis minimal 14 hari dari hari ini." : "";
+      return isNaN(d) || d < minReleaseDate() ? "Release date must be at least 14 days from today." : "";
     }
   }
   return v ? "" : MSG[f];
@@ -1850,9 +1850,9 @@ function clearError(f){
 
 /* ===== langkah + tombol aksi ===== */
 const ACT = {
-  1:{ back:null,      label:"Lanjut",         ic:"arrow-r" },
-  2:{ back:"Kembali", label:"Preview",        ic:"arrow-r" },
-  3:{ back:"Ubah",    label:"Kirim Rilisan",  ic:"send" }
+  1:{ back:null,      label:"Next",         ic:"arrow-r" },
+  2:{ back:"Back", label:"Preview",        ic:"arrow-r" },
+  3:{ back:"Edit",    label:"Submit Release",  ic:"send" }
 };
 let current = 1;
 
@@ -1865,17 +1865,17 @@ function renderActions(){
     $("backA").querySelector("use").setAttribute("href", current === 3 ? "#i-edit" : "#i-back");
   }
   $("draftBtn").hidden = current === 3 || !!EDIT_RID;
-  $("primaryBtn").innerHTML = submitting ? icon("loader", "spin") + "<span>Mengirim…</span>" : "<span>" + a.label + "</span>" + icon(a.ic, "go");
+  $("primaryBtn").innerHTML = submitting ? icon("loader", "spin") + "<span>Submitting…</span>" : "<span>" + a.label + "</span>" + icon(a.ic, "go");
   refreshGate();
 }
 
 function goTo(n){
   if(n >= 2 && !step1Valid()){
-    toast("Lengkapi data di langkah 1 dulu.");
+    toast("Complete the details in step 1 first.");
     goTo(1); markErrors(); return;
   }
   if(n === 3 && !step2Valid()){
-    toast(isUploading() ? "Tunggu sampai upload selesai." : "Upload audio dan cover dulu.");
+    toast(isUploading() ? "Wait until the upload finishes." : "Upload the audio and cover first.");
     if(current !== 2) goTo(2);
     return;
   }
@@ -1887,7 +1887,7 @@ function goTo(n){
     s.classList.toggle("done", i < n);
     s.setAttribute("aria-selected", String(i === n));
   }
-  $("stepCount").textContent = "Langkah " + n + " dari 3";
+  $("stepCount").textContent = "Step " + n + " of 3";
   if(n === 3) loadPreview();
   renderActions();
   scrollTo({ top:0, behavior:"smooth" });
@@ -1900,20 +1900,20 @@ function refreshGate(){
   $("primaryBtn").disabled = submitting || (current === 2 && !v2);
   $("backA").disabled = submitting;
   const h = $("upHint");
-  if(v2){ h.className = "up-hint ok"; h.textContent = "Cover dan audio sudah siap. Lanjut ke preview."; }
-  else if(isUploading()){ h.className = "up-hint"; h.textContent = "Upload sedang berjalan. Tunggu sampai selesai."; }
-  else{ h.className = "up-hint"; h.textContent = "Upload cover dan audio untuk melanjutkan ke preview."; }
+  if(v2){ h.className = "up-hint ok"; h.textContent = "Cover and audio are ready. Continue to the preview."; }
+  else if(isUploading()){ h.className = "up-hint"; h.textContent = "Upload in progress. Please wait until it finishes."; }
+  else{ h.className = "up-hint"; h.textContent = "Upload your cover and audio to continue to the preview."; }
 }
 
 ["s1","s2","s3"].forEach((id, i) => $(id).addEventListener("click", () => goTo(i + 1)));
 $("backA").addEventListener("click", () => goTo(current === 3 ? 1 : current - 1));
 $("primaryBtn").addEventListener("click", () => {
   if(current === 1){
-    if(!markErrors()){ toast("Lengkapi semua kolom wajib."); return; }
+    if(!markErrors()){ toast("Complete all required fields."); return; }
     goTo(2); return;
   }
   if(current === 2){
-    if(!step2Valid()){ toast("Tunggu sampai audio dan cover selesai di-upload."); return; }
+    if(!step2Valid()){ toast("Wait until the audio and cover have finished uploading."); return; }
     goTo(3); return;
   }
   openTerms();
@@ -1947,23 +1947,23 @@ function collectDraft(){
   };
 }
 function saveDraft(){
-  if(EDIT_RID){ toast("Mode edit tidak menyimpan draft."); return false; }
-  if(!uid){ toast("Tunggu sebentar, sedang memuat akun."); return false; }
+  if(EDIT_RID){ toast("Edit mode does not save drafts."); return false; }
+  if(!uid){ toast("Please wait, loading your account."); return false; }
   try{
     localStorage.setItem(dKey(), JSON.stringify(collectDraft()));
     baseline = snap();
-    toast("Draft disimpan di perangkat ini.");
+    toast("Draft saved on this device.");
     return true;
-  }catch(_){ toast("Draft gagal disimpan."); return false; }
+  }catch(_){ toast("Failed to save draft."); return false; }
 }
 function checkDraft(){
   try{
     const r = localStorage.getItem(dKey());
     if(!r) return;
     const d = JSON.parse(r);
-    const t = (d.f && d.f.title) ? "“" + d.f.title + "”" : "Tanpa judul";
-    const when = new Date(d.at).toLocaleDateString("id-ID", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
-    $("draftTitle").textContent = t + " • disimpan " + when;
+    const t = (d.f && d.f.title) ? "“" + d.f.title + "”" : "Untitled";
+    const when = new Date(d.at).toLocaleDateString("en-US", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
+    $("draftTitle").textContent = t + " • saved " + when;
     $("draftBar").hidden = false;
     if(new URLSearchParams(location.search).get("draft")==="1") applyDraft();
   }catch(_){}
@@ -1981,7 +1981,7 @@ function applyDraft(dd){
     Object.assign(up.cover, { url:d.cover, state:"done", pct:100 });
     const p = $("coverPreview");
     p.src = d.cover; p.hidden = false;
-    setCoverInfo((d.coverInfo && d.coverInfo.name) || "Cover art", (d.coverInfo && d.coverInfo.sub) || "Tersimpan di draft");
+    setCoverInfo((d.coverInfo && d.coverInfo.name) || "Cover art", (d.coverInfo && d.coverInfo.sub) || "Saved in draft");
     $("coverPlaceholder").style.display = "none";
     renderUpload("cover");
   }
@@ -1997,7 +1997,7 @@ function applyDraft(dd){
   $("draftBar").hidden = true;
   refreshGate();
   baseline = snap();
-  if(!dd) toast("Draft dimuat.");
+  if(!dd) toast("Draft loaded.");
 }
 function clearDraft(){ try{ localStorage.removeItem(dKey()); }catch(_){} }
 
@@ -2006,8 +2006,8 @@ const namesOf = v => Array.isArray(v) ? v.filter(Boolean).join(", ") : (v && typ
 function startEdit(u){
   db.ref("releases/" + u + "/" + EDIT_RID).once("value").then(snap => {
     const r = snap.val();
-    if(!r){ toast("Rilisan tidak ditemukan."); setTimeout(() => { location.href = "https://app.dynoticcollective.com/catalog/releases"; }, 1300); return; }
-    if(String(r.status || "").toLowerCase() !== "proposal"){ toast("Rilisan ini sudah dikunci dan tidak bisa diedit."); setTimeout(() => { location.href = DETAIL_URL; }, 1300); return; }
+    if(!r){ toast("Release not found."); setTimeout(() => { location.href = "https://app.dynoticcollective.com/catalog/releases"; }, 1300); return; }
+    if(String(r.status || "").toLowerCase() !== "proposal"){ toast("This release is locked and can no longer be edited."); setTimeout(() => { location.href = DETAIL_URL; }, 1300); return; }
     editing = true;
     const pl = String(r.pLine || "").match(/℗\s*(\d{4})\s*(.*)$/) || [];
     const f = {
@@ -2021,20 +2021,20 @@ function startEdit(u){
       pOwner:(pl[2] && pl[2].trim() !== "Dynotic") ? pl[2].trim() : "", pYear:pl[1] || String(new Date().getFullYear())
     };
     applyDraft({ f, rights:true,
-      cover: r.cover || null, coverInfo:{ name:"Cover art", sub:"Dari rilisan kamu" },
-      audio: r.audio ? { url:r.audio, name:"Audio rilisan", sub:"Dari rilisan kamu" } : null });
-    ACT[3].label = "Simpan Perubahan"; renderActions();
-    toast("Mengedit: " + (r.title || "rilisan"));
-  }).catch(e => { console.error("Gagal memuat rilisan:", e); toast("Gagal memuat rilisan untuk diedit."); });
+      cover: r.cover || null, coverInfo:{ name:"Cover art", sub:"From your release" },
+      audio: r.audio ? { url:r.audio, name:"Release audio", sub:"From your release" } : null });
+    ACT[3].label = "Save Changes"; renderActions();
+    toast("Editing: " + (r.title || "release"));
+  }).catch(e => { console.error("Failed to load release:", e); toast("Failed to load the release for editing."); });
 }
 $("draftBtn").addEventListener("click", saveDraft);
 $("draftUse").addEventListener("click", applyDraft);
-$("draftDel").addEventListener("click", () => { clearDraft(); $("draftBar").hidden = true; toast("Draft dihapus."); });
+$("draftDel").addEventListener("click", () => { clearDraft(); $("draftBar").hidden = true; toast("Draft deleted."); });
 
 /* ===== preview ===== */
 function fmtDate(v){
   const d = new Date(v + "T00:00:00");
-  return isNaN(d) ? (v || "-") : d.toLocaleDateString("id-ID", { day:"numeric", month:"long", year:"numeric" });
+  return isNaN(d) ? (v || "-") : d.toLocaleDateString("en-US", { day:"numeric", month:"long", year:"numeric" });
 }
 function creditLines(){
   const owner = $("pOwner").value.trim() || "Dynotic", yr = $("pYear").value;
@@ -2042,25 +2042,25 @@ function creditLines(){
 }
 function loadPreview(){
   const v = id => $(id).value.trim(), r = [], cl = creditLines(), tk = tiktok();
-  if(v("version")) r.push(["Versi", v("version")]);
+  if(v("version")) r.push(["Version", v("version")]);
   if(v("featuring")) r.push(["Featuring", v("featuring")]);
   r.push(["Genre", v("genre2") ? v("genre") + ", " + v("genre2") : v("genre")]);
   if(v("labelName")) r.push(["Label", v("labelName")]);
-  r.push(["Tipe rilis", "Single"]);
-  r.push(["Tanggal rilis", fmtDate(v("releaseDate"))]);
-  if(v("prevRel") === "yes") r.push(["Rilis asli", fmtDate(v("prevDate"))]);
-  r.push(["Explicit", v("explicit") === "yes" ? "Ya" : "Tidak"]);
-  r.push(["Jenis audio", v("vocal") === "instrumental" ? "Instrumental" : "Ada vokal"]);
-  r.push(["Bahasa audio", v("audioLang")]);
-  r.push(["Bahasa judul", v("titleLang")]);
+  r.push(["Release type", "Single"]);
+  r.push(["Release date", fmtDate(v("releaseDate"))]);
+  if(v("prevRel") === "yes") r.push(["Original release", fmtDate(v("prevDate"))]);
+  r.push(["Explicit", v("explicit") === "yes" ? "Yes" : "No"]);
+  r.push(["Audio type", v("vocal") === "instrumental" ? "Instrumental" : "Has vocals"]);
+  r.push(["Audio language", v("audioLang")]);
+  r.push(["Title language", v("titleLang")]);
   if(tk !== null) r.push(["Preview TikTok", fmtClock(tk)]);
   r.push(["Composer", parseNames(v("composer")).join(", ")]);
   if(parseNames(v("lyricist")).length) r.push(["Lyricist", parseNames(v("lyricist")).join(", ")]);
   if(v("producer")) r.push(["Producer", v("producer")]);
   if(v("prevRel") === "yes" && v("isrc")) r.push(["ISRC", normIsrc(v("isrc"))]);
   if(v("prevRel") === "yes" && v("upc")) r.push(["UPC", v("upc")]);
-  r.push(["Hak cipta", cl.p + "\n" + cl.c]);
-  if(v("lyrics")) r.push(["Lirik", "Terlampir (" + v("lyrics").split("\n").length + " baris)"]);
+  r.push(["Copyright", cl.p + "\n" + cl.c]);
+  if(v("lyrics")) r.push(["Lyrics", "Attached (" + v("lyrics").split("\n").length + " lines)"]);
   const src = audioObjURL || up.audio.url;
   $("previewBox").innerHTML =
     '<div class="pv-head"><img src="' + escapeHTML(up.cover.url || "") + '" alt="Cover Artwork"><div class="tx"><strong>' + escapeHTML(v("title") || "-") + '</strong><span>' + escapeHTML(v("artist") || "-") + '</span></div></div>' +
@@ -2094,14 +2094,14 @@ function setSubmitting(on){ submitting = on; renderActions(); }
 
 function submitRelease(){
   if(submitting) return;
-  if(!step1Valid()){ toast("Lengkapi data rilisan terlebih dahulu."); goTo(1); markErrors(); return; }
-  if(!step2Valid()){ toast("Pastikan audio dan cover sudah berhasil di-upload."); goTo(2); return; }
+  if(!step1Valid()){ toast("Complete the release details first."); goTo(1); markErrors(); return; }
+  if(!step2Valid()){ toast("Make sure the audio and cover have been uploaded successfully."); goTo(2); return; }
   if(!$("termsAgree").checked){ openTerms(); return; }
   setSubmitting(true);
   const user = firebase.auth().currentUser;
   if(!user){
     setSubmitting(false);
-    toast("Sesi login tidak ditemukan. Silakan login kembali.");
+    toast("Login session not found. Please log in again.");
     setTimeout(() => { location.href = "https://app.dynoticcollective.com/login"; }, 1200);
     return;
   }
@@ -2156,8 +2156,8 @@ function submitRelease(){
     leaving = true;
     if(!editing) clearDraft();
     else{
-      $("doneTitle").textContent = "Perubahan disimpan";
-      $("done").querySelector("p").textContent = "Rilisan kamu sudah diperbarui. Mengalihkan ke detail rilisan…";
+      $("doneTitle").textContent = "Changes saved";
+      $("done").querySelector("p").textContent = "Your release has been updated. Redirecting to release details…";
     }
     $("done").classList.add("show");
     document.body.classList.add("lock");
@@ -2166,7 +2166,7 @@ function submitRelease(){
     console.error("Submit release error:", err);
     setSubmitting(false);
     document.body.classList.remove("lock");
-    toast("Gagal mengirim rilisan. Silakan coba lagi.");
+    toast("Failed to submit release. Please try again.");
   });
 }
 
@@ -2205,7 +2205,7 @@ $("lvStay").addEventListener("click", closeLeave);
 leaveEl.addEventListener("click", e => { if(e.target === leaveEl) closeLeave(); });
 $("lvOut").addEventListener("click", proceedLeave);
 $("lvSave").addEventListener("click", () => {
-  if(isUploading()){ toast("Upload masih berjalan. Tunggu selesai agar file ikut tersimpan."); return; }
+  if(isUploading()){ toast("Upload still in progress. Wait until it finishes so the file is saved too."); return; }
   if(!saveDraft()) return;
   proceedLeave();
 });
