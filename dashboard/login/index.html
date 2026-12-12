@@ -174,8 +174,9 @@ html{background:#fff}
 body{background:#fff}
 .panel{background:var(--tint);color:var(--ink)}
 .panel::before,.panel::after{display:none}
-.panel h1 span{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--accent)}
+.panel h1 span{text-wrap:balance;background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--accent)}
 .panel p.tag,.panel-foot{color:var(--muted)}
+.panel p.tag{max-width:430px}
 .input .lead,.input:focus-within .lead,.eye,.foot .i,.back .i,.who .i,.mail .i{color:var(--accent)}
 .eye:hover{background:var(--tint);color:var(--accent)}
 .back:hover{background:var(--tint);color:var(--ink)}
@@ -301,12 +302,13 @@ body{background:#fff}
   <aside class="panel">
     
 
-    <a href="https://app.dynoticcollective.com" class="logo" aria-label="Dynotic Collective">
+    <a href="https://dynoticcollective.com/" class="logo" aria-label="Dynotic Collective">
       <img src="../assets/dynotic-distribution.png" alt="Dynotic Collective">
     </a>
 
     <div class="panel-body">
-      <h1>Welcome back,<span>artist.</span></h1>
+      <h1>Welcome back,<span>partner.</span></h1>
+      <p class="tag">Sign in to manage your releases, catalog and earnings.</p>
 
       </div>
     <div class="stage" aria-hidden="true"><div class="phone"><i class="notch"></i><div class="scr "><div class="ph-h">Sign in</div><div class="ph-lab">Email</div><div class="ph-f" style="animation:fE 9s infinite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg><span class="ph-t" style="animation:rE 9s steps(13) infinite">you@email.com</span></div><div class="ph-lab">Password</div><div class="ph-f" style="animation:fP 9s infinite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="ph-t" style="animation:rP 9s steps(8) infinite">••••••••</span></div><div class="ph-link">Forgot password?</div><div class="ph-b" style="animation:pB 9s infinite">Sign in<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div><div class="ph-ok" style="animation:phOk 9s infinite"><div class="ph-ckw" style="animation:phPop 9s infinite"><svg viewBox="0 0 24 24" aria-hidden="true" style='--T:9s'><path pathLength="1" class="ck" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Welcome back</b><small>Opening your dashboard…</small></div></div></div></div>
