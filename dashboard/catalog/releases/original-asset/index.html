@@ -702,6 +702,33 @@ audio{border-radius:999px;margin-top:16px}
 @media(max-width:1279px){
   .st,.st.active,.st:not(.locked):not(.active):hover{background:transparent;box-shadow:none;border-radius:0}
 }
+
+/* ===== penyelarasan: ungu muda flat, senada dengan Home ===== */
+.side{
+  background:
+    radial-gradient(70% 90% at 100% 0%,rgba(255,255,255,.22) 0,transparent 60%),
+    #9580f4;
+  box-shadow:0 26px 44px -30px rgba(149,128,244,.75);
+}
+.side::before{
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:30px 30px;
+  -webkit-mask-image:radial-gradient(90% 70% at 100% 0%,#000 0,transparent 70%);
+  mask-image:radial-gradient(90% 70% at 100% 0%,#000 0,transparent 70%);
+}
+.side::after{
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 0 0 34px rgba(255,255,255,.04),0 0 0 68px rgba(255,255,255,.03);
+}
+.st.active .n{color:#7b62ee;box-shadow:0 0 0 6px rgba(255,255,255,.28)}
+.acc-ic,.sheet-ic{background:#9580f4;box-shadow:none}
+.up-pill{background:#9580f4;box-shadow:none}
+.up-bar i{background:#9580f4}
+.drop.done .up-bar i{background:var(--green)}
+.sec-title::after{background:#9580f4}
+.tile.on .dot{background:#9580f4}
+.agree input:checked + .box{background:#9580f4;box-shadow:none}
+.card{box-shadow:0 1px 2px rgba(40,24,110,.04),0 24px 50px -34px rgba(149,128,244,.45)}
 </style>
 </head>
 <body>
