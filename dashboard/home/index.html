@@ -307,6 +307,79 @@ a.app:hover .ic{transform:scale(1.06)}
 .d-item .mark{background:var(--tint)}
 .d-item .mark:hover{background:#e9e3ff}
 .drawer:not(.show){box-shadow:none}
+
+/* ================= UPGRADE PREMIUM: HOME (konten utama saja) =================
+   Sidebar, topbar, popup profil, drawer notifikasi, dan navigasi bawah TIDAK disentuh. */
+:root{--pv-line:#ebe7fa;--pv-sh-s:0 1px 2px rgba(40,24,110,.04),0 12px 28px -16px rgba(120,100,230,.28)}
+
+/* ---------- Sapaan ---------- */
+.greet{padding:14px 4px 20px}
+.greet small{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.greet small::before{content:"";width:18px;height:3px;border-radius:3px;background:var(--accent)}
+.greet h1{margin-top:8px;font-size:clamp(30px,6.4vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1.04}
+
+/* ---------- Kartu saldo ---------- */
+.wallet{
+  background:radial-gradient(70% 90% at 100% 0%,rgba(255,255,255,.22) 0,transparent 60%),#9580f4;
+  border-radius:34px;padding:clamp(24px,4vw,38px);
+  box-shadow:0 26px 44px -30px rgba(149,128,244,.75);
+}
+.wallet::before{
+  display:block;content:"";position:absolute;top:0;right:0;bottom:0;left:0;width:auto;height:auto;
+  border-radius:0;filter:none;z-index:-1;background-color:transparent;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:30px 30px;
+  -webkit-mask-image:radial-gradient(90% 70% at 100% 0%,#000 0,transparent 70%);
+  mask-image:radial-gradient(90% 70% at 100% 0%,#000 0,transparent 70%);
+}
+.wallet::after{
+  display:block;content:"";position:absolute;width:200px;height:200px;right:-66px;bottom:-90px;top:auto;left:auto;
+  border-radius:50%;filter:none;z-index:-1;background:transparent;
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 0 0 34px rgba(255,255,255,.04),0 0 0 68px rgba(255,255,255,.03);
+}
+.w-label{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 11px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);font-size:12px;font-weight:700;letter-spacing:.04em;color:#fff}
+.eye-btn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.24)}
+.w-amount{margin-top:22px}
+.w-amount .cur{font-size:clamp(17px,3vw,24px);opacity:.75}
+.w-amount .val{font-size:clamp(40px,9.5vw,64px);letter-spacing:-.05em}
+.w-btn{height:50px;padding:0 24px;box-shadow:0 14px 24px -14px rgba(40,20,120,.55)}
+
+/* ---------- Judul bagian ---------- */
+.sec{margin-top:34px}
+.sec-head{margin:0 4px 14px}
+.sec-head h2{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.sec-head h2::before{content:"";width:4px;height:18px;border-radius:4px;background:var(--accent)}
+.sec-head button{background:var(--tint);padding:7px 14px}
+
+/* ---------- Alat ---------- */
+.apps{gap:14px}
+.app{padding:22px 8px 18px;border-radius:28px;border:1px solid var(--pv-line);background:#fff;box-shadow:var(--pv-sh-s)}
+.app .ic{width:62px;height:62px;box-shadow:0 0 0 7px var(--tint)}
+a.app:hover{transform:translateY(-5px);border-color:#cbbcfb}
+a.app:hover .ic{transform:scale(1.05)}
+.app strong{font-size:12.5px;letter-spacing:-.02em;color:var(--ink)}
+.app.soon{background:linear-gradient(180deg,#fff,#faf8ff);border-style:dashed;box-shadow:none}
+.app.soon .ic{box-shadow:0 0 0 7px #faf8ff}
+.tag{background:#fff;border:1px solid #e3dbff;padding:3px 8px}
+
+/* ---------- Kotak masuk ---------- */
+.inbox{border-radius:28px;border:1px solid var(--pv-line);box-shadow:var(--pv-sh-s)}
+.msg{padding:18px 20px;gap:14px;border-bottom:1px dashed #e6e0f8}
+.msg .dot{width:10px;height:10px;box-shadow:0 0 0 5px var(--tint)}
+.msg.read .dot{box-shadow:none}
+.msg strong{font-size:14.5px;letter-spacing:-.02em;color:var(--ink)}
+.msg p{font-size:12.5px;color:#76738f}
+.empty{padding:36px 20px}
+.empty .ic{width:52px;height:52px;box-shadow:0 0 0 7px #faf8ff}
+
+@media(max-width:700px){
+  .wallet{border-radius:30px}
+  .app{border-radius:24px;padding:18px 4px 14px}
+  .app .ic{width:54px;height:54px;box-shadow:0 0 0 5px var(--tint)}
+  .app.soon .ic{box-shadow:0 0 0 5px #faf8ff}
+  .inbox{border-radius:24px}
+}
 </style>
 </head>
 
