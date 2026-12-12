@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Akun | Dynotic Collective</title>
+<title>Account | Dynotic Collective</title>
 <meta name="theme-color" content="#f3f3f8">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="https://dynoticcollective.com/assets/favicon.png">
@@ -172,6 +172,133 @@ body{padding-bottom:40px;padding-left:var(--side)}
 .mdl .m-act .btn{margin-top:0;width:100%}
 .mdl .m-act .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .mdl .m-act .btn.ghost:hover{box-shadow:none;border-color:var(--ink)}
+/* ================= UI BARU: PUTIH + UNGU MUDA, FLAT ================= */
+:root{--bg:#fff;--ink:#17142b;--muted:#6f7280;--line:#e7e3f7;--accent:#9580f4;--accent-2:#9580f4;--accent-h:#826cf0;--tint:#f4f1ff;--dark:#17142b}
+
+/* sidebar */
+.sidebar{background:var(--tint);color:var(--ink);border-right:1px solid var(--line)}
+.sidebar .logo img{filter:none}
+.side-create{background:var(--accent);color:#fff;border-radius:999px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.side-create:hover{background:var(--accent-h);box-shadow:0 14px 30px rgba(149,128,244,.35)}
+.side-nav a{color:#5a5d6a;border-radius:999px}
+.side-nav a:hover{background:#fff;color:var(--ink)}
+.side-nav a.active{background:#fff;color:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.side-help{background:#fff;border:1px solid var(--line)}
+.side-help strong{color:var(--ink)}
+.side-help span{color:var(--muted)}
+.side-help a{color:var(--accent)}
+.side-help a.wa{background:var(--accent);color:#fff}
+.side-help a.wa:hover{background:var(--accent-h)}
+
+/* topbar */
+.topbar{background:rgba(255,255,255,.88)}
+.icon-btn{color:var(--accent);background:#fff}
+.icon-btn:hover{border-color:var(--accent);background:var(--tint)}
+.avatar-btn{background:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.pop-info .avatar{background:var(--accent)}
+
+/* tombol pil */
+.btn{background:var(--accent);color:#fff;text-transform:uppercase;letter-spacing:.08em;font-size:12.5px}
+.btn:hover{background:var(--accent-h);box-shadow:0 12px 26px rgba(149,128,244,.35)}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.line:hover{background:var(--tint);border-color:var(--accent);box-shadow:none}
+.ffoot .btn{border-radius:999px}
+.btn.danger{background:#d83a3a}
+
+/* panel & tab */
+.panel{border-color:var(--line)}
+.tabs{background:var(--tint)}
+.tab:hover{color:var(--ink)}
+.tab.active{background:var(--accent);color:#fff;box-shadow:none}
+
+/* toolbar */
+.search input{background:#fff;border-color:var(--line)}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(149,128,244,.2)}
+.search .clear:hover{background:var(--tint)}
+.fbtn,.sort select{background:#fff;border-color:var(--line)}
+.fbtn:hover{border-color:var(--accent);background:var(--tint)}
+.fbtn .fc{background:var(--accent)}
+.fbtn.on{border-color:var(--accent);background:var(--tint)}
+.sort select:focus{border-color:var(--accent)}
+.af{background:var(--tint);color:#5b4fb5}
+.af button{background:rgba(149,128,244,.16)}
+.af button:hover{background:rgba(149,128,244,.3)}
+
+/* chip status */
+.chip:hover{border-color:var(--accent)}
+.chip .c{background:var(--tint)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.active .c{background:rgba(255,255,255,.25)}
+
+/* kartu rilisan */
+a.rel:hover{border-color:var(--accent);box-shadow:0 16px 34px rgba(149,128,244,.16)}
+.rel.is-draft{border-color:#cfc6fa;background:#fbfaff}
+.cover{background:var(--tint)}
+.go-ic{background:var(--tint)}
+.kick.cv{color:#5b4fb5}
+.sk{background:var(--tint);animation:skp 1.2s ease-in-out infinite}
+@keyframes skp{0%,100%{opacity:.55}50%{opacity:1}}
+.abtn{border-radius:999px}
+.abtn.dark{background:var(--accent);border-color:var(--accent)}
+.abtn.dark:hover{background:var(--accent-h)}
+.empty .ic,.d-empty .ic{background:var(--tint)}
+.pager button{border-radius:50%}
+.pager button:not(:disabled):hover{border-color:var(--accent);background:var(--tint)}
+
+/* sheet filter */
+.fx,.d-x{background:var(--tint)}
+.tile{background:#fff}
+.tile.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(149,128,244,.16);background:#fff}
+.tile.on .ti{background:var(--accent)}
+.tile .ti{background:var(--tint)}
+.ms-search input{background:#fff}
+.ms-search input:focus{border-color:var(--accent)}
+.ms-row:hover{background:var(--tint)}
+.ms-row.on .ms-box{background:var(--accent);border-color:var(--accent)}
+.ms-av{background:var(--tint)}
+.ms-c{background:var(--tint)}
+
+/* navigasi bawah (mobile) */
+.bottom{background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:0 14px 34px rgba(120,100,230,.2)}
+.b-item{color:#8a8d9a}
+.b-item.active{color:var(--accent)}
+.b-item.active .i{color:var(--accent)}
+.b-create span{background:var(--accent);color:#fff;border-radius:50%;border-color:#fff;box-shadow:0 12px 26px rgba(149,128,244,.45)}
+
+/* popup & drawer */
+.pop a:hover,.pop button.opt:hover{background:var(--tint)}
+.d-all:hover{background:var(--tint)}
+.d-item.unread{border-color:#d9d2fb;background:#faf8ff}
+.d-item .mark{background:var(--tint)}
+.d-item .mark:hover{background:#e9e3ff}
+
+/* ================= DISAMAKAN DENGAN TRANSACTIONS ================= */
+.head{padding:14px 4px 20px}
+.head small{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.head small::before{content:"";width:18px;height:3px;border-radius:3px;background:var(--accent)}
+.head h1{margin-top:8px;font-size:clamp(30px,6.4vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1.04}
+.btn{text-transform:none;letter-spacing:0;font-size:13px}
+.btn.line{color:var(--accent)}
+.sheet{border-radius:30px}
+.toast{background:var(--ink)}
+.panel{box-shadow:0 1px 2px rgba(40,24,110,.04),0 12px 28px -16px rgba(120,100,230,.28)}
+.hero{background:radial-gradient(70% 90% at 100% 0%,rgba(255,255,255,.22),transparent 60%),#9580f4;border-radius:34px;box-shadow:0 26px 44px -30px rgba(149,128,244,.75)}
+.hero::after{width:200px;height:200px;right:-66px;bottom:-90px;top:auto;background:transparent;border:1px solid rgba(255,255,255,.2);box-shadow:0 0 0 34px rgba(255,255,255,.04),0 0 0 68px rgba(255,255,255,.03)}
+.hero p{color:rgba(255,255,255,.8)}
+.big-av{color:var(--accent)}
+.comp{margin-top:18px;font-size:12.5px;font-weight:600}
+.comp[hidden]{display:none}
+.cbar{height:8px;margin-bottom:8px;border-radius:999px;background:rgba(255,255,255,.26);overflow:hidden}
+.cbar i{display:block;height:100%;border-radius:999px;background:#fff;transition:width .6s var(--ease)}
+.comp a{text-decoration:underline;text-underline-offset:3px}
+.panel{box-shadow:0 1px 2px rgba(40,24,110,.04),0 12px 28px -16px rgba(120,100,230,.28)}
+.ico,.mdl .m-ic{background:linear-gradient(135deg,#f4f1ff,#e9e3ff);color:var(--accent)}
+.act{color:var(--accent)}
+.act:hover{border-color:var(--accent);background:var(--tint)}
+.mdl .m-act .btn.ghost{color:var(--accent)}
+.mdl .m-act .btn.ghost:hover{border-color:var(--accent)}
+.mdl ol{background:var(--tint)}
+@media(max-width:700px){.hero{border-radius:28px}}
 </style>
 </head>
 <body>
@@ -205,55 +332,55 @@ body{padding-bottom:40px;padding-left:var(--side)}
 
 <aside class="sidebar">
   <a href="https://app.dynoticcollective.com/home/" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="side-create"><svg class="i"><use href="#i-plus"/></svg>Rilis Baru</a>
-  <nav class="side-nav" aria-label="Navigasi utama">
-    <a href="https://app.dynoticcollective.com/home/"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-    <a href="https://app.dynoticcollective.com/catalog/"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-    <a href="https://app.dynoticcollective.com/transactions/"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-    <a href="https://app.dynoticcollective.com/analytics/"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
-    <a href="https://app.dynoticcollective.com/account/" class="active"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="side-create"><svg class="i"><use href="#i-plus"/></svg>New Release</a>
+  <nav class="side-nav" aria-label="Main navigation">
+    <a href="https://app.dynoticcollective.com/home/"><svg class="i"><use href="#i-home"/></svg>Home</a>
+    <a href="https://app.dynoticcollective.com/catalog/"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
+    <a href="https://app.dynoticcollective.com/transactions/"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
+    <a href="https://app.dynoticcollective.com/analytics/"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
+    <a href="https://app.dynoticcollective.com/account/" class="active"><svg class="i"><use href="#i-gear"/></svg>Account</a>
   </nav>
   <div class="side-foot"><div class="side-help">
-    <strong>Butuh bantuan?</strong>
-    <span>Tim kami siap membantu soal distribusi, rilis, dan katalog.</span>
+    <strong>Need help?</strong>
+    <span>Our team is ready to help with distribution, releases, and your catalog.</span>
     <div class="side-acts">
       <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" class="wa"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-      <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+      <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
     </div>
   </div></div>
 </aside>
 
 <header class="topbar" id="topbar">
   <a href="https://app.dynoticcollective.com/home/" class="logo-m"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
-  <h2 class="page-title">Akun</h2>
+  <h2 class="page-title">Account</h2>
   <div class="top-actions">
-    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
-    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false"><span class="av-letter" id="avatarLetter">A</span></button>
+    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
+    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profile" aria-expanded="false"><span class="av-letter" id="avatarLetter">A</span></button>
   </div>
 </header>
 
 <div class="pop" id="profilePopup" role="menu">
-  <div class="pop-info"><div class="avatar" id="popAvatar"><span class="av-letter" id="popLetter">A</span></div><div class="nm"><strong id="popName">Artis</strong><span id="popEmail">-</span></div></div>
+  <div class="pop-info"><div class="avatar" id="popAvatar"><span class="av-letter" id="popLetter">A</span></div><div class="nm"><strong id="popName">Artist</strong><span id="popEmail">-</span></div></div>
   <hr>
-  <a href="https://app.dynoticcollective.com/account/" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
-  <div class="lbl">Bantuan</div>
+  <a href="https://app.dynoticcollective.com/account/" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Account Settings</a>
+  <div class="lbl">Help</div>
   <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" role="menuitem"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
   <hr>
-  <button class="opt logout" type="button" data-logout role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
+  <button class="opt logout" type="button" data-logout role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Sign out</button>
 </div>
 
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Notifikasi" aria-hidden="true">
-  <div class="d-head"><h3>Notifikasi</h3><div class="acts">
-    <button class="d-all" id="markAll" type="button">Tandai semua dibaca</button>
-    <button class="d-x" id="drawerClose" type="button" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+<aside class="drawer" id="drawer" aria-label="Notifications" aria-hidden="true">
+  <div class="d-head"><h3>Notifications</h3><div class="acts">
+    <button class="d-all" id="markAll" type="button">Mark all as read</button>
+    <button class="d-x" id="drawerClose" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
   </div></div>
   <div class="d-list" id="drawerList"></div>
 </aside>
 
 <main class="wrap">
-  <div class="head"><small>Akun artis</small><h1>Akun kamu</h1></div>
+  <div class="head"><small>Artist account</small><h1>Your account</h1></div>
 
   <div class="cols">
     <div class="stack">
@@ -263,46 +390,47 @@ body{padding-bottom:40px;padding-left:var(--side)}
             <span class="av-letter" id="heroLetter">A</span>
           </div>
           <div>
-            <h2 id="heroName">Memuat…</h2>
-            <p>Pengguna Dynotic</p>
+            <h2 id="heroName">Loading…</h2>
+            <p>Dynotic user</p>
           </div>
         </div>
+        <div class="comp" id="comp" hidden></div>
       </section>
 
       <section class="panel">
-        <div class="ph"><h3>Informasi profil</h3>
-          <a class="act" href="https://app.dynoticcollective.com/edit-profile/" aria-label="Edit profil"><svg class="i"><use href="#i-edit"/></svg></a>
+        <div class="ph"><h3>Profile information</h3>
+          <a class="act" href="https://app.dynoticcollective.com/edit-profile/" aria-label="Edit profile"><svg class="i"><use href="#i-edit"/></svg></a>
         </div>
-        <div class="item"><div class="ico"><svg class="i"><use href="#i-user"/></svg></div><div class="ib"><small>Nama</small><span id="namaVal">Memuat…</span></div></div>
-        <div class="item"><div class="ico"><svg class="i"><use href="#i-globe"/></svg></div><div class="ib"><small>Negara</small><span id="negaraVal">Memuat…</span></div></div>
-        <div class="item"><div class="ico"><svg class="i"><use href="#i-id"/></svg></div><div class="ib"><small>ID Akun</small><span class="mono" id="uid">Memuat…</span></div>
-          <button class="act" id="copyUid" type="button" aria-label="Salin ID Akun"><svg class="i"><use href="#i-copy"/></svg></button>
+        <div class="item"><div class="ico"><svg class="i"><use href="#i-user"/></svg></div><div class="ib"><small>Name</small><span id="namaVal">Loading…</span></div></div>
+        <div class="item"><div class="ico"><svg class="i"><use href="#i-globe"/></svg></div><div class="ib"><small>Country</small><span id="negaraVal">Loading…</span></div></div>
+        <div class="item"><div class="ico"><svg class="i"><use href="#i-id"/></svg></div><div class="ib"><small>Account ID</small><span class="mono" id="uid">Loading…</span></div>
+          <button class="act" id="copyUid" type="button" aria-label="Copy Account ID"><svg class="i"><use href="#i-copy"/></svg></button>
         </div>
       </section>
     </div>
 
     <div class="stack">
       <section class="panel">
-        <div class="ph"><h3>Detail pembayaran</h3>
-          <a class="act" href="https://app.dynoticcollective.com/edit-payment/" aria-label="Edit pembayaran"><svg class="i"><use href="#i-edit"/></svg></a>
+        <div class="ph"><h3>Payout details</h3>
+          <a class="act" href="https://app.dynoticcollective.com/edit-payment/" aria-label="Edit payout"><svg class="i"><use href="#i-edit"/></svg></a>
         </div>
-        <div id="payBox"><div class="item"><div class="ib"><span>Memuat…</span></div></div></div>
+        <div id="payBox"><div class="item"><div class="ib"><span>Loading…</span></div></div></div>
       </section>
 
       <section class="panel">
-        <div class="ph"><h3>Keamanan</h3></div>
-        <div class="item"><div class="ico"><svg class="i"><use href="#i-mail"/></svg></div><div class="ib"><small>Email</small><span id="email">Memuat…</span></div>
-          <button class="act" id="emailEditBtn" type="button" aria-label="Ganti email"><svg class="i"><use href="#i-edit"/></svg></button>
+        <div class="ph"><h3>Security</h3></div>
+        <div class="item"><div class="ico"><svg class="i"><use href="#i-mail"/></svg></div><div class="ib"><small>Email</small><span id="email">Loading…</span></div>
+          <button class="act" id="emailEditBtn" type="button" aria-label="Change email"><svg class="i"><use href="#i-edit"/></svg></button>
         </div>
         <div class="item"><div class="ico"><svg class="i"><use href="#i-lock"/></svg></div><div class="ib"><small>Password</small><span>••••••••</span></div>
-          <a class="act" href="https://app.dynoticcollective.com/change-password/" aria-label="Ganti password"><svg class="i"><use href="#i-edit"/></svg></a>
+          <a class="act" href="https://app.dynoticcollective.com/change-password/" aria-label="Change password"><svg class="i"><use href="#i-edit"/></svg></a>
         </div>
       </section>
 
       <section>
         <button class="link out" type="button" data-logout>
           <div class="ico"><svg class="i"><use href="#i-logout"/></svg></div>
-          <div style="flex:1"><b>Keluar</b><small>Keluar dari akun Dynotic.</small></div>
+          <div style="flex:1"><b>Sign out</b><small>Sign out of your Dynotic account.</small></div>
           <svg class="i"><use href="#i-right"/></svg>
         </button>
       </section>
@@ -310,28 +438,28 @@ body{padding-bottom:40px;padding-left:var(--side)}
   </div>
 </main>
 
-<nav class="bottom" aria-label="Navigasi utama">
-  <a href="https://app.dynoticcollective.com/home/" class="b-item"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-  <a href="https://app.dynoticcollective.com/catalog/" class="b-item"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="b-create" aria-label="Buat rilis baru"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
-  <a href="https://app.dynoticcollective.com/transactions/" class="b-item"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-  <a href="https://app.dynoticcollective.com/analytics/" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
+<nav class="bottom" aria-label="Main navigation">
+  <a href="https://app.dynoticcollective.com/home/" class="b-item"><svg class="i"><use href="#i-home"/></svg>Home</a>
+  <a href="https://app.dynoticcollective.com/catalog/" class="b-item"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="b-create" aria-label="Create new release"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
+  <a href="https://app.dynoticcollective.com/transactions/" class="b-item"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
+  <a href="https://app.dynoticcollective.com/analytics/" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
 </nav>
 
 <div class="mdl-ov" id="emailModal" aria-hidden="true">
   <div class="mdl" role="dialog" aria-modal="true" aria-labelledby="emailModalTitle">
     <div class="m-ic"><svg class="i"><use href="#i-mail"/></svg></div>
-    <h3 id="emailModalTitle">Ganti Email</h3>
-    <p>Pergantian email dilakukan melalui admin. Kamu wajib mengonfirmasi ke admin:</p>
+    <h3 id="emailModalTitle">Change Email</h3>
+    <p>Email changes are handled by our admin. Please confirm the following:</p>
     <ol>
-      <li>Email sebelumnya</li>
-      <li>Email yang baru</li>
-      <li>Alasan pergantian email</li>
+      <li>Your current email</li>
+      <li>Your new email</li>
+      <li>Reason for the change</li>
     </ol>
-    <p class="m-note">Tekan tombol di bawah, template otomatis terisi dan terkirim ke email support Dynotic Collective.</p>
+    <p class="m-note">Tap the button below to open a pre-filled email to Dynotic Collective support, then send it.</p>
     <div class="m-act">
-      <a class="btn" id="emailSend" href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Kirim lewat Email</a>
-      <button class="btn ghost" id="emailClose" type="button">Batal</button>
+      <a class="btn" id="emailSend" href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Send by Email</a>
+      <button class="btn ghost" id="emailClose" type="button">Cancel</button>
     </div>
   </div>
 </div>
@@ -384,32 +512,32 @@ function setAvatar(l, foto){
   [$("heroAvatar"), $("profileBtn"), $("popAvatar")].forEach(el => paintAvatar(el, foto, l));
 }
 
-/* nama negara: tersimpan dalam bahasa Inggris, tampil dalam bahasa Indonesia */
-const ISO = ("AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW").split(" ");
-function countryLabel(v){
-  if(!v) return "";
-  try{
-    const en = new Intl.DisplayNames(["en"], { type:"region" }), id = new Intl.DisplayNames(["id"], { type:"region" });
-    const want = String(v).trim().toLowerCase();
-    const code = ISO.find(c => { try{ return en.of(c).toLowerCase() === want; }catch(_){ return false; } });
-    return code ? id.of(code) : v;
-  }catch(_){ return v; }
-}
-
 function loadProfile(){
   db.ref("users/" + user.uid).once("value").then(snap => {
     const d = snap.val() || {};
     const nama = d.nama || "-", l = (nama.trim().charAt(0) || "A").toUpperCase();
     curLetter = l;
     $("heroName").textContent = nama; $("popName").textContent = nama; $("namaVal").textContent = nama;
-    const neg = countryLabel(d.negara);
-    $("negaraVal").innerHTML = neg ? esc(neg) : '<em style="font-style:normal;color:#b45309">Belum diisi</em>';
+    const neg = d.negara;
+    $("negaraVal").innerHTML = neg ? esc(neg) : '<em style="font-style:normal;color:#b45309">Not filled in</em>';
     setAvatar(l, d.foto);
+    const p = d.payment || {};
+    const checks = [
+      ["name", !!d.nama, "edit-profile"],
+      ["country", !!d.negara, "edit-profile"],
+      ["photo", !!d.foto, "edit-profile"],
+      ["payout method", !!((p.type === "usdt" && p.address) || (p.type === "ewallet" && p.account) || ((p.type === "bank" || !p.type) && p.bank && p.account && p.holder)), "edit-payment"]
+    ];
+    const todo = checks.filter(c => !c[1]), pct = (checks.length - todo.length) * 25, box = $("comp");
+    box.hidden = false;
+    box.innerHTML = '<div class="cbar"><i style="width:' + pct + '%"></i></div>' + (todo.length
+      ? 'Profile ' + pct + '% complete. <a href="https://app.dynoticcollective.com/' + todo[0][2] + '/">Add your ' + todo[0][0] + '</a>'
+      : 'Your profile is complete.');
     renderPayment(d.payment || {});
   }).catch(e => {
-    console.error("Gagal memuat profil:", e);
+    console.error("Failed to load profile:", e);
     $("heroName").textContent = "-"; $("namaVal").textContent = "-"; $("negaraVal").textContent = "-";
-    $("payBox").innerHTML = '<div class="empty"><h4>Data gagal dimuat</h4><p>Periksa koneksi internet kamu lalu muat ulang halaman.</p></div>';
+    $("payBox").innerHTML = '<div class="empty"><h4>Could not load data</h4><p>Check your internet connection and reload the page.</p></div>';
   });
 }
 
@@ -426,26 +554,26 @@ function renderPayment(p){
     kind = "ewallet"; method = "E-Wallet · " + (p.provider || ""); acc = String(p.account); holder = p.holder || ""; icon = "wallet";
   }else if((p.type === "bank" || !p.type) && p.bank && p.account){
     kind = "bank"; method = "Bank · " + p.bank + (p.code ? " (" + p.code + ")" : ""); acc = String(p.account); holder = p.holder || ""; icon = "card";
-    if(!holder) warn = "Nama pemilik rekening belum diisi.";
+    if(!holder) warn = "Account holder name is missing.";
   }else if((p.type === "paypal" || p.paypal) && p.email){
-    kind = "paypal"; method = "PayPal (lama)"; acc = String(p.email); icon = "wallet"; masker = x => x;
-    warn = "PayPal sudah tidak tersedia. Ganti ke USDT, Bank, atau E-Wallet.";
+    kind = "paypal"; method = "PayPal (legacy)"; acc = String(p.email); icon = "wallet"; masker = x => x;
+    warn = "PayPal is no longer available. Switch to USDT, Bank, or E-Wallet.";
   }
 
   const box = $("payBox");
   if(!acc){
-    box.innerHTML = '<div class="empty"><div class="ic"><svg class="i"><use href="#i-wallet"/></svg></div><h4>Belum ada metode pembayaran</h4><p>Tambahkan rekening bank, e-wallet, atau wallet USDT supaya saldo bisa dicairkan.</p>' +
-      '<a class="btn" href="' + EDIT_PAY + '"><svg class="i"><use href="#i-plus"/></svg>Tambah metode</a></div>';
+    box.innerHTML = '<div class="empty"><div class="ic"><svg class="i"><use href="#i-wallet"/></svg></div><h4>No payout method yet</h4><p>Add a bank account, e-wallet, or USDT wallet so you can withdraw your balance.</p>' +
+      '<a class="btn" href="' + EDIT_PAY + '"><svg class="i"><use href="#i-plus"/></svg>Add method</a></div>';
     return;
   }
   payAccount = acc; payShown = kind === "paypal";
-  const label = kind === "usdt" ? "Alamat wallet" : kind === "paypal" ? "Email" : kind === "ewallet" ? "Nomor" : "Nomor rekening";
+  const label = kind === "usdt" ? "Wallet address" : kind === "paypal" ? "Email" : kind === "ewallet" ? "Number" : "Account number";
   box.innerHTML =
-    '<div class="item"><div class="ico"><svg class="i"><use href="#i-' + icon + '"/></svg></div><div class="ib"><small>Metode</small><span>' + esc(method) + '</span></div></div>' +
+    '<div class="item"><div class="ico"><svg class="i"><use href="#i-' + icon + '"/></svg></div><div class="ib"><small>Method</small><span>' + esc(method) + '</span></div></div>' +
     '<div class="item"><div class="ico"><svg class="i"><use href="#i-card"/></svg></div><div class="ib"><small>' + label + '</small><span class="mono" id="payAcc"></span></div>' +
-    (kind === "paypal" ? "" : '<button class="act" id="payEye" type="button" aria-label="Tampilkan ' + label.toLowerCase() + '"><svg class="i"><use href="#i-eye"/></svg></button>') + '</div>' +
-    ((kind === "bank" || kind === "ewallet") ? '<div class="item"><div class="ico"><svg class="i"><use href="#i-user"/></svg></div><div class="ib"><small>Nama pemilik</small><span>' + (holder ? esc(holder) : '<em style="font-style:normal;color:#b45309">Belum diisi</em>') + '</span></div></div>' : '') +
-    (warn ? '<div class="warnrow">' + esc(warn) + '<a href="' + EDIT_PAY + '">' + (kind === "paypal" ? "Ganti metode" : "Lengkapi") + '</a></div>' : '');
+    (kind === "paypal" ? "" : '<button class="act" id="payEye" type="button" aria-label="Show ' + label.toLowerCase() + '"><svg class="i"><use href="#i-eye"/></svg></button>') + '</div>' +
+    ((kind === "bank" || kind === "ewallet") ? '<div class="item"><div class="ico"><svg class="i"><use href="#i-user"/></svg></div><div class="ib"><small>Account holder</small><span>' + (holder ? esc(holder) : '<em style="font-style:normal;color:#b45309">Not filled in</em>') + '</span></div></div>' : '') +
+    (warn ? '<div class="warnrow">' + esc(warn) + '<a href="' + EDIT_PAY + '">' + (kind === "paypal" ? "Change method" : "Complete") + '</a></div>' : '');
   const show = () => { $("payAcc").textContent = payShown ? payAccount : masker(payAccount); };
   show();
   const eye = $("payEye");
@@ -454,7 +582,7 @@ function renderPayment(p){
 
 $("copyUid").addEventListener("click", () => {
   const t = $("uid").textContent;
-  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("ID Akun disalin.")).catch(() => toast("Gagal menyalin, salin manual."));
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("Account ID copied.")).catch(() => toast("Copy failed, please copy it manually."));
 });
 
 /* profil & logout */
@@ -463,7 +591,7 @@ function setProfile(o){ popup.classList.toggle("show", o); profileBtn.setAttribu
 profileBtn.addEventListener("click", e => { e.stopPropagation(); setProfile(!popup.classList.contains("show")); });
 document.addEventListener("click", e => { if(!popup.contains(e.target) && !profileBtn.contains(e.target)) setProfile(false); });
 document.querySelectorAll("[data-logout]").forEach(b => b.addEventListener("click", () => {
-  firebase.auth().signOut().then(() => { location.href = LOGIN; }).catch(() => toast("Gagal keluar, coba lagi."));
+  firebase.auth().signOut().then(() => { location.href = LOGIN; }).catch(() => toast("Failed to sign out, please try again."));
 }));
 
 /* notifikasi */
@@ -478,11 +606,11 @@ function loadMessages(){
     b.style.display = n ? "flex" : "none"; b.textContent = n > 99 ? "99+" : n;
     $("markAll").disabled = n === 0;
     renderDrawer();
-  }, e => console.error("Gagal memuat notifikasi:", e));
+  }, e => console.error("Failed to load notifications:", e));
 }
 function renderDrawer(){
   const list = $("drawerList"); list.innerHTML = "";
-  if(!messages.length){ list.innerHTML = '<div class="d-empty"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div>Belum ada notifikasi.</div>'; return; }
+  if(!messages.length){ list.innerHTML = '<div class="d-empty"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div>No notifications yet.</div>'; return; }
   messages.slice(0, 50).forEach(m => {
     const el = document.createElement("div");
     el.className = "d-item " + (m.read ? "read" : "unread");
@@ -492,8 +620,8 @@ function renderDrawer(){
     if(!m.read){
       const b = document.createElement("button");
       b.type = "button"; b.className = "mark";
-      b.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Tandai dibaca';
-      b.addEventListener("click", () => db.ref("messages_inbox/" + user.uid + "/" + m.key + "/read").set(true).catch(() => toast("Gagal menandai pesan.")));
+      b.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Mark as read';
+      b.addEventListener("click", () => db.ref("messages_inbox/" + user.uid + "/" + m.key + "/read").set(true).catch(() => toast("Failed to mark message.")));
       el.querySelector(".row > div").appendChild(b);
     }
     list.appendChild(el);
@@ -502,7 +630,7 @@ function renderDrawer(){
 $("markAll").addEventListener("click", () => {
   const u = {}; messages.forEach(m => { if(!m.read) u[m.key + "/read"] = true; });
   if(!Object.keys(u).length) return;
-  db.ref("messages_inbox/" + user.uid).update(u).then(() => toast("Semua pesan ditandai dibaca.")).catch(() => toast("Gagal menandai pesan."));
+  db.ref("messages_inbox/" + user.uid).update(u).then(() => toast("All messages marked as read.")).catch(() => toast("Failed to mark message."));
 });
 function openDrawer(){ setProfile(false); $("drawer").classList.add("show"); $("overlay").classList.add("show"); $("drawer").setAttribute("aria-hidden","false"); document.body.classList.add("lock"); }
 function closeDrawer(){ $("drawer").classList.remove("show"); $("overlay").classList.remove("show"); $("drawer").setAttribute("aria-hidden","true"); document.body.classList.remove("lock"); }
@@ -519,15 +647,15 @@ onScroll(); addEventListener("scroll", onScroll, { passive:true });
 const emailModal = $("emailModal");
 function buildEmailLink(){
   const lama = (user && user.email) || "";
-  const nama = $("namaVal").textContent.replace("Memuat…","").trim();
-  const uid = $("uid").textContent.replace("Memuat…","").trim();
-  const body = "Halo Admin Dynotic Collective,\n\nSaya ingin mengajukan pergantian email akun.\n\n" +
-    "Nama: " + nama + "\n" +
-    "ID Akun: " + uid + "\n" +
-    "Email sebelumnya: " + lama + "\n" +
-    "Email yang baru: \n" +
-    "Alasan pergantian email: \n\nTerima kasih.";
-  return "mailto:support@dynoticcollective.com?subject=" + encodeURIComponent("Permintaan Pergantian Email Akun") + "&body=" + encodeURIComponent(body);
+  const nama = $("namaVal").textContent.replace("Loading…","").trim();
+  const uid = $("uid").textContent.replace("Loading…","").trim();
+  const body = "Hello Dynotic Collective Admin,\n\nI would like to request a change of my account email.\n\n" +
+    "Name: " + nama + "\n" +
+    "Account ID: " + uid + "\n" +
+    "Current email: " + lama + "\n" +
+    "New email: \n" +
+    "Reason for the change: \n\nThank you.";
+  return "mailto:support@dynoticcollective.com?subject=" + encodeURIComponent("Account Email Change Request") + "&body=" + encodeURIComponent(body);
 }
 function setEmailModal(o){ emailModal.classList.toggle("show", o); emailModal.setAttribute("aria-hidden", String(!o)); document.body.classList.toggle("lock", o); }
 $("emailEditBtn").addEventListener("click", () => { $("emailSend").href = buildEmailLink(); setEmailModal(true); });
