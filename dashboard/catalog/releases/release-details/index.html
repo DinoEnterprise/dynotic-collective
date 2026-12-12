@@ -569,6 +569,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .d-item.unread{border-color:#d9d2fb;background:#faf8ff}
 .d-item .mark{background:var(--tint)}
 .d-item .mark:hover{background:#e9e3ff}
+
+/* ================= DISAMAKAN DENGAN TRANSACTIONS ================= */
+.btn{text-transform:none;letter-spacing:0;font-size:13px}
+.sheet{border-radius:30px}
+.toast{background:var(--ink)}
 </style>
 </head>
 
@@ -618,6 +623,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   <symbol id="i-pause-s" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></symbol>
   <symbol id="i-load" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></symbol>
   <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m5 5 14 14"/></symbol>
+<symbol id="i-repost" viewBox="0 0 24 24"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
 <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol></svg>
 
 <aside class="sidebar">
@@ -709,7 +715,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <div class="modal nm" id="tdModal" role="dialog" aria-modal="true" aria-labelledby="tdTitle">
   <div class="nbox tdv2">
     <div class="nh danger">
-      <div class="nic"><svg class="i"><use href="#i-down"/></svg></div>
+      <div class="nic"><svg class="i"><use href="#i-ban"/></svg></div>
       <div><h3 id="tdTitle">Request takedown</h3><p>The release will be removed from music platforms once our team approves this request.</p></div>
       <button class="nx" type="button" id="tdClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
@@ -731,7 +737,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
       <div class="m-acts">
         <button class="btn line" type="button" id="tdCancel">Cancel</button>
-        <button class="btn red" type="button" id="tdSend" disabled><svg class="i"><use href="#i-down"/></svg>Submit request</button>
+        <button class="btn red" type="button" id="tdSend" disabled><svg class="i"><use href="#i-ban"/></svg>Submit request</button>
       </div>
     </div>
   </div>
@@ -784,7 +790,7 @@ const ROUTES = {
   login:   "https://app.dynoticcollective.com/login/"
 };
 const TD_MONTHS = 3;   // takedown baru bisa diajukan minimal 3 bulan setelah tayang
-const TYPE_INFO = { original:{ label:"Digital Music Distribution", icon:"i-music" }, cover:{ label:"Cover to Master", icon:"i-layers" } };
+const TYPE_INFO = { original:{ label:"Digital Music Distribution", icon:"i-music" }, cover:{ label:"Cover to Master", icon:"i-repost" } };
 const PLAT_LABEL = { approved:"APPROVED", unavailable:"UNAVAILABLE", process:"PROCESSING", processing:"PROCESSING", pending:"PENDING" };
 const DEFAULT_COVER = ASSETS + "cover-default.png";
 
@@ -957,7 +963,7 @@ function loadProfile(uid){
     const l = nama.trim().charAt(0).toUpperCase() || "A";
     $("profileName").textContent = nama;
     setAvatar(l, snap.val().foto);
-  }).catch(e => console.error("Gagal memuat profil:", e));
+  }).catch(e => console.error("Failed to load profile:", e));
 }
 
 /* ================= ARTISTS (untuk link Spotify / Apple Music di bawah nama artis) =================
@@ -973,7 +979,7 @@ function loadArtists(uid){
       artistsList.push(a);
     });
     if(current) render(current);
-  }, e => console.error("Gagal memuat artists:", e));
+  }, e => console.error("Failed to load artists:", e));
 }
 
 function findArtist(d){
@@ -1020,7 +1026,7 @@ function loadRelease(uid){
     current = d;
     render(d);
   }, err => {
-    console.error("Gagal memuat rilisan:", err);
+    console.error("Failed to load release:", err);
     showError("Couldn't load the release", "Check your internet connection and reload the page.");
   });
 }
@@ -1256,8 +1262,8 @@ function render(d){
     acts += '<button class="btn ghost" type="button" id="deleteBtn"><svg class="i"><use href="#i-trash"/></svg>Delete</button>';
   }
   if(safeUrl(d.audio) || safeUrl(d.cover)) acts += '<button class="btn ghost" type="button" id="dlBtn"><svg class="i"><use href="#i-down"/></svg>Download</button>';
-  if(td.requested) acts += '<button class="btn ghost" type="button" disabled><svg class="i"><use href="#i-down"/></svg>Takedown requested</button>';
-  else if(td.show) acts += '<button class="btn ghost' + (td.lock ? ' locked' : '') + '" type="button" id="takedownBtn"' + (td.lock ? ' aria-disabled="true"' : '') + '><svg class="i"><use href="#i-down"/></svg>Takedown</button>';
+  if(td.requested) acts += '<button class="btn ghost" type="button" disabled><svg class="i"><use href="#i-ban"/></svg>Takedown requested</button>';
+  else if(td.show) acts += '<button class="btn ghost' + (td.lock ? ' locked' : '') + '" type="button" id="takedownBtn"' + (td.lock ? ' aria-disabled="true"' : '') + '><svg class="i"><use href="#i-ban"/></svg>Takedown</button>';
 
   const tracks = tracksHtml(d);
 
@@ -1479,10 +1485,10 @@ $("tdSend").addEventListener("click", () => {
     $("okText").textContent = "Your takedown request for “" + title + "” has been received. Our team will review it, and you can follow its status on this page.";
     okModal.classList.add("show");
   }).catch(e => {
-    console.error("Gagal mengajukan takedown:", e);
+    console.error("Takedown request failed:", e);
     $("tdErr").dataset.fail = "1";
     $("tdErr").textContent = "Couldn't submit the request. Check your connection and try again.";
-  }).finally(() => { tdBusy = false; $("tdSend").innerHTML = '<svg class="i"><use href="#i-down"/></svg>Submit request'; tdValid(); });
+  }).finally(() => { tdBusy = false; $("tdSend").innerHTML = '<svg class="i"><use href="#i-ban"/></svg>Submit request'; tdValid(); });
 });
 
 /* ================= PROFILE POPUP ================= */
@@ -1496,7 +1502,7 @@ document.addEventListener("click", e => { if(!popup.contains(e.target) && !profi
 $("logoutBtn").addEventListener("click", () => {
   firebase.auth().signOut()
     .then(() => { location.href = ROUTES.login; })
-    .catch(e => { console.error("Logout gagal:", e); toast("Sign out failed. Please try again."); });
+    .catch(e => { console.error("Sign out failed:", e); toast("Sign out failed. Please try again."); });
 });
 
 /* ================= MESSAGES ================= */
@@ -1509,7 +1515,7 @@ function loadMessages(uid){
     messages.sort((a, b) => (a.read ? 1 : 0) - (b.read ? 1 : 0));
     renderBadge();
     renderDrawer();
-  }, e => console.error("Gagal memuat notifikasi:", e));
+  }, e => console.error("Failed to load notifications:", e));
 }
 function renderBadge(){
   const n = messages.filter(m => !m.read).length;
