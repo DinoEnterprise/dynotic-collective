@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daftar Lagu | Dynotic Collective</title>
+<title>Song List | Dynotic Collective</title>
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow">
 
@@ -500,6 +500,111 @@ a.s-thumb:hover .play,a.s-thumb:focus-visible .play{opacity:1}
 .drawer:not(.show){box-shadow:none}
 .kv .v a{color:var(--accent)}
 .toast{background:var(--ink)}
+
+/* ================= UPGRADE PREMIUM: DAFTAR LAGU (konten utama saja) =================
+   Sidebar, topbar, popup profil, dan drawer notifikasi TIDAK disentuh. */
+:root{--pv-line:#ebe7fa;--pv-sh-s:0 1px 2px rgba(40,24,110,.04),0 12px 28px -16px rgba(120,100,230,.28)}
+
+/* ---------- Judul halaman ---------- */
+.head{padding:14px 4px 20px}
+.head small{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.head small::before{content:"";width:18px;height:3px;border-radius:3px;background:var(--accent)}
+.head h1{margin-top:8px;font-size:clamp(30px,6.4vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1.04}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:radial-gradient(70% 90% at 100% 0%,rgba(255,255,255,.22) 0,transparent 60%),#9580f4;
+  border-radius:34px;padding:clamp(24px,4vw,36px);
+  box-shadow:0 26px 44px -30px rgba(149,128,244,.75);
+}
+.hero::before{
+  display:block;content:"";position:absolute;top:0;right:0;bottom:0;left:0;width:auto;height:auto;
+  border-radius:0;filter:none;z-index:-1;background-color:transparent;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:30px 30px;
+  -webkit-mask-image:radial-gradient(90% 70% at 100% 0%,#000 0,transparent 70%);
+  mask-image:radial-gradient(90% 70% at 100% 0%,#000 0,transparent 70%);
+}
+.hero::after{
+  display:block;content:"";position:absolute;width:200px;height:200px;right:-66px;bottom:-90px;top:auto;left:auto;
+  border-radius:50%;filter:none;z-index:-1;background:transparent;
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 0 0 34px rgba(255,255,255,.04),0 0 0 68px rgba(255,255,255,.03);
+}
+.h-label{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 11px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);font-size:12px;font-weight:700;letter-spacing:.04em;color:#fff}
+.h-amount{margin-top:22px}
+.h-amount .val{font-size:clamp(42px,10vw,64px);letter-spacing:-.05em}
+.h-amount .cur{font-size:clamp(16px,3vw,22px);opacity:.78}
+.h-chip{height:34px;padding:0 15px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.16)}
+.h-desc{margin-top:16px;font-size:14px;max-width:44ch}
+
+/* ---------- Judul bagian ---------- */
+.sec{margin-top:34px}
+.sec-head{margin:0 4px 16px}
+.sec-head h2{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;letter-spacing:-.03em}
+.sec-head h2::before{content:"";width:4px;height:18px;border-radius:4px;background:var(--accent)}
+.count{padding:6px 12px;border-radius:999px;background:var(--tint);color:var(--accent-h);font-weight:700}
+
+/* ---------- Pencarian & filter ---------- */
+.search input{height:54px;border-radius:20px;border:1.5px solid #e8e3f9;background:#fbfaff;box-shadow:inset 0 1px 2px rgba(60,40,160,.03);transition:border-color .2s,box-shadow .2s,background .2s}
+.search input:hover{border-color:#d3c9fa;background:#fff}
+.search input:focus{background:#fff}
+.search>.i{color:var(--accent)}
+.dd-btn{height:54px;border-radius:20px;border:1.5px solid #e8e3f9;background:#fbfaff}
+.dd-btn:hover{background:#fff}
+.dd-ico{width:36px;height:36px;border-radius:13px}
+.dd-k{color:#9a97b2}
+.dd-v{color:var(--ink)}
+.dd-chk{color:var(--accent)}
+.dd-opt{border-radius:16px}
+@media(min-width:701px){.dd-pop{border-radius:24px;border-color:#e3dbff;box-shadow:0 32px 64px -22px rgba(74,49,184,.38)}}
+
+/* ---------- Kartu lagu ---------- */
+.songs{gap:16px}
+.song{padding:16px;gap:18px;border-radius:30px;border:1px solid var(--pv-line);background:#fff;box-shadow:var(--pv-sh-s)}
+.song:hover{transform:translateY(-4px);border-color:#cbbcfb;box-shadow:0 30px 50px -28px rgba(120,100,230,.5)}
+.song.extra{border-color:#f1dfae}
+.s-thumb{border-radius:22px;box-shadow:0 18px 28px -16px rgba(60,40,160,.5),0 0 0 3px #fff}
+.s-thumb .play span{background:var(--accent);color:#fff}
+.s-body{gap:7px}
+.tagx{height:26px;padding:0 11px;border:1px solid #e9e3ff}
+.tagx.pub{border-color:#ddd3ff}
+.s-title{font-size:18px;letter-spacing:-.035em;color:var(--ink)}
+.s-perf{color:#3b3956}
+.s-id{height:30px;border-radius:999px;border:1px dashed #cbbcfb;background:#faf8ff;padding:0 13px}
+.s-acts{padding-top:12px}
+.btn{height:42px;padding:0 20px}
+.btn.lg{height:50px;padding:0 26px}
+.btn.line{border:1.5px solid #ddd3ff}
+
+/* ---------- Kondisi kosong, loading, pager ---------- */
+.sk-card{height:164px;border-radius:30px}
+.empty{border-radius:30px;border:1px dashed #d8cefb;background:linear-gradient(180deg,#fff,#faf8ff)}
+.empty .ic{width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 8px #fff,0 0 0 9px #ebe7fa}
+.empty strong{letter-spacing:-.03em;color:var(--ink)}
+.pg{min-width:42px;height:42px;border-radius:50%;border:1.5px solid #e8e3f9}
+.pg.on{box-shadow:0 12px 20px -10px rgba(149,128,244,.85)}
+
+/* ---------- Dialog ---------- */
+@media(min-width:701px){.dlg{border-radius:34px}}
+.dlg{box-shadow:0 40px 90px -30px rgba(74,49,184,.5)}
+.dlg-head h3{letter-spacing:-.04em;color:var(--ink)}
+.dlg-foot{background:linear-gradient(180deg,#fff,#faf8ff)}
+.kv{border-bottom:1px dashed #e6e0f8}
+.kv small{font-weight:700;color:#9a97b2}
+.warnbox{border-radius:18px}
+.reg-ic{border-radius:50%;box-shadow:0 0 0 8px #fff4dc}
+.reg-song{border-radius:20px;border:1px solid #e9e3ff}
+.rs-ic{background:#fff;box-shadow:var(--pv-sh-s)}
+.d-x{border-radius:50%}
+
+@media(max-width:700px){
+  .hero{border-radius:30px}
+  .song{border-radius:26px;padding:13px;gap:13px}
+  .s-thumb{border-radius:18px}
+  .s-title{font-size:16px}
+  .sk-card{border-radius:26px}
+}
 </style>
 </head>
 
@@ -548,24 +653,24 @@ a.s-thumb:hover .play,a.s-thumb:focus-visible .play{opacity:1}
   <a href="https://app.dynoticcollective.com/dashboard" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
 
   <a href="https://app.dynoticcollective.com/catalog/releases/create" class="side-create" aria-current="page">
-    <svg class="i"><use href="#i-plus"/></svg>Rilis Baru
+    <svg class="i"><use href="#i-plus"/></svg>New Release
   </a>
 
-  <nav class="side-nav" aria-label="Navigasi utama">
-    <a href="https://app.dynoticcollective.com/dashboard"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-    <a href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-    <a href="https://app.dynoticcollective.com/transactions"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-    <a href="https://app.dynoticcollective.com/analytics"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
-    <a href="https://app.dynoticcollective.com/account"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
+  <nav class="side-nav" aria-label="Main navigation">
+    <a href="https://app.dynoticcollective.com/dashboard"><svg class="i"><use href="#i-home"/></svg>Home</a>
+    <a href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
+    <a href="https://app.dynoticcollective.com/transactions"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
+    <a href="https://app.dynoticcollective.com/analytics"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
+    <a href="https://app.dynoticcollective.com/account"><svg class="i"><use href="#i-gear"/></svg>Account</a>
   </nav>
 
   <div class="side-foot">
     <div class="side-help">
-      <strong>Butuh bantuan?</strong>
-      <span>Tim kami siap membantu soal distribusi, rilis, dan katalog.</span>
+      <strong>Need help?</strong>
+      <span>Our team is ready to help with distribution, releases, and your catalog.</span>
       <div class="side-acts">
         <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" class="wa"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
       </div>
     </div>
   </div>
@@ -573,15 +678,15 @@ a.s-thumb:hover .play,a.s-thumb:focus-visible .play{opacity:1}
 
 <!-- TOPBAR -->
 <header class="topbar" id="topbar">
-  <a class="back-m" href="https://app.dynoticcollective.com/catalog/releases/create" aria-label="Kembali"><svg class="i"><use href="#i-left"/></svg></a>
-  <h2 class="page-title">Daftar Lagu</h2>
+  <a class="back-m" href="https://app.dynoticcollective.com/catalog/releases/create" aria-label="Back"><svg class="i"><use href="#i-left"/></svg></a>
+  <h2 class="page-title">Song List</h2>
 
   <div class="top-actions">
-    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi">
+    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifications">
       <svg class="i"><use href="#i-bell"/></svg>
       <span class="badge" id="notifBadge">0</span>
     </button>
-    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false">A</button>
+    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profile" aria-expanded="false">A</button>
   </div>
 </header>
 
@@ -590,27 +695,27 @@ a.s-thumb:hover .play,a.s-thumb:focus-visible .play{opacity:1}
   <div class="pop-info">
     <div class="avatar" id="popAvatar">A</div>
     <div class="nm">
-      <strong id="profileName">Artis</strong>
+      <strong id="profileName">Artist</strong>
       <span id="profileEmail">-</span>
     </div>
   </div>
   <hr>
-  <a href="https://app.dynoticcollective.com/account" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
-  <div class="lbl">Bantuan</div>
+  <a href="https://app.dynoticcollective.com/account" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Account Settings</a>
+  <div class="lbl">Help</div>
   <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" role="menuitem"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
   <hr>
-  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
+  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Log out</button>
 </div>
 
 <!-- NOTIFICATION DRAWER -->
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Notifikasi" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="Notifications" aria-hidden="true">
   <div class="d-head">
-    <h3>Notifikasi</h3>
+    <h3>Notifications</h3>
     <div class="acts">
-      <button class="d-all" id="markAll" type="button">Tandai semua dibaca</button>
-      <button class="d-x" id="drawerClose" type="button" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+      <button class="d-all" id="markAll" type="button">Mark all as read</button>
+      <button class="d-x" id="drawerClose" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
   </div>
   <div class="d-list" id="drawerList"></div>
@@ -620,60 +725,60 @@ a.s-thumb:hover .play,a.s-thumb:focus-visible .play{opacity:1}
 <main class="wrap">
 
   <div class="head">
-    <a class="back" href="https://app.dynoticcollective.com/catalog/releases/create"><svg class="i"><use href="#i-left"/></svg>Kembali</a>
+    <a class="back" href="https://app.dynoticcollective.com/catalog/releases/create"><svg class="i"><use href="#i-left"/></svg>Back</a>
     <small>Cover to Master</small>
-    <h1>Daftar lagu</h1>
+    <h1>Song list</h1>
   </div>
 
   <section class="hero">
     <div class="hero-grid"></div>
     <div class="h-label"><svg class="i"><use href="#i-music"/></svg>Cover to Master</div>
-    <div class="h-amount"><span class="val skl" id="totalVal">0.000</span><span class="cur">lagu berlisensi</span></div>
+    <div class="h-amount"><span class="val skl" id="totalVal">0.000</span><span class="cur">licensed songs</span></div>
     <div class="h-foot">
       <span class="h-chip"><b id="pubCount">-</b> publisher</span>
-      <span class="h-chip"><b id="hitCount">-</b> hasil</span>
+      <span class="h-chip"><b id="hitCount">-</b> results</span>
     </div>
-    <p class="h-desc">Cari lagu, lalu ajukan permohonan cover dengan mudah.</p>
+    <p class="h-desc">Search for a song, then request a cover with ease.</p>
   </section>
 
   <section class="sec">
     <div class="sec-head" id="listTop">
-      <h2>Daftar lagu</h2>
+      <h2>Song list</h2>
       <div class="sec-meta">
         <button type="button" class="reset" id="resetBtn" hidden>Reset filter</button>
-        <span class="count" id="resultCount">Memuat…</span>
+        <span class="count" id="resultCount">Loading…</span>
       </div>
     </div>
 
     <div class="toolbar">
       <div class="search">
         <svg class="i"><use href="#i-search"/></svg>
-        <input type="search" id="searchInput" placeholder="Cari judul, artis, komposer, Song ID…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Cari lagu">
-        <button type="button" class="clear" id="clearBtn" aria-label="Hapus pencarian"><svg class="i"><use href="#i-x"/></svg></button>
+        <input type="search" id="searchInput" placeholder="Search title, artist, composer, Song ID…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search songs">
+        <button type="button" class="clear" id="clearBtn" aria-label="Clear search"><svg class="i"><use href="#i-x"/></svg></button>
       </div>
 
       <div class="filters">
         <div class="dd" id="ddPub">
           <button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter publisher">
             <span class="dd-ico"><svg class="i"><use href="#i-disc"/></svg></span>
-            <span class="dd-t"><span class="dd-k">Publisher</span><span class="dd-v">Semua publisher</span></span>
+            <span class="dd-t"><span class="dd-k">Publisher</span><span class="dd-v">All publishers</span></span>
             <svg class="i"><use href="#i-chev"/></svg>
           </button>
           <div class="dd-pop" role="listbox" hidden>
-            <div class="dd-sheet-t">Pilih publisher</div>
-            <div class="dd-search"><svg class="i"><use href="#i-search"/></svg><input type="search" placeholder="Cari publisher…" autocomplete="off" aria-label="Cari publisher"></div>
+            <div class="dd-sheet-t">Select publisher</div>
+            <div class="dd-search"><svg class="i"><use href="#i-search"/></svg><input type="search" placeholder="Search publishers…" autocomplete="off" aria-label="Search publishers"></div>
             <div class="dd-list"></div>
           </div>
         </div>
 
         <div class="dd right" id="ddSort">
-          <button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Urutkan">
+          <button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Sort">
             <span class="dd-ico"><svg class="i"><use href="#i-sort"/></svg></span>
-            <span class="dd-t"><span class="dd-k">Urutkan</span><span class="dd-v">Terbaru</span></span>
+            <span class="dd-t"><span class="dd-k">Sort by</span><span class="dd-v">Newest</span></span>
             <svg class="i"><use href="#i-chev"/></svg>
           </button>
           <div class="dd-pop" role="listbox" hidden>
-            <div class="dd-sheet-t">Urutkan lagu</div>
+            <div class="dd-sheet-t">Sort songs</div>
             <div class="dd-list"></div>
           </div>
         </div>
@@ -684,7 +789,7 @@ a.s-thumb:hover .play,a.s-thumb:focus-visible .play{opacity:1}
       <div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div>
     </div>
 
-    <nav class="pager" id="pager" aria-label="Halaman daftar lagu" hidden></nav>
+    <nav class="pager" id="pager" aria-label="Song list pages" hidden></nav>
   </section>
 
 </main>
@@ -693,25 +798,25 @@ a.s-thumb:hover .play,a.s-thumb:focus-visible .play{opacity:1}
 <div class="dbg" id="detailBg" aria-hidden="true">
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dTitle">
     <div class="dlg-head">
-      <div><small>Detail lagu</small><h3 id="dTitle">-</h3></div>
-      <button class="d-x" id="dClose" type="button" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+      <div><small>Song details</small><h3 id="dTitle">-</h3></div>
+      <button class="d-x" id="dClose" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
     <div class="dlg-body">
       <div class="d-thumb" id="dThumb"></div>
-      <div class="warnbox" id="dWarn" hidden><svg class="i"><use href="#i-alert"/></svg><span>Katalog ini memerlukan registrasi tambahan sebelum lagunya bisa diajukan.</span></div>
-      <div class="kv"><small>Song ID</small><div class="v"><span id="dSongId">-</span><button type="button" class="copy-mini" id="dCopy" aria-label="Salin Song ID"><svg class="i"><use href="#i-copy"/></svg></button></div></div>
-      <div class="kv"><small>Judul lagu</small><div class="v" id="dName">-</div></div>
-      <div class="kv"><small>Komposer</small><div class="v" id="dComposer">-</div></div>
+      <div class="warnbox" id="dWarn" hidden><svg class="i"><use href="#i-alert"/></svg><span>This catalog requires additional registration before its songs can be requested.</span></div>
+      <div class="kv"><small>Song ID</small><div class="v"><span id="dSongId">-</span><button type="button" class="copy-mini" id="dCopy" aria-label="Copy Song ID"><svg class="i"><use href="#i-copy"/></svg></button></div></div>
+      <div class="kv"><small>Song title</small><div class="v" id="dName">-</div></div>
+      <div class="kv"><small>Composer</small><div class="v" id="dComposer">-</div></div>
       <div class="kv"><small>Performer</small><div class="v" id="dPerformer">-</div></div>
       <div class="kv"><small>Publisher</small><div class="v" id="dPublisher">-</div></div>
-      <div class="kv" id="dRefRow" hidden><small>Referensi</small><div class="v"><a id="dRef" href="#" target="_blank" rel="noopener noreferrer">Buka referensi<svg class="i"><use href="#i-ext"/></svg></a></div></div>
+      <div class="kv" id="dRefRow" hidden><small>Reference</small><div class="v"><a id="dRef" href="#" target="_blank" rel="noopener noreferrer">Open reference<svg class="i"><use href="#i-ext"/></svg></a></div></div>
     </div>
     <div class="dlg-foot">
       <div class="dlg-acts">
-        <button class="btn lg" id="dSubmit" type="button"><svg class="i"><use href="#i-send"/></svg>Ajukan Cover</button>
-        <button class="btn line lg" id="dCancel" type="button">Tutup</button>
+        <button class="btn lg" id="dSubmit" type="button"><svg class="i"><use href="#i-send"/></svg>Request Cover</button>
+        <button class="btn line lg" id="dCancel" type="button">Close</button>
       </div>
-      <p class="dlg-note">Pengajuan cover dilanjutkan melalui akun Dynotic kamu.</p>
+      <p class="dlg-note">Cover requests are continued through your Dynotic account.</p>
     </div>
   </div>
 </div>
@@ -719,37 +824,37 @@ a.s-thumb:hover .play,a.s-thumb:focus-visible .play{opacity:1}
 <!-- PERINGATAN REGISTRASI TAMBAHAN -->
 <div class="dbg" id="regBg" aria-hidden="true">
   <div class="dlg reg" role="alertdialog" aria-modal="true" aria-labelledby="rTitle" aria-describedby="rText">
-    <button class="d-x reg-x" id="rX" type="button" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+    <button class="d-x reg-x" id="rX" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     <div class="dlg-body">
       <div class="reg-ic"><svg class="i"><use href="#i-alert"/></svg></div>
-      <h3 id="rTitle">Perlu registrasi tambahan</h3>
+      <h3 id="rTitle">Additional registration required</h3>
       <p id="rText">-</p>
       <div class="reg-song">
         <span class="rs-ic"><svg class="i"><use href="#i-music"/></svg></span>
         <div style="min-width:0"><b id="rSongTitle">-</b><span id="rSongMeta">-</span></div>
       </div>
       <ol class="reg-steps">
-        <li>Hubungi admin lewat WhatsApp CS. Pesan sudah terisi otomatis.</li>
-        <li>Selesaikan registrasi tambahan bersama admin.</li>
-        <li>Kembali ke halaman ini untuk mengajukan cover.</li>
+        <li>Contact the admin via WhatsApp CS. The message is pre-filled.</li>
+        <li>Complete the additional registration with the admin.</li>
+        <li>Come back to this page to request your cover.</li>
       </ol>
     </div>
     <div class="dlg-foot">
       <div class="dlg-acts">
-        <a class="btn wa lg" id="rWa" href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer"><svg class="i fill"><use href="#i-whatsapp"/></svg>Chat WhatsApp CS</a>
-        <button class="reg-later" id="rClose" type="button">Nanti saja</button>
+        <a class="btn wa lg" id="rWa" href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer"><svg class="i fill"><use href="#i-whatsapp"/></svg>Chat with WhatsApp CS</a>
+        <button class="reg-later" id="rClose" type="button">Maybe later</button>
       </div>
     </div>
   </div>
 </div>
 
 <!-- BOTTOM NAV (mobile) -->
-<nav class="bottom" aria-label="Navigasi utama">
-  <a href="https://app.dynoticcollective.com/dashboard" class="b-item"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-  <a href="https://app.dynoticcollective.com/catalog/releases" class="b-item"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create" class="b-create" aria-label="Buat rilis baru" aria-current="page"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
-  <a href="https://app.dynoticcollective.com/transactions" class="b-item"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-  <a href="https://app.dynoticcollective.com/analytics" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
+<nav class="bottom" aria-label="Main navigation">
+  <a href="https://app.dynoticcollective.com/dashboard" class="b-item"><svg class="i"><use href="#i-home"/></svg>Home</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases" class="b-item"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases/create" class="b-create" aria-label="Create new release" aria-current="page"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
+  <a href="https://app.dynoticcollective.com/transactions" class="b-item"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
+  <a href="https://app.dynoticcollective.com/analytics" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
 </nav>
 
 <div class="toast" id="toast" role="status"></div>
@@ -854,13 +959,13 @@ firebase.auth().onAuthStateChanged(user => {
     if(!snap.exists()) return;
 
     const d = snap.val();
-    const nama = d.nama || "Artis";
+    const nama = d.nama || "Artist";
     const letter = nama.trim().charAt(0).toUpperCase() || "A";
 
     $("profileName").textContent = nama;
     setAvatar(letter, d.foto);
 
-  }, error => console.error("Gagal memuat data artis:", error));
+  }, error => console.error("Failed to load artist data:", error));
 });
 
 /* ================= PROFILE POPUP ================= */
@@ -886,13 +991,13 @@ $("logoutBtn").addEventListener("click", () => {
   detachAll();
   firebase.auth().signOut()
     .then(() => { location.href = ROUTES.login; })
-    .catch(e => { console.error("Logout gagal:", e); toast("Logout gagal, coba lagi."); });
+    .catch(e => { console.error("Logout failed:", e); toast("Logout failed, please try again."); });
 });
 
 /* ================= TABS ================= */
 
 document.querySelectorAll(".tab.soon").forEach(t => {
-  t.addEventListener("click", () => toast(t.dataset.soon + " segera hadir."));
+  t.addEventListener("click", () => toast(t.dataset.soon + " coming soon."));
 });
 
 const activeTab = document.querySelector(".tab.active");
@@ -1088,7 +1193,7 @@ const songList = $("songList");
 const searchInput = $("searchInput");
 const pager = $("pager");
 
-const fmt = n => Number(n || 0).toLocaleString("id-ID");
+const fmt = n => Number(n || 0).toLocaleString("en-US");
 const icon = (name, cls) => '<svg class="i' + (cls ? " " + cls : "") + '"><use href="#i-' + name + '"/></svg>';
 
 function copyText(text, okMsg){
@@ -1099,7 +1204,7 @@ function copyText(text, okMsg){
     ta.style.cssText = "position:fixed;opacity:0";
     document.body.appendChild(ta);
     ta.select();
-    try{ document.execCommand("copy"); done(); }catch(_){ toast("Gagal menyalin."); }
+    try{ document.execCommand("copy"); done(); }catch(_){ toast("Failed to copy."); }
     ta.remove();
   };
   if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done).catch(fallback);
@@ -1138,7 +1243,7 @@ function createDropdown(root, cfg){
     list.innerHTML = "";
     const shown = options.filter(o => !q || o.label.toLowerCase().includes(q));
     if(!shown.length){
-      list.innerHTML = '<div class="dd-empty">Tidak ada hasil</div>';
+      list.innerHTML = '<div class="dd-empty">No results</div>';
       return;
     }
     shown.forEach(o => {
@@ -1238,7 +1343,7 @@ document.addEventListener("click", e => {
 });
 
 const ddPub = createDropdown($("ddPub"), {
-  neutral:"", empty:"Semua publisher",
+  neutral:"", empty:"All publishers",
   onChange: v => { pubKeyFilter = v; applyFilters(); }
 });
 
@@ -1248,12 +1353,12 @@ const ddSort = createDropdown($("ddSort"), {
 });
 
 ddSort.setOptions([
-  { value:"latest",     label:"Terbaru",       desc:"Katalog yang baru ditambahkan di atas", icon:"clock" },
-  { value:"oldest",     label:"Terlama",       desc:"Katalog paling awal di atas",           icon:"refresh" },
-  { value:"title-asc",  label:"Judul A–Z",     desc:"Urut judul lagu dari A ke Z",           icon:"az" },
-  { value:"title-desc", label:"Judul Z–A",     desc:"Urut judul lagu dari Z ke A",           icon:"za" },
-  { value:"performer",  label:"Performer A–Z", desc:"Urut nama penyanyi",                    icon:"group" },
-  { value:"publisher",  label:"Publisher A–Z", desc:"Urut nama publisher",                   icon:"disc" }
+  { value:"latest",     label:"Newest",       desc:"Newest catalogs first", icon:"clock" },
+  { value:"oldest",     label:"Oldest",       desc:"Earliest catalogs first",           icon:"refresh" },
+  { value:"title-asc",  label:"Title A–Z",     desc:"Sort song titles from A to Z",           icon:"az" },
+  { value:"title-desc", label:"Title Z–A",     desc:"Sort song titles from Z to A",           icon:"za" },
+  { value:"performer",  label:"Performer A–Z", desc:"Sort by singer name",                    icon:"group" },
+  { value:"publisher",  label:"Publisher A–Z", desc:"Sort by publisher name",                   icon:"disc" }
 ]);
 
 /* ================= PREVIEW (kiri kartu) =================
@@ -1267,7 +1372,7 @@ function makeThumb(song){
     box.href = song.youtube;
     box.target = "_blank";
     box.rel = "noopener noreferrer";
-    box.setAttribute("aria-label", "Putar referensi YouTube: " + song.title);
+    box.setAttribute("aria-label", "Play YouTube reference: " + song.title);
   }
 
   const img = document.createElement("img");
@@ -1313,15 +1418,15 @@ function makeThumb(song){
 function showSkeleton(){
   songList.innerHTML = '<div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div>';
   pager.hidden = true;
-  $("resultCount").textContent = "Memuat…";
+  $("resultCount").textContent = "Loading…";
 }
 
 async function loadSource(src){
   const url = BASE + src.file;
   const res = await fetch(url);
-  if(!res.ok) throw new Error("Gagal memuat " + url + " (" + res.status + ")");
+  if(!res.ok) throw new Error("Failed to load " + url + " (" + res.status + ")");
   const data = await res.json();
-  if(!Array.isArray(data)) throw new Error("Format " + src.file + " harus berupa array");
+  if(!Array.isArray(data)) throw new Error("Format of " + src.file + " must be an array");
   return (NEWEST_AT_END_OF_FILE ? data.slice().reverse() : data).map(item => ({ item, publisher: src.publisher || "", extra: !!src.extra }));
 }
 
@@ -1338,7 +1443,7 @@ async function loadFromDb(){
     });
     return rows;
   }catch(e){
-    console.info("Katalog database tidak dimuat:", e && e.code ? e.code : e);
+    console.info("Database catalog not loaded:", e && e.code ? e.code : e);
     return [];
   }
 }
@@ -1361,7 +1466,7 @@ async function loadData(){
   let failed = 0;
   settled.forEach((r, i) => {
     if(r.status === "fulfilled") r.value.forEach(x => rows.push(x));
-    else { failed++; console.error("Gagal memuat JSON:", SOURCES[i].file, r.reason); }
+    else { failed++; console.error("Failed to load JSON:", SOURCES[i].file, r.reason); }
   });
   /* katalog dari admin: paling atas, yang terbaru dulu */
   const ts = x => Number(x && x.item && x.item.createdAt) || 0;
@@ -1370,11 +1475,11 @@ async function loadData(){
   const val = $("totalVal");
 
   if(!rows.length){
-    $("resultCount").textContent = "Tidak tersedia";
+    $("resultCount").textContent = "Unavailable";
     val.classList.remove("skl");
     val.textContent = "0";
     songList.innerHTML = "";
-    songList.appendChild(stateBox("alert", "Katalog gagal dimuat", "Periksa koneksi internet kamu, lalu coba lagi.", true));
+    songList.appendChild(stateBox("alert", "Catalog failed to load", "Check your internet connection, then try again.", true));
     return;
   }
 
@@ -1388,9 +1493,9 @@ async function loadData(){
     e.count++;
     map.set(s.pubKey, e);
   });
-  const pubs = [...map.values()].sort((a, b) => a.label.localeCompare(b.label, "id", { sensitivity:"base" }));
+  const pubs = [...map.values()].sort((a, b) => a.label.localeCompare(b.label, "en", { sensitivity:"base" }));
 
-  ddPub.setOptions([{ value:"", label:"Semua publisher", desc:"Tampilkan semua katalog", icon:"list", count:songs.length }].concat(pubs));
+  ddPub.setOptions([{ value:"", label:"All publishers", desc:"Show all catalogs", icon:"list", count:songs.length }].concat(pubs));
   ddPub.setValue(pubKeyFilter);
 
   val.classList.remove("skl");
@@ -1399,7 +1504,7 @@ async function loadData(){
 
   applyFilters();
 
-  if(failed > 0) toast(failed + " sumber katalog gagal dimuat.");
+  if(failed > 0) toast(failed + " catalog source(s) failed to load.");
 }
 
 /* ================= FILTER + URUTKAN ================= */
@@ -1412,7 +1517,7 @@ function applyFilters(keepPage){
   );
 
   if(sortKey !== "latest"){
-    const cmp = (a, b) => a.localeCompare(b, "id", { sensitivity:"base", numeric:true });
+    const cmp = (a, b) => a.localeCompare(b, "en", { sensitivity:"base", numeric:true });
     if(sortKey === "oldest") filtered.reverse();
     else if(sortKey === "title-asc") filtered.sort((a, b) => cmp(a.title, b.title));
     else if(sortKey === "title-desc") filtered.sort((a, b) => cmp(b.title, a.title));
@@ -1448,7 +1553,7 @@ function stateBox(iconName, title, text, withRetry){
     const b = document.createElement("button");
     b.type = "button";
     b.className = "btn";
-    b.innerHTML = icon("refresh") + "Coba lagi";
+    b.innerHTML = icon("refresh") + "Try again";
     b.addEventListener("click", loadData);
     d.appendChild(b);
   }
@@ -1462,14 +1567,14 @@ function render(){
   const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
   if(currentPage > totalPages) currentPage = totalPages;
 
-  $("resultCount").textContent = fmt(total) + " lagu";
+  $("resultCount").textContent = fmt(total) + (total === 1 ? " song" : " songs");
   $("hitCount").textContent = fmt(total);
 
   if(total === 0){
     pager.hidden = true;
     const box = stateBox("search",
-      songs.length ? "Lagu tidak ditemukan" : "Katalog masih kosong",
-      songs.length ? "Coba kata kunci lain atau ubah filter publisher." : "Belum ada lagu di katalog."
+      songs.length ? "No songs found" : "Catalog is still empty",
+      songs.length ? "Try a different keyword or change the publisher filter." : "There are no songs in the catalog yet."
     );
     if(songs.length){
       const b = document.createElement("button");
@@ -1512,7 +1617,7 @@ function render(){
     const comp = card.querySelector(".s-comp");
     if(song.composer !== "-"){
       comp.innerHTML = icon("music") + "<span></span>";
-      comp.querySelector("span").textContent = "Komposer: " + song.composer;
+      comp.querySelector("span").textContent = "Composer: " + song.composer;
     }else comp.remove();
 
     const tags = card.querySelector(".s-tags");
@@ -1526,17 +1631,17 @@ function render(){
     if(song.extra){
       const w = document.createElement("span");
       w.className = "tagx warn";
-      w.innerHTML = icon("alert") + "<span>Registrasi tambahan</span>";
+      w.innerHTML = icon("alert") + "<span>Additional registration</span>";
       tags.appendChild(w);
     }
     if(!tags.children.length) tags.remove();
 
     const idBtn = card.querySelector(".s-id");
     idBtn.querySelector(".txt").textContent = song.songId;
-    idBtn.setAttribute("aria-label", "Salin Song ID " + song.songId);
+    idBtn.setAttribute("aria-label", "Copy Song ID " + song.songId);
     idBtn.addEventListener("click", () => {
-      if(song.songId === "-") return toast("Song ID tidak tersedia.");
-      copyText(song.songId, "Song ID disalin.");
+      if(song.songId === "-") return toast("Song ID not available.");
+      copyText(song.songId, "Song ID copied.");
     });
 
     const acts = card.querySelector(".s-acts");
@@ -1544,7 +1649,7 @@ function render(){
     const ask = document.createElement("button");
     ask.type = "button";
     ask.className = "btn";
-    ask.innerHTML = icon("send") + "Ajukan";
+    ask.innerHTML = icon("send") + "Request";
     ask.addEventListener("click", () => submitRequest(song));
     acts.appendChild(ask);
 
@@ -1562,7 +1667,7 @@ function render(){
       r.href = song.youtube;
       r.target = "_blank";
       r.rel = "noopener noreferrer";
-      r.setAttribute("aria-label", "Buka referensi");
+      r.setAttribute("aria-label", "Open reference");
       r.innerHTML = icon("ext");
       acts.appendChild(r);
     }
@@ -1605,7 +1710,7 @@ function renderPager(totalPages){
     return b;
   };
 
-  pager.appendChild(mk(icon("left"), "Halaman sebelumnya", currentPage === 1, () => goPage(currentPage - 1)));
+  pager.appendChild(mk(icon("left"), "Previous page", currentPage === 1, () => goPage(currentPage - 1)));
   pageList(currentPage, totalPages).forEach(n => {
     if(n === "gap"){
       const g = document.createElement("span");
@@ -1613,14 +1718,14 @@ function renderPager(totalPages){
       g.textContent = "…";
       pager.appendChild(g);
     }else{
-      pager.appendChild(mk(String(n), "Halaman " + n, false, () => goPage(n), n === currentPage));
+      pager.appendChild(mk(String(n), "Page " + n, false, () => goPage(n), n === currentPage));
     }
   });
-  pager.appendChild(mk(icon("right"), "Halaman berikutnya", currentPage === totalPages, () => goPage(currentPage + 1)));
+  pager.appendChild(mk(icon("right"), "Next page", currentPage === totalPages, () => goPage(currentPage + 1)));
 
   const info = document.createElement("div");
   info.className = "page-info";
-  info.textContent = "Halaman " + currentPage + " dari " + totalPages;
+  info.textContent = "Page " + currentPage + " of " + totalPages;
   pager.appendChild(info);
 }
 
@@ -1684,21 +1789,21 @@ function closeDetail(){
 }
 
 function openRegistration(song){
-  $("rText").innerHTML = "Untuk merilis lagu dari katalog <b></b>, kamu perlu melakukan registrasi tambahan terlebih dahulu. Silakan hubungi admin lewat WhatsApp CS kami.";
+  $("rText").innerHTML = "To release a song from the <b></b> catalog, you need to complete an additional registration first. Please contact our admin via WhatsApp CS.";
   $("rText").querySelector("b").textContent = song.publisher;
   $("rSongTitle").textContent = song.title;
   $("rSongMeta").textContent = song.publisher + (song.songId !== "-" ? " · " + song.songId : "");
 
-  const msg = 'Halo CS Dynotic, saya ingin mengajukan cover lagu "' + song.title + '" (Song ID: ' + song.songId +
-              ") dari katalog " + song.publisher + ". Mohon info registrasi tambahannya.";
+  const msg = 'Hello Dynotic CS, I would like to request a cover of the song "' + song.title + '" (Song ID: ' + song.songId +
+              ") from the " + song.publisher + " catalog. Please send me the details for the additional registration.";
   $("rWa").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
 
   openDlg(regBg, "rWa");
 }
 
 function submitRequest(song){
-  if(!song){ toast("Pilih lagu terlebih dahulu."); return; }
-  if(!song.songId || song.songId === "-"){ toast("Song ID lagu ini tidak tersedia."); return; }
+  if(!song){ toast("Please select a song first."); return; }
+  if(!song.songId || song.songId === "-"){ toast("This song's Song ID is not available."); return; }
 
   if(song.extra){
     // dari kartu: tutup detail dulu bila terbuka, lalu tampilkan peringatan
@@ -1718,7 +1823,7 @@ $("dCancel").addEventListener("click", closeDetail);
 detailBg.addEventListener("click", e => { if(e.target === detailBg) closeDetail(); });
 $("dSubmit").addEventListener("click", () => submitRequest(selectedSong));
 $("dCopy").addEventListener("click", () => {
-  if(selectedSong && selectedSong.songId !== "-") copyText(selectedSong.songId, "Song ID disalin.");
+  if(selectedSong && selectedSong.songId !== "-") copyText(selectedSong.songId, "Song ID copied.");
 });
 
 $("rClose").addEventListener("click", () => closeDlg(regBg));
@@ -1794,7 +1899,7 @@ function loadMessages(uid){
     renderBadge();
     renderDrawer();
 
-  }, error => console.error("Gagal memuat notifikasi:", error));
+  }, error => console.error("Failed to load notifications:", error));
 }
 
 function renderBadge(){
@@ -1811,7 +1916,7 @@ function renderDrawer(){
   list.innerHTML = "";
 
   if(messages.length === 0){
-    list.innerHTML = '<div class="d-empty"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div>Belum ada notifikasi.</div>';
+    list.innerHTML = '<div class="d-empty"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div>No notifications yet.</div>';
     return;
   }
 
@@ -1827,7 +1932,7 @@ function renderDrawer(){
       const mark = document.createElement("button");
       mark.type = "button";
       mark.className = "mark";
-      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Tandai dibaca';
+      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Mark as read';
       mark.addEventListener("click", () => markRead(m.key));
       item.querySelector(".row > div").appendChild(mark);
     }
@@ -1839,7 +1944,7 @@ function renderDrawer(){
 function markRead(key){
   if(!currentUser) return;
   db.ref("messages_inbox/" + currentUser.uid + "/" + key + "/read").set(true)
-    .catch(() => toast("Gagal menandai pesan."));
+    .catch(() => toast("Failed to mark message."));
 }
 
 $("markAll").addEventListener("click", () => {
@@ -1849,8 +1954,8 @@ $("markAll").addEventListener("click", () => {
   if(Object.keys(updates).length === 0) return;
 
   db.ref("messages_inbox/" + currentUser.uid).update(updates)
-    .then(() => toast("Semua pesan ditandai dibaca."))
-    .catch(() => toast("Gagal menandai pesan."));
+    .then(() => toast("All messages marked as read."))
+    .catch(() => toast("Failed to mark message."));
 });
 
 /* ================= DRAWER ================= */
