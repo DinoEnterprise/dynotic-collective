@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Original Asset | Dynotic Collective</title>
+<title>Digital Music Distribution | Dynotic Collective</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f3f3f8">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="https://dynoticcollective.com/assets/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://dynoticcollective.com/assets/favicon-android.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://dynoticcollective.com/assets/favicon-iphone.png">
@@ -397,6 +397,116 @@ audio{display:block;width:100%;height:44px;margin-top:14px}
 }
 @media(max-width:380px){.btn{padding:0 16px;font-size:15px;gap:8px}.pv-head img{width:78px;height:78px}.up-pill{padding:0 12px}.thumb{width:64px;height:64px}}
 @media(prefers-reduced-motion:reduce){*:not(.spin),*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ================= UI BARU: PUTIH + UNGU MUDA, FLAT (sama seperti Home) ================= */
+:root{--bg:#fff;--ink:#17142b;--muted:#6f7280;--line:#e7e3f7;--accent:#9580f4;--accent-2:#9580f4;--accent-h:#826cf0;--tint:#f4f1ff;--dark:#17142b}
+a{color:var(--accent)}
+
+/* sidebar */
+.sidebar{background:var(--tint);color:var(--ink);border-right:1px solid var(--line)}
+.sidebar .logo img{filter:none}
+.side-create{background:var(--accent);color:#fff;border-radius:999px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.side-create:hover{background:var(--accent-h);box-shadow:0 14px 30px rgba(149,128,244,.35)}
+.side-nav a{color:#5a5d6a;border-radius:999px}
+.side-nav a:hover{background:#fff;color:var(--ink)}
+.side-nav a.active{background:#fff;color:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.side-help{background:#fff;border:1px solid var(--line)}
+.side-help strong{color:var(--ink)}
+.side-help span{color:var(--muted)}
+.side-help a{color:var(--accent)}
+.side-help a.wa{background:var(--accent);color:#fff}
+.side-help a.wa:hover{background:var(--accent-h)}
+
+/* topbar */
+.topbar{background:rgba(255,255,255,.88)}
+.icon-btn,.back-m{color:var(--accent);background:#fff}
+.icon-btn:hover,.back-m:hover{border-color:var(--accent);background:var(--tint)}
+.avatar-btn{background:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.pop-info .avatar{background:var(--accent)}
+.pop a{color:var(--ink)}
+.pop a:hover,.pop button.opt:hover{background:var(--tint)}
+
+/* kartu hero + stepper: ungu muda solid, tanpa gradien/blob */
+.side{background:var(--accent);color:#fff;border-radius:32px}
+.side::before,.side::after{display:none}
+.h-label{color:rgba(255,255,255,.85)}
+.h-label .i{color:#fff}
+.h-sub{color:rgba(255,255,255,.8)}
+.st{color:rgba(255,255,255,.65)}
+.st::before{background:rgba(255,255,255,.28)}
+.st.done::before{background:rgba(255,255,255,.65)}
+.st.active::before{background:#fff}
+.st.done{color:rgba(255,255,255,.9)}
+.st .d{color:rgba(255,255,255,.75)}
+.st.done .n{background:rgba(255,255,255,.3)}
+.st .n{background:rgba(255,255,255,.2)}
+.st.active .n{color:var(--accent)}
+.st.active{background:rgba(255,255,255,.18)}
+.st:not(.locked):not(.active):hover{background:rgba(255,255,255,.12)}
+.back-d{color:var(--accent)}
+.back-d:hover{border-color:var(--accent);background:var(--tint)}
+
+/* kartu form */
+.card{border-radius:28px}
+.note{background:var(--tint);color:#5b4bc4}
+.input,.select select,textarea.input,.combo-btn{background:#fff}
+.input:focus,.select select:focus,.combo.open .combo-btn,.combo-btn:focus-visible{border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px rgba(149,128,244,.16)}
+.combo-search{background:var(--tint)}
+.combo-search:focus-within{background:#fff;border-color:var(--accent);box-shadow:0 0 0 4px rgba(149,128,244,.14)}
+.combo-opt.act{background:var(--tint)}
+.combo-av,.sheet-ic,.acc-ic,.thumb{background:var(--tint)}
+.combo-pop{box-shadow:0 26px 54px -18px rgba(120,100,230,.35)}
+.tile{background:#fff}
+.tile:hover{border-color:var(--accent);background:var(--tint)}
+.tile.on{border-color:var(--accent);background:var(--tint);box-shadow:0 0 0 4px rgba(149,128,244,.14)}
+.tile.on .dot{background:var(--accent);border-color:var(--accent)}
+.agree input:checked + .box{background:var(--accent);border-color:var(--accent)}
+.rights{background:var(--tint)}
+.acc.open{border-color:#d9d2fb}
+.drop{background:#fff;border-color:#cfc5fb}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--tint);box-shadow:0 14px 30px -20px rgba(149,128,244,.6)}
+.up-pill{background:var(--accent)}
+.rm{background:var(--tint);color:var(--accent)}
+.up-hint{background:var(--tint)}
+.up-hint.ok{background:#e9f6ef}
+.pv-head img{background:var(--tint)}
+.empty-state .ic,.d-empty .ic{background:var(--tint)}
+
+/* tombol: pill ungu flat */
+.btn{border-radius:999px}
+.btn:hover:not(:disabled){background:var(--tint);border-color:var(--accent);box-shadow:none}
+.btn.dark{background:var(--accent);box-shadow:none;color:#fff}
+.btn.dark:hover:not(:disabled){background:var(--accent-h);box-shadow:0 12px 26px rgba(149,128,244,.35)}
+.btn.dark:disabled{background:#d9d4f5}
+.btn.sm{background:var(--tint);color:var(--accent-h);border-radius:999px}
+.draft .btn.sm{background:#fff}
+
+/* bar aksi, modal, drawer */
+.actions{background:rgba(255,255,255,.94)}
+.sent{background:rgba(255,255,255,.92)}
+.d-x{background:var(--tint)}
+.d-all:hover{background:var(--tint)}
+.d-item.unread{border-color:#d9d2fb;background:#faf8ff}
+.d-item .mark{background:var(--tint)}
+.d-item .mark:hover{background:#e9e3ff}
+.drawer:not(.show){box-shadow:none}
+
+/* stepper mobile/tablet: lingkaran bernomor + garis penghubung */
+@media(max-width:1279px){
+  .stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:24px}
+  .st{position:relative;display:flex;flex-direction:column;align-items:center;gap:9px;padding:0;text-align:center;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.75)}
+  .st .n{display:flex;position:relative;z-index:1;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;background:rgba(255,255,255,.22);color:#fff;font-size:14px;font-weight:800;transition:background .3s,color .3s,box-shadow .3s}
+  .st .n .ck{display:none;width:17px;height:17px;stroke-width:3}
+  .st.done .n .num{display:none}
+  .st.done .n .ck{display:block}
+  .st.done .n{background:rgba(255,255,255,.4)}
+  .st.active .n{background:#fff;color:var(--accent);box-shadow:0 0 0 5px rgba(255,255,255,.28)}
+  .st::before{content:"";position:absolute;top:17px;left:calc(-50% + 26px);right:calc(50% + 26px);height:3px;border-radius:3px;background:rgba(255,255,255,.28);transition:background .3s}
+  .st:first-child::before{display:none}
+  .st.done::before,.st.active::before{background:rgba(255,255,255,.85)}
+  .st.active{color:#fff;font-weight:800}
+  .st.done{color:rgba(255,255,255,.92)}
+}
 </style>
 </head>
 <body>
@@ -464,7 +574,7 @@ audio{display:block;width:100%;height:44px;margin-top:14px}
 <!-- TOPBAR -->
 <header class="topbar" id="topbar">
   <a class="back-m" href="https://app.dynoticcollective.com/catalog/releases/create" aria-label="Kembali"><svg class="i"><use href="#i-left"/></svg></a>
-  <h2 class="page-title">Original Asset</h2>
+  <h2 class="page-title">Digital Music Distribution</h2>
 
   <div class="top-actions">
     <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi">
@@ -513,7 +623,7 @@ audio{display:block;width:100%;height:44px;margin-top:14px}
 
   <aside class="side">
     <div class="h-label"><svg class="i"><use href="#i-disc"/></svg><span id="stepCount">Langkah 1 dari 3</span></div>
-    <h1 class="h-title">Original Asset</h1>
+    <h1 class="h-title">Digital Music Distribution</h1>
     <p class="h-sub">Distribusikan musik original kamu lewat Dynotic.</p>
     <div class="stepper" role="tablist" aria-label="Langkah pengajuan">
       <button type="button" class="st active" id="s1" role="tab"><span class="n"><span class="num">1</span><svg class="i ck"><use href="#i-check"/></svg></span><span class="tx"><b>Detail</b><span class="d">Informasi rilisan</span></span></button>
@@ -523,7 +633,7 @@ audio{display:block;width:100%;height:44px;margin-top:14px}
   </aside>
 
   <section class="card">
-    <select id="type" hidden><option value="original" selected>Original Asset</option></select>
+    <select id="type" hidden><option value="original" selected>Digital Music Distribution</option></select>
 
     <!-- ============ LANGKAH 1: DETAIL ============ -->
     <div id="step1" class="section">
