@@ -1,10 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Edit Pembayaran | Dynotic Collective</title>
+<title>Edit Payout | Dynotic Collective</title>
 <meta name="theme-color" content="#f3f3f8">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="https://dynoticcollective.com/assets/favicon.png">
@@ -273,6 +273,128 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .toast{bottom:96px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ================= UI BARU: PUTIH + UNGU MUDA, FLAT ================= */
+:root{--bg:#fff;--ink:#17142b;--muted:#6f7280;--line:#e7e3f7;--accent:#9580f4;--accent-2:#9580f4;--accent-h:#826cf0;--tint:#f4f1ff;--dark:#17142b}
+
+/* sidebar */
+.sidebar{background:var(--tint);color:var(--ink);border-right:1px solid var(--line)}
+.sidebar .logo img{filter:none}
+.side-create{background:var(--accent);color:#fff;border-radius:999px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.side-create:hover{background:var(--accent-h);box-shadow:0 14px 30px rgba(149,128,244,.35)}
+.side-nav a{color:#5a5d6a;border-radius:999px}
+.side-nav a:hover{background:#fff;color:var(--ink)}
+.side-nav a.active{background:#fff;color:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.side-help{background:#fff;border:1px solid var(--line)}
+.side-help strong{color:var(--ink)}
+.side-help span{color:var(--muted)}
+.side-help a{color:var(--accent)}
+.side-help a.wa{background:var(--accent);color:#fff}
+.side-help a.wa:hover{background:var(--accent-h)}
+
+/* topbar */
+.topbar{background:rgba(255,255,255,.88)}
+.icon-btn{color:var(--accent);background:#fff}
+.icon-btn:hover{border-color:var(--accent);background:var(--tint)}
+.avatar-btn{background:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.pop-info .avatar{background:var(--accent)}
+
+/* tombol pil */
+.btn{background:var(--accent);color:#fff;text-transform:uppercase;letter-spacing:.08em;font-size:12.5px}
+.btn:hover{background:var(--accent-h);box-shadow:0 12px 26px rgba(149,128,244,.35)}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.line:hover{background:var(--tint);border-color:var(--accent);box-shadow:none}
+.ffoot .btn{border-radius:999px}
+.btn.danger{background:#d83a3a}
+
+/* panel & tab */
+.panel{border-color:var(--line)}
+.tabs{background:var(--tint)}
+.tab:hover{color:var(--ink)}
+.tab.active{background:var(--accent);color:#fff;box-shadow:none}
+
+/* toolbar */
+.search input{background:#fff;border-color:var(--line)}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(149,128,244,.2)}
+.search .clear:hover{background:var(--tint)}
+.fbtn,.sort select{background:#fff;border-color:var(--line)}
+.fbtn:hover{border-color:var(--accent);background:var(--tint)}
+.fbtn .fc{background:var(--accent)}
+.fbtn.on{border-color:var(--accent);background:var(--tint)}
+.sort select:focus{border-color:var(--accent)}
+.af{background:var(--tint);color:#5b4fb5}
+.af button{background:rgba(149,128,244,.16)}
+.af button:hover{background:rgba(149,128,244,.3)}
+
+/* chip status */
+.chip:hover{border-color:var(--accent)}
+.chip .c{background:var(--tint)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.active .c{background:rgba(255,255,255,.25)}
+
+/* kartu rilisan */
+a.rel:hover{border-color:var(--accent);box-shadow:0 16px 34px rgba(149,128,244,.16)}
+.rel.is-draft{border-color:#cfc6fa;background:#fbfaff}
+.cover{background:var(--tint)}
+.go-ic{background:var(--tint)}
+.kick.cv{color:#5b4fb5}
+.sk{background:var(--tint);animation:skp 1.2s ease-in-out infinite}
+@keyframes skp{0%,100%{opacity:.55}50%{opacity:1}}
+.abtn{border-radius:999px}
+.abtn.dark{background:var(--accent);border-color:var(--accent)}
+.abtn.dark:hover{background:var(--accent-h)}
+.empty .ic,.d-empty .ic{background:var(--tint)}
+.pager button{border-radius:50%}
+.pager button:not(:disabled):hover{border-color:var(--accent);background:var(--tint)}
+
+/* sheet filter */
+.fx,.d-x{background:var(--tint)}
+.tile{background:#fff}
+.tile.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(149,128,244,.16);background:#fff}
+.tile.on .ti{background:var(--accent)}
+.tile .ti{background:var(--tint)}
+.ms-search input{background:#fff}
+.ms-search input:focus{border-color:var(--accent)}
+.ms-row:hover{background:var(--tint)}
+.ms-row.on .ms-box{background:var(--accent);border-color:var(--accent)}
+.ms-av{background:var(--tint)}
+.ms-c{background:var(--tint)}
+
+/* navigasi bawah (mobile) */
+.bottom{background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:0 14px 34px rgba(120,100,230,.2)}
+.b-item{color:#8a8d9a}
+.b-item.active{color:var(--accent)}
+.b-item.active .i{color:var(--accent)}
+.b-create span{background:var(--accent);color:#fff;border-radius:50%;border-color:#fff;box-shadow:0 12px 26px rgba(149,128,244,.45)}
+
+/* popup & drawer */
+.pop a:hover,.pop button.opt:hover{background:var(--tint)}
+.d-all:hover{background:var(--tint)}
+.d-item.unread{border-color:#d9d2fb;background:#faf8ff}
+.d-item .mark{background:var(--tint)}
+.d-item .mark:hover{background:#e9e3ff}
+
+/* ================= DISAMAKAN DENGAN TRANSACTIONS ================= */
+.head{padding:14px 4px 20px}
+.head small{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.head small::before{content:"";width:18px;height:3px;border-radius:3px;background:var(--accent)}
+.head h1{margin-top:8px;font-size:clamp(30px,6.4vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1.04}
+.btn{text-transform:none;letter-spacing:0;font-size:13px}
+.btn.line{color:var(--accent)}
+.sheet{border-radius:30px}
+.toast{background:var(--ink)}
+.panel{box-shadow:0 1px 2px rgba(40,24,110,.04),0 12px 28px -16px rgba(120,100,230,.28)}
+.btn.main,.btn-s:not(.line){background:var(--accent);color:#fff}
+.btn-s.line,.back,.back-m{color:var(--accent)}
+.back:hover,.back-m:hover,.btn-s.line:hover{border-color:var(--accent);background:var(--tint)}
+.card{border-color:var(--line);box-shadow:0 1px 2px rgba(40,24,110,.04),0 12px 28px -16px rgba(120,100,230,.28)}
+.input input,.input select,.pick,.ps-search input{border-color:#e8e3f9;background-color:#fbfaff}
+.input input:focus,.input select:focus,.pick:focus-visible,.pick:active,.ps-search input:focus{border-color:var(--accent);background-color:#fff;box-shadow:0 0 0 4px rgba(149,128,244,.16)}
+.input:focus-within .lead,.popt .ck{color:var(--accent)}
+.opt[aria-checked="true"]{border-color:var(--accent);background:var(--tint)}
+.opt[aria-checked="true"] .ic,.opt[aria-checked="true"] .tick{background:var(--accent);border-color:var(--accent);color:#fff}
+.pf-av{background:var(--accent)}
+.zoom input::-webkit-slider-thumb{background:var(--accent)}
+.zoom input::-moz-range-thumb{background:var(--accent)}
 </style>
 </head>
 
@@ -306,21 +428,21 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <!-- SIDEBAR -->
 <aside class="sidebar">
   <a href="https://app.dynoticcollective.com/home/" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="side-create"><svg class="i"><use href="#i-plus"/></svg>Rilis Baru</a>
-  <nav class="side-nav" aria-label="Navigasi utama">
-    <a href="https://app.dynoticcollective.com/home/"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-    <a href="https://app.dynoticcollective.com/catalog/"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-    <a href="https://app.dynoticcollective.com/transactions/"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-    <a href="https://app.dynoticcollective.com/analytics/"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
-    <a href="https://app.dynoticcollective.com/account/" class="active"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="side-create"><svg class="i"><use href="#i-plus"/></svg>New Release</a>
+  <nav class="side-nav" aria-label="Main navigation">
+    <a href="https://app.dynoticcollective.com/home/"><svg class="i"><use href="#i-home"/></svg>Home</a>
+    <a href="https://app.dynoticcollective.com/catalog/"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
+    <a href="https://app.dynoticcollective.com/transactions/"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
+    <a href="https://app.dynoticcollective.com/analytics/"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
+    <a href="https://app.dynoticcollective.com/account/" class="active"><svg class="i"><use href="#i-gear"/></svg>Account</a>
   </nav>
   <div class="side-foot">
     <div class="side-help">
-      <strong>Butuh bantuan?</strong>
-      <span>Tim kami siap membantu soal distribusi, rilis, dan katalog.</span>
+      <strong>Need help?</strong>
+      <span>Our team is ready to help with distribution, releases, and your catalog.</span>
       <div class="side-acts">
         <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" class="wa"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
       </div>
     </div>
   </div>
@@ -328,11 +450,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
 <!-- TOPBAR -->
 <header class="topbar" id="topbar">
-  <a class="back-m" href="https://app.dynoticcollective.com/account/" aria-label="Kembali ke Akun"><svg class="i"><use href="#i-left"/></svg></a>
-  <h2 class="page-title"><span class="pt-m">Edit pembayaran</span><span class="pt-d">Akun</span></h2>
+  <a class="back-m" href="https://app.dynoticcollective.com/account/" aria-label="Back to Account"><svg class="i"><use href="#i-left"/></svg></a>
+  <h2 class="page-title"><span class="pt-m">Edit payout</span><span class="pt-d">Account</span></h2>
   <div class="top-actions">
-    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
-    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false"><span id="avatarLetter">A</span></button>
+    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
+    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profile" aria-expanded="false"><span id="avatarLetter">A</span></button>
   </div>
 </header>
 
@@ -340,25 +462,25 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <div class="pop" id="profilePopup" role="menu">
   <div class="pop-info">
     <div class="avatar" id="popAvatar">A</div>
-    <div class="nm"><strong id="profileName">Artis</strong><span id="profileEmail">-</span></div>
+    <div class="nm"><strong id="profileName">Artist</strong><span id="profileEmail">-</span></div>
   </div>
   <hr>
-  <a href="https://app.dynoticcollective.com/account/" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
-  <div class="lbl">Bantuan</div>
+  <a href="https://app.dynoticcollective.com/account/" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Account Settings</a>
+  <div class="lbl">Help</div>
   <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" role="menuitem"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
   <hr>
-  <button class="opt2 logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
+  <button class="opt2 logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Sign out</button>
 </div>
 
 <!-- NOTIFICATION DRAWER -->
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Notifikasi" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="Notifications" aria-hidden="true">
   <div class="d-head">
-    <h3>Notifikasi</h3>
+    <h3>Notifications</h3>
     <div class="dacts">
-      <button class="d-all" id="markAll" type="button">Tandai semua dibaca</button>
-      <button class="d-x" id="drawerClose" type="button" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+      <button class="d-all" id="markAll" type="button">Mark all as read</button>
+      <button class="d-x" id="drawerClose" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
   </div>
   <div class="d-list" id="drawerList"></div>
@@ -368,27 +490,27 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <main class="wrap">
 
   <div class="head">
-  <a class="back" href="https://app.dynoticcollective.com/account/"><svg class="i"><use href="#i-left"/></svg>Kembali ke Akun</a>
-    <small>Pengaturan Akun</small>
-    <h1>Edit pembayaran</h1>
+  <a class="back" href="https://app.dynoticcollective.com/account/"><svg class="i"><use href="#i-left"/></svg>Back to Account</a>
+    <small>Account Settings</small>
+    <h1>Edit payout</h1>
   </div>
 
   <div class="grid">
 
     <!-- FORM -->
     <section class="card">
-      <h2>Metode pembayaran</h2>
+      <h2>Payout method</h2>
 
-      <div class="seg" role="radiogroup" aria-label="Metode pembayaran">
+      <div class="seg" role="radiogroup" aria-label="Payout method">
         <button type="button" class="opt" role="radio" aria-checked="true" data-method="usdt">
           <span class="tick"><svg class="i"><use href="#i-check"/></svg></span>
           <span class="ic"><svg class="i"><use href="#i-coin"/></svg></span>
-          <div><strong>USDT</strong><span>Kripto stablecoin</span></div>
+          <div><strong>USDT</strong><span>Stablecoin crypto</span></div>
         </button>
         <button type="button" class="opt" role="radio" aria-checked="false" data-method="bank">
           <span class="tick"><svg class="i"><use href="#i-check"/></svg></span>
           <span class="ic"><svg class="i"><use href="#i-bank"/></svg></span>
-          <div><strong>Bank</strong><span>Transfer rekening</span></div>
+          <div><strong>Bank</strong><span>Account transfer</span></div>
         </button>
         <button type="button" class="opt" role="radio" aria-checked="false" data-method="ewallet">
           <span class="tick"><svg class="i"><use href="#i-check"/></svg></span>
@@ -401,47 +523,47 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
         <div id="usdtFields">
           <div class="field" id="f-usdtNet">
-            <label for="usdtNet">Jaringan</label>
+            <label for="usdtNet">Network</label>
             <div class="input"><svg class="i lead"><use href="#i-hash"/></svg><button type="button" class="pick" id="usdtNetBtn" aria-haspopup="dialog"></button><input type="hidden" id="usdtNet" value="TRC20"></div>
             <div class="fe"></div>
           </div>
           <div class="field" id="f-usdtAddr">
-            <label for="usdtAddr">Alamat wallet USDT</label>
+            <label for="usdtAddr">USDT wallet address</label>
             <div class="input"><svg class="i lead"><use href="#i-coin"/></svg>
-              <input id="usdtAddr" type="text" placeholder="Tempel alamat wallet" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="64"></div>
+              <input id="usdtAddr" type="text" placeholder="Paste wallet address" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="64"></div>
             <div class="fe"></div>
-            <div class="hint">Pastikan jaringan dan alamat benar. Salah jaringan bisa membuat dana hilang.</div>
+            <div class="hint">Check the network and address. The wrong network can mean lost funds.</div>
           </div>
         </div>
 
         <div id="bankFields" hidden>
           <div class="field" id="f-bankName">
-            <label for="bankName">Nama bank</label>
+            <label for="bankName">Bank name</label>
             <div class="input"><svg class="i lead"><use href="#i-bank"/></svg>
               <button type="button" class="pick" id="bankNameBtn" aria-haspopup="dialog"></button><input type="hidden" id="bankName"></div>
             <div class="fe"></div>
           </div>
           <div class="field" id="f-bankCode">
-            <label for="bankCode">Kode bank</label>
+            <label for="bankCode">Bank code</label>
             <div class="input"><svg class="i lead"><use href="#i-hash"/></svg>
-              <input id="bankCode" type="text" inputmode="numeric" placeholder="Terisi otomatis" autocomplete="off" maxlength="4" readonly></div>
+              <input id="bankCode" type="text" inputmode="numeric" placeholder="Filled automatically" autocomplete="off" maxlength="4" readonly></div>
             <div class="fe"></div>
-            <div class="hint">Terisi otomatis saat bank dipilih.</div>
+            <div class="hint">Filled in automatically when you pick a bank.</div>
           </div>
           <div class="field" id="f-bankAccount">
-            <label for="bankAccount">Nomor rekening</label>
+            <label for="bankAccount">Account number</label>
             <div class="input"><svg class="i lead"><use href="#i-hash"/></svg>
               <input id="bankAccount" type="text" placeholder="1234567890" autocomplete="off" inputmode="numeric" maxlength="24"></div>
             <div class="fe"></div>
-            <div class="hint">Hanya angka, tanpa spasi atau tanda hubung.</div>
+            <div class="hint">Numbers only, no spaces or hyphens.</div>
           </div>
           <div class="field" id="f-bankHolder">
-            <label for="bankHolder">Nama pemilik rekening</label>
+            <label for="bankHolder">Account holder name</label>
             <div class="input"><svg class="i lead"><use href="#i-user"/></svg>
-              <input id="bankHolder" type="text" placeholder="Sesuai buku tabungan" autocomplete="off" maxlength="60"></div>
+              <input id="bankHolder" type="text" placeholder="As on your bank book" autocomplete="off" maxlength="60"></div>
             <div class="fe"></div>
-            <div class="hint">Wajib diisi, harus sesuai nama di buku tabungan.</div>
-            <div class="note"><svg class="i"><use href="#i-info"/></svg><span>Nama pemilik harus sama dengan nama di profil<b class="pf-name"></b>. Kalau berbeda, pencairan bisa ditolak.</span></div>
+            <div class="hint">Required. Must match the name on your bank book.</div>
+            <div class="note"><svg class="i"><use href="#i-info"/></svg><span>The account holder must match your profile name<b class="pf-name"></b>. If they differ, the payout may be rejected.</span></div>
           </div>
         </div>
 
@@ -452,25 +574,25 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
             <div class="fe"></div>
           </div>
           <div class="field" id="f-ewNumber">
-            <label for="ewNumber">Nomor terdaftar</label>
+            <label for="ewNumber">Registered number</label>
             <div class="input"><svg class="i lead"><use href="#i-hash"/></svg>
               <input id="ewNumber" type="text" placeholder="08123456789" autocomplete="off" inputmode="numeric" maxlength="16"></div>
             <div class="fe"></div>
-            <div class="hint">Nomor HP yang terdaftar di akun e-wallet.</div>
+            <div class="hint">The phone number registered to your e-wallet.</div>
           </div>
           <div class="field" id="f-ewHolder">
-            <label for="ewHolder">Nama pemilik akun</label>
+            <label for="ewHolder">Account owner name</label>
             <div class="input"><svg class="i lead"><use href="#i-user"/></svg>
-              <input id="ewHolder" type="text" placeholder="Sesuai nama di aplikasi" autocomplete="off" maxlength="60"></div>
+              <input id="ewHolder" type="text" placeholder="As shown in the app" autocomplete="off" maxlength="60"></div>
             <div class="fe"></div>
-            <div class="hint">Wajib diisi, harus sesuai nama akun e-wallet.</div>
-            <div class="note"><svg class="i"><use href="#i-info"/></svg><span>Nama pemilik harus sama dengan nama di profil<b class="pf-name"></b>. Kalau berbeda, pencairan bisa ditolak.</span></div>
+            <div class="hint">Required. Must match your e-wallet account name.</div>
+            <div class="note"><svg class="i"><use href="#i-info"/></svg><span>The account holder must match your profile name<b class="pf-name"></b>. If they differ, the payout may be rejected.</span></div>
           </div>
         </div>
 
         <div class="acts">
-          <button type="submit" class="btn main" id="saveBtn" disabled><span class="spin"></span><svg class="i"><use href="#i-check"/></svg><span id="saveText">Simpan perubahan</span></button>
-          <a class="btn line" href="https://app.dynoticcollective.com/account/">Batal</a>
+          <button type="submit" class="btn main" id="saveBtn" disabled><span class="spin"></span><svg class="i"><use href="#i-check"/></svg><span id="saveText">Save changes</span></button>
+          <a class="btn line" href="https://app.dynoticcollective.com/account/">Cancel</a>
         </div>
 
       </form>
@@ -479,12 +601,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <!-- SIDE -->
     <div>
       <section class="card">
-        <h2>Tersimpan saat ini</h2>
+        <h2>Currently saved</h2>
         <div id="savedBox"><div class="sk" style="height:72px"></div></div>
         <ul class="notes">
-          <li><svg class="i"><use href="#i-shield"/></svg><span>Detail ini dipakai untuk pencairan royalti. Pastikan datanya benar sebelum disimpan.</span></li>
-          <li><svg class="i"><use href="#i-clock"/></svg><span>Perubahan berlaku untuk pencairan berikutnya, bukan yang sedang diproses.</span></li>
-          <li><svg class="i"><use href="#i-info"/></svg><span>Butuh bantuan? Hubungi tim lewat WhatsApp CS atau email bantuan.</span></li>
+          <li><svg class="i"><use href="#i-shield"/></svg><span>These details are used for royalty payouts. Check them before saving.</span></li>
+          <li><svg class="i"><use href="#i-clock"/></svg><span>Changes apply to your next payout, not one already processing.</span></li>
+          <li><svg class="i"><use href="#i-info"/></svg><span>Need help? Contact us on WhatsApp or by email.</span></li>
         </ul>
       </section>
     </div>
@@ -496,12 +618,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="m-box">
     <div class="ic"><svg class="i"><use href="#i-shield"/></svg></div>
-    <h3 id="mTitle">Ubah detail pembayaran?</h3>
-    <p>Pastikan data baru sudah benar. Royalti berikutnya akan dikirim ke sini.</p>
+    <h3 id="mTitle">Change payout details?</h3>
+    <p>Make sure the new details are correct. Your next royalties will be sent here.</p>
     <div class="m-sum" id="mSum">-</div>
     <div class="m-acts">
-      <button class="btn line" type="button" id="mCancel">Periksa lagi</button>
-      <button class="btn" type="button" id="mConfirm">Ya, simpan</button>
+      <button class="btn line" type="button" id="mCancel">Check again</button>
+      <button class="btn" type="button" id="mConfirm">Yes, save</button>
     </div>
   </div>
 </div>
@@ -510,11 +632,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <div class="modal" id="leaveModal" role="dialog" aria-modal="true" aria-labelledby="lvTitle">
   <div class="m-box">
     <div class="ic"><svg class="i"><use href="#i-info"/></svg></div>
-    <h3 id="lvTitle">Keluar tanpa menyimpan?</h3>
-    <p>Perubahan pada detail pembayaran yang belum disimpan akan hilang.</p>
+    <h3 id="lvTitle">Leave without saving?</h3>
+    <p>Your unsaved payout changes will be lost.</p>
     <div class="m-acts">
-      <button class="btn line" type="button" id="lvStay">Lanjut mengisi</button>
-      <button class="btn" type="button" id="lvLeave">Keluar</button>
+      <button class="btn line" type="button" id="lvStay">Keep editing</button>
+      <button class="btn" type="button" id="lvLeave">Sign out</button>
     </div>
   </div>
 </div>
@@ -522,8 +644,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <!-- PICKER -->
 <div class="pwrap" id="pk" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
   <div class="psheet">
-    <div class="ps-head"><h3 id="pkTitle">Pilih</h3><button class="d-x" type="button" id="pkX" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button></div>
-    <div class="ps-search" id="pkSearchWrap" hidden><svg class="i"><use href="#i-search"/></svg><input id="pkSearch" type="search" placeholder="Cari..." autocomplete="off"></div>
+    <div class="ps-head"><h3 id="pkTitle">Select</h3><button class="d-x" type="button" id="pkX" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="ps-search" id="pkSearchWrap" hidden><svg class="i"><use href="#i-search"/></svg><input id="pkSearch" type="search" placeholder="Search..." autocomplete="off"></div>
     <div class="ps-list" id="pkList"></div>
   </div>
 </div>
@@ -584,7 +706,7 @@ function maskAcc(a){
 }
 function fmtDate(ts){
   if(!ts) return "";
-  return new Date(Number(ts)).toLocaleDateString("id-ID", { year:"numeric", month:"long", day:"numeric" });
+  return new Date(Number(ts)).toLocaleDateString("en-GB", { year:"numeric", month:"long", day:"numeric" });
 }
 
 /* ================= AUTH ================= */
@@ -618,14 +740,14 @@ function paintAvatar(el, foto, letter){
 function loadProfile(uid){
   db.ref("users/" + uid).once("value").then(snap => {
     if(!snap.exists()) return;
-    const nama = snap.val().nama || "Artis";
+    const nama = snap.val().nama || "Artist";
     const l = nama.trim().charAt(0).toUpperCase() || "A";
     $("profileName").textContent = nama;
     if(snap.val().nama) document.querySelectorAll(".pf-name").forEach(el => { el.textContent = " (" + snap.val().nama + ")"; });
     const foto = snap.val().foto || "";
     paintAvatar($("profileBtn"), foto, l);
     paintAvatar($("popAvatar"), foto, l);
-  }).catch(e => console.error("Gagal memuat profil:", e));
+  }).catch(e => console.error("Failed to load profile:", e));
 }
 
 /* ================= DATA ================= */
@@ -658,9 +780,9 @@ const netLabel = v => { const n = NETS.find(x => x[0] === v); return n ? n[1] : 
 
 /* ===== picker kustom (pengganti dropdown bawaan) ===== */
 const PICKS = {
-  usdtNet:    { title:"Pilih jaringan", ph:"Pilih jaringan", search:false, items:() => NETS.map(n => ({ value:n[0], label:n[1], sub:n[0] })) },
-  bankName:   { title:"Pilih bank", ph:"Pilih bank", search:true, sp:"Cari nama atau kode bank", items:() => BANKS.map(x => ({ value:x[0], label:x[0], sub:"Kode " + x[1] })) },
-  ewProvider: { title:"Pilih e-wallet", ph:"Pilih e-wallet", search:false, items:() => EWALLETS.map(w => ({ value:w, label:w, sub:"E-Wallet" })) }
+  usdtNet:    { title:"Select network", ph:"Select network", search:false, items:() => NETS.map(n => ({ value:n[0], label:n[1], sub:n[0] })) },
+  bankName:   { title:"Select bank", ph:"Select bank", search:true, sp:"Search bank name or code", items:() => BANKS.map(x => ({ value:x[0], label:x[0], sub:"Code " + x[1] })) },
+  ewProvider: { title:"Select e-wallet", ph:"Select e-wallet", search:false, items:() => EWALLETS.map(w => ({ value:w, label:w, sub:"E-Wallet" })) }
 };
 const hue = t => { let h = 0; for(const c of String(t)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
 const initials = t => { const w = String(t).replace(/[()\/]/g, " ").trim().split(/\s+/); return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase(); };
@@ -676,14 +798,14 @@ function pkRender(){
   $("pkList").innerHTML = rows.length ? rows.map(x =>
     '<button type="button" class="popt' + (x.value === v ? " on" : "") + '" data-v="' + esc(x.value) + '"><span class="pav" style="--h:' + hue(x.label) + '">' + esc(initials(x.label)) +
     '</span><span class="pt"><b>' + esc(x.label) + '</b><small>' + esc(x.sub) + '</small></span><svg class="i ck"><use href="#i-check"/></svg></button>').join("")
-    : '<div class="pnone">Tidak ditemukan</div>';
+    : '<div class="pnone">Not found</div>';
 }
 function openPicker(id){
   pkId = id; pkQ = "";
   const c = PICKS[id];
   $("pkTitle").textContent = c.title;
   $("pkSearchWrap").hidden = !c.search;
-  $("pkSearch").value = ""; $("pkSearch").placeholder = c.sp || "Cari...";
+  $("pkSearch").value = ""; $("pkSearch").placeholder = c.sp || "Search...";
   pkRender();
   $("pk").classList.add("show"); document.body.classList.add("lock");
   const list = $("pkList"), on = list.querySelector(".on");
@@ -788,22 +910,22 @@ function validate(d){
   const bad = (id, m) => { setBad(id, m); if(!first) first = id; };
 
   if(d.type === "usdt"){
-    if(!d.address) bad("usdtAddr", "Alamat wallet wajib diisi.");
-    else if(!(ADDR[d.network] || /./).test(d.address)) bad("usdtAddr", "Alamat tidak valid untuk jaringan " + netLabel(d.network) + ".");
+    if(!d.address) bad("usdtAddr", "Wallet address is required.");
+    else if(!(ADDR[d.network] || /./).test(d.address)) bad("usdtAddr", "Address is not valid for network " + netLabel(d.network) + ".");
   }else if(d.type === "ewallet"){
-    if(!d.provider) bad("ewProvider", "Pilih e-wallet.");
-    if(!d.account) bad("ewNumber", "Nomor e-wallet wajib diisi.");
-    else if(d.account.length < 9 || d.account.length > 15) bad("ewNumber", "Nomor harus 9–15 digit.");
-    if(!d.holder) bad("ewHolder", "Nama pemilik akun wajib diisi.");
-    else if(d.holder.length < 3) bad("ewHolder", "Nama pemilik akun terlalu pendek.");
+    if(!d.provider) bad("ewProvider", "Select an e-wallet.");
+    if(!d.account) bad("ewNumber", "E-wallet number is required.");
+    else if(d.account.length < 9 || d.account.length > 15) bad("ewNumber", "Number must be 9–15 digits.");
+    if(!d.holder) bad("ewHolder", "Account owner name is required.");
+    else if(d.holder.length < 3) bad("ewHolder", "Account owner name is too short.");
   }else{
-    if(!d.bank) bad("bankName", "Pilih bank.");
-    else if(d.bank.length < 2) bad("bankName", "Nama bank terlalu pendek.");
-    if(d.code && !/^\d{3,4}$/.test(d.code)) bad("bankCode", "Kode bank 3–4 digit.");
-    if(!d.account) bad("bankAccount", "Nomor rekening wajib diisi.");
-    else if(d.account.length < 6 || d.account.length > 20) bad("bankAccount", "Nomor rekening harus 6–20 digit.");
-    if(!d.holder) bad("bankHolder", "Nama pemilik rekening wajib diisi.");
-    else if(d.holder.length < 3) bad("bankHolder", "Nama pemilik rekening terlalu pendek.");
+    if(!d.bank) bad("bankName", "Select a bank.");
+    else if(d.bank.length < 2) bad("bankName", "Bank name is too short.");
+    if(d.code && !/^\d{3,4}$/.test(d.code)) bad("bankCode", "Bank code must be 3–4 digits.");
+    if(!d.account) bad("bankAccount", "Account number is required.");
+    else if(d.account.length < 6 || d.account.length > 20) bad("bankAccount", "Account number must be 6–20 digits.");
+    if(!d.holder) bad("bankHolder", "Account holder name is required.");
+    else if(d.holder.length < 3) bad("bankHolder", "Account holder name is too short.");
   }
   if(first){ const f = { bankName:"bankNameBtn", ewProvider:"ewProviderBtn", usdtNet:"usdtNetBtn" }[first]; $(f || first).focus(); return false; }
   return true;
@@ -821,7 +943,7 @@ function summary(d){
 function renderSaved(){
   const box = $("savedBox");
   if(!saved){
-    box.innerHTML = '<div class="empty">Belum ada metode pembayaran tersimpan. Isi form untuk menambahkannya.</div>';
+    box.innerHTML = '<div class="empty">No payout method saved yet. Fill in the form to add one.</div>';
     return;
   }
   let icon = "i-bank", title = "", sub = "", warn = "";
@@ -830,14 +952,14 @@ function renderSaved(){
   }else if(saved.type === "ewallet"){
     icon = "i-wallet"; title = saved.provider || "E-Wallet"; sub = maskAcc(saved.account) + (saved.holder ? " · " + saved.holder : "");
   }else if(saved.type === "paypal"){
-    icon = "i-wallet"; title = "PayPal (lama)"; sub = maskEmail(saved.email);
-    warn = "PayPal sudah tidak tersedia. Ganti ke USDT, Bank, atau E-Wallet.";
+    icon = "i-wallet"; title = "PayPal (legacy)"; sub = maskEmail(saved.email);
+    warn = "PayPal is no longer available. Switch to USDT, Bank, or E-Wallet.";
   }else{
-    title = (saved.bank || "Transfer Bank") + (saved.code ? " (" + saved.code + ")" : "");
+    title = (saved.bank || "Bank Transfer") + (saved.code ? " (" + saved.code + ")" : "");
     sub = maskAcc(saved.account) + (saved.holder ? " · " + saved.holder : "");
-    if(!saved.holder) warn = "Nama pemilik rekening belum diisi. Lengkapi lalu simpan.";
+    if(!saved.holder) warn = "Account holder name is missing. Fill it in and save.";
   }
-  const upd = saved.updatedAt ? "Diperbarui " + fmtDate(saved.updatedAt) : "";
+  const upd = saved.updatedAt ? "Updated " + fmtDate(saved.updatedAt) : "";
   box.innerHTML =
     '<div class="saved"><div class="ic"><svg class="i"><use href="#' + icon + '"/></svg></div>' +
     '<div style="min-width:0"><strong>' + esc(title) + '</strong><span>' + esc(sub) + '</span>' +
@@ -876,10 +998,10 @@ function loadPayment(uid){
     renderSaved();
     updateDirty();
   }).catch(e => {
-    console.error("Gagal memuat payment:", e);
+    console.error("Failed to load payment:", e);
     loaded = true;
-    $("savedBox").innerHTML = '<div class="empty">Gagal memuat data pembayaran. Muat ulang halaman.</div>';
-    toast("Gagal memuat data pembayaran.");
+    $("savedBox").innerHTML = '<div class="empty">Failed to load payout data. Please reload the page.</div>';
+    toast("Failed to load payout data.");
   });
 }
 
@@ -911,7 +1033,7 @@ function doSave(){
   saving = true;
   $("saveBtn").disabled = true;
   $("saveBtn").classList.add("loading");
-  $("saveText").textContent = "Menyimpan…";
+  $("saveText").textContent = "Saving…";
 
   const data = Object.assign({}, pending, { updatedAt: Date.now() });
 
@@ -920,15 +1042,15 @@ function doSave(){
       saved = data;
       leaving = true;
       renderSaved();
-      toast("Detail pembayaran diperbarui.");
+      toast("Payout details updated.");
       setTimeout(() => { location.href = ROUTES.account; }, 900);
     })
     .catch(err => {
-      console.error("Gagal menyimpan payment:", err);
-      toast("Gagal menyimpan. Coba lagi.");
+      console.error("Failed to save payment:", err);
+      toast("Failed to save. Please try again.");
       saving = false;
       $("saveBtn").classList.remove("loading");
-      $("saveText").textContent = "Simpan perubahan";
+      $("saveText").textContent = "Save changes";
       updateDirty();
     });
 }
@@ -977,7 +1099,7 @@ $("logoutBtn").addEventListener("click", () => {
   leaving = true;
   auth.signOut()
     .then(() => { location.href = ROUTES.login; })
-    .catch(e => { leaving = false; console.error("Gagal keluar:", e); toast("Gagal keluar, coba lagi."); });
+    .catch(e => { leaving = false; console.error("Sign out failed:", e); toast("Failed to sign out, please try again."); });
 });
 
 /* ================= MESSAGES ================= */
@@ -990,7 +1112,7 @@ function loadMessages(uid){
     messages.sort((a, b) => (a.read ? 1 : 0) - (b.read ? 1 : 0));
     renderBadge();
     renderDrawer();
-  }, e => console.error("Gagal memuat notifikasi:", e));
+  }, e => console.error("Failed to load notifications:", e));
 }
 function renderBadge(){
   const n = messages.filter(m => !m.read).length;
@@ -1003,7 +1125,7 @@ function renderDrawer(){
   const list = $("drawerList");
   list.innerHTML = "";
   if(!messages.length){
-    list.innerHTML = '<div class="d-empty"><svg class="i"><use href="#i-check"/></svg>Belum ada notifikasi.</div>';
+    list.innerHTML = '<div class="d-empty"><svg class="i"><use href="#i-check"/></svg>No notifications yet.</div>';
     return;
   }
   messages.slice(0, 50).forEach(m => {
@@ -1016,7 +1138,7 @@ function renderDrawer(){
       const mark = document.createElement("button");
       mark.type = "button";
       mark.className = "mark";
-      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Tandai dibaca';
+      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Mark as read';
       mark.addEventListener("click", () => markRead(m.key));
       item.querySelector(".row > div").appendChild(mark);
     }
@@ -1025,7 +1147,7 @@ function renderDrawer(){
 }
 function markRead(key){
   if(!currentUser) return;
-  db.ref("messages_inbox/" + currentUser.uid + "/" + key + "/read").set(true).catch(() => toast("Gagal menandai pesan."));
+  db.ref("messages_inbox/" + currentUser.uid + "/" + key + "/read").set(true).catch(() => toast("Failed to mark message."));
 }
 $("markAll").addEventListener("click", () => {
   if(!currentUser) return;
@@ -1033,8 +1155,8 @@ $("markAll").addEventListener("click", () => {
   messages.forEach(m => { if(!m.read) u[m.key + "/read"] = true; });
   if(!Object.keys(u).length) return;
   db.ref("messages_inbox/" + currentUser.uid).update(u)
-    .then(() => toast("Semua pesan ditandai dibaca."))
-    .catch(() => toast("Gagal menandai pesan."));
+    .then(() => toast("All messages marked as read."))
+    .catch(() => toast("Failed to mark message."));
 });
 
 /* ================= DRAWER ================= */
