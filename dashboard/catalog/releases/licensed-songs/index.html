@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Daftar Lagu | Dynotic Collective</title>
-<meta name="theme-color" content="#f3f3f8">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow">
 
 <link rel="icon" type="image/png" href="https://dynoticcollective.com/assets/favicon.png">
@@ -355,6 +355,7 @@ a.s-thumb:hover .play,a.s-thumb:focus-visible .play{opacity:1}
 @media(min-width:1000px){
   body{padding-bottom:40px;padding-left:var(--side)}
   .sidebar{display:flex}
+  .bottom{display:none}
   .topbar{height:78px;padding:0 36px}
   .back-m{display:none}
   .back{display:inline-flex}
@@ -363,6 +364,7 @@ a.s-thumb:hover .play,a.s-thumb:focus-visible .play{opacity:1}
   .pop{top:76px;right:34px}
   .toast{bottom:30px}
 }
+@media(max-width:999px){.toast{bottom:30px}}
 @media(min-width:760px) and (max-width:999px){ .songs{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media(min-width:1240px){ .songs{grid-template-columns:repeat(2,minmax(0,1fr))} }
 
@@ -392,10 +394,112 @@ a.s-thumb:hover .play,a.s-thumb:focus-visible .play{opacity:1}
   .pop{right:12px;top:66px}
 }
 
-.bottom{display:none!important}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+.bottom{display:none!important}
+
+/* ================= UI BARU: PUTIH + UNGU MUDA, FLAT (sama seperti Home) ================= */
+:root{--bg:#fff;--ink:#17142b;--muted:#6f7280;--line:#e7e3f7;--accent:#9580f4;--accent-2:#9580f4;--accent-h:#826cf0;--tint:#f4f1ff;--dark:#17142b}
+
+/* sidebar */
+.sidebar{background:var(--tint);color:var(--ink);border-right:1px solid var(--line)}
+.sidebar .logo img{filter:none}
+.side-create{background:var(--accent);color:#fff;border-radius:999px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.side-create:hover{background:var(--accent-h);box-shadow:0 14px 30px rgba(149,128,244,.35)}
+.side-create[aria-current]{box-shadow:0 0 0 3px rgba(149,128,244,.3)}
+.side-nav a{color:#5a5d6a;border-radius:999px}
+.side-nav a:hover{background:#fff;color:var(--ink)}
+.side-nav a.active{background:#fff;color:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.side-help{background:#fff;border:1px solid var(--line)}
+.side-help strong{color:var(--ink)}
+.side-help span{color:var(--muted)}
+.side-help a{color:var(--accent)}
+.side-help a.wa{background:var(--accent);color:#fff}
+.side-help a.wa:hover{background:var(--accent-h)}
+
+/* topbar */
+.topbar{background:rgba(255,255,255,.88)}
+.icon-btn,.back-m{color:var(--accent);background:#fff}
+.icon-btn:hover,.back-m:hover{border-color:var(--accent);background:var(--tint)}
+.avatar-btn{background:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.pop-info .avatar{background:var(--accent)}
+
+/* kartu hero: ungu muda solid, tanpa gradien/blob/grid */
+.hero{background:var(--accent);color:#fff;border-radius:32px}
+.hero::before,.hero::after,.hero-grid{display:none}
+.h-label{color:rgba(255,255,255,.85)}
+.h-label .i{color:#fff}
+.h-chip{background:rgba(255,255,255,.22);color:rgba(255,255,255,.9)}
+.h-desc{color:rgba(255,255,255,.8)}
+.val.skl{background:rgba(255,255,255,.4);animation:skp 1.2s ease-in-out infinite}
+@keyframes skp{0%,100%{opacity:.45}50%{opacity:1}}
+
+/* section */
+.sec-head h2{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.reset{color:var(--accent);background:var(--tint)}
+.reset:hover{background:#e9e3ff}
+
+/* panel / tab */
+.tabs,.tab.active{background:var(--tint)}
+.tab.active{background:var(--accent);box-shadow:none}
+
+/* pencarian & filter */
+.search input:focus,.search .dd-search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(149,128,244,.16)}
+.search .clear:hover{background:var(--tint)}
+.dd-btn:hover{border-color:var(--accent)}
+.dd.open .dd-btn{border-color:var(--accent);box-shadow:0 0 0 4px rgba(149,128,244,.16)}
+.dd.active .dd-btn{background:var(--tint);border-color:#d9d2fb}
+.dd-ico,.dd-oi,.dd-c,.tagx,.copy-mini,.reg-song,.empty .ic,.d-empty .ic{background:var(--tint)}
+.dd-ico,.dd-oi{color:var(--accent)}
+.dd.active .dd-ico,.dd.open .dd-ico,.dd-opt.sel .dd-oi{background:var(--accent);color:#fff}
+.dd-search input{background:#fff}
+.dd-search input:focus{border-color:var(--accent)}
+.dd-opt:hover,.dd-opt:focus-visible{background:var(--tint)}
+.dd-opt.sel{background:var(--tint)}
+.dd-opt:hover .dd-oi{background:#e9e3ff}
+.dd-opt.sel .dd-c{background:#fff;color:var(--accent)}
+@media(min-width:701px){.dd-pop{box-shadow:0 24px 60px rgba(120,100,230,.18)}}
+
+/* kartu lagu */
+.song:hover{border-color:var(--accent);box-shadow:0 18px 36px rgba(149,128,244,.18)}
+.s-thumb{background:linear-gradient(135deg,#f4f1ff,#e9e3ff);color:var(--accent)}
+.tagx.pub{background:var(--tint);color:var(--accent-h)}
+.s-id{background:#fff;border-color:#d9d2fb}
+.s-id:hover{border-color:var(--accent);background:var(--tint)}
+.sk-card{background:linear-gradient(90deg,var(--tint),#faf8ff,var(--tint));background-size:200% 100%}
+
+/* tombol */
+.btn{background:var(--accent);color:#fff}
+.btn:hover{background:var(--accent-h);box-shadow:0 12px 26px rgba(149,128,244,.35)}
+.btn.line{background:#fff;color:var(--accent);border:1.5px solid var(--line)}
+.btn.line:hover{background:var(--tint);border-color:var(--accent);box-shadow:none}
+.btn.wa{background:var(--accent);box-shadow:0 10px 24px rgba(149,128,244,.3)}
+.btn.wa:hover{background:var(--accent-h);box-shadow:0 14px 28px rgba(149,128,244,.38)}
+.reg-later:hover{background:var(--tint);color:var(--ink)}
+.reg-steps li::before{background:var(--accent)}
+
+/* pagination */
+.pg:not(:disabled):hover{border-color:var(--accent)}
+.pg.on{background:var(--accent);border-color:var(--accent)}
+
+/* navigasi bawah (mobile): putih, mengambang */
+.bottom{display:none!important;background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:0 14px 34px rgba(120,100,230,.2)}
+.b-item{color:#8a8d9a}
+.b-item.active,.b-item.active .i{color:var(--accent)}
+.b-create span{background:var(--accent);color:#fff;border-radius:50%;border-color:#fff;box-shadow:0 12px 26px rgba(149,128,244,.45)}
+
+/* popup, drawer, dialog */
+.pop a:hover,.pop button.opt:hover{background:var(--tint)}
+.d-all:hover{background:var(--tint)}
+.d-x{background:var(--tint)}
+.d-item.unread{border-color:#d9d2fb;background:#faf8ff}
+.d-item .mark{background:var(--tint)}
+.d-item .mark:hover{background:#e9e3ff}
+.drawer:not(.show){box-shadow:none}
+.kv .v a{color:var(--accent)}
+.toast{background:var(--ink)}
 </style>
 </head>
 
