@@ -1610,7 +1610,7 @@ function handleAudio(file){
   if(!ok){ toast("Choose an MP3 or WAV audio file."); $("audio").value = ""; return; }
   $("audioName").textContent = file.name;
   $("audioSub").textContent = fmtSize(file.size) + " • " + (/\.wav$/i.test(file.name) ? "WAV" : "MP3");
-  $("audioPillTx").textContent = "Ganti";
+  $("audioPillTx").textContent = "Replace";
   if(audioObjURL) URL.revokeObjectURL(audioObjURL);
   audioObjURL = URL.createObjectURL(file);
   $("audioPlayer").src = audioObjURL;
@@ -1802,10 +1802,30 @@ function loadPreview(){
   r.push(["Preview TikTok", tk !== null ? fmtClock(tk) : "-"]);
   const src = audioObjURL || up.audio.url;
   $("previewBox").innerHTML =
-    '<div class="pv-head"><img src="' + escapeHTML(up.cover.url || "") + '" alt="Cover Artwork"><div class="tx"><strong>' + escapeHTML(v("title") || "-") + '</strong><span>' + escapeHTML(v("artist") || "-") + '</span></div></div>' +
+    '<div class="pv-head"><img src="' + escapeHTML(coverObjURL || up.cover.url || DEFAULT_COVER) + '" alt="Cover Artwork"><div class="tx"><strong>' + escapeHTML(v("title") || "-") + '</strong><span>' + escapeHTML(v("artist") || "-") + '</span></div></div>' +
     '<div class="pv-list">' + r.map(x => '<div class="pv-row"><small>' + escapeHTML(x[0]) + '</small><b>' + escapeHTML(x[1]) + '</b></div>').join("") + '</div>' +
     (src ? '<audio controls src="' + escapeHTML(src) + '"></audio>' : "");
 }
+
+/* ===== cover default: hanya pengganti tampilan saat gambar gagal dimuat, tidak ikut dikirim ===== */
+const DEFAULT_COVER = "data:image/svg+xml," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#9580f4"/>' +
+  '<g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M126 176V88l76-14v88"/><circle cx="107" cy="176" r="19"/><circle cx="183" cy="162" r="19"/></g>' +
+  '<text x="150" y="250" fill="#fff" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle">Cover not loaded</text></svg>');
+const failedCovers = new Map();
+document.addEventListener("error", e => {
+  const img = e.target;
+  if(img.tagName !== "IMG" || !(img.id === "coverPreview" || img.closest(".pv-head"))) return;
+  const src = img.getAttribute("src");
+  if(!src || src === DEFAULT_COVER) return;
+  failedCovers.set(img, src);
+  img.src = DEFAULT_COVER;
+}, true);
+/* coba muat lagi saat koneksi kembali */
+addEventListener("online", () => {
+  failedCovers.forEach((src, img) => { if(img.getAttribute("src") === DEFAULT_COVER) img.src = src; });
+  failedCovers.clear();
+});
 
 /* ===== ketentuan ===== */
 const termsEl = $("terms");
@@ -1950,7 +1970,7 @@ function applyDraft(dd){
     Object.assign(up.audio, { url:d.audio.url, state:"done", pct:100 });
     $("audioName").textContent = d.audio.name;
     $("audioSub").textContent = d.audio.sub;
-    $("audioPillTx").textContent = "Ganti";
+    $("audioPillTx").textContent = "Replace";
     $("audioPlayer").src = d.audio.url;
     $("audioPlayer").hidden = false;
     renderUpload("audio");
@@ -1989,7 +2009,7 @@ function forgetInDraft(kind){
   }catch(_){}
 }
 $("draftBtn").addEventListener("click", saveDraft);
-$("draftUse").addEventListener("click", applyDraft);
+$("draftUse").addEventListener("click", () => applyDraft());
 $("draftDel").addEventListener("click", () => { clearDraft(); $("draftBar").hidden = true; toast("Draft deleted."); });
 
 /* ===== accordion step 1 ===== */
