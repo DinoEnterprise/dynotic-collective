@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Detail Rilis | Dynotic Collective</title>
-<meta name="theme-color" content="#f3f3f8">
+<title>Release Details | Dynotic Collective</title>
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="https://dynoticcollective.com/assets/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://dynoticcollective.com/assets/favicon-android.png">
@@ -462,6 +462,113 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .tdc-row small{display:block;font-size:11px;font-weight:600;color:#a3a5b0}
 .tdc-row p{margin-top:4px;font-size:14px;line-height:1.7;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
 .tdc-meta{margin-top:10px;font-size:12px;color:var(--muted)}
+
+/* ================= UI BARU: PUTIH + UNGU MUDA, FLAT (sama seperti halaman Releases) ================= */
+:root{--bg:#fff;--ink:#17142b;--muted:#6f7280;--line:#e7e3f7;--accent:#9580f4;--accent-2:#9580f4;--accent-h:#826cf0;--tint:#f4f1ff;--dark:#17142b}
+
+/* sidebar */
+.sidebar{background:var(--tint);color:var(--ink);border-right:1px solid var(--line)}
+.sidebar .logo img{filter:none}
+.side-create{background:var(--accent);color:#fff;border-radius:999px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.side-create:hover{background:var(--accent-h);box-shadow:0 14px 30px rgba(149,128,244,.35)}
+.side-nav a{color:#5a5d6a;border-radius:999px}
+.side-nav a:hover{background:#fff;color:var(--ink)}
+.side-nav a.active{background:#fff;color:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.side-help{background:#fff;border:1px solid var(--line)}
+.side-help strong{color:var(--ink)}
+.side-help span{color:var(--muted)}
+.side-help a{color:var(--accent)}
+.side-help a.wa{background:var(--accent);color:#fff}
+.side-help a.wa:hover{background:var(--accent-h)}
+
+/* topbar */
+.topbar{background:rgba(255,255,255,.88)}
+.icon-btn{color:var(--accent);background:#fff}
+.icon-btn:hover{border-color:var(--accent);background:var(--tint)}
+.avatar-btn{background:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.pop-info .avatar{background:var(--accent)}
+.pop a:hover,.pop button.opt:hover{background:var(--tint)}
+
+/* tombol pil */
+.btn{background:var(--accent);color:#fff;text-transform:uppercase;letter-spacing:.08em;font-size:12.5px}
+.btn:hover{background:var(--accent-h);box-shadow:0 12px 26px rgba(149,128,244,.35)}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.line:hover{background:var(--tint);border-color:var(--accent);box-shadow:none}
+.btn.red,.m-acts .btn.red,.tdv2 .m-acts .btn.red{background:#d83a3a;color:#fff;box-shadow:none}
+.btn.red:hover{background:#c93232;box-shadow:0 12px 26px rgba(216,58,58,.28)}
+.okbox .btn,.lkbox .btn{background:var(--accent);color:#fff}
+.okbox .btn:hover,.lkbox .btn:hover{background:var(--accent-h)}
+
+/* breadcrumb & note */
+.crumb:hover{border-color:var(--accent);background:var(--tint)}
+.note{background:var(--tint);border-color:#d9d2fb}
+
+/* hero: terang, flat */
+.hero{background:var(--tint);color:var(--ink);border:1px solid var(--line)}
+.hero::before,.hero::after,.hero-grid{display:none}
+.cover{background:#fff;border:1px solid var(--line);box-shadow:none}
+.hero .sk{background:#e9e3ff;animation:skp 1.2s ease-in-out infinite}
+@keyframes skp{0%,100%{opacity:.55}50%{opacity:1}}
+.pill{height:26px;padding:0 10px;gap:6px;font-size:10px;letter-spacing:.06em;color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff);border:1px solid color-mix(in srgb,var(--c) 28%,#fff)}
+.pill::before{width:6px;height:6px}
+.kick-h{color:var(--accent);background:#fff;border-color:var(--line)}
+.kick-h.cv{color:#5b4fb5;background:#fff;border-color:#cfc6fa}
+.h-artist{color:var(--muted)}
+.h-artist b{color:var(--ink)}
+.h-links a{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.h-links a:hover{background:#fff;border-color:var(--accent)}
+.h-links a .i{opacity:.6}
+.hero .btn{background:var(--accent);color:#fff}
+.hero .btn:hover{background:var(--accent-h);box-shadow:0 12px 26px rgba(149,128,244,.35)}
+.hero .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.hero .btn.ghost:hover{background:var(--tint);border-color:var(--accent);box-shadow:none}
+.hero .btn.ghost.locked:hover{background:#fff;border-color:var(--line);transform:none;box-shadow:none}
+
+/* kartu, tab, panel */
+.more:hover{background:var(--tint)}
+.tabs{padding:4px;gap:6px;background:var(--tint);border-radius:18px}
+.tab{border:0;background:transparent;border-radius:14px}
+.tab:hover{color:var(--ink)}
+.tab.active{background:var(--accent);color:#fff;box-shadow:none}
+.soon{background:#fff}
+.plat img,.empty .ic,.d-empty .ic{background:var(--tint)}
+.sl-badge{background:var(--accent);box-shadow:none}
+.sl-prev{background:#fff}
+
+/* pemutar */
+.pl-btn{background:var(--accent);box-shadow:none}
+.pl-btn:hover{background:var(--accent-h);box-shadow:0 12px 26px rgba(149,128,244,.35)}
+.pl-seek::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--accent) var(--p),#e7e3f7 var(--p))}
+.pl-seek::-moz-range-track{background:#e7e3f7}
+.pl-seek::-moz-range-progress{background:var(--accent)}
+.pl-seek::-webkit-slider-thumb{border-color:var(--accent)}
+.pl-seek::-moz-range-thumb{border-color:var(--accent)}
+
+/* pop-up (unduh, takedown, dll) */
+.nh,.nh.danger{background:var(--tint);color:var(--ink);border-bottom:1px solid var(--line)}
+.nh p{color:var(--muted)}
+.nh .nic{background:#fff;border-color:var(--line);color:var(--accent)}
+.nh .nx{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.nh.danger{background:var(--danger-soft);border-bottom-color:#f3cfd1}
+.nh.danger .nic{background:#fff;border-color:#f3cfd1;color:var(--danger)}
+.dl-opt:hover{border-color:var(--accent);background:var(--tint)}
+.dl-go{background:var(--tint)}
+.td-cat:hover{border-color:var(--accent)}
+.td-cat.sel{border-color:var(--accent);background:var(--accent);color:#fff}
+.td-field:focus-within{border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px rgba(149,128,244,.2)}
+.td-field.bad{border-color:#f0a5a9;box-shadow:0 0 0 4px rgba(229,37,47,.08)}
+.tdv2 .td-rel{background:var(--tint);border-color:var(--line)}
+.tdv2 .td-ok:hover{border-color:var(--accent)}
+.tdv2 .td-ok:has(input:checked){border-color:var(--accent);background:var(--tint)}
+.tdv2 .td-ok input:checked+.bx{background:var(--accent);border-color:var(--accent)}
+.tdc-by{background:var(--tint);color:#5b4fb5}
+
+/* drawer notifikasi */
+.d-x{background:var(--tint)}
+.d-all:hover{background:var(--tint)}
+.d-item.unread{border-color:#d9d2fb;background:#faf8ff}
+.d-item .mark{background:var(--tint)}
+.d-item .mark:hover{background:#e9e3ff}
 </style>
 </head>
 
@@ -515,21 +622,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
 <aside class="sidebar">
   <a href="https://app.dynoticcollective.com/dashboard" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create" class="side-create"><svg class="i"><use href="#i-plus"/></svg>Rilis Baru</a>
-  <nav class="side-nav" aria-label="Navigasi utama">
-    <a href="https://app.dynoticcollective.com/dashboard"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-    <a href="https://app.dynoticcollective.com/catalog/releases" class="active"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-    <a href="https://app.dynoticcollective.com/transactions"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-    <a href="https://app.dynoticcollective.com/analytics"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
-    <a href="https://app.dynoticcollective.com/account"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases/create" class="side-create"><svg class="i"><use href="#i-plus"/></svg>New Release</a>
+  <nav class="side-nav" aria-label="Main navigation">
+    <a href="https://app.dynoticcollective.com/dashboard"><svg class="i"><use href="#i-home"/></svg>Home</a>
+    <a href="https://app.dynoticcollective.com/catalog/releases" class="active"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
+    <a href="https://app.dynoticcollective.com/transactions"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
+    <a href="https://app.dynoticcollective.com/analytics"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
+    <a href="https://app.dynoticcollective.com/account"><svg class="i"><use href="#i-gear"/></svg>Account</a>
   </nav>
   <div class="side-foot">
     <div class="side-help">
-      <strong>Butuh bantuan?</strong>
-      <span>Tim kami siap membantu soal distribusi, rilis, dan katalog.</span>
+      <strong>Need help?</strong>
+      <span>Our team is ready to help with distribution, releases, and your catalog.</span>
       <div class="side-acts">
         <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" class="wa"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+        <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
       </div>
     </div>
   </div>
@@ -537,10 +644,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
 <header class="topbar" id="topbar">
   <a href="https://app.dynoticcollective.com/dashboard" class="logo-m"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
-  <h2 class="page-title">Rilisan</h2>
+  <h2 class="page-title">Release Details</h2>
   <div class="top-actions">
-    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
-    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false">A</button>
+    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
+    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profile" aria-expanded="false">A</button>
   </div>
 </header>
 
@@ -550,28 +657,28 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     <div class="nm"><strong id="profileName">Artist</strong><span id="profileEmail">-</span></div>
   </div>
   <hr>
-  <a href="https://app.dynoticcollective.com/account" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
-  <div class="lbl">Bantuan</div>
+  <a href="https://app.dynoticcollective.com/account" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Account Settings</a>
+  <div class="lbl">Help</div>
   <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" role="menuitem"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
   <hr>
-  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
+  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Sign out</button>
 </div>
 
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Notifikasi" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="Notifications" aria-hidden="true">
   <div class="d-head">
-    <h3>Notifikasi</h3>
+    <h3>Notifications</h3>
     <div class="dacts">
-      <button class="d-all" id="markAll" type="button">Tandai semua dibaca</button>
-      <button class="d-x" id="drawerClose" type="button" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+      <button class="d-all" id="markAll" type="button">Mark all as read</button>
+      <button class="d-x" id="drawerClose" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
   </div>
   <div class="d-list" id="drawerList"></div>
 </aside>
 
 <main class="wrap">
-  <a class="crumb" href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-left"/></svg>Kembali ke Katalog</a>
+  <a class="crumb" href="https://app.dynoticcollective.com/catalog/releases"><svg class="i"><use href="#i-left"/></svg>Back to Catalog</a>
   <div id="view">
     <div class="hero">
       <div class="hero-grid"></div>
@@ -589,11 +696,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="m-box">
     <div class="ic"><svg class="i"><use href="#i-trash"/></svg></div>
-    <h3 id="mTitle">Hapus rilisan ini?</h3>
-    <p>Rilisan akan dihapus permanen dan tidak bisa dikembalikan.</p>
+    <h3 id="mTitle">Delete this release?</h3>
+    <p>The release will be permanently deleted and can't be restored.</p>
     <div class="m-acts">
-      <button class="btn line" type="button" id="mCancel">Batal</button>
-      <button class="btn red" type="button" id="mConfirm">Hapus</button>
+      <button class="btn line" type="button" id="mCancel">Cancel</button>
+      <button class="btn red" type="button" id="mConfirm">Delete</button>
     </div>
   </div>
 </div>
@@ -603,28 +710,28 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   <div class="nbox tdv2">
     <div class="nh danger">
       <div class="nic"><svg class="i"><use href="#i-down"/></svg></div>
-      <div><h3 id="tdTitle">Ajukan takedown</h3><p>Rilisan akan ditarik dari platform musik setelah pengajuan ini disetujui tim.</p></div>
-      <button class="nx" type="button" id="tdClose" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+      <div><h3 id="tdTitle">Request takedown</h3><p>The release will be removed from music platforms once our team approves this request.</p></div>
+      <button class="nx" type="button" id="tdClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
     <div class="nb">
       <div class="td-rel" id="tdRel"></div>
 
-      <span class="td-lbl">Alasan utama <i>(opsional)</i></span>
-      <div class="td-cats" id="tdCats" role="radiogroup" aria-label="Alasan utama"><button type="button" class="td-cat" data-c="meta" role="radio" aria-checked="false"><svg class="i"><use href="#i-edit"/></svg>Salah judul / metadata</button><button type="button" class="td-cat" data-c="art" role="radio" aria-checked="false"><svg class="i"><use href="#i-layers"/></svg>Salah cover / artwork</button><button type="button" class="td-cat" data-c="redo" role="radio" aria-checked="false"><svg class="i"><use href="#i-disc"/></svg>Mau rilis ulang versi baru</button><button type="button" class="td-cat" data-c="copy" role="radio" aria-checked="false"><svg class="i"><use href="#i-shield"/></svg>Masalah hak cipta</button><button type="button" class="td-cat" data-c="label" role="radio" aria-checked="false"><svg class="i"><use href="#i-users"/></svg>Permintaan label</button><button type="button" class="td-cat" data-c="other" role="radio" aria-checked="false"><svg class="i"><use href="#i-chat"/></svg>Alasan lain</button></div>
+      <span class="td-lbl">Main reason <i>(optional)</i></span>
+      <div class="td-cats" id="tdCats" role="radiogroup" aria-label="Main reason"><button type="button" class="td-cat" data-c="meta" role="radio" aria-checked="false"><svg class="i"><use href="#i-edit"/></svg>Wrong title / metadata</button><button type="button" class="td-cat" data-c="art" role="radio" aria-checked="false"><svg class="i"><use href="#i-layers"/></svg>Wrong cover / artwork</button><button type="button" class="td-cat" data-c="redo" role="radio" aria-checked="false"><svg class="i"><use href="#i-disc"/></svg>Re-release a new version</button><button type="button" class="td-cat" data-c="copy" role="radio" aria-checked="false"><svg class="i"><use href="#i-shield"/></svg>Copyright issue</button><button type="button" class="td-cat" data-c="label" role="radio" aria-checked="false"><svg class="i"><use href="#i-users"/></svg>Label request</button><button type="button" class="td-cat" data-c="other" role="radio" aria-checked="false"><svg class="i"><use href="#i-chat"/></svg>Other reason</button></div>
 
-      <label class="td-lbl" for="tdNote">Jelaskan alasanmu <b>*</b></label>
+      <label class="td-lbl" for="tdNote">Explain your reason <b>*</b></label>
       <div class="td-field" id="tdField">
-        <textarea id="tdNote" maxlength="500" placeholder="Contoh: judul lagu salah ketik, jadi saya ingin takedown lalu rilis ulang versi yang benar."></textarea>
-        <div class="td-foot"><span id="tdErr"></span><span id="tdCnt">0 / min. 20 karakter</span></div>
+        <textarea id="tdNote" maxlength="500" placeholder="Example: the song title has a typo, so I want to take it down and re-release the correct version."></textarea>
+        <div class="td-foot"><span id="tdErr"></span><span id="tdCnt">0 / min. 20 characters</span></div>
         <div class="td-prog" id="tdProg"><i id="tdBar"></i></div>
       </div>
 
-      <div class="td-warn"><svg class="i"><use href="#i-info"/></svg><span>Setelah disetujui, rilisan hilang dari semua platform dan tidak bisa dikembalikan lewat halaman ini. Pastikan alasanmu sudah benar.</span></div>
-      <label class="td-ok"><input type="checkbox" id="tdAgree"><span class="bx"><svg class="i"><use href="#i-check"/></svg></span><span class="tx">Saya paham rilisan akan di-takedown dari platform setelah pengajuan ini disetujui tim.</span></label>
+      <div class="td-warn"><svg class="i"><use href="#i-info"/></svg><span>Once approved, the release is removed from all platforms and can't be restored from this page. Make sure your reason is correct.</span></div>
+      <label class="td-ok"><input type="checkbox" id="tdAgree"><span class="bx"><svg class="i"><use href="#i-check"/></svg></span><span class="tx">I understand the release will be taken down from platforms once our team approves this request.</span></label>
 
       <div class="m-acts">
-        <button class="btn line" type="button" id="tdCancel">Batal</button>
-        <button class="btn red" type="button" id="tdSend" disabled><svg class="i"><use href="#i-down"/></svg>Kirim pengajuan</button>
+        <button class="btn line" type="button" id="tdCancel">Cancel</button>
+        <button class="btn red" type="button" id="tdSend" disabled><svg class="i"><use href="#i-down"/></svg>Submit request</button>
       </div>
     </div>
   </div>
@@ -633,20 +740,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <div class="modal nm" id="lockModal" role="dialog" aria-modal="true" aria-labelledby="lkTitle">
   <div class="nbox lkbox">
     <div class="lk-ic"><svg class="i"><use href="#i-info"/></svg></div>
-    <h3 id="lkTitle">Takedown belum tersedia</h3>
+    <h3 id="lkTitle">Takedown not available yet</h3>
     <p id="lkText"></p>
     <div class="lk-info" id="lkInfo"></div>
-    <button class="btn" type="button" id="lkOk">Mengerti</button>
+    <button class="btn" type="button" id="lkOk">Got it</button>
   </div>
 </div>
 
 <div class="modal nm" id="okModal" role="alertdialog" aria-modal="true" aria-labelledby="okTitle">
   <div class="nbox okbox">
     <div class="ok-ring"><svg class="i"><use href="#i-check"/></svg></div>
-    <h3 id="okTitle">Pengajuan Terkirim</h3>
+    <h3 id="okTitle">Request submitted</h3>
     <p id="okText"></p>
-    <span class="ok-st">Pengajuan Takedown · menunggu peninjauan</span>
-    <button class="btn" type="button" id="okBtn">Mengerti</button>
+    <span class="ok-st">Takedown requested · awaiting review</span>
+    <button class="btn" type="button" id="okBtn">Got it</button>
   </div>
 </div>
 
@@ -654,8 +761,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   <div class="nbox dl-box">
     <div class="nh">
       <div class="nic"><svg class="i"><use href="#i-down"/></svg></div>
-      <div><h3 id="dlTitle">Unduh file</h3><p>Pilih file rilisan yang ingin disimpan.</p></div>
-      <button class="nx" type="button" id="dlClose" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+      <div><h3 id="dlTitle">Download files</h3><p>Choose the release file you want to save.</p></div>
+      <button class="nx" type="button" id="dlClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
     <div class="nb"><div class="dl-body" id="dlBody"></div></div>
   </div>
@@ -678,7 +785,7 @@ const ROUTES = {
 };
 const TD_MONTHS = 3;   // takedown baru bisa diajukan minimal 3 bulan setelah tayang
 const TYPE_INFO = { original:{ label:"Original Asset", icon:"i-music" }, cover:{ label:"Cover to Master", icon:"i-layers" } };
-const PLAT_LABEL = { approved:"DISETUJUI", unavailable:"TIDAK TERSEDIA", process:"PROSES", processing:"PROSES", pending:"MENUNGGU" };
+const PLAT_LABEL = { approved:"APPROVED", unavailable:"UNAVAILABLE", process:"PROCESSING", processing:"PROCESSING", pending:"PENDING" };
 const DEFAULT_COVER = ASSETS + "cover-default.png";
 
 const PLATFORMS = {
@@ -689,7 +796,7 @@ const PLATFORMS = {
 
 const TABS = [
   { id:"smartlink", label:"Smartlink",         icon:"i-smart" },
-  { id:"stores",    label:"Toko & Layanan",   icon:"i-store" }
+  { id:"stores",    label:"Stores & Services",   icon:"i-store" }
 ];
 
 firebase.initializeApp({
@@ -728,7 +835,7 @@ function copyText(text, msg){
   if(!text) return;
   (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
     .then(() => toast(msg))
-    .catch(() => toast("Gagal menyalin."));
+    .catch(() => toast("Couldn't copy."));
 }
 const val = v => (v === undefined || v === null || v === "") ? "-" : v;
 const toArr = v => Array.isArray(v) ? v.filter(Boolean) : (v && typeof v === "object" ? Object.values(v).filter(Boolean) : (v ? [v] : []));
@@ -739,14 +846,14 @@ const STATUS_MAP = { proses:"process", processing:"process", process:"process", 
   request_takedown:"request_takedown", "request takedown":"request_takedown", requesttakedown:"request_takedown", takedown_requested:"request_takedown",
   takedown:"takedown", taken_down:"takedown" };
 const STATUS_STYLE = {
-  proposal:{ label:"Proposal", color:"#f59e0b", note:"Rilisan masih berupa proposal. Kamu masih bisa mengedit atau menghapusnya sebelum diajukan." },
-  process: { label:"Diproses", color:"#60a5fa", note:"Rilisan sedang ditinjau tim kami. Selama proses ini, rilisan dikunci dan tidak bisa diedit." },
-  schedule:{ label:"Terjadwal", color:"#a9a3f2", note:"Rilisan sudah dijadwalkan dan sedang dikirim ke platform. Rilisan dikunci sampai tanggal rilis." },
-  approved:{ label:"Disetujui", color:"#34d399", note:"Rilisan disetujui dan akan tayang pada tanggal rilis." },
-  live:    { label:"Live", color:"#4ade80", note:"Rilisan sudah tayang. Takedown baru bisa diajukan minimal 3 bulan setelah tanggal tayang." },
-  request_takedown:{ label:"Pengajuan Takedown", color:"#fb923c", note:"Pengajuan takedown sedang ditinjau tim kami. Rilisan masih tayang sampai prosesnya selesai." },
-  takedown:{ label:"Takedown", color:"#94a3b8", note:"Rilisan sudah di-takedown dari platform. Hubungi tim kami jika kamu butuh bantuan." },
-  rejected:{ label:"Ditolak", color:"#f87171", note:"Rilisan ditolak. Periksa pesan di Notifikasi untuk melihat alasannya." }
+  proposal:{ label:"PROPOSAL", color:"#f59e0b", note:"This release is still a proposal. You can edit or delete it before submitting." },
+  process: { label:"PROCESSING", color:"#3b82f6", note:"Our team is reviewing this release. It's locked and can't be edited during review." },
+  schedule:{ label:"SCHEDULED", color:"#8b5cf6", note:"This release is scheduled and being delivered to platforms. It's locked until the release date." },
+  approved:{ label:"APPROVED", color:"#10b981", note:"This release is approved and will go live on the release date." },
+  live:    { label:"LIVE", color:"#22c55e", note:"This release is live. A takedown can only be requested 3 months or more after the release date." },
+  request_takedown:{ label:"TAKEDOWN REQUESTED", color:"#f97316", note:"Your takedown request is being reviewed by our team. The release stays live until the process is complete." },
+  takedown:{ label:"TAKEDOWN", color:"#64748b", note:"This release has been taken down from platforms. Contact our team if you need help." },
+  rejected:{ label:"REJECTED", color:"#ef4444", note:"This release was rejected. Check your Notifications for the reason." }
 };
 
 /* jenis rilis: sama seperti halaman Rilisan */
@@ -799,7 +906,7 @@ function getStatus(r){
 function statusInfo(s){ return STATUS_STYLE[s] || { label:String(s), color:"#9ca3af", note:"" }; }
 function fmtDate(v){
   const d = parseDate(v);
-  return d ? d.toLocaleDateString("id-ID", { year:"numeric", month:"long", day:"numeric" }) : "-";
+  return d ? d.toLocaleDateString("en-GB", { year:"numeric", month:"long", day:"numeric" }) : "-";
 }
 function fmtClock(s){
   const n = Number(s);
@@ -897,24 +1004,24 @@ function showError(title, text){
   $("view").innerHTML =
     '<div class="card"><div class="empty"><div class="ic"><svg class="i"><use href="#i-alert"/></svg></div>' +
     '<h3>' + esc(title) + '</h3><p>' + esc(text) + '</p>' +
-    '<a class="crumb" style="margin:12px 0 0" href="' + ROUTES.catalog + '"><svg class="i"><use href="#i-left"/></svg>Kembali ke Katalog</a></div></div>';
+    '<a class="crumb" style="margin:12px 0 0" href="' + ROUTES.catalog + '"><svg class="i"><use href="#i-left"/></svg>Back to Catalog</a></div></div>';
 }
 
 function loadRelease(uid){
-  if(!rid){ showError("Rilisan tidak ditemukan", "Link rilisan tidak lengkap. Buka lagi dari halaman Katalog."); return; }
+  if(!rid){ showError("Release not found", "The release link is incomplete. Open it again from the Catalog page."); return; }
   releaseRef = db.ref("releases/" + uid + "/" + rid);
   releaseRef.on("value", snap => {
     const d = snap.val();
     if(!d){
       if(current) return;
-      showError("Rilisan tidak ditemukan", "Rilisan ini tidak ada atau sudah dihapus.");
+      showError("Release not found", "This release doesn't exist or has been deleted.");
       return;
     }
     current = d;
     render(d);
   }, err => {
     console.error("Gagal memuat rilisan:", err);
-    showError("Gagal memuat rilisan", "Periksa koneksi internet kamu lalu muat ulang halaman.");
+    showError("Couldn't load the release", "Check your internet connection and reload the page.");
   });
 }
 
@@ -938,20 +1045,20 @@ function tracksHtml(d){
 
 function panelHtml(d, status, smart){
   if(activeTab === "smartlink"){
-    if(!smart) return '<section class="card"><h2>Smartlink</h2>' + emptyBox("i-smart", "Smartlink belum tersedia", "Link akan muncul di sini setelah rilisan tayang.") + '</section>';
+    if(!smart) return '<section class="card"><h2>Smartlink</h2>' + emptyBox("i-smart", "Smartlink not available yet", "The link will appear here once the release is live.") + '</section>';
     const shown = smart.replace(/^https?:\/\//i, "");
     return '<section class="card">' +
       '<div class="sl-head"><span class="sl-badge"><svg class="i"><use href="#i-smart"/></svg></span>' +
-        '<div><h2>Smartlink</h2><p>Satu link untuk semua platform musik.</p></div></div>' +
-      '<div class="sl-prev"><img id="slCover" alt=""><div><b>' + esc(d.title || "Tanpa judul") + '</b><span>' + esc(d.artist || "-") + '</span></div></div>' +
-      '<div class="sl-res"><div class="u"><small>Link smartlink</small><b>' + esc(shown) + '</b></div>' +
-        '<button type="button" id="copySmart" aria-label="Salin smartlink"><svg class="i"><use href="#i-copy"/></svg></button>' +
-        '<a href="' + esc(smart) + '" target="_blank" rel="noopener noreferrer" aria-label="Buka smartlink"><svg class="i"><use href="#i-ext"/></svg></a></div>' +
+        '<div><h2>Smartlink</h2><p>One link for all music platforms.</p></div></div>' +
+      '<div class="sl-prev"><img id="slCover" alt=""><div><b>' + esc(d.title || "Untitled") + '</b><span>' + esc(d.artist || "-") + '</span></div></div>' +
+      '<div class="sl-res"><div class="u"><small>Smartlink URL</small><b>' + esc(shown) + '</b></div>' +
+        '<button type="button" id="copySmart" aria-label="Copy smartlink"><svg class="i"><use href="#i-copy"/></svg></button>' +
+        '<a href="' + esc(smart) + '" target="_blank" rel="noopener noreferrer" aria-label="Open smartlink"><svg class="i"><use href="#i-ext"/></svg></a></div>' +
     '</section>';
   }
 
   /* stores */
-  if(status === "takedown") return '<section class="card"><h2>Toko &amp; Layanan</h2>' + emptyBox("i-store", "Rilisan sudah di-takedown", "Rilisan ini tidak lagi tayang di platform musik.") + '</section>';
+  if(status === "takedown") return '<section class="card"><h2>Stores &amp; Services</h2>' + emptyBox("i-store", "Release has been taken down", "This release is no longer live on music platforms.") + '</section>';
   const raw = String(d.status || "").toLowerCase().trim();
   const showPlat = ["approved","schedule","live","request_takedown"].includes(status) || raw === "approved";
   let plat = "";
@@ -965,8 +1072,8 @@ function panelHtml(d, status, smart){
               '<b>' + esc(p) + '</b><span class="tag" style="--c:' + color + '">' + esc(PLAT_LABEL[s] || String(s).toUpperCase()) + '</span></div>';
     });
   }
-  return '<section class="card"><h2>Toko &amp; Layanan</h2>' +
-    (plat || emptyBox("i-store", "Platform belum tersedia", "Status per platform muncul setelah rilisan disetujui.")) + '</section>';
+  return '<section class="card"><h2>Stores &amp; Services</h2>' +
+    (plat || emptyBox("i-store", "Platforms not available yet", "Platform status appears once the release is approved.")) + '</section>';
 }
 
 /* ================= ISRC · PLAYER · UNDUH · ALASAN TAKEDOWN ================= */
@@ -991,7 +1098,7 @@ function paintPlayer(){
   const playing = !aud.paused && !aud.ended;
   btn.classList.toggle("busy", audLoading && playing);
   btn.innerHTML = '<svg class="i"><use href="#' + (audLoading && playing ? "i-load" : playing ? "i-pause-s" : "i-play-s") + '"/></svg>';
-  btn.setAttribute("aria-label", playing ? "Jeda" : "Putar");
+  btn.setAttribute("aria-label", playing ? "Pause" : "Play");
   const dur = isFinite(aud.duration) ? aud.duration : 0;
   const cur = aud.currentTime || 0;
   const seek = $("plSeek");
@@ -1006,7 +1113,7 @@ function paintPlayer(){
 ["timeupdate","play","pause","ended","loadedmetadata","durationchange","seeked"].forEach(ev => aud.addEventListener(ev, paintPlayer));
 aud.addEventListener("waiting", () => { audLoading = true; paintPlayer(); });
 aud.addEventListener("playing", () => { audLoading = false; paintPlayer(); });
-aud.addEventListener("error", () => { audLoading = false; paintPlayer(); if(audSrc) toast("Audio tidak bisa diputar."); });
+aud.addEventListener("error", () => { audLoading = false; paintPlayer(); if(audSrc) toast("Couldn't play the audio."); });
 
 function bindPlayer(){
   const btn = $("plBtn"), seek = $("plSeek");
@@ -1014,7 +1121,7 @@ function bindPlayer(){
   btn.addEventListener("click", () => {
     if(aud.paused){
       audLoading = true; paintPlayer();
-      aud.play().catch(() => { audLoading = false; paintPlayer(); toast("Audio tidak bisa diputar."); });
+      aud.play().catch(() => { audLoading = false; paintPlayer(); toast("Couldn't play the audio."); });
     }else aud.pause();
   });
   const start = () => { audSeeking = true; }, end = () => { audSeeking = false; paintPlayer(); };
@@ -1029,16 +1136,16 @@ function bindPlayer(){
 }
 function playerHtml(d){
   if(!safeUrl(d.audio)) return "";
-  return '<section class="card pl-card"><h2><svg class="i"><use href="#i-headphones"/></svg>Dengarkan</h2>' +
-    '<div class="pl"><button class="pl-btn" type="button" id="plBtn" aria-label="Putar"><svg class="i"><use href="#i-play-s"/></svg></button>' +
+  return '<section class="card pl-card"><h2><svg class="i"><use href="#i-headphones"/></svg>Listen</h2>' +
+    '<div class="pl"><button class="pl-btn" type="button" id="plBtn" aria-label="Play"><svg class="i"><use href="#i-play-s"/></svg></button>' +
     '<div class="pl-main"><div class="pl-name">' + esc(d.title || "-") + '<small>' + esc(d.artist || "") + '</small></div>' +
-    '<input class="pl-seek" id="plSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="Posisi lagu">' +
+    '<input class="pl-seek" id="plSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="Song position">' +
     '<div class="pl-time"><span id="plCur">00:00</span><span id="plDur">--:--</span></div></div></div></section>';
 }
 
 /* ---- unduh ---- */
 function fileBase(d){
-  return ((d.artist ? d.artist + " - " : "") + (d.title || "rilisan")).replace(/[\\/:*?"<>|]+/g, "").replace(/\s+/g, " ").trim().slice(0, 100) || "rilisan";
+  return ((d.artist ? d.artist + " - " : "") + (d.title || "release")).replace(/[\\/:*?"<>|]+/g, "").replace(/\s+/g, " ").trim().slice(0, 100) || "release";
 }
 function extOf(url, blob, kind){
   const m = (String(url).split("?")[0].match(/\.([a-z0-9]{2,5})$/i) || [])[1];
@@ -1055,7 +1162,7 @@ function extOf(url, blob, kind){
 async function downloadFile(url, d, kind, btn){
   const label = kind === "cover" ? "Cover Art" : "Audio";
   const tx = btn.querySelector(".dl-tx span"), old = tx.textContent;
-  btn.disabled = true; tx.textContent = "Mengunduh…";
+  btn.disabled = true; tx.textContent = "Downloading…";
   try{
     const r = await fetch(url, { mode:"cors" });
     if(!r.ok) throw new Error("http " + r.status);
@@ -1065,12 +1172,12 @@ async function downloadFile(url, d, kind, btn){
     a.download = fileBase(d) + (kind === "cover" ? " (Cover)" : "") + "." + extOf(url, blob, kind);
     document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-    toast(label + " diunduh.");
+    toast(label + " downloaded.");
     $("dlModal").classList.remove("show");
   }catch(e){
     /* CORS bucket belum aktif / jaringan: buka file langsung di tab baru */
     window.open(url, "_blank", "noopener");
-    toast("File dibuka di tab baru. Simpan dari sana.");
+    toast("File opened in a new tab. Save it from there.");
   }finally{
     btn.disabled = false; tx.textContent = old;
   }
@@ -1089,11 +1196,11 @@ function openDownload(d){
     b.addEventListener("click", () => downloadFile(url, d, kind, b));
     body.appendChild(b);
   };
-  if(cover) opt("cover", "i-dl-cover", "", "Unduh Cover Art", "Gambar sampul rilisan", cover);
-  if(audio) opt("audio", "i-dl-audio", "au", "Unduh Audio", "File audio asli rilisan", audio);
+  if(cover) opt("cover", "i-dl-cover", "", "Download Cover Art", "Release cover image", cover);
+  if(audio) opt("audio", "i-dl-audio", "au", "Download Audio", "Original release audio file", audio);
   const hint = document.createElement("p");
   hint.className = "dl-hint";
-  hint.textContent = "Jika unduhan tidak mulai, file akan dibuka di tab baru.";
+  hint.textContent = "If the download doesn't start, the file will open in a new tab.";
   body.appendChild(hint);
   $("dlModal").classList.add("show");
 }
@@ -1108,13 +1215,13 @@ function takedownCardHtml(d, status){
   if(!reason && !note) return "";
   const byAdmin = isAdminTd(d);
   const when = byAdmin ? (d.takedownAt || d.takedownApprovedAt) : d.takedownRequestedAt;
-  const cat = !byAdmin && d.takedownCategory ? '<div class="tdc-row"><small>Kategori</small><p>' + esc(d.takedownCategory) + '</p></div>' : "";
+  const cat = !byAdmin && d.takedownCategory ? '<div class="tdc-row"><small>Category</small><p>' + esc(d.takedownCategory) + '</p></div>' : "";
   return '<section class="card tdcard"><div class="tdc-head"><div class="ic"><svg class="i"><use href="#i-ban"/></svg></div>' +
-    '<div><h2>Alasan takedown</h2><span class="tdc-by">' + (byAdmin ? 'Dilakukan oleh admin Dynotic' : 'Pengajuan darimu') + '</span></div></div>' +
+    '<div><h2>Takedown reason</h2><span class="tdc-by">' + (byAdmin ? 'Done by Dynotic admin' : 'Your request') + '</span></div></div>' +
     cat +
-    (reason ? '<div class="tdc-row"><small>' + (byAdmin ? 'Alasan' : 'Alasan yang kamu tulis') + '</small><p>' + esc(reason) + '</p></div>' : '') +
-    (note ? '<div class="tdc-row"><small>Catatan dari tim</small><p>' + esc(note) + '</p></div>' : '') +
-    (fmtDate(when) !== "-" ? '<div class="tdc-meta">' + (byAdmin ? 'Ditakedown pada ' : 'Diajukan pada ') + esc(fmtDate(when)) + '</div>' : '') +
+    (reason ? '<div class="tdc-row"><small>' + (byAdmin ? 'Reason' : 'Reason you wrote') + '</small><p>' + esc(reason) + '</p></div>' : '') +
+    (note ? '<div class="tdc-row"><small>Note from our team</small><p>' + esc(note) + '</p></div>' : '') +
+    (fmtDate(when) !== "-" ? '<div class="tdc-meta">' + (byAdmin ? 'Taken down on ' : 'Requested on ') + esc(fmtDate(when)) + '</div>' : '') +
     '</section>';
 }
 
@@ -1128,14 +1235,14 @@ function bindSmart(d, smart){
     c.src = safeUrl(d.cover || "") || DEFAULT_COVER;
   }
   const cs = $("copySmart");
-  if(cs) cs.addEventListener("click", () => copyText(smart, "Smartlink disalin."));
+  if(cs) cs.addEventListener("click", () => copyText(smart, "Smartlink copied."));
 }
 
 function render(d){
   const status = getStatus(d);
   const st = statusInfo(status);
   const stNote = (status === "takedown" && isAdminTd(d))
-    ? "Rilisan di-takedown oleh tim Dynotic dan tidak lagi tayang di platform. Alasannya ada di bawah. Hubungi tim kami jika butuh bantuan."
+    ? "This release was taken down by the Dynotic team and is no longer live on platforms. The reason is below. Contact our team if you need help."
     : st.note;
   const feat = d.featuring ? " · feat. " + esc(d.featuring) : "";
   const smart = safeUrl(d.smartlink || "");
@@ -1146,10 +1253,10 @@ function render(d){
   let acts = "";
   if(canEdit){
     acts += '<button class="btn" type="button" id="editBtn"><svg class="i"><use href="#i-edit"/></svg>Edit</button>';
-    acts += '<button class="btn ghost" type="button" id="deleteBtn"><svg class="i"><use href="#i-trash"/></svg>Hapus</button>';
+    acts += '<button class="btn ghost" type="button" id="deleteBtn"><svg class="i"><use href="#i-trash"/></svg>Delete</button>';
   }
-  if(safeUrl(d.audio) || safeUrl(d.cover)) acts += '<button class="btn ghost" type="button" id="dlBtn"><svg class="i"><use href="#i-down"/></svg>Unduh</button>';
-  if(td.requested) acts += '<button class="btn ghost" type="button" disabled><svg class="i"><use href="#i-down"/></svg>Takedown diajukan</button>';
+  if(safeUrl(d.audio) || safeUrl(d.cover)) acts += '<button class="btn ghost" type="button" id="dlBtn"><svg class="i"><use href="#i-down"/></svg>Download</button>';
+  if(td.requested) acts += '<button class="btn ghost" type="button" disabled><svg class="i"><use href="#i-down"/></svg>Takedown requested</button>';
   else if(td.show) acts += '<button class="btn ghost' + (td.lock ? ' locked' : '') + '" type="button" id="takedownBtn"' + (td.lock ? ' aria-disabled="true"' : '') + '><svg class="i"><use href="#i-down"/></svg>Takedown</button>';
 
   const tracks = tracksHtml(d);
@@ -1166,40 +1273,40 @@ function render(d){
   const lyrics = String(d.lyrics || "").trim();
 
   const moreItems = [
-    cell("Tipe rilisan", esc(val(typeLabel))),
-    cell("Versi", esc(val(d.version))),
+    cell("Release type", esc(val(typeLabel))),
+    cell("Version", esc(val(d.version))),
     cell("Featuring", esc(val(d.featuring))),
-    cell("Genre kedua", esc(val(d.genre2))),
-    cell("Sudah pernah dirilis", esc(yesNo(d.previouslyReleased, "Sudah", "Belum"))),
-    cell("Tanggal rilis asli", esc(d.previouslyReleased ? fmtDate(d.originalReleaseDate) : "-")),
-    cell("Konten explicit", esc(yesNo(d.explicit, "Ya", "Tidak"))),
-    cell("Jenis audio", esc(yesNo(d.instrumental, "Instrumental", "Ada vokal"))),
-    cell("Bahasa audio", esc(val(d.audioLanguage))),
-    cell("Bahasa judul", esc(val(d.titleLanguage))),
-    cell("Preview TikTok", esc(fmtClock(d.tiktokPreviewStart))),
+    cell("Second genre", esc(val(d.genre2))),
+    cell("Previously released", esc(yesNo(d.previouslyReleased, "Yes", "No"))),
+    cell("Original release date", esc(d.previouslyReleased ? fmtDate(d.originalReleaseDate) : "-")),
+    cell("Explicit content", esc(yesNo(d.explicit, "Yes", "No"))),
+    cell("Audio type", esc(yesNo(d.instrumental, "Instrumental", "With vocals"))),
+    cell("Audio language", esc(val(d.audioLanguage))),
+    cell("Title language", esc(val(d.titleLanguage))),
+    cell("TikTok preview", esc(fmtClock(d.tiktokPreviewStart))),
     cell("Producer", esc(val(d.producer))),
     cell("Composer", esc(val(composerTxt)), true),
     cell("Lyricist", esc(val(lyricist.join(", "))), true),
     cell("℗ (P-line)", esc(val(d.pLine))),
     cell("© (C-line)", esc(val(d.cLine))),
-    cell("Hak original dinyatakan", esc(yesNo(d.rightsConfirmed, "Ya", "Tidak"))),
-    cell("Ketentuan disetujui", esc(d.termsAccepted ? (d.termsAcceptedAt ? "Ya, " + fmtDate(d.termsAcceptedAt) : "Ya") : "-")),
-    cell("Diajukan", esc(fmtDate(d.time || d.createdAt || d.submittedAt))),
-    cell("ID rilisan", esc(rid)),
-    lyrics ? '<div class="wide"><small>Lirik</small><div class="lyr">' + esc(lyrics) + '</div></div>' : "",
-    cell("Catatan", esc(d.notes || d.description || ""), true),
-    tracks ? '<div class="wide"><small>Daftar lagu</small>' + tracks + '</div>' : ""
+    cell("Original rights confirmed", esc(yesNo(d.rightsConfirmed, "Yes", "No"))),
+    cell("Terms accepted", esc(d.termsAccepted ? (d.termsAcceptedAt ? "Yes, " + fmtDate(d.termsAcceptedAt) : "Yes") : "-")),
+    cell("Submitted", esc(fmtDate(d.time || d.createdAt || d.submittedAt))),
+    cell("Release ID", esc(rid)),
+    lyrics ? '<div class="wide"><small>Lyrics</small><div class="lyr">' + esc(lyrics) + '</div></div>' : "",
+    cell("Notes", esc(d.notes || d.description || ""), true),
+    tracks ? '<div class="wide"><small>Track list</small>' + tracks + '</div>' : ""
   ].filter(Boolean);
   const hasMore = moreItems.length > 0;
   const showMore = hasMore && moreOpen;
   const moreHtml = hasMore ? '<div class="info info-more' + (showMore ? ' show' : '') + '" id="infoMore">' + moreItems.join("") + '</div>' : "";
   const moreBtn = hasMore
-    ? '<button class="more' + (showMore ? ' open' : '') + '" type="button" id="moreBtn"><span>' + (showMore ? 'Sembunyikan' : 'Lihat lengkap') + '</span><svg class="i"><use href="#i-chev"/></svg></button>'
+    ? '<button class="more' + (showMore ? ' open' : '') + '" type="button" id="moreBtn"><span>' + (showMore ? 'Hide' : 'Show all') + '</span><svg class="i"><use href="#i-chev"/></svg></button>'
     : "";
 
   /* ringkasan utama (empat field teratas) juga hanya tampil jika terisi */
   const topItems = [
-    isBlank(fmtDate(d.date || d.releaseDate)) ? "" : '<div><small>Tanggal rilis</small><span>' + esc(fmtDate(d.date || d.releaseDate)) + '</span></div>',
+    isBlank(fmtDate(d.date || d.releaseDate)) ? "" : '<div><small>Release date</small><span>' + esc(fmtDate(d.date || d.releaseDate)) + '</span></div>',
     isBlank(d.ean) ? "" : '<div><small>UPC</small><button type="button" id="copyUpc">' + esc(d.ean) + '<svg class="i"><use href="#i-copy"/></svg></button></div>',
     isBlank(d.isrc) ? "" : '<div><small>ISRC</small><button type="button" class="cp" id="copyIsrc">' + esc(fmtIsrc(d.isrc)) + '<svg class="i"><use href="#i-copy"/></svg></button></div>',
     isBlank(d.label) ? "" : '<div><small>Label</small><span>' + esc(d.label) + '</span></div>',
@@ -1222,14 +1329,14 @@ function render(d){
     takedownCardHtml(d, status) +
     playerHtml(d) +
 
-    '<section class="card"><div class="card-head"><h2>Informasi rilisan</h2>' + moreBtn + '</div>' +
+    '<section class="card"><div class="card-head"><h2>Release information</h2>' + moreBtn + '</div>' +
       (topItems.length ? '<div class="info">' + topItems.join("") + '</div>' : '') + moreHtml +
     '</section>' +
 
-    '<nav class="tabs" role="tablist" aria-label="Menu rilisan">' +
+    '<nav class="tabs" role="tablist" aria-label="Release menu">' +
       TABS.map(t =>
         '<button class="tab' + (t.id === activeTab ? ' active' : '') + '" type="button" role="tab" aria-selected="' + (t.id === activeTab) + '" data-tab="' + t.id + '">' +
-        '<svg class="i"><use href="#' + t.icon + '"/></svg>' + esc(t.label) + (t.soon ? '<span class="soon">Segera</span>' : '') + '</button>'
+        '<svg class="i"><use href="#' + t.icon + '"/></svg>' + esc(t.label) + (t.soon ? '<span class="soon">Soon</span>' : '') + '</button>'
       ).join("") +
     '</nav>' +
     '<div class="panel" id="panel">' + panelHtml(d, status, smart) + '</div>';
@@ -1256,7 +1363,7 @@ function render(d){
     moreOpen = !moreOpen;
     $("infoMore").classList.toggle("show", moreOpen);
     $("moreBtn").classList.toggle("open", moreOpen);
-    $("moreBtn").firstElementChild.textContent = moreOpen ? "Sembunyikan" : "Lihat lengkap";
+    $("moreBtn").firstElementChild.textContent = moreOpen ? "Hide" : "Show all";
   });
 
   document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
@@ -1281,13 +1388,13 @@ $("mConfirm").addEventListener("click", () => {
   db.ref("releases/" + currentUser.uid + "/" + rid).remove()
     .then(() => {
       $("modal").classList.remove("show");
-      toast("Rilisan dihapus.");
+      toast("Release deleted.");
       setTimeout(() => { location.href = ROUTES.catalog; }, 800);
     })
     .catch(() => {
       $("mConfirm").disabled = false;
       $("modal").classList.remove("show");
-      toast("Gagal menghapus, coba lagi.");
+      toast("Couldn't delete. Please try again.");
       loadRelease(currentUser.uid);
     });
 });
@@ -1298,17 +1405,17 @@ $("mConfirm").addEventListener("click", () => {
 const tdModal = $("tdModal"), lockModal = $("lockModal"), okModal = $("okModal");
 const TD_MIN = 20;
 let tdBusy = false, tdCat = "";
-const TD_CAT_LABEL = { meta:"Salah judul / metadata", art:"Salah cover / artwork", redo:"Mau rilis ulang versi baru", copy:"Masalah hak cipta", label:"Permintaan label", other:"Alasan lain" };
+const TD_CAT_LABEL = { meta:"Wrong title / metadata", art:"Wrong cover / artwork", redo:"Re-release a new version", copy:"Copyright issue", label:"Label request", other:"Other reason" };
 function closeTd(){ tdModal.classList.remove("show"); lockModal.classList.remove("show"); }
 function closeOk(){ okModal.classList.remove("show"); }
 
 function openLock(td){
   let text, info = "";
-  if(td.notLive) text = "Takedown hanya bisa diajukan untuk rilisan yang sudah tayang, dan baru tersedia minimal " + TD_MONTHS + " bulan setelah tanggal tayang.";
-  else if(td.noDate) text = "Tanggal tayang rilisan ini belum tercatat, jadi takedown belum bisa diajukan. Hubungi tim kami lewat WhatsApp CS atau Email Bantuan.";
+  if(td.notLive) text = "A takedown can only be requested for releases that are live, and only " + TD_MONTHS + " months or more after the release date.";
+  else if(td.noDate) text = "This release's live date isn't recorded yet, so a takedown can't be requested. Contact our team via WhatsApp CS or Email Support.";
   else{
-    text = "Takedown baru bisa diajukan minimal " + TD_MONTHS + " bulan setelah rilisan tayang.";
-    info = '<b>Bisa diajukan mulai:</b> ' + esc(fmtDate(td.eligible.getTime())) + '<br><b>Sisa waktu:</b> ' + td.days + ' hari lagi';
+    text = "A takedown can only be requested " + TD_MONTHS + " months or more after the release goes live.";
+    info = '<b>Available from:</b> ' + esc(fmtDate(td.eligible.getTime())) + '<br><b>Time left:</b> ' + td.days + ' days';
   }
   $("lkText").textContent = text;
   $("lkInfo").innerHTML = info;
@@ -1319,8 +1426,8 @@ function tdValid(){
   const raw = $("tdNote").value, len = raw.trim().length;
   $("tdBar").style.width = Math.min(100, len / TD_MIN * 100) + "%";
   $("tdProg").classList.toggle("ok", len >= TD_MIN);
-  $("tdCnt").textContent = len >= TD_MIN ? raw.length + " / 500" : len + " / min. " + TD_MIN + " karakter";
-  const err = len < TD_MIN ? "Tulis alasanmu minimal " + TD_MIN + " karakter." : !$("tdAgree").checked ? "Centang pernyataan di bawah untuk melanjutkan." : "";
+  $("tdCnt").textContent = len >= TD_MIN ? raw.length + " / 500" : len + " / min. " + TD_MIN + " characters";
+  const err = len < TD_MIN ? "Write at least " + TD_MIN + " characters." : !$("tdAgree").checked ? "Tick the statement below to continue." : "";
   if(!$("tdErr").dataset.fail) $("tdErr").textContent = (raw || $("tdAgree").checked) ? err : "";
   $("tdField").classList.toggle("bad", !!$("tdErr").dataset.fail);
   $("tdSend").disabled = !!err || tdBusy;
@@ -1359,8 +1466,8 @@ $("tdSend").addEventListener("click", () => {
   if(!currentUser || !rid || !current || !tdValid() || tdBusy) return;
   const st = takedownState(current, getStatus(current));
   if(!st.open){ closeTd(); return; }
-  tdBusy = true; $("tdSend").disabled = true; $("tdSend").innerHTML = "Mengirim…";
-  const title = current.title || "rilisan ini";
+  tdBusy = true; $("tdSend").disabled = true; $("tdSend").innerHTML = "Sending…";
+  const title = current.title || "this release";
   db.ref("releases/" + currentUser.uid + "/" + rid).update({
     status: "request_takedown",
     statusBeforeTakedown: current.status || "approved",
@@ -1369,13 +1476,13 @@ $("tdSend").addEventListener("click", () => {
     takedownRequestedAt: firebase.database.ServerValue.TIMESTAMP
   }).then(() => {
     closeTd();
-    $("okText").textContent = "Pengajuan takedown untuk “" + title + "” sudah masuk. Tim kami akan meninjaunya, dan kamu bisa melihat statusnya di halaman ini.";
+    $("okText").textContent = "Your takedown request for “" + title + "” has been received. Our team will review it, and you can follow its status on this page.";
     okModal.classList.add("show");
   }).catch(e => {
     console.error("Gagal mengajukan takedown:", e);
     $("tdErr").dataset.fail = "1";
-    $("tdErr").textContent = "Gagal mengirim pengajuan. Periksa koneksi lalu coba lagi.";
-  }).finally(() => { tdBusy = false; $("tdSend").innerHTML = '<svg class="i"><use href="#i-down"/></svg>Kirim pengajuan'; tdValid(); });
+    $("tdErr").textContent = "Couldn't submit the request. Check your connection and try again.";
+  }).finally(() => { tdBusy = false; $("tdSend").innerHTML = '<svg class="i"><use href="#i-down"/></svg>Submit request'; tdValid(); });
 });
 
 /* ================= PROFILE POPUP ================= */
@@ -1389,7 +1496,7 @@ document.addEventListener("click", e => { if(!popup.contains(e.target) && !profi
 $("logoutBtn").addEventListener("click", () => {
   firebase.auth().signOut()
     .then(() => { location.href = ROUTES.login; })
-    .catch(e => { console.error("Logout gagal:", e); toast("Logout gagal, coba lagi."); });
+    .catch(e => { console.error("Logout gagal:", e); toast("Sign out failed. Please try again."); });
 });
 
 /* ================= MESSAGES ================= */
@@ -1415,7 +1522,7 @@ function renderDrawer(){
   const list = $("drawerList");
   list.innerHTML = "";
   if(!messages.length){
-    list.innerHTML = '<div class="d-empty"><svg class="i"><use href="#i-check"/></svg>Belum ada notifikasi.</div>';
+    list.innerHTML = '<div class="d-empty"><svg class="i"><use href="#i-check"/></svg>No notifications yet.</div>';
     return;
   }
   messages.slice(0, 50).forEach(m => {
@@ -1428,7 +1535,7 @@ function renderDrawer(){
       const mark = document.createElement("button");
       mark.type = "button";
       mark.className = "mark";
-      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Tandai dibaca';
+      mark.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Mark as read';
       mark.addEventListener("click", () => markRead(m.key));
       item.querySelector(".row > div").appendChild(mark);
     }
@@ -1437,7 +1544,7 @@ function renderDrawer(){
 }
 function markRead(key){
   if(!currentUser) return;
-  db.ref("messages_inbox/" + currentUser.uid + "/" + key + "/read").set(true).catch(() => toast("Gagal menandai pesan."));
+  db.ref("messages_inbox/" + currentUser.uid + "/" + key + "/read").set(true).catch(() => toast("Couldn't mark the message."));
 }
 $("markAll").addEventListener("click", () => {
   if(!currentUser) return;
@@ -1445,8 +1552,8 @@ $("markAll").addEventListener("click", () => {
   messages.forEach(m => { if(!m.read) u[m.key + "/read"] = true; });
   if(!Object.keys(u).length) return;
   db.ref("messages_inbox/" + currentUser.uid).update(u)
-    .then(() => toast("Semua pesan ditandai dibaca."))
-    .catch(() => toast("Gagal menandai pesan."));
+    .then(() => toast("All messages marked as read."))
+    .catch(() => toast("Couldn't mark the message."));
 });
 
 /* ================= DRAWER ================= */
