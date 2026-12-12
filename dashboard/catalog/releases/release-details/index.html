@@ -784,7 +784,7 @@ const ROUTES = {
   login:   "https://app.dynoticcollective.com/login/"
 };
 const TD_MONTHS = 3;   // takedown baru bisa diajukan minimal 3 bulan setelah tayang
-const TYPE_INFO = { original:{ label:"Original Asset", icon:"i-music" }, cover:{ label:"Cover to Master", icon:"i-layers" } };
+const TYPE_INFO = { original:{ label:"Digital Music Distribution", icon:"i-music" }, cover:{ label:"Cover to Master", icon:"i-layers" } };
 const PLAT_LABEL = { approved:"APPROVED", unavailable:"UNAVAILABLE", process:"PROCESSING", processing:"PROCESSING", pending:"PENDING" };
 const DEFAULT_COVER = ASSETS + "cover-default.png";
 
@@ -1261,7 +1261,7 @@ function render(d){
 
   const tracks = tracksHtml(d);
 
-  /* semua field mengikuti data yang disimpan form Original Asset.
+  /* semua field mengikuti data yang disimpan form Digital Music Distribution.
      UPC hanya diambil dari EAN; ISRC dibaca dari field isrc yang diisi admin.
      Link Spotify/Apple Music artis tampil di bawah nama artis (hero), bukan di sini.
      Field yang kosong atau bernilai "-" tidak ditampilkan sama sekali. */
