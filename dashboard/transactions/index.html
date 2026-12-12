@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Transaksi | Dynotic Collective</title>
-<meta name="theme-color" content="#f3f3f8">
+<title>Transactions | Dynotic Collective</title>
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="https://dynoticcollective.com/assets/favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://dynoticcollective.com/assets/favicon-android.png">
@@ -442,6 +442,122 @@ body{padding-bottom:40px;padding-left:var(--side)}
 .pop{right:12px;top:66px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ================= UI BARU: PUTIH + UNGU MUDA, FLAT (sama seperti halaman lain) ================= */
+:root{--bg:#fff;--ink:#17142b;--muted:#6f7280;--line:#e7e3f7;--accent:#9580f4;--accent-2:#9580f4;--accent-h:#826cf0;--tint:#f4f1ff;--dark:#17142b;--paid:#9580f4;--unp:#e4defb}
+
+/* sidebar */
+.sidebar{background:var(--tint);color:var(--ink);border-right:1px solid var(--line)}
+.sidebar .logo img{filter:none}
+.side-create{background:var(--accent);color:#fff;border-radius:999px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.side-create:hover{background:var(--accent-h);box-shadow:0 14px 30px rgba(149,128,244,.35)}
+.side-nav a{color:#5a5d6a;border-radius:999px}
+.side-nav a:hover{background:#fff;color:var(--ink)}
+.side-nav a.active{background:#fff;color:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.side-help{background:#fff;border:1px solid var(--line)}
+.side-help strong{color:var(--ink)}
+.side-help span{color:var(--muted)}
+.side-help a{color:var(--accent)}
+.side-help a.wa{background:var(--accent);color:#fff}
+.side-help a.wa:hover{background:var(--accent-h)}
+
+/* topbar */
+.topbar{background:rgba(255,255,255,.88)}
+.icon-btn{color:var(--accent);background:#fff}
+.icon-btn:hover{border-color:var(--accent);background:var(--tint)}
+.avatar-btn{background:var(--accent);box-shadow:0 0 0 1px var(--line)}
+.pop-info .avatar{background:var(--accent)}
+
+/* judul halaman */
+.head{padding:14px 4px 20px}
+.head small{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.head small::before{content:"";width:18px;height:3px;border-radius:3px;background:var(--accent)}
+.head h1{margin-top:8px;font-size:clamp(30px,6.4vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1.04}
+
+/* kartu saldo: ungu muda, sama seperti hero halaman lain */
+.bal{background:radial-gradient(70% 90% at 100% 0%,rgba(255,255,255,.22) 0,transparent 60%),#9580f4;border-radius:34px;padding:clamp(24px,4vw,36px);box-shadow:0 26px 44px -30px rgba(149,128,244,.75)}
+.bal::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:30px 30px;-webkit-mask-image:radial-gradient(90% 70% at 100% 0%,#000 0,transparent 70%);mask-image:radial-gradient(90% 70% at 100% 0%,#000 0,transparent 70%)}
+.bal::after{width:200px;height:200px;right:-66px;bottom:-90px;top:auto;left:auto;background:transparent;border:1px solid rgba(255,255,255,.2);box-shadow:0 0 0 34px rgba(255,255,255,.04),0 0 0 68px rgba(255,255,255,.03)}
+.bal>small{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 11px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);font-size:12px;font-weight:700;letter-spacing:.04em;color:#fff}
+.bal>strong{margin-top:22px;font-size:clamp(42px,10vw,64px);letter-spacing:-.05em}
+.bal>p{color:rgba(255,255,255,.82);font-size:13.5px;max-width:52ch}
+.pbar{background:rgba(255,255,255,.26)}
+.pbar i{background:#fff}
+.pbar i.ok{background:#fff}
+.prog span{color:rgba(255,255,255,.92)}
+.payout{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22)}
+.payout .pi{background:rgba(255,255,255,.2)}
+.payout small{color:rgba(255,255,255,.75)}
+.payout em{color:rgba(255,255,255,.85)}
+.po-act{background:#fff;color:var(--accent)}
+@media(max-width:700px){.bal{border-radius:28px}}
+
+/* panel, tab, filter */
+.panel{border-color:var(--line);box-shadow:0 1px 2px rgba(40,24,110,.04),0 12px 28px -16px rgba(120,100,230,.28)}
+.tabs{background:var(--tint)}
+.tab.active{background:var(--accent);box-shadow:none}
+.tab .c{background:rgba(149,128,244,.14);color:var(--accent-h)}
+.tab.active .c{background:rgba(255,255,255,.24);color:#fff}
+.achip:hover{border-color:var(--accent)}
+.achip.active{background:var(--accent);border-color:var(--accent)}
+.fsel select,.fsel input,.pbtn{height:50px;border-radius:18px;border:1.5px solid #e8e3f9;background-color:#fbfaff}
+.fsel select:hover,.fsel input:hover,.pbtn:hover{border-color:#d3c9fa;background-color:#fff}
+.fsel select:focus,.fsel input:focus{border-color:var(--accent);background-color:#fff;box-shadow:0 0 0 4px rgba(149,128,244,.16)}
+.fsel .asearch input{padding:0 44px 0 42px}
+.asearch>.i,.pbtn .i{color:var(--accent)}
+.pbtn.set{border-color:var(--accent);background:#fff}
+.aclear:hover{background:var(--tint)}
+.dd{border-radius:20px;border-color:#e3dbff;box-shadow:0 24px 60px rgba(120,100,230,.18)}
+.opt:hover{background:var(--tint)}
+
+/* tombol */
+.btn{background:var(--accent);color:#fff}
+.btn:hover{background:var(--accent-h);box-shadow:0 12px 26px rgba(149,128,244,.35)}
+.btn.line{background:#fff;color:var(--accent);border:1.5px solid var(--line)}
+.btn.line:hover{background:var(--tint);border-color:var(--accent);box-shadow:none}
+.lbtn:hover,.act:not(:disabled):hover,.pager button:not(:disabled):hover,.mc:hover:not(:disabled){border-color:var(--accent)}
+.lbtn{color:var(--accent)}
+.mc.mid{background:var(--tint);border-color:var(--tint)}
+.mc.on{background:var(--accent);border-color:var(--accent)}
+.mc.off{background:var(--tint)}
+
+/* kartu & daftar */
+.sec,.list.ledger{border-color:var(--line);box-shadow:0 1px 2px rgba(40,24,110,.04),0 12px 28px -16px rgba(120,100,230,.28)}
+.row:hover,.pcard:hover,.tcard:hover{border-color:var(--accent);box-shadow:0 18px 36px rgba(149,128,244,.18)}
+.arow:hover,.prow:hover{background:var(--tint)}
+.ico{background:linear-gradient(135deg,#f4f1ff,#e9e3ff);color:var(--accent)}
+.lic,.tile,.empty .ic,.d-empty .ic,.d-x,.sk{background-color:var(--tint)}
+.sk{background-image:linear-gradient(90deg,var(--tint),#faf8ff,var(--tint));background-size:200% 100%}
+.lic.av{background:var(--tint);color:var(--accent-h)}
+.tile.st{background:#fff}
+.stack span{background:var(--tint);border-color:#fff}
+.stack span.more{background:var(--accent);color:#fff}
+.tr .bar{background:var(--tint)}
+.pcard::after{background:radial-gradient(circle,rgba(149,128,244,.2),transparent 70%)}
+.ring span{background:linear-gradient(145deg,#fff,var(--tint))}
+.kpi{border-color:var(--line)}
+.grp{border-bottom-color:var(--accent)}
+.cg{stroke:#efeafc}
+.cb{stroke:#d9d0fb}
+.selbg{fill:var(--tint)}
+.cscroll{scrollbar-color:#d9d0fb transparent}
+.info li{border-color:var(--line)}
+.pager{border-top-color:var(--line)}
+
+/* navigasi bawah (mobile): putih, mengambang */
+.bottom{background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:0 14px 34px rgba(120,100,230,.2)}
+.b-item{color:#8a8d9a}
+.b-item.active,.b-item.active .i{color:var(--accent)}
+.b-create span{background:var(--accent);color:#fff;border-radius:50%;border-color:#fff;box-shadow:0 12px 26px rgba(149,128,244,.45)}
+
+/* popup, drawer, dialog */
+.pop a:hover,.pop button.opt:hover{background:var(--tint)}
+.d-all:hover{background:var(--tint)}
+.d-item.unread{border-color:#d9d2fb;background:#faf8ff}
+.d-item .mark{background:var(--tint)}
+.d-item .mark:hover{background:#e9e3ff}
+.sheet{border-radius:30px}
+.toast{background:var(--ink)}
 </style>
 </head>
 <body>
@@ -476,78 +592,78 @@ body{padding-bottom:40px;padding-left:var(--side)}
 
 <aside class="sidebar">
   <a href="https://app.dynoticcollective.com/home/" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="side-create"><svg class="i"><use href="#i-plus"/></svg>Rilis Baru</a>
-  <nav class="side-nav" aria-label="Navigasi utama">
-    <a href="https://app.dynoticcollective.com/home/"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-    <a href="https://app.dynoticcollective.com/catalog/"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-    <a href="https://app.dynoticcollective.com/transactions/" class="active"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-    <a href="https://app.dynoticcollective.com/analytics/"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
-    <a href="https://app.dynoticcollective.com/account/"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="side-create"><svg class="i"><use href="#i-plus"/></svg>New Release</a>
+  <nav class="side-nav" aria-label="Main navigation">
+    <a href="https://app.dynoticcollective.com/home/"><svg class="i"><use href="#i-home"/></svg>Home</a>
+    <a href="https://app.dynoticcollective.com/catalog/"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
+    <a href="https://app.dynoticcollective.com/transactions/" class="active"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
+    <a href="https://app.dynoticcollective.com/analytics/"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
+    <a href="https://app.dynoticcollective.com/account/"><svg class="i"><use href="#i-gear"/></svg>Account</a>
   </nav>
   <div class="side-foot"><div class="side-help">
-    <strong>Butuh bantuan?</strong>
-    <span>Tim kami siap membantu soal distribusi, rilis, dan katalog.</span>
+    <strong>Need help?</strong>
+    <span>Our team is ready to help with distribution, releases, and your catalog.</span>
     <div class="side-acts">
       <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" class="wa"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-      <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+      <a href="mailto:support@dynoticcollective.com"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
     </div>
   </div></div>
 </aside>
 
 <header class="topbar" id="topbar">
   <a href="https://app.dynoticcollective.com/home/" class="logo-m"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Collective"></a>
-  <h2 class="page-title">Transaksi</h2>
+  <h2 class="page-title">Transactions</h2>
   <div class="top-actions">
-    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifikasi"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
-    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false">A</button>
+    <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge">0</span></button>
+    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profile" aria-expanded="false">A</button>
   </div>
 </header>
 
 <div class="pop" id="profilePopup" role="menu">
-  <div class="pop-info"><div class="avatar" id="popAvatar">A</div><div class="nm"><strong id="profileName">Artis</strong><span id="profileEmail">-</span></div></div>
+  <div class="pop-info"><div class="avatar" id="popAvatar">A</div><div class="nm"><strong id="profileName">Artist</strong><span id="profileEmail">-</span></div></div>
   <hr>
-  <a href="https://app.dynoticcollective.com/account/" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
-  <div class="lbl">Bantuan</div>
+  <a href="https://app.dynoticcollective.com/account/" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Account Settings</a>
+  <div class="lbl">Help</div>
   <a href="https://wa.me/6283161380687" target="_blank" rel="noopener noreferrer" role="menuitem"><svg class="i"><use href="#i-whatsapp"/></svg>WhatsApp CS</a>
-  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+  <a href="mailto:support@dynoticcollective.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Support</a>
   <hr>
-  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
+  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Log out</button>
 </div>
 
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Notifikasi" aria-hidden="true">
-  <div class="d-head"><h3>Notifikasi</h3><div class="acts">
-    <button class="d-all" id="markAll" type="button">Tandai semua dibaca</button>
-    <button class="d-x" id="drawerClose" type="button" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+<aside class="drawer" id="drawer" aria-label="Notifications" aria-hidden="true">
+  <div class="d-head"><h3>Notifications</h3><div class="acts">
+    <button class="d-all" id="markAll" type="button">Mark all as read</button>
+    <button class="d-x" id="drawerClose" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
   </div></div>
   <div class="d-list" id="drawerList"></div>
 </aside>
 
 <main class="wrap">
-  <div class="head"><div><small>Pendapatan &amp; Pembayaran</small><h1>Transaksi kamu</h1></div></div>
+  <div class="head"><div><small>Earnings &amp; Payouts</small><h1>Your transactions</h1></div></div>
 
   <section class="bal">
-    <small><svg class="i"><use href="#i-wallet"/></svg>Saldo tersedia</small>
+    <small><svg class="i"><use href="#i-wallet"/></svg>Available balance</small>
     <strong id="balAmount">Rp0</strong>
-    <p id="balNote">Royalti yang sudah diinput admin dan belum dibayar. Minimum payout Rp100.000.</p>
+    <p id="balNote">Royalties entered by the admin and not yet paid out. Minimum payout Rp100,000.</p>
     <div class="prog" id="prog"><div class="pbar"><i id="pFill"></i></div><span id="pTxt"></span></div>
-    <div class="payout" id="payout" style="display:none"><div class="pi"><svg class="i"><use href="#i-wallet"/></svg></div><div><small>Pembayaran dikirim ke</small><b id="poNo"></b><em id="poName"></em><em id="poBank"></em></div><a class="po-act" id="poLink" href="https://app.dynoticcollective.com/account/">Ubah</a></div>
+    <div class="payout" id="payout" style="display:none"><div class="pi"><svg class="i"><use href="#i-wallet"/></svg></div><div><small>Payout sent to</small><b id="poNo"></b><em id="poName"></em><em id="poBank"></em></div><a class="po-act" id="poLink" href="https://app.dynoticcollective.com/account/">Change</a></div>
   </section>
 
   <section class="panel">
     <div class="errbar" id="errBar"></div>
     <div class="tabs" role="tablist">
-      <button class="tab active" role="tab" data-tab="royalty"><svg class="i"><use href="#i-chart"/></svg>Rekap</button>
-      <button class="tab" role="tab" data-tab="artists"><svg class="i"><use href="#i-users"/></svg>Pendapatan artis<span class="c" id="cArt">0</span></button>
-      <button class="tab" role="tab" data-tab="payments"><svg class="i"><use href="#i-receipt"/></svg>Pembayaran<span class="c" id="cPay">0</span></button>
-      <button class="tab" role="tab" data-tab="info"><svg class="i"><use href="#i-book"/></svg>Ketentuan</button>
+      <button class="tab active" role="tab" data-tab="royalty"><svg class="i"><use href="#i-chart"/></svg>Summary</button>
+      <button class="tab" role="tab" data-tab="artists"><svg class="i"><use href="#i-users"/></svg>Artist earnings<span class="c" id="cArt">0</span></button>
+      <button class="tab" role="tab" data-tab="payments"><svg class="i"><use href="#i-receipt"/></svg>Payouts<span class="c" id="cPay">0</span></button>
+      <button class="tab" role="tab" data-tab="info"><svg class="i"><use href="#i-book"/></svg>Terms</button>
     </div>
     <div class="filter" id="filterBar">
-      <div class="fsel fsearch afilt"><div class="atool"><div class="picker asearch"><svg class="i"><use href="#i-search"/></svg><input type="search" id="fQ" placeholder="Cari atau pilih artis..." autocomplete="off" aria-label="Cari artis"><button class="aclear" id="fClear" type="button" aria-label="Hapus pencarian"><svg class="i"><use href="#i-x"/></svg></button><div class="dd" id="qDd"></div></div><div class="asort fsel"><select id="fSort" aria-label="Urutkan"><option value="new">Terbaru</option><option value="top">Terbesar</option><option value="name">A-Z</option></select></div></div><div class="achips" id="aChips"><button type="button" class="achip active" data-f="">Semua</button><button type="button" class="achip" data-f="unpaid">Belum dibayar</button><button type="button" class="achip" data-f="paid">Lunas</button></div></div>
-      <div class="fsel fwide" id="fTxBox"><label for="fTx">Cari nomor transaksi</label><input type="search" id="fTx" placeholder="Ketik nomor transaksi..." autocomplete="off"></div>
-      <div class="fsel fwide" id="fStBox"><label for="fSt">Status pembayaran</label><select id="fSt"><option value="">Semua status</option><option value="success">Berhasil</option><option value="processing">Diproses</option><option value="pending">Menunggu</option></select></div>
-      <div class="fsel fper"><label for="perBtn">Periode</label><button class="pbtn" id="perBtn" type="button" aria-haspopup="dialog"><svg class="i"><use href="#i-cal"/></svg><span id="perTxt">Semua periode</span><svg class="i"><use href="#i-chev"/></svg></button></div>
-      <button class="btn line" id="fReset" type="button">Atur ulang</button>
+      <div class="fsel fsearch afilt"><div class="atool"><div class="picker asearch"><svg class="i"><use href="#i-search"/></svg><input type="search" id="fQ" placeholder="Search or select an artist..." autocomplete="off" aria-label="Search artists"><button class="aclear" id="fClear" type="button" aria-label="Clear search"><svg class="i"><use href="#i-x"/></svg></button><div class="dd" id="qDd"></div></div><div class="asort fsel"><select id="fSort" aria-label="Sort"><option value="new">Newest</option><option value="top">Highest</option><option value="name">A-Z</option></select></div></div><div class="achips" id="aChips"><button type="button" class="achip active" data-f="">All</button><button type="button" class="achip" data-f="unpaid">Unpaid</button><button type="button" class="achip" data-f="paid">Fully paid</button></div></div>
+      <div class="fsel fwide" id="fTxBox"><label for="fTx">Search transaction number</label><input type="search" id="fTx" placeholder="Type a transaction number..." autocomplete="off"></div>
+      <div class="fsel fwide" id="fStBox"><label for="fSt">Payout status</label><select id="fSt"><option value="">All statuses</option><option value="success">Successful</option><option value="processing">Processing</option><option value="pending">Pending</option></select></div>
+      <div class="fsel fper"><label for="perBtn">Period</label><button class="pbtn" id="perBtn" type="button" aria-haspopup="dialog"><svg class="i"><use href="#i-cal"/></svg><span id="perTxt">All periods</span><svg class="i"><use href="#i-chev"/></svg></button></div>
+      <button class="btn line" id="fReset" type="button">Reset</button>
     </div>
     <div id="stats"></div>
     <div id="list" class="list"></div>
@@ -556,27 +672,27 @@ body{padding-bottom:40px;padding-left:var(--side)}
   </section>
 </main>
 
-<nav class="bottom" aria-label="Navigasi utama">
-  <a href="https://app.dynoticcollective.com/home/" class="b-item"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
-  <a href="https://app.dynoticcollective.com/catalog/" class="b-item"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
-  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="b-create" aria-label="Buat rilis baru"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
-  <a href="https://app.dynoticcollective.com/transactions/" class="b-item active"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
-  <a href="https://app.dynoticcollective.com/analytics/" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analitik</a>
+<nav class="bottom" aria-label="Main navigation">
+  <a href="https://app.dynoticcollective.com/home/" class="b-item"><svg class="i"><use href="#i-home"/></svg>Home</a>
+  <a href="https://app.dynoticcollective.com/catalog/" class="b-item"><svg class="i"><use href="#i-disc"/></svg>Catalog</a>
+  <a href="https://app.dynoticcollective.com/catalog/releases/create/" class="b-create" aria-label="Create new release"><span><svg class="i"><use href="#i-plus"/></svg></span></a>
+  <a href="https://app.dynoticcollective.com/transactions/" class="b-item active"><svg class="i"><use href="#i-receipt"/></svg>Transactions</a>
+  <a href="https://app.dynoticcollective.com/analytics/" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
 </nav>
 
 <div class="modal" id="detailModal"><div class="sheet" role="dialog" aria-modal="true" aria-label="Detail">
-  <div class="sh-head"><h3 id="detailTitle">Detail</h3><button class="d-x" type="button" data-close aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="sh-head"><h3 id="detailTitle">Detail</h3><button class="d-x" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div id="detailBody"></div>
-  <div class="sh-acts"><button class="btn line" type="button" data-close>Tutup</button></div>
+  <div class="sh-acts"><button class="btn line" type="button" data-close>Close</button></div>
 </div></div>
 
-<div class="modal" id="perModal"><div class="sheet" role="dialog" aria-modal="true" aria-label="Pilih periode">
-  <div class="sh-head"><h3>Pilih periode</h3><button class="d-x" type="button" data-close aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button></div>
+<div class="modal" id="perModal"><div class="sheet" role="dialog" aria-modal="true" aria-label="Select period">
+  <div class="sh-head"><h3>Select period</h3><button class="d-x" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="achips" id="perPre"></div>
-  <div class="pyr"><button class="act" id="perPrev" type="button" aria-label="Tahun sebelumnya"><svg class="i"><use href="#i-left"/></svg></button><b id="perYear"></b><button class="act" id="perNext" type="button" aria-label="Tahun berikutnya"><svg class="i"><use href="#i-right"/></svg></button></div>
+  <div class="pyr"><button class="act" id="perPrev" type="button" aria-label="Previous year"><svg class="i"><use href="#i-left"/></svg></button><b id="perYear"></b><button class="act" id="perNext" type="button" aria-label="Next year"><svg class="i"><use href="#i-right"/></svg></button></div>
   <div class="pgrid" id="perGrid"></div>
   <p class="help" id="perHint"></p>
-  <div class="sh-acts"><button class="btn line" type="button" id="perReset">Atur ulang</button><button class="btn" type="button" data-close>Selesai</button></div>
+  <div class="sh-acts"><button class="btn line" type="button" id="perReset">Reset</button><button class="btn" type="button" data-close>Done</button></div>
 </div></div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -615,11 +731,11 @@ if(txOpen){
 
 mqDesk.addEventListener("change", () => { page = 1; if(started) render(); });
 
-const rupiah = v => "Rp" + Number(v || 0).toLocaleString("id-ID");
+const rupiah = v => "Rp" + Number(v || 0).toLocaleString("en-US");
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[c]));
 function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2400); }
-const plabel = pk => /^\d{4}-\d{2}$/.test(pk) ? new Date(pk + "-01T00:00:00").toLocaleDateString("id-ID", { month:"long", year:"numeric" }) : (pk || "-");
-const dayLabel = t => new Date(t).toLocaleDateString("id-ID", { day:"numeric", month:"long", year:"numeric" });
+const plabel = pk => /^\d{4}-\d{2}$/.test(pk) ? new Date(pk + "-01T00:00:00").toLocaleDateString("en-US", { month:"long", year:"numeric" }) : (pk || "-");
+const dayLabel = t => new Date(t).toLocaleDateString("en-US", { day:"numeric", month:"long", year:"numeric" });
 
 /* kunci entri: "YYYY-MM" (entri pertama) atau "YYYY-MM_xxxxx" (entri tambahan di periode yang sama) */
 const periodOf = k => String(k).slice(0, 7);
@@ -627,13 +743,13 @@ const isEntry = (k, v) => /^\d{4}-\d{2}(_\w+)?$/.test(k) && !!v && typeof v === 
 
 /* ---------- status ---------- */
 const STATUS = {
-  pending:["Menunggu","#f59e0b"], process:["Diproses","#3b82f6"], processing:["Diproses","#3b82f6"],
-  approved:["Disetujui","#10b981"], paid:["Dibayar","#22c55e"], completed:["Selesai","#22c55e"],
-  success:["Berhasil","#22c55e"], rejected:["Ditolak","#ef4444"], failed:["Gagal","#ef4444"],
-  on_hold:["Ditahan","#8b5cf6"], "on hold":["Ditahan","#8b5cf6"]
+  pending:["Pending","#f59e0b"], process:["Processing","#3b82f6"], processing:["Processing","#3b82f6"],
+  approved:["Approved","#10b981"], paid:["Paid","#22c55e"], completed:["Completed","#22c55e"],
+  success:["Successful","#22c55e"], rejected:["Rejected","#ef4444"], failed:["Failed","#ef4444"],
+  on_hold:["On hold","#8b5cf6"], "on hold":["On hold","#8b5cf6"]
 };
 const norm = s => String(s || "pending").trim().toLowerCase();
-const stInfo = s => STATUS[norm(s)] || [String(s || "Menunggu"), "#858891"];
+const stInfo = s => STATUS[norm(s)] || [String(s || "Pending"), "#858891"];
 const pill = s => { const [l, c] = stInfo(s); return '<span class="pill" style="--c:' + c + '">' + esc(l.toUpperCase()) + '</span>'; };
 const cpill = (t, c) => '<span class="pill" style="--c:' + c + '">' + esc(t) + '</span>';
 
@@ -681,7 +797,7 @@ function setAvatar(letter, foto){
 function loadUser(){
   listen(db.ref("users/" + user.uid), snap => {
     const d = snap.val() || {};
-    const nama = d.nama || "Artis", l = nama.trim().charAt(0).toUpperCase() || "A";
+    const nama = d.nama || "Artist", l = nama.trim().charAt(0).toUpperCase() || "A";
     $("profileName").textContent = nama; setAvatar(l, d.foto);
     profileNama = nama; renderPayout();
   }, () => {});
@@ -694,16 +810,16 @@ const maskEmail = e => { const x = String(e || "").split("@"); return x[1] ? x[0
 function renderPayout(){
   if(!payLoaded) return;
   $("payout").style.display = "flex";
-  const p = payInfo; $("poLink").textContent = p ? "Ubah" : "Atur sekarang";
+  const p = payInfo; $("poLink").textContent = p ? "Change" : "Set up now";
   if(!p){
-    $("poNo").textContent = "Belum diatur";
-    $("poName").textContent = "Tambahkan rekening di menu Akun agar royalti bisa dibayarkan.";
+    $("poNo").textContent = "Not set yet";
+    $("poName").textContent = "Add a bank account in the Account menu so your royalties can be paid out.";
     $("poBank").textContent = ""; return;
   }
   if(p.type === "bank"){
     $("poNo").textContent = maskAcc(p.account) || "-";
     $("poName").textContent = p.holder || profileNama || "";
-    $("poBank").textContent = p.bank || "Transfer Bank";
+    $("poBank").textContent = p.bank || "Bank Transfer";
   } else if(p.type === "ewallet"){
     $("poNo").textContent = maskAcc(p.account) || "-";
     $("poName").textContent = p.holder || profileNama || "";
@@ -741,7 +857,7 @@ function loadRoyalty(){
     if(txOpen){
       const hit = pays.find(x => x.txNo === txOpen);
       txOpen = "";
-      if(hit) openPayment(hit); else toast("Transaksi tidak ditemukan di akun ini.");
+      if(hit) openPayment(hit); else toast("Transaction not found in this account.");
     }
   }, e => { console.warn("royalty_payments:", e); loadErr.pay = true; pays = []; loaded.pay = true; render(); });
 }
@@ -779,7 +895,7 @@ function periods(){
   (recaps || []).forEach(r => { if(/^\d{4}-\d{2}$/.test(r.periodKey)) set.add(r.periodKey); });
   return [...set].sort();
 }
-const rangeLabel = () => (!from && !to) ? "Semua periode" : (from ? plabel(from) : "Awal") + " sampai " + (to ? plabel(to) : "terbaru");
+const rangeLabel = () => (!from && !to) ? "All periods" : (from ? plabel(from) : "Start") + " to " + (to ? plabel(to) : "latest");
 
 function paymentRows(){
   return (pays || []).filter(p => {
@@ -794,7 +910,7 @@ function paymentRows(){
 /* ---------- filter ---------- */
 const MON = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
 let pyear = 0, pend = false;
-const perText = () => (!from && !to) ? "Semua periode" : (from && to && from === to) ? plabel(from) : (from ? shortMonth(from) : "Awal") + " \u2013 " + (to ? shortMonth(to) : "terbaru");
+const perText = () => (!from && !to) ? "All periods" : (from && to && from === to) ? plabel(from) : (from ? shortMonth(from) : "Start") + " \u2013 " + (to ? shortMonth(to) : "latest");
 function fillFilter(){
   $("perTxt").textContent = perText();
   $("perBtn").classList.toggle("set", !!(from || to));
@@ -809,7 +925,7 @@ function renderPer(){
   const minY = ys.length ? Math.min(...ys) : pyear, maxY = ys.length ? Math.max(...ys) : pyear;
   pyear = Math.min(Math.max(pyear, minY), maxY);
   const n = ps.length, last = ps[n - 1] || "";
-  const pre = [["Semua", "", ""], ["3 bulan terakhir", ps[Math.max(0, n - 3)], last], ["6 bulan terakhir", ps[Math.max(0, n - 6)], last], ["12 bulan terakhir", ps[Math.max(0, n - 12)], last]];
+  const pre = [["All", "", ""], ["Last 3 months", ps[Math.max(0, n - 3)], last], ["Last 6 months", ps[Math.max(0, n - 6)], last], ["Last 12 months", ps[Math.max(0, n - 12)], last]];
   $("perPre").innerHTML = pre.map((x, i) => '<button type="button" class="achip' + (from === x[1] && to === x[2] ? " active" : "") + '" data-i="' + i + '">' + x[0] + '</button>').join("");
   $("perPre").querySelectorAll(".achip").forEach(b => b.addEventListener("click", () => {
     const x = pre[b.dataset.i]; from = x[1] || ""; to = x[2] || ""; pend = false; page = 1; render(); closeModals();
@@ -821,7 +937,7 @@ function renderPer(){
     const on = pk === from || pk === to, mid = from && to && pk > from && pk < to;
     return '<button type="button" class="mc' + (has ? "" : " off") + (on ? " on" : mid ? " mid" : "") + '" data-pk="' + pk + '"' + (has ? "" : " disabled") + '>' + m + '</button>';
   }).join("");
-  $("perHint").textContent = pend ? "Ketuk bulan lain untuk memperluas rentang." : "Ketuk bulan awal, lalu bulan akhir. Bulan abu-abu belum ada data.";
+  $("perHint").textContent = pend ? "Tap another month to extend the range." : "Tap the start month, then the end month. Grey months have no data yet.";
 }
 $("perBtn").addEventListener("click", openPer);
 $("perPrev").addEventListener("click", () => { pyear--; renderPer(); });
@@ -854,8 +970,8 @@ function artistNames(){
 function showSuggest(){
   const v = $("fQ").value.toLowerCase().trim();
   const r = artistNames().filter(x => !v || x.n.toLowerCase().includes(v)).slice(0, 30);
-  $("qDd").innerHTML = r.length ? r.map(x => '<button type="button" class="opt" data-n="' + esc(x.n) + '"><b>' + esc(x.n) + '</b><span>' + x.c + ' entri</span></button>').join("")
-    : '<div class="none">Artis tidak ditemukan</div>';
+  $("qDd").innerHTML = r.length ? r.map(x => '<button type="button" class="opt" data-n="' + esc(x.n) + '"><b>' + esc(x.n) + '</b><span>' + x.c + (x.c === 1 ? ' entry' : ' entries') + '</span></button>').join("")
+    : '<div class="none">Artist not found</div>';
   $("qDd").classList.add("show");
 }
 $("fQ").addEventListener("focus", showSuggest);
@@ -877,16 +993,16 @@ function updateTop(){
     const d = royaltyData(true);
     $("balAmount").textContent = rupiah(d.unpaid);
     const ok = d.unpaid >= MIN_PAYOUT, pct = Math.min(100, Math.round(d.unpaid / MIN_PAYOUT * 100));
-    $("balNote").textContent = ok ? "Sudah memenuhi minimum payout. Dibayarkan otomatis oleh admin." : "Belum memenuhi minimum payout, saldo terakumulasi ke periode berikutnya.";
+    $("balNote").textContent = ok ? "Minimum payout reached. It will be paid out automatically by the admin." : "Minimum payout not reached yet; your balance carries over to the next period.";
     $("pFill").style.width = pct + "%"; $("pFill").classList.toggle("ok", ok);
-    $("pTxt").textContent = ok ? rupiah(d.unpaid) + " dari minimum " + rupiah(MIN_PAYOUT) : rupiah(d.unpaid) + " / " + rupiah(MIN_PAYOUT) + ", kurang " + rupiah(MIN_PAYOUT - d.unpaid);
-    if(loadErr.earn){ $("balAmount").textContent = "-"; $("balNote").textContent = "Data saldo gagal dimuat. Saldomu tidak hilang."; $("pTxt").textContent = ""; $("pFill").style.width = "0"; }
+    $("pTxt").textContent = ok ? rupiah(d.unpaid) + " · minimum " + rupiah(MIN_PAYOUT) : rupiah(d.unpaid) + " / " + rupiah(MIN_PAYOUT) + ", short by " + rupiah(MIN_PAYOUT - d.unpaid);
+    if(loadErr.earn){ $("balAmount").textContent = "-"; $("balNote").textContent = "Balance data failed to load. Your balance has not been lost."; $("pTxt").textContent = ""; $("pFill").style.width = "0"; }
     $("cArt").textContent = new Set(d.entries.map(e => e.aid + "|" + e.pk)).size;
   }
   if(loaded.pay) $("cPay").textContent = (pays || []).filter(p => p.status !== "FAILED").length;
   const eb = $("errBar"), bad = loadErr.earn || loadErr.recap || loadErr.pay;
   eb.style.display = bad ? "block" : "none";
-  if(bad) eb.textContent = "Sebagian data gagal dimuat, jadi angka yang tampil mungkin belum lengkap. Data kamu tidak hilang. Muat ulang halaman, atau hubungi CS lewat WhatsApp jika masih terjadi.";
+  if(bad) eb.textContent = "Some data failed to load, so the figures shown may be incomplete. Your data has not been lost. Reload the page, or contact CS via WhatsApp if it keeps happening.";
 }
 
 function pageOf(arr){
@@ -894,7 +1010,7 @@ function pageOf(arr){
   if(page > pages) page = pages;
   if(pages > 1){
     const w = document.createElement("div"); w.className = "pager";
-    w.innerHTML = '<button type="button" id="pPrev" aria-label="Halaman sebelumnya"' + (page === 1 ? " disabled" : "") + '><svg class="i"><use href="#i-left"/></svg></button><span>Halaman ' + page + ' / ' + pages + '<small>' + arr.length + ' data</small></span><button type="button" id="pNext" aria-label="Halaman berikutnya"' + (page === pages ? " disabled" : "") + '><svg class="i"><use href="#i-right"/></svg></button>';
+    w.innerHTML = '<button type="button" id="pPrev" aria-label="Previous page"' + (page === 1 ? " disabled" : "") + '><svg class="i"><use href="#i-left"/></svg></button><span>Page ' + page + ' / ' + pages + '<small>' + arr.length + ' items</small></span><button type="button" id="pNext" aria-label="Next page"' + (page === pages ? " disabled" : "") + '><svg class="i"><use href="#i-right"/></svg></button>';
     $("pager").appendChild(w);
     $("pPrev").onclick = () => go(page - 1);
     $("pNext").onclick = () => go(page + 1);
@@ -919,12 +1035,12 @@ function render(){
   if(tab === "info"){
     list.style.display = "block";
     const it = [
-      ["i-wallet", "Pembayaran otomatis", "Royalti diinput tim Dynotic per artis dan periode, lalu dibayarkan oleh admin. Kamu tidak perlu mengajukan invoice."],
-      ["i-info", "Minimum payout", "Minimum payout Rp100.000. Royalti yang belum mencapai minimum terakumulasi ke periode berikutnya."],
-      ["i-file", "Beberapa laporan dalam satu periode", "Jika ada laporan dari lebih dari satu agregator di periode yang sama, setiap laporan tampil sebagai entri sendiri dan dijumlahkan ke total artis."],
-      ["i-check", "Status LUNAS", "Artis berstatus LUNAS berarti semua royalti pada periode yang dipilih sudah dibayar. Nominalnya tetap tampil sebagai riwayat pendapatan."],
-      ["i-clock", "Arti status pembayaran", "Menunggu: sudah dicatat, belum dijalankan admin. Diproses: pembayaran sedang dijalankan. Berhasil: dana sudah dikirim ke rekening tujuan. Ditahan: dihentikan sementara oleh admin. Jika satu status bertahan terlalu lama, hubungi CS lewat WhatsApp."],
-      ["i-down", "Laporan PDF", "Pembayaran berstatus Berhasil bisa diunduh sebagai Laporan Pembayaran Royalti (PDF) di tab Pembayaran."]
+      ["i-wallet", "Automatic payouts", "Royalties are entered by the Dynotic team per artist and period, then paid out by the admin. You don't need to submit an invoice."],
+      ["i-info", "Minimum payout", "The minimum payout is Rp100,000. Royalties that haven't reached the minimum carry over to the next period."],
+      ["i-file", "Multiple reports in one period", "If there are reports from more than one aggregator in the same period, each report appears as its own entry and is added to the artist's total."],
+      ["i-check", "PAID status", "An artist with PAID status has had all royalties for the selected period paid out. The amount still appears as earnings history."],
+      ["i-clock", "What the payout statuses mean", "Pending: recorded, not yet processed by the admin. Processing: the payout is being processed. Successful: the funds have been sent to the destination account. On hold: temporarily paused by the admin. If a status stays the same for too long, contact CS via WhatsApp."],
+      ["i-down", "PDF report", "Payouts with Successful status can be downloaded as a Royalty Payment Report (PDF) in the Payouts tab."]
     ];
     list.innerHTML = '<ul class="info">' + it.map(x => '<li><div class="ico"><svg class="i"><use href="#' + x[0] + '"/></svg></div><div><b>' + x[1] + '</b>' + x[2] + '</div></li>').join("") + '</ul>';
     return;
@@ -940,12 +1056,12 @@ function render(){
 const filtered = () => !!(from || to || q);
 
 /* ---------- komponen gaya laporan keuangan ---------- */
-const shortMonth = pk => new Date(pk + "-01T00:00:00").toLocaleDateString("id-ID", { month:"short", year:"2-digit" });
-const monShort = pk => new Date(pk + "-01T00:00:00").toLocaleDateString("id-ID", { month:"short" }).replace(".", "");
-const compact = v => v >= 1e6 ? (v / 1e6).toFixed(1).replace(".", ",").replace(",0", "") + " jt" : v >= 1e3 ? Math.round(v / 1e3) + " rb" : String(Math.round(v));
-const mny = v => '<span class="cur">Rp</span>' + Number(v || 0).toLocaleString("id-ID");
+const shortMonth = pk => new Date(pk + "-01T00:00:00").toLocaleDateString("en-US", { month:"short", year:"2-digit" });
+const monShort = pk => new Date(pk + "-01T00:00:00").toLocaleDateString("en-US", { month:"short" }).replace(".", "");
+const compact = v => v >= 1e6 ? (v / 1e6).toFixed(1).replace(".0", "") + "M" : v >= 1e3 ? Math.round(v / 1e3) + "K" : String(Math.round(v));
+const mny = v => '<span class="cur">Rp</span>' + Number(v || 0).toLocaleString("en-US");
 const sw = c => '<i class="sw" style="background:' + c + '"></i>';
-const legend = () => '<div class="lg"><span>' + sw("var(--paid)") + 'Dibayar</span><span>' + sw("var(--unp)") + 'Belum dibayar</span></div>';
+const legend = () => '<div class="lg"><span>' + sw("var(--paid)") + 'Paid</span><span>' + sw("var(--unp)") + 'Unpaid</span></div>';
 const monthKey = t => { const d = new Date(t || 0); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); };
 
 /* kartu ringkasan: satu angka utama + dua pecahan + bar proporsi */
@@ -988,11 +1104,11 @@ function trendChart(entries){
   const hiV = Math.max(...vals), hi = vals.indexOf(hiV), avg = vals.reduce((a, b) => a + b, 0) / vals.length;
   const sumP = keys.reduce((a, k) => a + m[k].p, 0), sumT = vals.reduce((a, b) => a + b, 0), share = sumT ? Math.round(sumP / sumT * 100) : 0;
   const svg = '<svg class="tsvg" width="' + W + '" height="' + Ht + '" viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="Grafik pendapatan per periode">' + g + cols + xl + hits + '</svg>';
-  return '<div class="sec"><div class="sec-h"><h4>Tren pendapatan</h4>' + legend() + '</div><div class="rd"></div><div class="cscroll">' + svg + '</div>' +
-    '<div class="mini"><div><small>Rata-rata per periode</small><b>Rp' + compact(avg) + '</b></div>' +
-    '<div><small>Tertinggi</small><b>Rp' + compact(hiV) + '</b><em>' + esc(shortMonth(keys[hi])) + '</em></div>' +
-    '<div><small>Sudah dibayarkan</small><b>' + share + '%</b></div></div>' +
-    (all.length > 12 ? '<p class="help">Menampilkan 12 periode terakhir' + (filtered() ? " dalam rentang filter" : "") + '.</p>' : "") + '</div>';
+  return '<div class="sec"><div class="sec-h"><h4>Earnings trend</h4>' + legend() + '</div><div class="rd"></div><div class="cscroll">' + svg + '</div>' +
+    '<div class="mini"><div><small>Average per period</small><b>Rp' + compact(avg) + '</b></div>' +
+    '<div><small>Highest</small><b>Rp' + compact(hiV) + '</b><em>' + esc(shortMonth(keys[hi])) + '</em></div>' +
+    '<div><small>Paid out</small><b>' + share + '%</b></div></div>' +
+    (all.length > 12 ? '<p class="help">Menampilkan 12 periode terakhir' + (filtered() ? " within the filter range" : "") + '.</p>' : "") + '</div>';
 }
 
 /* readout interaktif: arahkan kursor atau ketuk satu kolom untuk melihat rinciannya */
@@ -1008,7 +1124,7 @@ function bindTrend(root){
       dl = '<span class="dlt ' + (pc > 0 ? "up" : pc < 0 ? "down" : "flat") + '">' + (pc > 0 ? "+" : pc < 0 ? "−" : "") + Math.abs(pc) + '%</span><span class="dvs">vs ' + esc(shortMonth(h.dataset.prevk)) + '</span>';
     }
     rd.innerHTML = '<div class="rd-l"><small>' + esc(plabel(h.dataset.pk)) + '</small><strong>' + mny(t) + dl + '</strong></div>' +
-      '<div class="rd-r"><div><small>' + sw("var(--paid)") + 'Dibayar</small><b>' + mny(p) + '</b></div><div><small>' + sw("var(--unp)") + 'Belum dibayar</small><b>' + mny(t - p) + '</b></div></div>';
+      '<div class="rd-r"><div><small>' + sw("var(--paid)") + 'Paid</small><b>' + mny(p) + '</b></div><div><small>' + sw("var(--unp)") + 'Unpaid</small><b>' + mny(t - p) + '</b></div></div>';
   };
   hits.forEach((h, i) => { h.addEventListener("click", () => sel(i)); h.addEventListener("mouseenter", () => sel(i)); });
   svg.addEventListener("mouseleave", () => sel(hits.length - 1));
@@ -1028,7 +1144,7 @@ function topArtists(arts, total){
       '<div class="bar"><div class="bf" style="width:' + w + '%"><i style="width:' + pp + '%;background:var(--paid)"></i><i style="flex:1;background:var(--unp)"></i></div></div></div>' +
       '<div class="am">' + mny(x.total) + '<small>' + share + '%</small></div></div>';
   }).join("");
-  return '<div class="sec"><div class="sec-h"><h4>Artis teratas</h4>' + legend() + '</div>' + rows +
+  return '<div class="sec"><div class="sec-h"><h4>Top artists</h4>' + legend() + '</div>' + rows +
     (arts.length > 5 ? '<button class="lnk-all" type="button" data-go="artists">Lihat semua ' + arts.length + ' artis<svg class="i"><use href="#i-right"/></svg></button>' : "") + '</div>';
 }
 
@@ -1038,8 +1154,8 @@ function yearSummary(entries){
   entries.forEach(e => { const k = e.pk.slice(0, 4), o = y[k] || (y[k] = { t:0, p:0 }); o.t += e.amount; if(e.paid) o.p += e.amount; });
   const ks = Object.keys(y).sort().reverse();
   if(ks.length < 2) return "";
-  return '<div class="sec"><div class="sec-h"><h4>Per tahun</h4></div>' +
-    '<div class="yr h"><span>Tahun</span><span>Total</span><span>Dibayar</span><span class="hm">Belum</span></div>' +
+  return '<div class="sec"><div class="sec-h"><h4>By year</h4></div>' +
+    '<div class="yr h"><span>Year</span><span>Total</span><span>Paid</span><span class="hm">Unpaid</span></div>' +
     ks.map(k => '<div class="yr"><span><b>' + k + '</b></span><span>' + mny(y[k].t) + '</span><span>' + mny(y[k].p) + '</span><span class="hm">' + mny(y[k].t - y[k].p) + '</span></div>').join("") + '</div>';
 }
 
@@ -1048,26 +1164,26 @@ function viewRevIn(list){
   const d = royaltyData(false, true);
   const nP = new Set(d.entries.map(e => e.pk)).size, pp = d.total ? Math.round(d.paid / d.total * 100) : 0;
   $("stats").innerHTML =
-    '<div class="cap"><span>Periode <b>' + esc(rangeLabel()) + '</b></span>' + (d.latest ? '<span>Data terbaru <b>' + esc(plabel(d.latest)) + '</b></span>' : "") + '</div>' +
-    kpiHtml({ l:"Total pendapatan", v:d.total, sub:pp + '% sudah dibayarkan · ' + d.arts.length + ' artis · ' + nP + ' periode', l1:"Sudah dibayarkan", v1:d.paid, l2:"Belum dibayar", v2:d.unpaid, pct:pp }) + trendChart(d.entries);
+    '<div class="cap"><span>Period <b>' + esc(rangeLabel()) + '</b></span>' + (d.latest ? '<span>Latest data <b>' + esc(plabel(d.latest)) + '</b></span>' : "") + '</div>' +
+    kpiHtml({ l:"Total earnings", v:d.total, sub:pp + '% paid out · ' + d.arts.length + (d.arts.length === 1 ? ' artist' : ' artists') + ' · ' + nP + (nP === 1 ? ' period' : ' periods'), l1:"Paid out", v1:d.paid, l2:"Unpaid", v2:d.unpaid, pct:pp }) + trendChart(d.entries);
   bindTrend($("stats"));
 
   $("after").innerHTML = topArtists(d.arts, d.total) + yearSummary(d.entries);
   $("after").querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { setTab(b.dataset.go); document.querySelector(".panel").scrollIntoView({ behavior:"smooth", block:"start" }); }));
 
   list.classList.add("ledger");
-  const head = '<div class="sec-h"><h4>Dokumen rekap</h4><span class="sm">Dari tim Dynotic</span></div>';
+  const head = '<div class="sec-h"><h4>Summary documents</h4><span class="sm">From the Dynotic team</span></div>';
   const rc = (recaps || []).filter(r => !r.periodKey || inRange(r.periodKey));
   if(!rc.length){
     list.innerHTML = head + ((from || to)
-      ? emptyBox("file", "Tidak ada rekap", "Belum ada rekap pada periode yang dipilih. Ubah atau atur ulang filter periode.")
-      : emptyBox("file", "Belum ada rekap", "File rekap pendapatan dari tim Dynotic akan muncul di sini."));
+      ? emptyBox("file", "No summaries", "There are no summaries for the selected period. Change or reset the period filter.")
+      : emptyBox("file", "No summaries yet", "Earnings summary files from the Dynotic team will appear here."));
     return;
   }
   const items = pageOf(rc);
   list.innerHTML = head + items.map((r, n) =>
     '<div class="lrow"><div class="lic"><svg class="i"><use href="#i-file"/></svg></div><div class="lb"><div class="lt">' + esc(r.title) + '</div><div class="ls">' + esc(r.periodLabel || plabel(r.periodKey)) + (r.uploadedAt ? " \u2022 Dibuat " + esc(dayLabel(r.uploadedAt)) : "") +
-    '</div></div><button class="lbtn" type="button" data-rc="' + n + '" aria-label="Unduh rekap"><svg class="i"><use href="#i-down"/></svg>Unduh</button></div>').join("");
+    '</div></div><button class="lbtn" type="button" data-rc="' + n + '" aria-label="Download summary"><svg class="i"><use href="#i-down"/></svg>Download</button></div>').join("");
   list.querySelectorAll("[data-rc]").forEach(b => b.addEventListener("click", () => safeOpen(items[b.dataset.rc].url)));
 }
 
@@ -1094,27 +1210,27 @@ function viewArtists(list){
   const arts = Object.values(ex).sort((x, y) => x.name.localeCompare(y.name));
   const dis = arts.length ? "" : " disabled";
   const sT = rows.reduce((s, r) => s + r.total, 0), sP = rows.reduce((s, r) => s + r.paid, 0);
-  $("stats").innerHTML = '<div class="cap"><span>Periode <b>' + esc(rangeLabel()) + '</b></span>' + (q ? '<span>Artis <b>' + esc(q) + '</b></span>' : "") + (d.latest ? '<span>Data terbaru <b>' + esc(plabel(d.latest)) + '</b></span>' : "") + '</div>' +
-    '<div class="exp" style="margin-top:0"><button class="btn line" type="button" id="xPdf"' + dis + '>Unduh rekap PDF</button><button class="btn line" type="button" id="xCsv"' + dis + '>Unduh CSV</button></div>';
-  $("xPdf").onclick = () => recapPdf(arts).catch(e => { console.error(e); toast("PDF gagal dibuat."); });
-  $("xCsv").onclick = () => csvDownload(arts, "Rekap-Royalti-" + (from || "awal") + "_" + (to || "terbaru"));
+  $("stats").innerHTML = '<div class="cap"><span>Period <b>' + esc(rangeLabel()) + '</b></span>' + (q ? '<span>Artist <b>' + esc(q) + '</b></span>' : "") + (d.latest ? '<span>Latest data <b>' + esc(plabel(d.latest)) + '</b></span>' : "") + '</div>' +
+    '<div class="exp" style="margin-top:0"><button class="btn line" type="button" id="xPdf"' + dis + '>Download summary PDF</button><button class="btn line" type="button" id="xCsv"' + dis + '>Download CSV</button></div>';
+  $("xPdf").onclick = () => recapPdf(arts).catch(e => { console.error(e); toast("Failed to generate the PDF."); });
+  $("xCsv").onclick = () => csvDownload(arts, "Royalty-Summary-" + (from || "start") + "_" + (to || "latest"));
   if(!rows.length){
     list.style.display = "block";
-    list.innerHTML = unpOnly && all ? emptyBox("check", unpOnly === "unpaid" ? "Semua sudah dibayar" : "Belum ada yang lunas", unpOnly === "unpaid" ? "Tidak ada royalti yang belum dibayar pada periode ini." : "Belum ada royalti yang lunas pada periode ini.")
-      : q ? emptyBox("users", "Artis tidak ditemukan", "Tidak ada artis dengan nama itu pada periode yang dipilih. Ubah kata kunci atau atur ulang filter.")
-      : filtered() ? emptyBox("wallet", "Tidak ada royalti", "Belum ada royalti pada periode yang dipilih. Ubah atau atur ulang filter periode.")
-      : emptyBox("wallet", "Belum ada royalti", "Royalti artis yang diinput tim Dynotic akan muncul di sini.");
+    list.innerHTML = unpOnly && all ? emptyBox("check", unpOnly === "unpaid" ? "Everything is paid" : "Nothing fully paid yet", unpOnly === "unpaid" ? "There are no unpaid royalties in this period." : "There are no fully paid royalties in this period yet.")
+      : q ? emptyBox("users", "Artist not found", "No artist with that name in the selected period. Change the keyword or reset the filters.")
+      : filtered() ? emptyBox("wallet", "No royalties", "There are no royalties in the selected period. Change or reset the period filter.")
+      : emptyBox("wallet", "No royalties yet", "Artist royalties entered by the Dynotic team will appear here.");
     return;
   }
   const items = pageOf(rows);
   list.innerHTML = items.map(r => {
-    const pl = r.unpaid === 0 ? cpill("DIBAYAR", "#22c55e") : r.paid === 0 ? cpill("BELUM DIBAYAR", "#f59e0b") : cpill("SEBAGIAN", "#3b82f6");
+    const pl = r.unpaid === 0 ? cpill("PAID", "#22c55e") : r.paid === 0 ? cpill("UNPAID", "#f59e0b") : cpill("PARTIAL", "#3b82f6");
     const pc = r.total ? Math.round(r.paid / r.total * 100) : 0;
     const note = (r.notes.length ? r.notes.join(", ") : "") + (r.cr ? (r.notes.length ? " \u2022 " : "") + "Dibuat " + dayLabel(r.cr) : "");
     return '<button class="pcard" type="button" data-art="' + esc(r.aid) + '" data-pk="' + esc(r.pk) + '">' +
       '<div class="pc-head"><div class="ring" style="--p:' + pc + '"><span>' + esc(String(r.name).trim().charAt(0).toUpperCase() || "A") + '</span></div>' +
       '<div class="pc-nm"><small>' + esc(plabel(r.pk)) + '</small><div class="lt">' + esc(r.name) + '</div></div><div class="pc-amt">' + mny(r.total) + '</div></div>' +
-      '<div class="pc-meta"><span>Dibayar <b>' + esc(rupiah(r.paid)) + '</b></span><span>Sisa <b>' + esc(rupiah(r.unpaid)) + '</b></span><div class="pc-st">' + pl + '</div></div>' +
+      '<div class="pc-meta"><span>Paid <b>' + esc(rupiah(r.paid)) + '</b></span><span>Remaining <b>' + esc(rupiah(r.unpaid)) + '</b></span><div class="pc-st">' + pl + '</div></div>' +
       (note ? '<div class="pc-note">' + esc(note) + '</div>' : "") + '</button>';
   }).join("");
   list.querySelectorAll("[data-art]").forEach(bt => bt.addEventListener("click", () => openArtist(bt.dataset.art, bt.dataset.pk)));
@@ -1124,16 +1240,16 @@ function viewArtists(list){
 function viewPayments(list){
   const rows = paymentRows();
   const cat = p => { const s = norm(p.status); return ["success", "paid", "completed"].includes(s) ? 0 : ["process", "processing", "approved"].includes(s) ? 1 : 2; };
-  const CT = [["Berhasil", "#22c55e"], ["Diproses", "#3b82f6"], ["Menunggu", "#f59e0b"]];
+  const CT = [["Successful", "#22c55e"], ["Processing", "#3b82f6"], ["Pending", "#f59e0b"]];
   const agg = [0, 1, 2].map(i => { const r = rows.filter(p => cat(p) === i); return { n:r.length, t:r.reduce((s, p) => s + Number(p.total || 0), 0) }; });
   $("stats").innerHTML = '<div class="tiles">' + agg.map((x, i) =>
-    '<div class="tile st" style="--c:' + CT[i][1] + '"><small>' + CT[i][0] + '</small><strong>' + mny(x.t) + '</strong><em>' + x.n + ' transaksi</em></div>').join("") + '</div>' +
+    '<div class="tile st" style="--c:' + CT[i][1] + '"><small>' + CT[i][0] + '</small><strong>' + mny(x.t) + '</strong><em>' + x.n + ' payouts</em></div>').join("") + '</div>' +
     '<p class="help">Arti tiap status ada di tab Ketentuan.</p>';
   if(!rows.length){
     list.style.display = "block";
     list.innerHTML = (from || to || pq || pst)
-      ? emptyBox("receipt", "Tidak ada pembayaran", "Belum ada pembayaran yang cocok dengan filter. Ubah atau atur ulang filter.")
-      : emptyBox("receipt", "Belum ada pembayaran", "Riwayat pembayaran royalti dari admin akan muncul di sini.");
+      ? emptyBox("receipt", "No payouts", "No payouts match the filters. Change or reset the filters.")
+      : emptyBox("receipt", "No payouts yet", "Your royalty payout history from the admin will appear here.");
     return;
   }
   list.classList.add("tline");
@@ -1145,19 +1261,19 @@ function viewPayments(list){
     const names = Object.values(p.items || {}).map(a => String(a.artistName || "?").trim().charAt(0).toUpperCase());
     const stack = names.slice(0, 3).map(c => '<span>' + esc(c) + '</span>').join("") + (names.length > 3 ? '<span class="more">+' + (names.length - 3) + '</span>' : "");
     html += '<div class="tli" style="--c:' + CT[cat(p)][1] + '"><div class="tl-rail"><i></i></div><div class="tcard" data-pd="' + n + '">' +
-      '<div class="tc-top"><div><div class="lt">' + esc(p.txNo) + '</div><div class="ls">' + esc("Dibuat " + dayLabel(p.createdAt || p.paidAt) + (p.paidAt ? " \u2022 Dibayar " + dayLabel(p.paidAt) : "")) + '</div></div>' + pill(p.status) + '</div>' +
+      '<div class="tc-top"><div><div class="lt">' + esc(p.txNo) + '</div><div class="ls">' + esc("Created " + dayLabel(p.createdAt || p.paidAt) + (p.paidAt ? " \u2022 Paid " + dayLabel(p.paidAt) : "")) + '</div></div>' + pill(p.status) + '</div>' +
       '<div class="tc-amt">' + mny(p.total) + '</div>' +
-      '<div class="tc-foot"><div class="stack">' + stack + '</div><span>' + names.length + ' artis</span>' +
-      (p.status === "SUCCESS" ? '<button class="act sm" type="button" data-pdf="' + n + '" aria-label="Unduh PDF"><svg class="i"><use href="#i-down"/></svg></button>' : "") + '</div></div></div>';
+      '<div class="tc-foot"><div class="stack">' + stack + '</div><span>' + names.length + (names.length === 1 ? ' artist' : ' artists') + '</span>' +
+      (p.status === "SUCCESS" ? '<button class="act sm" type="button" data-pdf="' + n + '" aria-label="Download PDF"><svg class="i"><use href="#i-down"/></svg></button>' : "") + '</div></div></div>';
   });
   list.innerHTML = html;
   list.querySelectorAll("[data-pd]").forEach(r => r.addEventListener("click", e => { if(!e.target.closest(".act")) openPayment(items[r.dataset.pd]); }));
   list.querySelectorAll("[data-pdf]").forEach(b => b.addEventListener("click", async () => {
-    try { await statementPdf(items[b.dataset.pdf]); } catch(e){ console.error(e); toast("PDF gagal dibuat."); }
+    try { await statementPdf(items[b.dataset.pdf]); } catch(e){ console.error(e); toast("Failed to generate the PDF."); }
   }));
 }
 
-/* pindah tab (dipakai klik tab dan tombol "Lihat semua artis") */
+/* pindah tab (dipakai klik tab dan tombol "View all artists") */
 function setTab(name){
   tab = name; page = 1;
   document.querySelectorAll(".tab").forEach(x => {
@@ -1189,19 +1305,19 @@ function openArtist(id, pk){
   const unpaid = total - paid;
   const a = { ...a0, months: ms, total, paid, unpaid };
   const row = (k, v) => '<div class="kv"><span>' + k + '</span><b>' + v + '</b></div>';
-  const st = unpaid === 0 ? cpill("DIBAYAR", "#22c55e") : paid === 0 ? cpill("BELUM DIBAYAR", "#f59e0b") : cpill("SEBAGIAN", "#3b82f6");
+  const st = unpaid === 0 ? cpill("PAID", "#22c55e") : paid === 0 ? cpill("UNPAID", "#f59e0b") : cpill("PARTIAL", "#3b82f6");
   $("detailTitle").textContent = a.name;
-  $("detailBody").innerHTML = row("Periode", esc(plabel(pk))) + row("Tanggal dibuat", esc((c => isFinite(c) ? dayLabel(c) : "-")(Math.min(...ms.map(m => m.at || Infinity))))) + row("Status", st) + row("Total", esc(rupiah(total))) +
-    row(sw("var(--paid)") + " Sudah dibayar", esc(rupiah(paid))) + row(sw("var(--unp)") + " Belum dibayar", esc(rupiah(unpaid))) + tbar(paid, total, true) +
-    (ms.length > 1 || ms[0].note ? '<div class="sub-t">Rincian entri</div>' +
+  $("detailBody").innerHTML = row("Period", esc(plabel(pk))) + row("Date created", esc((c => isFinite(c) ? dayLabel(c) : "-")(Math.min(...ms.map(m => m.at || Infinity))))) + row("Status", st) + row("Total", esc(rupiah(total))) +
+    row(sw("var(--paid)") + " Paid", esc(rupiah(paid))) + row(sw("var(--unp)") + " Unpaid", esc(rupiah(unpaid))) + tbar(paid, total, true) +
+    (ms.length > 1 || ms[0].note ? '<div class="sub-t">Entry details</div>' +
       ms.map((m, i) => {
         const py = m.paid ? findPay(m.pid) : null;
-        return row(esc(m.note || "Entri " + (i + 1)), esc(rupiah(m.amount)) + " " + (m.paid ? cpill("DIBAYAR", "#22c55e") : cpill("BELUM", "#f59e0b"))) +
+        return row(esc(m.note || "Entry " + (i + 1)), esc(rupiah(m.amount)) + " " + (m.paid ? cpill("PAID", "#22c55e") : cpill("UNPAID", "#f59e0b"))) +
           (py ? '<div style="padding:0 0 10px;text-align:right"><button class="lbtn" type="button" data-tx="' + esc(py.k) + '"><svg class="i"><use href="#i-receipt"/></svg>' + esc(py.txNo) + '</button></div>' : "");
       }).join("") : "") +
-    '<div class="mact"><button class="btn line" type="button" id="aPdf">Unduh PDF</button><button class="btn line" type="button" id="aCsv">Unduh CSV</button></div>';
-  $("aPdf").onclick = () => recapPdf([a]).catch(e => { console.error(e); toast("PDF gagal dibuat."); });
-  $("aCsv").onclick = () => csvDownload([a], "Rekap-" + a.name + "-" + pk);
+    '<div class="mact"><button class="btn line" type="button" id="aPdf">Download PDF</button><button class="btn line" type="button" id="aCsv">Download CSV</button></div>';
+  $("aPdf").onclick = () => recapPdf([a]).catch(e => { console.error(e); toast("Failed to generate the PDF."); });
+  $("aCsv").onclick = () => csvDownload([a], "Summary-" + a.name + "-" + pk);
   $("detailBody").querySelectorAll("[data-tx]").forEach(b => b.addEventListener("click", () => { const p = findPay(b.dataset.tx); if(p) openPayment(p); }));
   openModal("detailModal");
 }
@@ -1211,7 +1327,7 @@ function timeline(p){
   const s = norm(p.status);
   if(["failed", "rejected", "on_hold", "on hold"].includes(s)) return "";
   const idx = ["success", "paid", "completed"].includes(s) ? 2 : ["process", "processing", "approved"].includes(s) ? 1 : 0;
-  const steps = [["Dicatat", p.createdAt], ["Diproses", 0], ["Berhasil", idx === 2 ? p.paidAt : 0]];
+  const steps = [["Recorded", p.createdAt], ["Processing", 0], ["Successful", idx === 2 ? p.paidAt : 0]];
   return '<div class="tl">' + steps.map((x, i) =>
     '<div class="' + (idx === 2 || i < idx ? "on" : i === idx ? "cur" : "") + '"><b>' + x[0] + '</b><small>' + (x[1] ? esc(dayLabel(x[1])) : "") + '</small></div>').join("") + '</div>';
 }
@@ -1219,15 +1335,15 @@ function timeline(p){
 function openPayment(p){
   const row = (k, v) => '<div class="kv"><span>' + k + '</span><b>' + v + '</b></div>';
   const its = Object.values(p.items || {});
-  $("detailTitle").textContent = p.txNo || "Pembayaran";
-  $("detailBody").innerHTML = timeline(p) + row("Status", pill(p.status)) + row("Total", esc(rupiah(p.total))) + row("Tanggal dibuat", esc(dayLabel(p.createdAt || p.paidAt))) + (p.paidAt ? row("Tanggal dibayar", esc(dayLabel(p.paidAt))) : "") +
-    row("Periode", esc(plabel(p.periodFrom) + (p.periodTo && p.periodTo !== p.periodFrom ? " - " + plabel(p.periodTo) : ""))) +
+  $("detailTitle").textContent = p.txNo || "Payout";
+  $("detailBody").innerHTML = timeline(p) + row("Status", pill(p.status)) + row("Total", esc(rupiah(p.total))) + row("Date created", esc(dayLabel(p.createdAt || p.paidAt))) + (p.paidAt ? row("Date paid", esc(dayLabel(p.paidAt))) : "") +
+    row("Period", esc(plabel(p.periodFrom) + (p.periodTo && p.periodTo !== p.periodFrom ? " - " + plabel(p.periodTo) : ""))) +
     its.map(a => {
       const nt = a.notes || {};
       return '<div class="sub-t">' + esc(a.artistName || "-") + ' \u2022 ' + esc(rupiah(a.total)) + '</div>' +
-        Object.keys(a.periods || {}).sort().map(k => row(esc(plabel(periodOf(k)) + (nt[k] ? " \u2022 " + nt[k] : k.length > 7 ? " \u2022 Entri tambahan" : "")), esc(rupiah(a.periods[k])))).join("");
-    }).join("") + (p.status === "SUCCESS" ? '<div class="mact"><button class="btn line" type="button" id="pPdf">Unduh PDF</button></div>' : "");
-  if(p.status === "SUCCESS") $("pPdf").onclick = () => statementPdf(p).catch(() => toast("PDF gagal dibuat."));
+        Object.keys(a.periods || {}).sort().map(k => row(esc(plabel(periodOf(k)) + (nt[k] ? " \u2022 " + nt[k] : k.length > 7 ? " \u2022 Extra entry" : "")), esc(rupiah(a.periods[k])))).join("");
+    }).join("") + (p.status === "SUCCESS" ? '<div class="mact"><button class="btn line" type="button" id="pPdf">Download PDF</button></div>' : "");
+  if(p.status === "SUCCESS") $("pPdf").onclick = () => statementPdf(p).catch(() => toast("Failed to generate the PDF."));
   openModal("detailModal");
 }
 
@@ -1236,27 +1352,27 @@ const slug = t => String(t).replace(/[^\w\-]+/g, "_");
 
 function csvDownload(arts, name){
   const qt = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
-  const rows = [["Artis", "Periode", "Catatan", "Jumlah (Rp)", "Status"]];
-  arts.forEach(a => sortM(a.months).forEach(m => rows.push([a.name, plabel(m.pk), m.note, Math.round(m.amount), m.paid ? "Dibayar" : "Belum dibayar"])));
+  const rows = [["Artist", "Period", "Note", "Amount (Rp)", "Status"]];
+  arts.forEach(a => sortM(a.months).forEach(m => rows.push([a.name, plabel(m.pk), m.note, Math.round(m.amount), m.paid ? "Paid" : "Unpaid"])));
   const csv = "\ufeff" + rows.map(r => r.map(qt).join(";")).join("\r\n");
   const u = URL.createObjectURL(new Blob([csv], { type:"text/csv;charset=utf-8" }));
   const el = document.createElement("a"); el.href = u; el.download = slug(name) + ".csv"; document.body.appendChild(el); el.click(); el.remove();
   setTimeout(() => URL.revokeObjectURL(u), 3000);
-  toast("File CSV diunduh.");
+  toast("CSV file downloaded.");
 }
 
 async function recapPdf(arts){
   await pdfLib();
   const d = new window.jspdf.jsPDF({ unit:"mm", format:"a4" }), M = 16, R = 194, W = R - M;
-  const money = v => "Rp" + Number(v || 0).toLocaleString("id-ID");
+  const money = v => "Rp" + Number(v || 0).toLocaleString("en-US");
   const ink = [20,20,26], mut = [111,114,128], line = [230,230,238];
   const tot = arts.reduce((s, a) => s + a.total, 0), pd = arts.reduce((s, a) => s + a.paid, 0);
   d.setFillColor(13,13,18); d.rect(0, 0, 210, 40, "F");
   d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(169,163,242); d.text("DYNOTIC COLLECTIVE", M, 17);
-  d.setFontSize(20); d.setTextColor(255,255,255); d.text("Rekap Royalti Artis", M, 28);
-  d.setFont("helvetica","normal"); d.setFontSize(9.5); d.setTextColor(180,182,194); d.text("Periode: " + rangeLabel() + "  |  Dibuat " + dayLabel(Date.now()), M, 35);
+  d.setFontSize(20); d.setTextColor(255,255,255); d.text("Artist Royalty Summary", M, 28);
+  d.setFont("helvetica","normal"); d.setFontSize(9.5); d.setTextColor(180,182,194); d.text("Period: " + rangeLabel() + "  |  Created " + dayLabel(Date.now()), M, 35);
   let y = 50;
-  [["Total pendapatan", tot], ["Sudah dibayar", pd], ["Belum dibayar", tot - pd]].forEach(r => {
+  [["Total earnings", tot], ["Paid", pd], ["Unpaid", tot - pd]].forEach(r => {
     d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(...mut); d.text(r[0], M, y);
     d.setFont("helvetica","bold"); d.setTextColor(...ink); d.text(money(r[1]), R, y, { align:"right" }); y += 7;
   });
@@ -1271,7 +1387,7 @@ async function recapPdf(arts){
       ensure(8);
       d.setFont("helvetica","normal"); d.setFontSize(9);
       d.setTextColor(...ink); d.text(plabel(m.pk), M + 3, y);
-      d.setTextColor(...mut); d.text(String(m.note || "").slice(0, 26), M + 52, y); d.text(m.paid ? "Dibayar" : "Belum dibayar", M + 100, y);
+      d.setTextColor(...mut); d.text(String(m.note || "").slice(0, 26), M + 52, y); d.text(m.paid ? "Paid" : "Unpaid", M + 100, y);
       d.setTextColor(...ink); d.text(money(m.amount), R - 3, y, { align:"right" });
       d.setDrawColor(...line); d.setLineWidth(.2); d.line(M + 2, y + 2, R - 2, y + 2); y += 6.5;
     });
@@ -1279,7 +1395,7 @@ async function recapPdf(arts){
   });
   ensure(20);
   d.setFont("helvetica","italic"); d.setFontSize(8.3); d.setTextColor(...mut);
-  d.text(d.splitTextToSize("Rekap ini memuat semua pendapatan yang tercatat di Dynotic, termasuk yang belum dibayar karena belum mencapai minimum payout. Dokumen ini bukan bukti pembayaran.", W), M, y);
+  d.text(d.splitTextToSize("This summary includes all earnings recorded at Dynotic, including unpaid amounts that have not reached the minimum payout. This document is not proof of payment.", W), M, y);
   const pages = d.getNumberOfPages();
   for(let i = 1; i <= pages; i++){
     d.setPage(i);
@@ -1288,8 +1404,8 @@ async function recapPdf(arts){
     d.text(COMPANY + "  |  " + SITE + "  |  " + SUPPORT, M, 289);
     d.text("Halaman " + i + " / " + pages, R, 289, { align:"right" });
   }
-  d.setProperties({ title:"Rekap Royalti Artis", author:COMPANY });
-  d.save((arts.length === 1 ? "Rekap-" + slug(arts[0].name) : "Rekap-Royalti-" + (from || "awal") + "_" + (to || "terbaru")) + ".pdf");
+  d.setProperties({ title:"Artist Royalty Summary", author:COMPANY });
+  d.save((arts.length === 1 ? "Summary-" + slug(arts[0].name) : "Royalty-Summary-" + (from || "start") + "_" + (to || "latest")) + ".pdf");
 }
 
 function safeOpen(url){
@@ -1297,7 +1413,7 @@ function safeOpen(url){
     const u = new URL(url, location.href);
     if(!/^https?:$/.test(u.protocol)) throw 0;
     window.open(u.href, "_blank", "noopener,noreferrer");
-  } catch(e){ toast("Tautan file tidak valid."); }
+  } catch(e){ toast("Invalid file link."); }
 }
 
 /* ---------- Laporan Pembayaran Royalti (PDF + QR) ---------- */
@@ -1312,23 +1428,21 @@ function loadScript(src){
 const pdfLib = () => window.jspdf ? Promise.resolve() : loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
 const qrLib = () => window.qrcode ? Promise.resolve() : loadScript("https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js");
 
-function terbilang(n){
-  const s = ["","satu","dua","tiga","empat","lima","enam","tujuh","delapan","sembilan","sepuluh","sebelas"];
+function amountInWords(n){
+  const ones = ["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+  const tens = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
   const t = n => {
     n = Math.floor(n);
-    if(n < 12) return s[n];
-    if(n < 20) return t(n - 10) + " belas";
-    if(n < 100) return t(Math.floor(n / 10)) + " puluh" + (n % 10 ? " " + t(n % 10) : "");
-    if(n < 200) return "seratus" + (n - 100 ? " " + t(n - 100) : "");
-    if(n < 1000) return t(Math.floor(n / 100)) + " ratus" + (n % 100 ? " " + t(n % 100) : "");
-    if(n < 2000) return "seribu" + (n - 1000 ? " " + t(n - 1000) : "");
-    if(n < 1e6) return t(Math.floor(n / 1e3)) + " ribu" + (n % 1e3 ? " " + t(n % 1e3) : "");
-    if(n < 1e9) return t(Math.floor(n / 1e6)) + " juta" + (n % 1e6 ? " " + t(n % 1e6) : "");
-    if(n < 1e12) return t(Math.floor(n / 1e9)) + " miliar" + (n % 1e9 ? " " + t(n % 1e9) : "");
+    if(n < 20) return ones[n];
+    if(n < 100) return tens[Math.floor(n / 10)] + (n % 10 ? "-" + ones[n % 10] : "");
+    if(n < 1000) return ones[Math.floor(n / 100)] + " hundred" + (n % 100 ? " " + t(n % 100) : "");
+    if(n < 1e6) return t(Math.floor(n / 1e3)) + " thousand" + (n % 1e3 ? " " + t(n % 1e3) : "");
+    if(n < 1e9) return t(Math.floor(n / 1e6)) + " million" + (n % 1e6 ? " " + t(n % 1e6) : "");
+    if(n < 1e12) return t(Math.floor(n / 1e9)) + " billion" + (n % 1e9 ? " " + t(n % 1e9) : "");
     return String(n);
   };
   n = Math.floor(Number(n) || 0);
-  return n ? (t(n) + " rupiah").replace(/^./, c => c.toUpperCase()) : "Nol rupiah";
+  return n ? (t(n) + " rupiah").replace(/^./, c => c.toUpperCase()) : "Zero rupiah";
 }
 
 function drawQr(d, text, x, y, size){
@@ -1343,9 +1457,9 @@ async function statementPdf(p){
   let hasQr = true;
   try { await qrLib(); } catch(e){ hasQr = false; }
   const d = new window.jspdf.jsPDF({ unit:"mm", format:"a4" }), M = 16, R = 194, W = R - M;
-  const money = v => "Rp" + Number(v || 0).toLocaleString("id-ID");
-  const lab = pk => new Date(pk + "-01T00:00:00").toLocaleDateString("id-ID", { month:"long", year:"numeric" });
-  const dt = t => t ? new Date(t).toLocaleString("id-ID", { day:"numeric", month:"long", year:"numeric", hour:"2-digit", minute:"2-digit" }) : "-";
+  const money = v => "Rp" + Number(v || 0).toLocaleString("en-US");
+  const lab = pk => new Date(pk + "-01T00:00:00").toLocaleDateString("en-US", { month:"long", year:"numeric" });
+  const dt = t => t ? new Date(t).toLocaleString("en-US", { day:"numeric", month:"long", year:"numeric", hour:"2-digit", minute:"2-digit" }) : "-";
   const ink = [20,20,26], mut = [111,114,128], soft = [247,247,251], line = [230,230,238];
   const items = Object.values(p.items || {});
   const nArt = items.length, entries = items.reduce((s, a) => s + Object.keys(a.periods || {}).length, 0);
@@ -1355,26 +1469,26 @@ async function statementPdf(p){
   d.setFillColor(13,13,18); d.rect(0, 0, 210, 46, "F");
   d.setFillColor(169,163,242); d.rect(M, 13, 10, 1.2, "F");
   d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(169,163,242); d.text("DYNOTIC COLLECTIVE", M, 21);
-  d.setFontSize(21); d.setTextColor(255,255,255); d.text("Laporan Pembayaran Royalti", M, 32);
+  d.setFontSize(21); d.setTextColor(255,255,255); d.text("Royalty Payment Report", M, 32);
   d.setFont("helvetica","normal"); d.setFontSize(10); d.setTextColor(180,182,194); d.text("No. " + p.txNo, M, 40);
   d.setFillColor(34,197,94); d.roundedRect(R - 30, 15, 30, 9, 4.5, 4.5, "F");
-  d.setFont("helvetica","bold"); d.setFontSize(9); d.setTextColor(255,255,255); d.text("LUNAS", R - 15, 21, { align:"center" });
+  d.setFont("helvetica","bold"); d.setFontSize(9); d.setTextColor(255,255,255); d.text("PAID", R - 15, 21, { align:"center" });
 
   /* info penerima + detail transaksi */
   let y = 56;
   const box = (x, w, h) => { d.setFillColor(...soft); d.setDrawColor(...line); d.setLineWidth(.3); d.roundedRect(x, y, w, h, 3, 3, "FD"); };
   const cap = (t, x, yy) => { d.setFont("helvetica","bold"); d.setFontSize(7.5); d.setTextColor(...mut); d.text(t.toUpperCase(), x, yy); };
   box(M, 86, 42); box(M + 92, 86, 42);
-  cap("Dibayarkan kepada", M + 5, y + 8);
+  cap("Paid to", M + 5, y + 8);
   d.setFont("helvetica","bold"); d.setFontSize(13); d.setTextColor(...ink);
   d.text(d.splitTextToSize(String(p.memberName || "-"), 76)[0], M + 5, y + 17);
   d.setFont("helvetica","normal"); d.setFontSize(9); d.setTextColor(...mut);
   d.text(String(p.memberEmail || "-").slice(0, 42), M + 5, y + 24);
-  d.text(nArt + " artis, " + entries + " entri royalti", M + 5, y + 31);
-  d.text("Dibayarkan oleh " + COMPANY, M + 5, y + 38);
-  cap("Detail transaksi", M + 97, y + 8);
-  [["No. transaksi", p.txNo], ["Dibuat", dt(p.createdAt)], ["Dibayar", dt(p.paidAt)],
-   ["Periode", lab(p.periodFrom) + (p.periodFrom === p.periodTo ? "" : " - " + lab(p.periodTo))]].forEach((r, i) => {
+  d.text(nArt + (nArt === 1 ? " artist, " : " artists, ") + entries + (entries === 1 ? " royalty entry" : " royalty entries"), M + 5, y + 31);
+  d.text("Paid by " + COMPANY, M + 5, y + 38);
+  cap("Transaction details", M + 97, y + 8);
+  [["Transaction no.", p.txNo], ["Created", dt(p.createdAt)], ["Paid", dt(p.paidAt)],
+   ["Period", lab(p.periodFrom) + (p.periodFrom === p.periodTo ? "" : " - " + lab(p.periodTo))]].forEach((r, i) => {
     const yy = y + 16 + i * 7;
     d.setFont("helvetica","normal"); d.setFontSize(8.5); d.setTextColor(...mut); d.text(r[0], M + 97, yy);
     d.setFont("helvetica","bold"); d.setTextColor(...ink); d.text(d.splitTextToSize(String(r[1]), 50)[0], M + 121, yy);
@@ -1383,20 +1497,20 @@ async function statementPdf(p){
   /* total */
   y += 50;
   d.setFillColor(13,13,18); d.roundedRect(M, y, W, 28, 4, 4, "F");
-  d.setFont("helvetica","normal"); d.setFontSize(8.5); d.setTextColor(169,163,242); d.text("TOTAL PEMBAYARAN", M + 7, y + 9);
+  d.setFont("helvetica","normal"); d.setFontSize(8.5); d.setTextColor(169,163,242); d.text("TOTAL PAYOUT", M + 7, y + 9);
   d.setFont("helvetica","bold"); d.setFontSize(22); d.setTextColor(255,255,255); d.text(money(p.total), M + 7, y + 21);
   d.setFont("helvetica","normal"); d.setFontSize(9); d.setTextColor(180,182,194);
-  d.text("Status: Berhasil", R - 7, y + 10, { align:"right" });
-  d.text(nArt + " artis / " + entries + " entri", R - 7, y + 17, { align:"right" });
+  d.text("Status: Successful", R - 7, y + 10, { align:"right" });
+  d.text(nArt + (nArt === 1 ? " artist / " : " artists / ") + entries + (entries === 1 ? " entry" : " entries"), R - 7, y + 17, { align:"right" });
   y += 34;
   d.setFont("helvetica","italic"); d.setFontSize(9); d.setTextColor(...mut);
-  const tb = d.splitTextToSize("Terbilang: " + terbilang(p.total), W); d.text(tb, M, y); y += tb.length * 4.6 + 6;
+  const tb = d.splitTextToSize("Amount in words: " + amountInWords(p.total), W); d.text(tb, M, y); y += tb.length * 4.6 + 6;
 
   /* tabel rincian */
   const head = () => {
     d.setFillColor(...ink); d.roundedRect(M, y, W, 8, 2, 2, "F");
     d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(255,255,255);
-    d.text("PERIODE", M + 4, y + 5.4); d.text("CATATAN", M + 62, y + 5.4); d.text("JUMLAH", R - 4, y + 5.4, { align:"right" });
+    d.text("PERIOD", M + 4, y + 5.4); d.text("NOTE", M + 62, y + 5.4); d.text("AMOUNT", R - 4, y + 5.4, { align:"right" });
     y += 11;
   };
   const ensure = (h, th) => { if(y + h > 268){ d.addPage(); y = 20; if(th) head(); } };
@@ -1411,20 +1525,20 @@ async function statementPdf(p){
       ensure(7, true);
       d.setFont("helvetica","normal"); d.setFontSize(9);
       d.setTextColor(...ink); d.text(lab(periodOf(k)), M + 4, y + 3);
-      d.setTextColor(...mut); d.text(String(nt[k] || (k.length > 7 ? "Entri tambahan" : "")).slice(0, 44), M + 62, y + 3);
+      d.setTextColor(...mut); d.text(String(nt[k] || (k.length > 7 ? "Extra entry" : "")).slice(0, 44), M + 62, y + 3);
       d.setTextColor(...ink); d.text(money(a.periods[k]), R - 4, y + 3, { align:"right" });
       d.setDrawColor(...line); d.setLineWidth(.2); d.line(M + 2, y + 5.2, R - 2, y + 5.2);
       y += 7;
     });
     ensure(9, true);
     d.setFont("helvetica","bold"); d.setFontSize(9); d.setTextColor(...ink);
-    d.text("Subtotal artis", M + 4, y + 3.4); d.text(money(a.total), R - 4, y + 3.4, { align:"right" });
+    d.text("Artist subtotal", M + 4, y + 3.4); d.text(money(a.total), R - 4, y + 3.4, { align:"right" });
     y += 11;
   });
   ensure(16);
   d.setFillColor(...ink); d.roundedRect(M, y, W, 11, 3, 3, "F");
   d.setFont("helvetica","bold"); d.setFontSize(10); d.setTextColor(255,255,255);
-  d.text("TOTAL DIBAYARKAN", M + 5, y + 7.2); d.text(money(p.total), R - 5, y + 7.2, { align:"right" });
+  d.text("TOTAL PAID OUT", M + 5, y + 7.2); d.text(money(p.total), R - 5, y + 7.2, { align:"right" });
   y += 20;
 
   /* QR verifikasi */
@@ -1435,9 +1549,9 @@ async function statementPdf(p){
     drawQr(d, qrText, M + 9, y + 9, 24);
   }
   const tx = M + 44;
-  d.setFont("helvetica","bold"); d.setFontSize(10.5); d.setTextColor(...ink); d.text("Verifikasi transaksi", tx, y + 12);
+  d.setFont("helvetica","bold"); d.setFontSize(10.5); d.setTextColor(...ink); d.text("Transaction verification", tx, y + 12);
   d.setFont("helvetica","normal"); d.setFontSize(8.8); d.setTextColor(...mut);
-  d.text(d.splitTextToSize("Pindai kode QR untuk membuka transaksi ini di dashboard " + COMPANY + ". Kamu perlu login ke akun penerima.", W - 50), tx, y + 19);
+  d.text(d.splitTextToSize("Scan the QR code to open this transaction in the " + COMPANY + " dashboard. You need to log in to the recipient's account.", W - 50), tx, y + 19);
   d.setFont("helvetica","bold"); d.setTextColor(...ink); d.text("Ref: " + p.txNo, tx, y + 35);
   y += 50;
 
@@ -1445,9 +1559,9 @@ async function statementPdf(p){
   ensure(24);
   d.setFont("helvetica","bold"); d.setFontSize(8.5); d.setTextColor(...ink); d.text("Catatan", M, y); y += 5;
   d.setFont("helvetica","normal"); d.setFontSize(8.3); d.setTextColor(...mut);
-  ["Nominal adalah hak final artis setelah pembagian royalti, bukan pendapatan kotor.",
-   "Dokumen ini dibuat otomatis dari data transaksi " + p.txNo + " dan sah tanpa tanda tangan.",
-   "Pertanyaan tentang pembayaran: " + SUPPORT + "."].forEach(n => {
+  ["Amounts are the artist's final entitlement after royalty splits, not gross earnings.",
+   "This document was generated automatically from the transaction data " + p.txNo + " and is valid without a signature.",
+   "Questions about payouts: " + SUPPORT + "."].forEach(n => {
     const t = d.splitTextToSize("- " + n, W); d.text(t, M, y); y += t.length * 4.2;
   });
 
@@ -1460,8 +1574,8 @@ async function statementPdf(p){
     d.text(COMPANY + "  |  " + SITE + "  |  " + SUPPORT, M, 289);
     d.text("Halaman " + i + " / " + pages, R, 289, { align:"right" });
   }
-  d.setProperties({ title:"Laporan Pembayaran Royalti " + p.txNo, author:COMPANY });
-  d.save("Laporan-Royalti-" + p.txNo + ".pdf");
+  d.setProperties({ title:"Royalty Payment Report " + p.txNo, author:COMPANY });
+  d.save("Royalty-Report-" + p.txNo + ".pdf");
 }
 
 /* ---------- profile popup ---------- */
@@ -1472,7 +1586,7 @@ document.addEventListener("click", e => { if(!popup.contains(e.target) && !profi
 $("logoutBtn").addEventListener("click", () => {
   detachAll();
   firebase.auth().signOut().then(() => { location.href = LOGIN; }).catch(() => {
-    toast("Gagal keluar, coba lagi.");
+    toast("Failed to log out, please try again.");
     if(user) startAll();
   });
 });
@@ -1492,22 +1606,22 @@ function loadMessages(){
     b.style.display = n ? "flex" : "none"; b.textContent = n > 99 ? "99+" : n;
     $("markAll").disabled = n === 0;
     renderDrawer();
-  }, e => console.error("Gagal memuat notifikasi:", e));
+  }, e => console.error("Failed to load notifications:", e));
 }
 function renderDrawer(){
   const list = $("drawerList"); list.innerHTML = "";
-  if(!messages.length){ list.innerHTML = '<div class="d-empty"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div>Belum ada notifikasi.</div>'; return; }
+  if(!messages.length){ list.innerHTML = '<div class="d-empty"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div>No notifications yet.</div>'; return; }
   messages.slice(0, 50).forEach(m => {
     const el = document.createElement("div");
     el.className = "d-item " + (m.read ? "read" : "unread");
     el.innerHTML = '<div class="row2"><span class="dot"></span><div><strong></strong><p></p></div></div>';
-    el.querySelector("strong").textContent = m.subject || "Notifikasi Dynotic";
+    el.querySelector("strong").textContent = m.subject || "Dynotic Notification";
     el.querySelector("p").textContent = m.body || "";
     if(!m.read){
       const b = document.createElement("button");
       b.type = "button"; b.className = "mark";
-      b.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Tandai dibaca';
-      b.addEventListener("click", () => db.ref("messages_inbox/" + user.uid + "/" + m.key + "/read").set(true).catch(() => toast("Gagal menandai pesan.")));
+      b.innerHTML = '<svg class="i"><use href="#i-check"/></svg>Mark as read';
+      b.addEventListener("click", () => db.ref("messages_inbox/" + user.uid + "/" + m.key + "/read").set(true).catch(() => toast("Failed to mark message.")));
       el.querySelector(".row2 > div").appendChild(b);
     }
     list.appendChild(el);
@@ -1516,7 +1630,7 @@ function renderDrawer(){
 $("markAll").addEventListener("click", () => {
   const u = {}; messages.forEach(m => { if(!m.read) u[m.key + "/read"] = true; });
   if(!Object.keys(u).length) return;
-  db.ref("messages_inbox/" + user.uid).update(u).then(() => toast("Semua pesan ditandai dibaca.")).catch(() => toast("Gagal menandai pesan."));
+  db.ref("messages_inbox/" + user.uid).update(u).then(() => toast("All messages marked as read.")).catch(() => toast("Failed to mark message."));
 });
 function openDrawer(){ setProfile(false); $("drawer").classList.add("show"); $("overlay").classList.add("show"); $("drawer").setAttribute("aria-hidden","false"); document.body.classList.add("lock"); }
 function closeDrawer(){ $("drawer").classList.remove("show"); $("overlay").classList.remove("show"); $("drawer").setAttribute("aria-hidden","true"); if(!document.querySelector(".modal.show")) document.body.classList.remove("lock"); }
